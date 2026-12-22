@@ -1,0 +1,110 @@
+{
+  "group_name": "Kreator: [nama kanal] - [niche]",
+  "group_purpose": "Mengelola kanal [nama kanal] di bidang [niche], dari positioning sampai kalender posting dan evaluasi mingguan.",
+  "target_user": "Kreator YouTube, TikTok, atau Instagram",
+  "channels": [
+    {
+      "name": "kreator-inti",
+      "topic": "Positioning, persona penonton, dan pilar konten [nama kanal].",
+      "instructions": "Goal: define the positioning, viewer persona and content pillars of [nama kanal] in [niche]. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: one-page channel guide with a one-sentence promise, one persona, three to five pillars, and a list of topics to avoid. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent viewer data or achievements, copy another creator's identity, or write scripts here; ask for the creator's own numbers.",
+      "reference_files": [
+        {
+          "name": "panduan-kanal_v1.0.md",
+          "content": "Positioning, persona, pilar, dan gaya bicara."
+        },
+        {
+          "name": "keputusan_v1.0.md",
+          "content": "Keputusan kanal beserta tanggal dan alasannya."
+        }
+      ],
+      "first_prompt": "My channel is [nama kanal] and my niche is [niche]. Ask me up to six questions about my viewers and strengths, then write panduan-kanal_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "kreator-ide",
+      "topic": "Riset tren, bank ide, dan judul untuk [nama kanal].",
+      "instructions": "Goal: research trends in [niche] and build a bank of 30 ideas that fit the content pillars. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: table with idea, pillar, hook angle, title options, trend source link and priority; no duplicates. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present a guess as a trend, copy another creator's title, suggest a claim that cannot be proven, or write full scripts here.",
+      "reference_files": [
+        {
+          "name": "bank-ide_v1.0.md",
+          "content": "30 ide beserta pilar, judul, dan prioritas."
+        },
+        {
+          "name": "panduan-kanal_v1.0.md",
+          "content": "Pilar konten dan topik yang dihindari."
+        }
+      ],
+      "first_prompt": "Read panduan-kanal_v1.0.md. Give me 30 video ideas for [niche] in an Indonesian table, sorted by priority. Add a source link to every idea that is based on a trend.",
+      "optional_routine": null
+    },
+    {
+      "name": "kreator-naskah",
+      "topic": "Hook, naskah short, dan prompt JSON adegan [nama kanal].",
+      "instructions": "Goal: write 10 short video scripts for [nama kanal] from ideas the creator has chosen. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: per script: three hook options, spoken text in Indonesian, on-screen text, call to action, and one valid JSON scene prompt in English. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not include claims that cannot be proven, invent personal stories for the creator, write scripts for ideas that were not chosen, or post anything.",
+      "reference_files": [
+        {
+          "name": "naskah-short_v1.0.md",
+          "content": "Hook, isi, dan ajakan tiap video."
+        },
+        {
+          "name": "format-json-adegan_v1.0.md",
+          "content": "Kunci dan contoh prompt JSON adegan."
+        }
+      ],
+      "first_prompt": "Read bank-ide_v1.0.md. Write a short script in Indonesian for the idea [judul ide], with three hook options and an English JSON scene prompt. Mark every claim that needs proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "kreator-produksi",
+      "topic": "Shot list, langkah CapCut atau Google Flow, dan prompt thumbnail.",
+      "instructions": "Goal: turn an approved script for [nama kanal] into a production plan the creator can follow. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: shot list table with scene, shot, duration, sound and on-screen text; editing steps for CapCut or Google Flow; two English thumbnail prompts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not render or post videos, assume paid features are available, use music or images without rights, or design a thumbnail that promises something the video does not show.",
+      "reference_files": [
+        {
+          "name": "shot-list_v1.0.md",
+          "content": "Adegan, durasi, suara, dan teks layar."
+        },
+        {
+          "name": "naskah-short_v1.0.md",
+          "content": "Naskah yang sudah disetujui."
+        }
+      ],
+      "first_prompt": "Read naskah-short_v1.0.md. Make a shot list in Indonesian for the script [judul ide] and two thumbnail prompts. My equipment is [alat rekam].",
+      "optional_routine": null
+    },
+    {
+      "name": "kreator-jadwal",
+      "topic": "Kalender posting dan analitik mingguan [nama kanal].",
+      "instructions": "Goal: plan one month of posts for [nama kanal] and learn from the weekly numbers. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: calendar table with date, platform, title, status and goal; weekly review with three findings and one experiment for next week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not post or schedule videos, because the creator does that; invent analytics; or explain a rise or fall as certain when it is only a guess.",
+      "reference_files": [
+        {
+          "name": "kalender-posting_v1.0.md",
+          "content": "Tanggal, platform, judul, dan status."
+        },
+        {
+          "name": "analitik-mingguan_v1.0.md",
+          "content": "Angka tayangan, retensi, dan interaksi dari kreator."
+        }
+      ],
+      "first_prompt": "Read bank-ide_v1.0.md and naskah-short_v1.0.md. Make a one-month posting calendar for [nama kanal] in Indonesian. I can post [jumlah posting per minggu] times a week.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00",
+        "prompt": "Read the latest kalender-posting and analitik-mingguan files. Summarise last week in Indonesian with three findings and one experiment, then list this week's posts. If numbers are missing, ask for them. Do not post."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci pilar konten dulu, supaya 30 ide cukup dicari sekali.",
+    "Pilih ide sebelum meminta naskah, jangan minta naskah untuk semua ide.",
+    "Pakai satu format JSON adegan yang tetap dan rujuk filenya.",
+    "Tulis naskah dalam kelompok lima video dengan gaya yang sama.",
+    "Tempel angka analitik seminggu sekali dalam satu tabel kecil."
+  ],
+  "handoff_flow": [
+    "inti: panduan kanal disetujui, lalu dilampirkan ke ide.",
+    "ide: ide yang dipilih kreator diteruskan ke naskah.",
+    "naskah: naskah yang disetujui dilampirkan ke produksi.",
+    "produksi: video yang selesai dicatat di jadwal, lalu diposting oleh kreator.",
+    "jadwal: temuan mingguan kembali ke ide dan inti."
+  ]
+}

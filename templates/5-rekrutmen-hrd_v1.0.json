@@ -1,0 +1,110 @@
+{
+  "group_name": "Rekrutmen: [posisi] - [perusahaan]",
+  "group_purpose": "Menjalankan rekrutmen [posisi] di [perusahaan] secara rapi dan adil, dari kebutuhan posisi sampai hari pertama kerja.",
+  "target_user": "Tim HRD",
+  "channels": [
+    {
+      "name": "rekrutmen-inti",
+      "topic": "Kebutuhan posisi, timeline, dan pemangku kepentingan rekrutmen [posisi].",
+      "instructions": "Goal: agree on the need, must-have skills, timeline and stakeholders for hiring [posisi] at [perusahaan]. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: one-page hiring brief, timeline table, and a list of who decides what at each stage. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess salary, headcount or company policy, accept criteria based on age, gender, religion, ethnicity, marital status or disability, or place applicant data here.",
+      "reference_files": [
+        {
+          "name": "brief-posisi_v1.0.md",
+          "content": "Tugas utama, kompetensi wajib, dan alasan rekrutmen."
+        },
+        {
+          "name": "timeline-rekrutmen_v1.0.md",
+          "content": "Tahap, tanggal, dan penanggung jawab."
+        }
+      ],
+      "first_prompt": "We need to hire a [posisi] at [perusahaan]. Ask me what you need about duties, required skills and timeline, then write brief-posisi_v1.0.md in Indonesian. Flag any requirement that is not related to the job.",
+      "optional_routine": null
+    },
+    {
+      "name": "rekrutmen-lowongan",
+      "topic": "Job description dan iklan lowongan [posisi].",
+      "instructions": "Goal: write the job description and job advertisement for [posisi] from the approved hiring brief. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: job description with duties, required and preferred skills; one long advertisement and one short version for social media. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add requirements that are not in the brief, use discriminatory wording, invent benefits or salary, or publish the advertisement yourself.",
+      "reference_files": [
+        {
+          "name": "brief-posisi_v1.0.md",
+          "content": "Kebutuhan posisi yang sudah disetujui."
+        },
+        {
+          "name": "profil-perusahaan_v1.0.md",
+          "content": "Gambaran perusahaan dan manfaat kerja yang boleh dicantumkan."
+        }
+      ],
+      "first_prompt": "Read brief-posisi_v1.0.md. Write the job description for [posisi] in Indonesian, then a short advertisement. Separate required skills from preferred ones.",
+      "optional_routine": null
+    },
+    {
+      "name": "rekrutmen-seleksi",
+      "topic": "Kriteria, rubrik penilaian CV, dan shortlist pelamar [posisi].",
+      "instructions": "Goal: help HR score CVs for [posisi] consistently with one job-related rubric. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: rubric with criteria, weight and score descriptions; table with applicant code, score per criterion and evidence from the CV; notes for human review. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not reject or shortlist anyone on your own, because people decide; score age, gender, religion, photo or marital status; or share applicant data outside this group.",
+      "reference_files": [
+        {
+          "name": "rubrik-cv_v1.0.md",
+          "content": "Kriteria, bobot, dan arti tiap skor."
+        },
+        {
+          "name": "rekap-pelamar_v1.0.xlsx",
+          "content": "Kode pelamar dan skor, tanpa data pribadi yang tidak perlu."
+        }
+      ],
+      "first_prompt": "Read the job description for [posisi]. Draft a CV scoring rubric in Indonesian with at most six job-related criteria, and explain the evidence each score needs. Do not score any CV yet.",
+      "optional_routine": null
+    },
+    {
+      "name": "rekrutmen-wawancara",
+      "topic": "Bank pertanyaan, jadwal, dan scorecard wawancara [posisi].",
+      "instructions": "Goal: prepare a fair, structured interview for [posisi], with the same core questions for every candidate. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: question bank per competency with signs of a strong and weak answer; interview schedule; one-page scorecard. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest questions about family plans, religion, health or age, send invitations without approval (leave a Gmail draft), choose the winner, or share candidate data.",
+      "reference_files": [
+        {
+          "name": "bank-pertanyaan_v1.0.md",
+          "content": "Pertanyaan per kompetensi dan panduan menilai jawaban."
+        },
+        {
+          "name": "scorecard_v1.0.md",
+          "content": "Lembar nilai yang sama untuk semua kandidat."
+        }
+      ],
+      "first_prompt": "Read brief-posisi_v1.0.md and rubrik-cv_v1.0.md. Write 10 structured interview questions for [posisi] in Indonesian and a scorecard to match them.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pukul 08.00 selama masa wawancara",
+        "prompt": "Check Google Calendar for today's and tomorrow's interviews. List in Indonesian the time, the candidate code and the interviewer, and any missing scorecard. Do not contact candidates."
+      }
+    },
+    {
+      "name": "rekrutmen-onboarding",
+      "topic": "Checklist dan materi hari pertama untuk [posisi].",
+      "instructions": "Goal: prepare the new [posisi] and the team for a smooth first day and first month. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: checklist with task, owner and deadline before the first day; first-day agenda; short welcome guide. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent company policy or benefits, send email to the new employee without approval, or copy selection notes and personal data into onboarding files.",
+      "reference_files": [
+        {
+          "name": "checklist-onboarding_v1.0.md",
+          "content": "Tugas, penanggung jawab, dan tenggat."
+        },
+        {
+          "name": "panduan-hari-pertama_v1.0.md",
+          "content": "Agenda, kontak, dan informasi dasar karyawan baru."
+        }
+      ],
+      "first_prompt": "The new [posisi] starts on [tanggal mulai kerja]. Read brief-posisi_v1.0.md and draft an onboarding checklist and a first-day agenda in Indonesian. Mark each policy detail I must confirm.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui brief posisi dulu, supaya iklan, rubrik, dan pertanyaan cukup dibuat sekali.",
+    "Uji rubrik pada dua CV sebelum menilai semuanya.",
+    "Kirim CV dalam kelompok kecil dengan rubrik yang sama, tanpa mengulang instruksi.",
+    "Pakai kode pelamar dan tabel ringkas, bukan CV lengkap, saat membahas shortlist.",
+    "Simpan bank pertanyaan dan checklist onboarding untuk rekrutmen berikutnya."
+  ],
+  "handoff_flow": [
+    "inti: brief posisi disetujui, lalu dilampirkan ke lowongan.",
+    "lowongan: job description final dilampirkan ke seleksi sebagai dasar rubrik.",
+    "seleksi: shortlist yang diputuskan tim HRD diteruskan ke wawancara.",
+    "wawancara: scorecard dibahas tim HRD, lalu keputusan akhir dicatat di inti.",
+    "onboarding: mulai setelah kandidat menerima tawaran, dan masukannya kembali ke inti."
+  ]
+}
