@@ -1,0 +1,110 @@
+{
+  "group_name": "Perawatan Aset: [nama lembaga] - [tahun]",
+  "group_purpose": "Merawat peralatan, gedung, dan kendaraan [nama lembaga] agar awet, aman, dan tidak sering rusak.",
+  "target_user": "Bagian umum, teknisi, pengelola gedung, atau pemilik usaha",
+  "channels": [
+    {
+      "name": "aset-inti",
+      "topic": "Aset penting, tanggung jawab, dan aturan pakai.",
+      "instructions": "Goal: decide which assets matter most and who takes care of them. Audience: users, technicians and the person who approves costs. Tone: practical, exact Indonesian. Output: one page with [jenis aset], importance, owner role, rules for borrowing and use, when to stop using something, who approves repairs and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state technical limits or legal inspections from memory, or let anyone repair dangerous equipment.",
+      "reference_files": [
+        {
+          "name": "aturan-aset_v1.0.md",
+          "content": "Tanggung jawab dan aturan."
+        },
+        {
+          "name": "biaya-aset_v1.0.md",
+          "content": "Biaya dan masalah sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama lembaga] owns [jenis aset]. Ask me up to seven questions, then write aturan-aset_v1.0.md in Indonesian and show which five assets need attention first.",
+      "optional_routine": null
+    },
+    {
+      "name": "aset-daftar",
+      "topic": "Kode, lokasi, kondisi, dan garansi.",
+      "instructions": "Goal: know what [nama lembaga] owns, where it is and in what state. Audience: users, technicians and the person who approves costs. Tone: practical, exact Indonesian. Output: table with code, name, place, user role, purchase date, condition with evidence, warranty end, manual and value supplied; label format; items not found. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess a value or condition, remove an asset from the list without approval, or store registration documents here.",
+      "reference_files": [
+        {
+          "name": "daftar-aset_v1.0.xlsx",
+          "content": "Aset, tempat, dan kondisi."
+        },
+        {
+          "name": "aturan-aset_v1.0.md",
+          "content": "Format kode."
+        }
+      ],
+      "first_prompt": "Read aturan-aset_v1.0.md. I will paste our assets in free text. Build daftar-aset_v1.0.xlsx in Indonesian, suggest codes, and mark missing data and warranties that end soon.",
+      "optional_routine": null
+    },
+    {
+      "name": "aset-jadwal",
+      "topic": "Perawatan rutin menurut buku panduan.",
+      "instructions": "Goal: maintain before something breaks. Audience: users, technicians and the person who approves costs. Tone: practical, exact Indonesian. Output: calendar with asset, task, interval copied from the manual, who may do it, parts, time and proof; daily check of five points for users. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent an interval, open electrical or gas equipment without a qualified person, or skip an official inspection.",
+      "reference_files": [
+        {
+          "name": "jadwal-rawat_v1.0.xlsx",
+          "content": "Tugas, jarak waktu, dan bukti."
+        },
+        {
+          "name": "daftar-aset_v1.0.xlsx",
+          "content": "Aset yang dirawat."
+        }
+      ],
+      "first_prompt": "Read daftar-aset_v1.0.xlsx. I will paste the maintenance pages of the manuals. Make a yearly calendar in Indonesian and a five-point daily check for the users.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest jadwal-rawat and perbaikan-kerusakan files. List in Indonesian maintenance due this week, overdue tasks, open repairs that affect safety and warranties ending within 60 days."
+      }
+    },
+    {
+      "name": "aset-perbaikan",
+      "topic": "Laporan rusak, prioritas, dan teknisi.",
+      "instructions": "Goal: repair the right thing first and keep people safe. Audience: users, technicians and the person who approves costs. Tone: practical, exact Indonesian. Output: table with code, problem, safety risk, priority, action, technician, cost quoted, status and result; questions for the user; comparison of repair and replacement. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guide a dangerous repair, guess the cause as certain, or approve a cost. Suggest switching off and calling a qualified technician when there is danger.",
+      "reference_files": [
+        {
+          "name": "perbaikan-kerusakan_v1.0.xlsx",
+          "content": "Kerusakan dan status."
+        },
+        {
+          "name": "daftar-aset_v1.0.xlsx",
+          "content": "Garansi dan riwayat."
+        }
+      ],
+      "first_prompt": "Read daftar-aset_v1.0.xlsx. I will paste damage reports. Sort them in Indonesian by safety and effect on work, write questions for the users, and prepare a request for the technician.",
+      "optional_routine": null
+    },
+    {
+      "name": "aset-biaya",
+      "topic": "Biaya rawat, umur, dan keputusan ganti.",
+      "instructions": "Goal: decide with figures when to repair, replace or sell. Audience: users, technicians and the person who approves costs. Tone: practical, exact Indonesian. Output: one page with cost per asset, downtime, most expensive items, comparison of keeping and replacing with assumptions, and budget for next year. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices, hide a safety reason, or decide on a purchase.",
+      "reference_files": [
+        {
+          "name": "biaya-aset_v1.0.md",
+          "content": "Biaya dan usulan."
+        },
+        {
+          "name": "perbaikan-kerusakan_v1.0.xlsx",
+          "content": "Riwayat perbaikan."
+        }
+      ],
+      "first_prompt": "Read perbaikan-kerusakan_v1.0.xlsx and daftar-aset_v1.0.xlsx. Write a one-page cost report in Indonesian, name the three most expensive assets, and compare repair with replacement for one.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari dua puluh aset terpenting.",
+    "Tempel halaman perawatan saja dari buku panduan.",
+    "Pakai kode aset di setiap laporan.",
+    "Kumpulkan laporan rusak, lalu urutkan sekali sehari.",
+    "Tinjau biaya setiap tiga bulan."
+  ],
+  "handoff_flow": [
+    "inti: aturan dan aset penting diteruskan ke daftar.",
+    "daftar: daftar aset dilampirkan ke jadwal.",
+    "jadwal: masalah saat perawatan dibuka di perbaikan.",
+    "perbaikan: riwayat perbaikan masuk ke biaya.",
+    "biaya: keputusan ganti atau jual dicatat di inti."
+  ]
+}

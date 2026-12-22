@@ -1,0 +1,110 @@
+{
+  "group_name": "社群活动：[社群名称] - [活动名称]",
+  "group_purpose": "为[社群名称]举办友好、节省、促进相互认识的[活动名称]。",
+  "target_user": "社群负责人、志愿者、校友会或社区筹备组",
+  "channels": [
+    {
+      "name": "community-core",
+      "topic": "目的、参与者、地点和预算。",
+      "instructions": "Goal: keep the event small enough to manage and clear enough to enjoy. Audience: members of [社群名称], including people who come for the first time. Tone: friendly, open Simplified Chinese. Output: one-page concept with purpose, participants, [预计人数], place, date choices, budget with free options, rules for a safe and welcoming event and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent permits or rules, plan beyond the number of volunteers, or exclude people without a good reason.",
+      "reference_files": [
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "目的、地点和预算。"
+        },
+        {
+          "name": "event-notes_v1.0.md",
+          "content": "以往活动经验。"
+        }
+      ],
+      "first_prompt": "[社群名称] wants to hold [活动名称] for about [预计人数]. Ask me up to seven questions, then write event-concept_v1.0.md in Simplified Chinese with a low-cost version.",
+      "optional_routine": null
+    },
+    {
+      "name": "community-activities",
+      "topic": "破冰、游戏和活动流程。",
+      "instructions": "Goal: help strangers talk to each other without feeling awkward. Audience: members of [社群名称], including people who come for the first time. Tone: friendly, open Simplified Chinese. Output: flow by time, three activities with aim, steps, tools and time, option for shy people and people with disabilities, two reserve activities. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not force anyone to speak or touch, plan jokes about groups of people, or fill all the free time.",
+      "reference_files": [
+        {
+          "name": "activity-plan_v1.0.md",
+          "content": "流程和活动。"
+        },
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "参与者和地点。"
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md. Plan the flow in Simplified Chinese with three activities for [预计人数], step by step, and explain how a shy newcomer can join.",
+      "optional_routine": null
+    },
+    {
+      "name": "community-volunteers",
+      "topic": "任务、日程和携带物品。",
+      "instructions": "Goal: divide the work fairly so that no one does everything. Audience: members of [社群名称], including people who come for the first time. Tone: friendly, open Simplified Chinese. Output: table with task, time, volunteer, item and status; short instruction per role; list of things to borrow; reminder text; thanks. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give a task without consent, leave safety or cleaning without a person, or send messages.",
+      "reference_files": [
+        {
+          "name": "volunteer-tasks_v1.0.xlsx",
+          "content": "任务和状态。"
+        },
+        {
+          "name": "activity-plan_v1.0.md",
+          "content": "各活动所需。"
+        }
+      ],
+      "first_prompt": "Read activity-plan_v1.0.md and event-concept_v1.0.md. List all tasks in Simplified Chinese before, during and after the event, estimate the time, and write a kind request for volunteers.",
+      "optional_routine": {
+        "frequency": "活动前每周",
+        "prompt": "Read the latest volunteer-tasks file. List in Simplified Chinese tasks without a volunteer, tasks due this week and a short reminder draft for the group chat."
+      }
+    },
+    {
+      "name": "community-invitation",
+      "topic": "邀请文案、提醒和答复。",
+      "instructions": "Goal: tell people clearly why they should come and what to expect. Audience: members of [社群名称], including people who come for the first time. Tone: friendly, open Simplified Chinese. Output: invitation of at most 100 words, poster text, reminder for one week and one day before, answers to eight questions, registration of at most four questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not exaggerate, collect unnecessary data, or publish photos of people without consent.",
+      "reference_files": [
+        {
+          "name": "participant-invitation_v1.0.md",
+          "content": "邀请和答复。"
+        },
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "活动信息。"
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md. Write an invitation for [活动名称] in Simplified Chinese of at most 100 words, a poster text, two reminders and answers to eight questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "community-notes",
+      "topic": "出席、反馈和下次活动。",
+      "instructions": "Goal: thank people and make the next event easier. Audience: members of [社群名称], including people who come for the first time. Tone: friendly, open Simplified Chinese. Output: thank-you text, three feedback questions, summary of what worked, cost against budget, list of things to repeat, one improvement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name people in negative feedback, invent attendance, or wait more than a week to say thanks.",
+      "reference_files": [
+        {
+          "name": "event-notes_v1.0.md",
+          "content": "成果和经验。"
+        },
+        {
+          "name": "volunteer-tasks_v1.0.xlsx",
+          "content": "已完成任务。"
+        }
+      ],
+      "first_prompt": "Write a thank-you message and three feedback questions in Simplified Chinese. After I paste the answers, write event-notes_v1.0.md on half a page with one improvement.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从一项主要活动开始。",
+    "所有志愿者使用同一任务清单。",
+    "邀请写一次，再调整长短。",
+    "发送汇总后的反馈。",
+    "保存记录供下届筹备组使用。"
+  ],
+  "handoff_flow": [
+    "core：目的和预算转到 activities。",
+    "activities：活动所需成为 volunteers 的任务。",
+    "volunteers：已确定的信息用于 invitation。",
+    "invitation：报名人数更新 activities 和 volunteers。",
+    "notes：notes 中的经验转到 core。"
+  ]
+}

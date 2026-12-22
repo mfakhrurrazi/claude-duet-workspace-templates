@@ -1,0 +1,110 @@
+{
+  "group_name": "Sponsor: [nama acara] - [tahun]",
+  "group_purpose": "Mencari dan melayani sponsor [nama acara] dengan penawaran jujur sampai target [target dana] tercapai.",
+  "target_user": "Panitia acara, komunitas, sekolah, atau penyelenggara acara",
+  "channels": [
+    {
+      "name": "sponsor-inti",
+      "topic": "Kebutuhan dana, data peserta, dan batas sponsor.",
+      "instructions": "Goal: know what [nama acara] needs and what it can really offer. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Indonesian. Output: one-page basis with budget gap, audience with proven figures, values, types of sponsors not accepted, who signs, other sources of funds and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not inflate participant numbers, accept any sponsor without a check, or promise tax benefits.",
+      "reference_files": [
+        {
+          "name": "dasar-sponsor_v1.0.md",
+          "content": "Kebutuhan, data, dan batas."
+        },
+        {
+          "name": "laporan-sponsor_v1.0.md",
+          "content": "Hasil sponsor sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama acara] needs [target dana]. Ask me up to seven questions, then write dasar-sponsor_v1.0.md in Indonesian and mark every figure that needs proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "sponsor-paket",
+      "topic": "Paket, manfaat, harga, dan proposal.",
+      "instructions": "Goal: offer benefits the team can deliver and sponsors can use. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Indonesian. Output: three packages with benefits, price set by the team, limit and work needed; support in goods; proposal of at most six pages; short version for email. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not offer a benefit nobody can deliver, sell participants' personal data, or invent the value of publicity.",
+      "reference_files": [
+        {
+          "name": "paket-sponsor_v1.0.md",
+          "content": "Paket dan proposal."
+        },
+        {
+          "name": "dasar-sponsor_v1.0.md",
+          "content": "Data peserta yang terbukti."
+        }
+      ],
+      "first_prompt": "Read dasar-sponsor_v1.0.md. Design three packages in Indonesian, estimate the work behind each benefit, and write the outline of a six-page proposal.",
+      "optional_routine": null
+    },
+    {
+      "name": "sponsor-calon",
+      "topic": "Daftar calon, alasan cocok, dan pesan pertama.",
+      "instructions": "Goal: contact a few suitable sponsors with a personal reason. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Indonesian. Output: table with company, reason for fit with source, contact found by the team, status, date and next step; email of at most 120 words; follow-up after seven days; phone guide. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent contacts, send messages, or use the same general text for all.",
+      "reference_files": [
+        {
+          "name": "calon-sponsor_v1.0.xlsx",
+          "content": "Calon, alasan, dan status."
+        },
+        {
+          "name": "paket-sponsor_v1.0.md",
+          "content": "Paket yang ditawarkan."
+        }
+      ],
+      "first_prompt": "Read paket-sponsor_v1.0.md and dasar-sponsor_v1.0.md. I will name companies. Give each a reason for fit in Indonesian, mark what must be checked, and write the first email for the best three.",
+      "optional_routine": {
+        "frequency": "Setiap Rabu pagi",
+        "prompt": "Read the latest calon-sponsor file. List in Indonesian follow-ups due this week, total agreed against the target and a draft message for each follow-up. Do not send anything."
+      }
+    },
+    {
+      "name": "sponsor-pemenuhan",
+      "topic": "Janji kepada sponsor, bukti, dan tenggat.",
+      "instructions": "Goal: keep every promise and collect the proof. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Indonesian. Output: table with sponsor, promise, size or number, deadline, owner, status and proof; summary of the agreement in simple words; list of points for legal review. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change a promise without consent, use a logo without permission, or give final legal advice.",
+      "reference_files": [
+        {
+          "name": "janji-sponsor_v1.0.xlsx",
+          "content": "Janji, tenggat, dan bukti."
+        },
+        {
+          "name": "paket-sponsor_v1.0.md",
+          "content": "Manfaat yang dijanjikan."
+        }
+      ],
+      "first_prompt": "Read paket-sponsor_v1.0.md. I will tell you who agreed. Turn the packages into a delivery table in Indonesian with deadlines before [nama acara], and show promises at risk.",
+      "optional_routine": null
+    },
+    {
+      "name": "sponsor-laporan",
+      "topic": "Laporan, terima kasih, dan kerja sama berikutnya.",
+      "instructions": "Goal: give sponsors a reason to return. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Indonesian. Output: report per sponsor of two pages with promises kept, proven figures, photos with permission, one honest weakness, thank-you letter and idea for next year. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent reach or sales, hide a broken promise, or show one sponsor's terms to another.",
+      "reference_files": [
+        {
+          "name": "laporan-sponsor_v1.0.md",
+          "content": "Laporan tiap sponsor."
+        },
+        {
+          "name": "janji-sponsor_v1.0.xlsx",
+          "content": "Bukti yang terkumpul."
+        }
+      ],
+      "first_prompt": "Read janji-sponsor_v1.0.xlsx. Write a two-page sponsor report in Indonesian for one sponsor I name, a thank-you letter, and one idea for next year.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Buktikan data peserta sebelum membuat paket.",
+    "Pilih sepuluh calon yang cocok, bukan seratus.",
+    "Pakai satu proposal, lalu ubah alasan cocoknya.",
+    "Catat janji begitu disepakati.",
+    "Kumpulkan bukti selama acara, bukan sesudahnya."
+  ],
+  "handoff_flow": [
+    "inti: kebutuhan dan batas diteruskan ke paket.",
+    "paket: paket yang disetujui ditawarkan lewat calon.",
+    "calon: sponsor yang setuju masuk ke pemenuhan.",
+    "pemenuhan: bukti janji dilampirkan ke laporan.",
+    "laporan: masukan sponsor dicatat di inti."
+  ]
+}

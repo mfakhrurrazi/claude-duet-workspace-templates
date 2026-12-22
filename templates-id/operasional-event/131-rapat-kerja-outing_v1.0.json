@@ -1,0 +1,110 @@
+{
+  "group_name": "Raker dan Outing: [nama tim] - [tanggal]",
+  "group_purpose": "Menyiapkan rapat kerja dan outing [nama tim] di [tempat] yang menghasilkan keputusan dan mempererat tim.",
+  "target_user": "HRD, sekretaris, pemimpin tim, atau panitia kantor",
+  "channels": [
+    {
+      "name": "outing-inti",
+      "topic": "Tujuan, peserta, anggaran, dan persetujuan.",
+      "instructions": "Goal: decide what must be different after the retreat. Audience: members of [nama tim] with different ages, abilities and family duties. Tone: positive, practical Indonesian. Output: one-page plan with at most three goals, participants, [anggaran], work and free time balance, approvals, timeline and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent company policy, plan compulsory fun on rest days without discussion, or exceed the budget silently.",
+      "reference_files": [
+        {
+          "name": "tujuan-raker_v1.0.md",
+          "content": "Tujuan, anggaran, dan persetujuan."
+        },
+        {
+          "name": "keputusan-raker_v1.0.xlsx",
+          "content": "Keputusan raker sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama tim] plans a retreat in [tempat] on [tanggal] with [anggaran]. Ask me up to seven questions, then write tujuan-raker_v1.0.md in Indonesian with no more than three goals.",
+      "optional_routine": null
+    },
+    {
+      "name": "outing-agenda",
+      "topic": "Sesi kerja, bahan, dan cara mengambil keputusan.",
+      "instructions": "Goal: use the time together for things that cannot be done by email. Audience: members of [nama tim] with different ages, abilities and family duties. Tone: positive, practical Indonesian. Output: agenda with session, question to answer, method, time, leader, materials and result; preparation of at most 30 minutes; breaks; reserve time. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not fill the day with presentations, plan sessions without a result, or go on late into the evening.",
+      "reference_files": [
+        {
+          "name": "agenda-raker_v1.0.md",
+          "content": "Sesi, metode, dan hasil."
+        },
+        {
+          "name": "tujuan-raker_v1.0.md",
+          "content": "Tiga tujuan utama."
+        }
+      ],
+      "first_prompt": "Read tujuan-raker_v1.0.md. Design the agenda in Indonesian, turn every topic into a question, choose a method for each, and list what people should read before.",
+      "optional_routine": null
+    },
+    {
+      "name": "outing-perjalanan",
+      "topic": "Transportasi, penginapan, makanan, dan keselamatan.",
+      "instructions": "Goal: get everyone there and back safely and comfortably. Audience: members of [nama tim] with different ages, abilities and family duties. Tone: positive, practical Indonesian. Output: comparison of options with prices to confirm, travel schedule, room and food needs by code, first aid and emergency contacts to fill in, packing list. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices or timetables, publish health information, or book anything.",
+      "reference_files": [
+        {
+          "name": "perjalanan-akomodasi_v1.0.xlsx",
+          "content": "Pilihan, jadwal, dan biaya."
+        },
+        {
+          "name": "tujuan-raker_v1.0.md",
+          "content": "Jumlah peserta dan anggaran."
+        }
+      ],
+      "first_prompt": "Read tujuan-raker_v1.0.md. Make a comparison table for transport and accommodation in Indonesian, list ten questions for providers, and write a packing list for participants.",
+      "optional_routine": null
+    },
+    {
+      "name": "outing-kegiatan",
+      "topic": "Permainan tim, waktu bebas, dan pilihan aman.",
+      "instructions": "Goal: choose activities that everyone can join with pleasure. Audience: members of [nama tim] with different ages, abilities and family duties. Tone: positive, practical Indonesian. Output: three activities with aim, steps, time, tools, risk and an easier option; free time; plan for rain; voluntary participation. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not choose dangerous or embarrassing games, assume that everybody can swim or run, or centre the event on alcohol.",
+      "reference_files": [
+        {
+          "name": "kegiatan-tim_v1.0.md",
+          "content": "Kegiatan dan pilihan lain."
+        },
+        {
+          "name": "perjalanan-akomodasi_v1.0.xlsx",
+          "content": "Tempat dan waktu tersedia."
+        }
+      ],
+      "first_prompt": "Read tujuan-raker_v1.0.md and perjalanan-akomodasi_v1.0.xlsx. Suggest three team activities in Indonesian for all ages and abilities, with steps, risks and an option for rain.",
+      "optional_routine": null
+    },
+    {
+      "name": "outing-keputusan",
+      "topic": "Hasil, tugas, dan pemantauan setelah pulang.",
+      "instructions": "Goal: make sure good ideas do not stay at the hotel. Audience: members of [nama tim] with different ages, abilities and family duties. Tone: positive, practical Indonesian. Output: table with decision, task, owner, date and first step; summary of one page within two days; short survey; check after 30 days. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not record a decision that was not made, give a task to someone absent without telling them, or share private talks.",
+      "reference_files": [
+        {
+          "name": "keputusan-raker_v1.0.xlsx",
+          "content": "Keputusan, pemilik, dan tanggal."
+        },
+        {
+          "name": "agenda-raker_v1.0.md",
+          "content": "Pertanyaan tiap sesi."
+        }
+      ],
+      "first_prompt": "Read agenda-raker_v1.0.md. I will paste rough notes. Turn them into decisions and tasks in Indonesian with owners and dates, and list questions that are still open.",
+      "optional_routine": {
+        "frequency": "Setiap dua minggu",
+        "prompt": "Read the latest keputusan-raker file. List in Indonesian tasks that are late or due soon, decisions without a first step and one question for the team leader."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Batasi raker pada tiga tujuan.",
+    "Kirim bahan bacaan yang diringkas.",
+    "Kumpulkan kebutuhan peserta lewat satu formulir.",
+    "Tempel catatan kasar per sesi.",
+    "Pakai kembali tabel biaya tahun lalu."
+  ],
+  "handoff_flow": [
+    "inti: tujuan dan anggaran diteruskan ke agenda dan perjalanan.",
+    "agenda: waktu kerja yang tetap menentukan jadwal kegiatan.",
+    "perjalanan: kebutuhan peserta di perjalanan dipakai di kegiatan.",
+    "kegiatan: catatan tiap sesi dibawa ke keputusan.",
+    "keputusan: hasil setelah 30 hari dicatat di inti."
+  ]
+}

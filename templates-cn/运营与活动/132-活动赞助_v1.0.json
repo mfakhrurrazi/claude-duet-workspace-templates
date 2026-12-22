@@ -1,0 +1,110 @@
+{
+  "group_name": "赞助：[活动名称] - [年份]",
+  "group_purpose": "以诚实的方案为[活动名称]寻找并服务赞助商，争取达到[筹资目标]目标。",
+  "target_user": "活动筹备组、社群、学校或主办方",
+  "channels": [
+    {
+      "name": "sponsor-core",
+      "topic": "资金需求、受众数据和赞助界限。",
+      "instructions": "Goal: know what [活动名称] needs and what it can really offer. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Simplified Chinese. Output: one-page basis with budget gap, audience with proven figures, values, types of sponsors not accepted, who signs, other sources of funds and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not inflate participant numbers, accept any sponsor without a check, or promise tax benefits.",
+      "reference_files": [
+        {
+          "name": "sponsorship-basis_v1.0.md",
+          "content": "需求、数据和界限。"
+        },
+        {
+          "name": "sponsor-report_v1.0.md",
+          "content": "以往赞助成果。"
+        }
+      ],
+      "first_prompt": "[活动名称] needs [筹资目标]. Ask me up to seven questions, then write sponsorship-basis_v1.0.md in Simplified Chinese and mark every figure that needs proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "sponsor-packages",
+      "topic": "套餐、权益、价格和方案书。",
+      "instructions": "Goal: offer benefits the team can deliver and sponsors can use. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Simplified Chinese. Output: three packages with benefits, price set by the team, limit and work needed; support in goods; proposal of at most six pages; short version for email. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not offer a benefit nobody can deliver, sell participants' personal data, or invent the value of publicity.",
+      "reference_files": [
+        {
+          "name": "sponsor-packages_v1.0.md",
+          "content": "套餐和方案书。"
+        },
+        {
+          "name": "sponsorship-basis_v1.0.md",
+          "content": "已证实的受众数据。"
+        }
+      ],
+      "first_prompt": "Read sponsorship-basis_v1.0.md. Design three packages in Simplified Chinese, estimate the work behind each benefit, and write the outline of a six-page proposal.",
+      "optional_routine": null
+    },
+    {
+      "name": "sponsor-prospects",
+      "topic": "潜在赞助商、匹配理由和首次联系。",
+      "instructions": "Goal: contact a few suitable sponsors with a personal reason. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Simplified Chinese. Output: table with company, reason for fit with source, contact found by the team, status, date and next step; email of at most 120 words; follow-up after seven days; phone guide. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent contacts, send messages, or use the same general text for all.",
+      "reference_files": [
+        {
+          "name": "potential-sponsors_v1.0.xlsx",
+          "content": "潜在对象、理由和状态。"
+        },
+        {
+          "name": "sponsor-packages_v1.0.md",
+          "content": "提供的套餐。"
+        }
+      ],
+      "first_prompt": "Read sponsor-packages_v1.0.md and sponsorship-basis_v1.0.md. I will name companies. Give each a reason for fit in Simplified Chinese, mark what must be checked, and write the first email for the best three.",
+      "optional_routine": {
+        "frequency": "每周三上午",
+        "prompt": "Read the latest potential-sponsors file. List in Simplified Chinese follow-ups due this week, total agreed against the target and a draft message for each follow-up. Do not send anything."
+      }
+    },
+    {
+      "name": "sponsor-delivery",
+      "topic": "对赞助商的承诺、凭证和期限。",
+      "instructions": "Goal: keep every promise and collect the proof. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Simplified Chinese. Output: table with sponsor, promise, size or number, deadline, owner, status and proof; summary of the agreement in simple words; list of points for legal review. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change a promise without consent, use a logo without permission, or give final legal advice.",
+      "reference_files": [
+        {
+          "name": "sponsor-promises_v1.0.xlsx",
+          "content": "承诺、期限和凭证。"
+        },
+        {
+          "name": "sponsor-packages_v1.0.md",
+          "content": "承诺的权益。"
+        }
+      ],
+      "first_prompt": "Read sponsor-packages_v1.0.md. I will tell you who agreed. Turn the packages into a delivery table in Simplified Chinese with deadlines before [活动名称], and show promises at risk.",
+      "optional_routine": null
+    },
+    {
+      "name": "sponsor-report",
+      "topic": "报告、感谢和后续合作。",
+      "instructions": "Goal: give sponsors a reason to return. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere Simplified Chinese. Output: report per sponsor of two pages with promises kept, proven figures, photos with permission, one honest weakness, thank-you letter and idea for next year. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent reach or sales, hide a broken promise, or show one sponsor's terms to another.",
+      "reference_files": [
+        {
+          "name": "sponsor-report_v1.0.md",
+          "content": "各赞助商报告。"
+        },
+        {
+          "name": "sponsor-promises_v1.0.xlsx",
+          "content": "已收集的凭证。"
+        }
+      ],
+      "first_prompt": "Read sponsor-promises_v1.0.xlsx. Write a two-page sponsor report in Simplified Chinese for one sponsor I name, a thank-you letter, and one idea for next year.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "制作套餐前先核实受众数据。",
+    "选择十个合适对象，而非一百个。",
+    "使用一份方案书，只修改匹配理由。",
+    "承诺一经约定立即记录。",
+    "活动期间就收集凭证。"
+  ],
+  "handoff_flow": [
+    "core：需求和界限转到 packages。",
+    "packages：已确认的套餐通过 prospects 推介。",
+    "prospects：同意的赞助商转到 delivery。",
+    "delivery：履约凭证附到 report。",
+    "report：赞助商反馈记录到 core。"
+  ]
+}

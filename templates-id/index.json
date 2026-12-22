@@ -1171,6 +1171,168 @@
       "version": "1.0",
       "prefix": "aman",
       "category": "bisnis-online"
+    },
+    {
+      "number": 126,
+      "slug": "pernikahan",
+      "title": "Pernikahan",
+      "file": "operasional-event/126-pernikahan_v1.0.json",
+      "version": "1.0",
+      "prefix": "nikah",
+      "category": "operasional-event"
+    },
+    {
+      "number": 127,
+      "slug": "konferensi",
+      "title": "Konferensi Besar",
+      "file": "operasional-event/127-konferensi_v1.0.json",
+      "version": "1.0",
+      "prefix": "konferensi",
+      "category": "operasional-event"
+    },
+    {
+      "number": 128,
+      "slug": "pameran-booth",
+      "title": "Pameran dan Booth",
+      "file": "operasional-event/128-pameran-booth_v1.0.json",
+      "version": "1.0",
+      "prefix": "pameran",
+      "category": "operasional-event"
+    },
+    {
+      "number": 129,
+      "slug": "acara-komunitas",
+      "title": "Acara Komunitas dan Jejaring",
+      "file": "operasional-event/129-acara-komunitas_v1.0.json",
+      "version": "1.0",
+      "prefix": "komunitas",
+      "category": "operasional-event"
+    },
+    {
+      "number": 130,
+      "slug": "malam-penghargaan",
+      "title": "Malam Penghargaan dan Gala",
+      "file": "operasional-event/130-malam-penghargaan_v1.0.json",
+      "version": "1.0",
+      "prefix": "gala",
+      "category": "operasional-event"
+    },
+    {
+      "number": 131,
+      "slug": "rapat-kerja-outing",
+      "title": "Rapat Kerja dan Outing Kantor",
+      "file": "operasional-event/131-rapat-kerja-outing_v1.0.json",
+      "version": "1.0",
+      "prefix": "outing",
+      "category": "operasional-event"
+    },
+    {
+      "number": 132,
+      "slug": "sponsor-acara",
+      "title": "Sponsor dan Pendanaan Acara",
+      "file": "operasional-event/132-sponsor-acara_v1.0.json",
+      "version": "1.0",
+      "prefix": "sponsor",
+      "category": "operasional-event"
+    },
+    {
+      "number": 133,
+      "slug": "logistik-vendor-acara",
+      "title": "Logistik dan Vendor Acara",
+      "file": "operasional-event/133-logistik-vendor-acara_v1.0.json",
+      "version": "1.0",
+      "prefix": "logistik",
+      "category": "operasional-event"
+    },
+    {
+      "number": 134,
+      "slug": "manajemen-proyek",
+      "title": "Manajemen Proyek",
+      "file": "operasional-event/134-manajemen-proyek_v1.0.json",
+      "version": "1.0",
+      "prefix": "proyek",
+      "category": "operasional-event"
+    },
+    {
+      "number": 135,
+      "slug": "rapat-notulen",
+      "title": "Rapat dan Notulen",
+      "file": "operasional-event/135-rapat-notulen_v1.0.json",
+      "version": "1.0",
+      "prefix": "rapat",
+      "category": "operasional-event"
+    },
+    {
+      "number": 136,
+      "slug": "pengadaan",
+      "title": "Pengadaan Barang dan Jasa",
+      "file": "operasional-event/136-pengadaan_v1.0.json",
+      "version": "1.0",
+      "prefix": "pengadaan",
+      "category": "operasional-event"
+    },
+    {
+      "number": 137,
+      "slug": "data-laporan-operasional",
+      "title": "Data dan Laporan Operasional",
+      "file": "operasional-event/137-data-laporan-operasional_v1.0.json",
+      "version": "1.0",
+      "prefix": "dataoperasi",
+      "category": "operasional-event"
+    },
+    {
+      "number": 138,
+      "slug": "keselamatan-kerja-k3",
+      "title": "Keselamatan dan Kesehatan Kerja (K3)",
+      "file": "operasional-event/138-keselamatan-kerja-k3_v1.0.json",
+      "version": "1.0",
+      "prefix": "k3",
+      "category": "operasional-event"
+    },
+    {
+      "number": 139,
+      "slug": "pengelolaan-penginapan",
+      "title": "Pengelolaan Penginapan",
+      "file": "operasional-event/139-pengelolaan-penginapan_v1.0.json",
+      "version": "1.0",
+      "prefix": "penginapan",
+      "category": "operasional-event"
+    },
+    {
+      "number": 140,
+      "slug": "surat-arsip-kantor",
+      "title": "Surat dan Arsip Kantor",
+      "file": "operasional-event/140-surat-arsip-kantor_v1.0.json",
+      "version": "1.0",
+      "prefix": "arsip",
+      "category": "operasional-event"
+    },
+    {
+      "number": 141,
+      "slug": "operasional-resto-kafe",
+      "title": "Operasional Restoran dan Kafe",
+      "file": "operasional-event/141-operasional-resto-kafe_v1.0.json",
+      "version": "1.0",
+      "prefix": "resto",
+      "category": "operasional-event"
+    },
+    {
+      "number": 142,
+      "slug": "jadwal-shift",
+      "title": "Jadwal Kerja dan Shift",
+      "file": "operasional-event/142-jadwal-shift_v1.0.json",
+      "version": "1.0",
+      "prefix": "shift",
+      "category": "operasional-event"
+    },
+    {
+      "number": 143,
+      "slug": "perawatan-aset-kendaraan",
+      "title": "Perawatan Aset dan Kendaraan",
+      "file": "operasional-event/143-perawatan-aset-kendaraan_v1.0.json",
+      "version": "1.0",
+      "prefix": "aset",
+      "category": "operasional-event"
     }
   ]
 }

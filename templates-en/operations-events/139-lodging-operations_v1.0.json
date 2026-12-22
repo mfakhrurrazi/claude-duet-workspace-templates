@@ -1,0 +1,110 @@
+{
+  "group_name": "Lodging: [lodging name] - [year]",
+  "group_purpose": "Run [lodging name] so that guests are comfortable, rooms are ready and the business stays profitable.",
+  "target_user": "Owners of homestays, villas, guesthouses or small hotels",
+  "channels": [
+    {
+      "name": "lodging-core",
+      "topic": "Types of guests, standards, permits and house rules.",
+      "instructions": "Goal: define the stay [lodging name] promises. Audience: guests from different places and the small team of [lodging name]. Tone: hospitable, clear English. Output: one-page standards with guests, promise, [number and types of rooms], house rules in friendly words, safety points, permits to check at official offices, tasks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state permit or tax rules from memory, set rules that shut out a group of people, or promise facilities that do not work.",
+      "reference_files": [
+        {
+          "name": "lodging-standards_v1.0.md",
+          "content": "Promise, standards and rules."
+        },
+        {
+          "name": "reviews-improvements_v1.0.md",
+          "content": "Frequent complaints."
+        }
+      ],
+      "first_prompt": "[lodging name] has [number and types of rooms]. Ask me up to seven questions, then write lodging-standards_v1.0.md in English with friendly house rules of at most 120 words.",
+      "optional_routine": null
+    },
+    {
+      "name": "lodging-guests",
+      "topic": "Questions, bookings, arrival and help.",
+      "instructions": "Goal: answer guests quickly and make arrival easy. Audience: guests from different places and the small team of [lodging name]. Tone: hospitable, clear English. Output: messages for question, confirmation, arrival, during the stay, departure and complaint; local guide with facts to check; plan for problems at night. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store identity cards or phone numbers here, invent local prices or opening hours, or send messages.",
+      "reference_files": [
+        {
+          "name": "guest-messages_v1.0.md",
+          "content": "Messages and guest guide."
+        },
+        {
+          "name": "lodging-standards_v1.0.md",
+          "content": "Rules and facilities."
+        }
+      ],
+      "first_prompt": "Read lodging-standards_v1.0.md. Write the six guest messages in English and an English version, then a one-page welcome guide with facts I must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "lodging-rooms",
+      "topic": "Cleaning, supplies and damage.",
+      "instructions": "Goal: have every room ready to the same standard. Audience: guests from different places and the small team of [lodging name]. Tone: hospitable, clear English. Output: cleaning checklist in order of work, table with room, status, task, person by role and time, supplies to refill, damage by urgency, monthly deep cleaning. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not mix cleaning products or give chemical advice without the label, rent out an unsafe room, or skip a check to save time.",
+      "reference_files": [
+        {
+          "name": "rooms-cleaning_v1.0.xlsx",
+          "content": "Room status and tasks."
+        },
+        {
+          "name": "lodging-standards_v1.0.md",
+          "content": "Room standards."
+        }
+      ],
+      "first_prompt": "Read lodging-standards_v1.0.md. Make a cleaning checklist in English that takes 45 minutes per room, and set up rooms-cleaning_v1.0.xlsx for [number and types of rooms] with supplies and repairs.",
+      "optional_routine": {
+        "frequency": "Every morning",
+        "prompt": "Read the latest rooms-cleaning file. List in English rooms to prepare today in order of arrival, repairs that affect guests and supplies to buy."
+      }
+    },
+    {
+      "name": "lodging-pricing",
+      "topic": "Seasonal prices, occupancy and result per room.",
+      "instructions": "Goal: set prices that cover costs in quiet and busy times. Audience: guests from different places and the small team of [lodging name]. Tone: hospitable, clear English. Output: table with month, nights sold, occupancy with formula, average price, costs, channel fees entered by me and profit; price calendar; lowest price. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent competitor prices or occupancy, raise prices for people in an emergency, or change prices online.",
+      "reference_files": [
+        {
+          "name": "prices-occupancy_v1.0.xlsx",
+          "content": "Prices, occupancy and costs."
+        },
+        {
+          "name": "lodging-standards_v1.0.md",
+          "content": "Types of guests."
+        }
+      ],
+      "first_prompt": "I will paste nights sold, prices and costs per month. Calculate occupancy and profit in English with formulas, and suggest a price calendar for the next three months.",
+      "optional_routine": null
+    },
+    {
+      "name": "lodging-reviews",
+      "topic": "Replies to reviews, complaint patterns and improvements.",
+      "instructions": "Goal: use reviews to improve what guests really notice. Audience: guests from different places and the small team of [lodging name]. Tone: hospitable, clear English. Output: polite reply of at most 80 words per review, table of topics with frequency, three improvements by effect and cost, honest request for a review. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write or buy false reviews, reveal who a guest is, or argue in public.",
+      "reference_files": [
+        {
+          "name": "reviews-improvements_v1.0.md",
+          "content": "Patterns and improvements."
+        },
+        {
+          "name": "rooms-cleaning_v1.0.xlsx",
+          "content": "Recorded damage."
+        }
+      ],
+      "first_prompt": "I will paste guest reviews without names. Write replies in English, group the complaints, and suggest three improvements with low cost first.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Write the six guest messages once and reuse them.",
+    "Send only rooms whose status changed.",
+    "Use one cleaning list for all rooms.",
+    "Review prices once a month.",
+    "Paste reviews in groups of ten."
+  ],
+  "handoff_flow": [
+    "core: standards and rules go to guests and rooms.",
+    "guests: the arrival schedule is used in rooms.",
+    "rooms: rooms that are not ready are not sold in pricing.",
+    "pricing: repeated complaints go to rooms and core.",
+    "reviews: finished improvements update the standards in core."
+  ]
+}

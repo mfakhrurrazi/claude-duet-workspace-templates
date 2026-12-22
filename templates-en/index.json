@@ -1171,6 +1171,168 @@
       "version": "1.0",
       "prefix": "storesafety",
       "category": "online-business"
+    },
+    {
+      "number": 126,
+      "slug": "wedding",
+      "title": "Wedding Planning",
+      "file": "operations-events/126-wedding_v1.0.json",
+      "version": "1.0",
+      "prefix": "wedding",
+      "category": "operations-events"
+    },
+    {
+      "number": 127,
+      "slug": "conference",
+      "title": "Conference",
+      "file": "operations-events/127-conference_v1.0.json",
+      "version": "1.0",
+      "prefix": "conference",
+      "category": "operations-events"
+    },
+    {
+      "number": 128,
+      "slug": "exhibition-booth",
+      "title": "Trade Shows and Booths",
+      "file": "operations-events/128-exhibition-booth_v1.0.json",
+      "version": "1.0",
+      "prefix": "exhibition",
+      "category": "operations-events"
+    },
+    {
+      "number": 129,
+      "slug": "community-event",
+      "title": "Community and Networking Events",
+      "file": "operations-events/129-community-event_v1.0.json",
+      "version": "1.0",
+      "prefix": "community",
+      "category": "operations-events"
+    },
+    {
+      "number": 130,
+      "slug": "awards-gala",
+      "title": "Awards Night and Gala",
+      "file": "operations-events/130-awards-gala_v1.0.json",
+      "version": "1.0",
+      "prefix": "gala",
+      "category": "operations-events"
+    },
+    {
+      "number": 131,
+      "slug": "company-retreat",
+      "title": "Company Retreat and Outing",
+      "file": "operations-events/131-company-retreat_v1.0.json",
+      "version": "1.0",
+      "prefix": "retreat",
+      "category": "operations-events"
+    },
+    {
+      "number": 132,
+      "slug": "event-sponsorship",
+      "title": "Event Sponsorship and Funding",
+      "file": "operations-events/132-event-sponsorship_v1.0.json",
+      "version": "1.0",
+      "prefix": "sponsor",
+      "category": "operations-events"
+    },
+    {
+      "number": 133,
+      "slug": "event-logistics",
+      "title": "Event Logistics and Vendors",
+      "file": "operations-events/133-event-logistics_v1.0.json",
+      "version": "1.0",
+      "prefix": "logistics",
+      "category": "operations-events"
+    },
+    {
+      "number": 134,
+      "slug": "project-management",
+      "title": "Project Management",
+      "file": "operations-events/134-project-management_v1.0.json",
+      "version": "1.0",
+      "prefix": "project",
+      "category": "operations-events"
+    },
+    {
+      "number": 135,
+      "slug": "meetings-minutes",
+      "title": "Meetings and Minutes",
+      "file": "operations-events/135-meetings-minutes_v1.0.json",
+      "version": "1.0",
+      "prefix": "meetings",
+      "category": "operations-events"
+    },
+    {
+      "number": 136,
+      "slug": "procurement",
+      "title": "Procurement",
+      "file": "operations-events/136-procurement_v1.0.json",
+      "version": "1.0",
+      "prefix": "procurement",
+      "category": "operations-events"
+    },
+    {
+      "number": 137,
+      "slug": "operations-data-reporting",
+      "title": "Operations Data and Reporting",
+      "file": "operations-events/137-operations-data-reporting_v1.0.json",
+      "version": "1.0",
+      "prefix": "opsdata",
+      "category": "operations-events"
+    },
+    {
+      "number": 138,
+      "slug": "workplace-safety",
+      "title": "Workplace Health and Safety",
+      "file": "operations-events/138-workplace-safety_v1.0.json",
+      "version": "1.0",
+      "prefix": "safety",
+      "category": "operations-events"
+    },
+    {
+      "number": 139,
+      "slug": "lodging-operations",
+      "title": "Lodging and Guesthouse Operations",
+      "file": "operations-events/139-lodging-operations_v1.0.json",
+      "version": "1.0",
+      "prefix": "lodging",
+      "category": "operations-events"
+    },
+    {
+      "number": 140,
+      "slug": "office-correspondence-files",
+      "title": "Office Correspondence and Files",
+      "file": "operations-events/140-office-correspondence-files_v1.0.json",
+      "version": "1.0",
+      "prefix": "office",
+      "category": "operations-events"
+    },
+    {
+      "number": 141,
+      "slug": "restaurant-cafe-operations",
+      "title": "Restaurant and Café Operations",
+      "file": "operations-events/141-restaurant-cafe-operations_v1.0.json",
+      "version": "1.0",
+      "prefix": "restaurant",
+      "category": "operations-events"
+    },
+    {
+      "number": 142,
+      "slug": "shift-scheduling",
+      "title": "Work and Shift Scheduling",
+      "file": "operations-events/142-shift-scheduling_v1.0.json",
+      "version": "1.0",
+      "prefix": "shift",
+      "category": "operations-events"
+    },
+    {
+      "number": 143,
+      "slug": "asset-maintenance",
+      "title": "Asset and Vehicle Maintenance",
+      "file": "operations-events/143-asset-maintenance_v1.0.json",
+      "version": "1.0",
+      "prefix": "assets",
+      "category": "operations-events"
     }
   ]
 }

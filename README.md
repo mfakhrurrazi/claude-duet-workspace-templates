@@ -2,7 +2,7 @@
 
 **Bahasa Indonesia** | [English](README.en.md) | [简体中文](README.cn.md)
 
-Seratus dua puluh enam template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
+Seratus empat puluh empat template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
 
 Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](templates-en), dan Cina di [templates-cn](templates-cn). Di dalamnya, template dikelompokkan menurut jenis pekerjaan. Nomor dan susunannya sama di ketiga bahasa.
 
@@ -181,6 +181,24 @@ Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 |---:|---|---|---|
 | 6 | [Event / Seminar / Webinar](templates-id/operasional-event/6-event-webinar_v1.0.json) | Panitia event | inti, pembicara, promosi, pendaftaran, hari-h |
 | 9 | [Operasional dan SOP Usaha](templates-id/operasional-event/9-operasional-sop_v1.0.json) | Pemilik usaha atau manajer operasional | inti, sop, tugas-tim, vendor, laporan |
+| 126 | [Pernikahan](templates-id/operasional-event/126-pernikahan_v1.0.json) | Calon pengantin, keluarga, atau perencana pernikahan | inti, anggaran, vendor, tamu, hari-h |
+| 127 | [Konferensi Besar](templates-id/operasional-event/127-konferensi_v1.0.json) | Panitia konferensi, asosiasi, kampus, atau penyelenggara acara | inti, program, pembicara, peserta, pelaksanaan |
+| 128 | [Pameran dan Booth](templates-id/operasional-event/128-pameran-booth_v1.0.json) | Pemilik usaha, tim pemasaran, atau UMKM peserta pameran | inti, booth, tim, kontak, hasil |
+| 129 | [Acara Komunitas dan Jejaring](templates-id/operasional-event/129-acara-komunitas_v1.0.json) | Pengurus komunitas, relawan, alumni, atau panitia warga | inti, kegiatan, relawan, undangan, catatan |
+| 130 | [Malam Penghargaan dan Gala](templates-id/operasional-event/130-malam-penghargaan_v1.0.json) | Perusahaan, asosiasi, sekolah, atau panitia penghargaan | inti, penghargaan, panggung, tamu, rundown |
+| 131 | [Rapat Kerja dan Outing Kantor](templates-id/operasional-event/131-rapat-kerja-outing_v1.0.json) | HRD, sekretaris, pemimpin tim, atau panitia kantor | inti, agenda, perjalanan, kegiatan, keputusan |
+| 132 | [Sponsor dan Pendanaan Acara](templates-id/operasional-event/132-sponsor-acara_v1.0.json) | Panitia acara, komunitas, sekolah, atau penyelenggara acara | inti, paket, calon, pemenuhan, laporan |
+| 133 | [Logistik dan Vendor Acara](templates-id/operasional-event/133-logistik-vendor-acara_v1.0.json) | Koordinator acara, tim produksi, atau penyelenggara acara | inti, vendor, barang, rundown, risiko |
+| 134 | [Manajemen Proyek](templates-id/operasional-event/134-manajemen-proyek_v1.0.json) | Manajer proyek, koordinator, atau pemilik usaha | inti, jadwal, risiko, status, penutupan |
+| 135 | [Rapat dan Notulen](templates-id/operasional-event/135-rapat-notulen_v1.0.json) | Sekretaris, asisten, pemimpin tim, atau pengurus organisasi | inti, agenda, notulen, tugas, evaluasi |
+| 136 | [Pengadaan Barang dan Jasa](templates-id/operasional-event/136-pengadaan_v1.0.json) | Bagian pengadaan, admin kantor, atau pengurus lembaga | inti, permintaan, pembandingan, kontrak, pemantauan |
+| 137 | [Data dan Laporan Operasional](templates-id/operasional-event/137-data-laporan-operasional_v1.0.json) | Admin operasional, supervisor, atau analis | inti, pembersihan, ukuran, laporan, perbaikan |
+| 138 | [Keselamatan dan Kesehatan Kerja (K3)](templates-id/operasional-event/138-keselamatan-kerja-k3_v1.0.json) | Petugas K3, supervisor, HRD, atau pemilik usaha | inti, bahaya, prosedur, kejadian, pelatihan |
+| 139 | [Pengelolaan Penginapan](templates-id/operasional-event/139-pengelolaan-penginapan_v1.0.json) | Pemilik homestay, vila, kos harian, atau hotel kecil | inti, tamu, kamar, harga, ulasan |
+| 140 | [Surat dan Arsip Kantor](templates-id/operasional-event/140-surat-arsip-kantor_v1.0.json) | Sekretaris, staf administrasi, atau pengurus organisasi | inti, masuk-keluar, naskah, arsip, evaluasi |
+| 141 | [Operasional Restoran dan Kafe](templates-id/operasional-event/141-operasional-resto-kafe_v1.0.json) | Pemilik atau manajer restoran, kafe, dan warung | inti, buka-tutup, bahan, layanan, laporan |
+| 142 | [Jadwal Kerja dan Shift](templates-id/operasional-event/142-jadwal-shift_v1.0.json) | Supervisor toko, restoran, klinik, gudang, atau layanan | inti, kebutuhan, jadwal, tukar-shift, evaluasi |
+| 143 | [Perawatan Aset dan Kendaraan](templates-id/operasional-event/143-perawatan-aset-kendaraan_v1.0.json) | Bagian umum, teknisi, pengelola gedung, atau pemilik usaha | inti, daftar, jadwal, perbaikan, biaya |
 
 ### [Pribadi dan Kesehatan](templates-id/pribadi-kesehatan)
 

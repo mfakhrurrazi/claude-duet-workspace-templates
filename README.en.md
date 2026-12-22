@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | **English** | [简体中文](README.cn.md)
 
-One hundred and twenty-six Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
+One hundred and forty-four Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). Inside each folder, the templates are grouped by type of work. The numbering and structure are the same in all three languages.
 
@@ -181,6 +181,24 @@ Your entries are stored only in the browser you use, separately for each languag
 |---:|---|---|---|
 | 6 | [Event / Seminar / Webinar](templates-en/operations-events/6-event-webinar_v1.0.json) | Event committees | core, speakers, promotion, registration, on-the-day |
 | 9 | [Business Operations and SOPs](templates-en/operations-events/9-operations-sop_v1.0.json) | Business owners or operations managers | core, sop, team-tasks, vendors, reports |
+| 126 | [Wedding Planning](templates-en/operations-events/126-wedding_v1.0.json) | Couples, families or wedding planners | core, budget, vendors, guests, wedding-day |
+| 127 | [Conference](templates-en/operations-events/127-conference_v1.0.json) | Conference committees, associations, universities or event organisers | core, programme, speakers, participants, running |
+| 128 | [Trade Shows and Booths](templates-en/operations-events/128-exhibition-booth_v1.0.json) | Business owners, marketing teams or small businesses that exhibit | core, booth, team, contacts, results |
+| 129 | [Community and Networking Events](templates-en/operations-events/129-community-event_v1.0.json) | Community leaders, volunteers, alumni or neighbourhood committees | core, activities, volunteers, invitation, notes |
+| 130 | [Awards Night and Gala](templates-en/operations-events/130-awards-gala_v1.0.json) | Companies, associations, schools or award committees | core, awards, stage, guests, rundown |
+| 131 | [Company Retreat and Outing](templates-en/operations-events/131-company-retreat_v1.0.json) | HR staff, secretaries, team leaders or office committees | core, agenda, travel, activities, decisions |
+| 132 | [Event Sponsorship and Funding](templates-en/operations-events/132-event-sponsorship_v1.0.json) | Event committees, communities, schools or organisers | core, packages, prospects, delivery, report |
+| 133 | [Event Logistics and Vendors](templates-en/operations-events/133-event-logistics_v1.0.json) | Event coordinators, production teams or organisers | core, vendors, equipment, rundown, risks |
+| 134 | [Project Management](templates-en/operations-events/134-project-management_v1.0.json) | Project managers, coordinators or business owners | core, schedule, risks, status, closure |
+| 135 | [Meetings and Minutes](templates-en/operations-events/135-meetings-minutes_v1.0.json) | Secretaries, assistants, team leaders or board members | core, agenda, minutes, tasks, review |
+| 136 | [Procurement](templates-en/operations-events/136-procurement_v1.0.json) | Purchasing staff, office admins or organisation managers | core, request, comparison, contract, tracking |
+| 137 | [Operations Data and Reporting](templates-en/operations-events/137-operations-data-reporting_v1.0.json) | Operations admins, supervisors or analysts | core, cleaning, measures, report, improvement |
+| 138 | [Workplace Health and Safety](templates-en/operations-events/138-workplace-safety_v1.0.json) | Safety officers, supervisors, HR staff or business owners | core, hazards, procedures, incidents, training |
+| 139 | [Lodging and Guesthouse Operations](templates-en/operations-events/139-lodging-operations_v1.0.json) | Owners of homestays, villas, guesthouses or small hotels | core, guests, rooms, pricing, reviews |
+| 140 | [Office Correspondence and Files](templates-en/operations-events/140-office-correspondence-files_v1.0.json) | Secretaries, administration staff or organisation managers | core, mail-log, drafting, filing, review |
+| 141 | [Restaurant and Café Operations](templates-en/operations-events/141-restaurant-cafe-operations_v1.0.json) | Owners or managers of restaurants, cafés and food stalls | core, open-close, ingredients, service, report |
+| 142 | [Work and Shift Scheduling](templates-en/operations-events/142-shift-scheduling_v1.0.json) | Supervisors of shops, restaurants, clinics, warehouses or services | core, needs, schedule, swaps, review |
+| 143 | [Asset and Vehicle Maintenance](templates-en/operations-events/143-asset-maintenance_v1.0.json) | General affairs staff, technicians, building managers or business owners | core, register, schedule, repairs, costs |
 
 ### [Personal Life and Health](templates-en/personal-health)
 

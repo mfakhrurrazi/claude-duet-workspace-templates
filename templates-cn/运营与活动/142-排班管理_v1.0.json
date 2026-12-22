@@ -1,0 +1,110 @@
+{
+  "group_name": "排班：[团队名称] - [排班周期]",
+  "group_purpose": "为[团队名称]制定[排班周期]公平、人手充足且保证休息的班表。",
+  "target_user": "商店、餐厅、诊所、仓库或服务业主管",
+  "channels": [
+    {
+      "name": "shift-core",
+      "topic": "工作、休息和公平规则。",
+      "instructions": "Goal: set rules before filling in names. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Simplified Chinese. Output: one page with [营业时间], company rules, official working time rules with source, rest between shifts, fair division of nights and holidays, notice time, who approves and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state working time or overtime law from memory, accept unsafe hours, or treat a group of people worse.",
+      "reference_files": [
+        {
+          "name": "shift-rules_v1.0.md",
+          "content": "规则和官方来源。"
+        },
+        {
+          "name": "schedule-review_v1.0.md",
+          "content": "以往的意见。"
+        }
+      ],
+      "first_prompt": "[团队名称] works [营业时间]. Ask me up to seven questions, then write shift-rules_v1.0.md in Simplified Chinese and list the official working time rules we must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "shift-needs",
+      "topic": "每班所需人数和技能。",
+      "instructions": "Goal: match the number of people to the real workload. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Simplified Chinese. Output: table with day, hour, expected work with source, people needed, skills required and minimum; quiet and busy hours; gaps in skills. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess customer numbers, go below a safe minimum, or plan everyone for the busiest hour.",
+      "reference_files": [
+        {
+          "name": "staffing-per-shift_v1.0.xlsx",
+          "content": "每班人员和技能。"
+        },
+        {
+          "name": "shift-rules_v1.0.md",
+          "content": "安全界限。"
+        }
+      ],
+      "first_prompt": "Read shift-rules_v1.0.md. I will paste sales or visits per hour. Work out people and skills needed per shift in Simplified Chinese, and show quiet and busy hours.",
+      "optional_routine": null
+    },
+    {
+      "name": "shift-schedule",
+      "topic": "排班和规则核查。",
+      "instructions": "Goal: create a schedule people can live with. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Simplified Chinese. Output: table by employee code with shifts, hours, nights and days off; check of every rule; requests met and not met with reason; empty shifts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use names or health reasons, break a rest rule to fill a gap, or publish without approval.",
+      "reference_files": [
+        {
+          "name": "shift-schedule_v1.0.xlsx",
+          "content": "按员工代码的班表。"
+        },
+        {
+          "name": "staffing-per-shift_v1.0.xlsx",
+          "content": "每班需求。"
+        }
+      ],
+      "first_prompt": "Read staffing-per-shift_v1.0.xlsx and shift-rules_v1.0.md. I will paste codes, skills and requests. Make a draft schedule for [排班周期] in Simplified Chinese, then check each rule and show empty shifts.",
+      "optional_routine": null
+    },
+    {
+      "name": "shift-swaps",
+      "topic": "换班、病假和替班。",
+      "instructions": "Goal: solve changes quickly without unfair pressure. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Simplified Chinese. Output: table with request, date, codes, effect on rules, choices and decision by the supervisor; message asking for a volunteer; order for calling replacements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve a swap, ask for medical details, or always call the same person.",
+      "reference_files": [
+        {
+          "name": "shift-swaps_v1.0.xlsx",
+          "content": "申请和决定。"
+        },
+        {
+          "name": "shift-schedule_v1.0.xlsx",
+          "content": "现行班表。"
+        }
+      ],
+      "first_prompt": "Read shift-schedule_v1.0.xlsx and shift-rules_v1.0.md. I will describe a swap or absence by code. Show safe choices in Simplified Chinese, check the rules, and write a friendly message to find a volunteer.",
+      "optional_routine": {
+        "frequency": "每天下午",
+        "prompt": "Read the latest shift-schedule and shift-swaps files. List in Simplified Chinese empty shifts and undecided requests for the next three days, with choices that follow the rules."
+      }
+    },
+    {
+      "name": "shift-review",
+      "topic": "加班、公平和班表改进。",
+      "instructions": "Goal: make the next schedule fairer and calmer. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Simplified Chinese. Output: one page with hours, nights, weekends and changes per code, shifts too full or too thin, comments without names and one change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not compare people as good or bad, hide overtime, or draw conclusions from one week.",
+      "reference_files": [
+        {
+          "name": "schedule-review_v1.0.md",
+          "content": "数据和调整。"
+        },
+        {
+          "name": "shift-swaps_v1.0.xlsx",
+          "content": "变动规律。"
+        }
+      ],
+      "first_prompt": "Read shift-schedule_v1.0.xlsx and shift-swaps_v1.0.xlsx. Write a one-page review in Simplified Chinese: is the work divided fairly, where were we short, and what one rule should change?",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "使用员工代码，不要用姓名。",
+    "在固定日期前收集休假申请。",
+    "制定可重复的两周模式。",
+    "只发送变动，不要发送整张班表。",
+    "把规则核查与排班分开进行。"
+  ],
+  "handoff_flow": [
+    "core：规则转到 needs 和 schedule。",
+    "needs：人员需求附到 schedule。",
+    "schedule：分享已确认的班表后，变动转到 swaps。",
+    "swaps：变动规律在 review 中讨论。",
+    "review：改进的规则记录到 core。"
+  ]
+}

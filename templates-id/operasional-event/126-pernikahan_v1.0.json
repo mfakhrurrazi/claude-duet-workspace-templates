@@ -1,0 +1,110 @@
+{
+  "group_name": "Pernikahan: [nama panggilan pasangan] - [tanggal acara]",
+  "group_purpose": "Menyiapkan pernikahan [nama panggilan pasangan] pada [tanggal acara] sesuai anggaran, adat, dan keinginan kedua keluarga.",
+  "target_user": "Calon pengantin, keluarga, atau perencana pernikahan",
+  "channels": [
+    {
+      "name": "nikah-inti",
+      "topic": "Keinginan pasangan, adat, dan pembagian tugas.",
+      "instructions": "Goal: agree on what matters most before anything is booked. Audience: [nama panggilan pasangan], both families and the people who help on the day. Tone: warm, calm Indonesian that respects both families. Output: one-page plan with three priorities, type and number of events, customs explained by the families, number of guests, [batas anggaran], who decides what, timeline to [tanggal acara] and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not decide a customary or religious matter, take sides between families, or state official marriage requirements from memory. Ask for the official office's list.",
+      "reference_files": [
+        {
+          "name": "rencana-pernikahan_v1.0.md",
+          "content": "Prioritas, adat, dan jadwal besar."
+        },
+        {
+          "name": "anggaran-pernikahan_v1.0.xlsx",
+          "content": "Perkiraan biaya awal."
+        }
+      ],
+      "first_prompt": "We are planning a wedding on [tanggal acara] with a limit of [batas anggaran]. Ask us up to eight questions, then write rencana-pernikahan_v1.0.md in Indonesian with a monthly timeline.",
+      "optional_routine": null
+    },
+    {
+      "name": "nikah-anggaran",
+      "topic": "Biaya, pembayaran, dan pilihan penghematan.",
+      "instructions": "Goal: keep the wedding within [batas anggaran] without surprises. Audience: [nama panggilan pasangan], both families and the people who help on the day. Tone: warm, calm Indonesian that respects both families. Output: table with item, estimate, quote, paid, due date and who pays; reserve; cost per guest; three savings that guests will hardly notice. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices, suggest a loan, or hide an amount that goes over the limit.",
+      "reference_files": [
+        {
+          "name": "anggaran-pernikahan_v1.0.xlsx",
+          "content": "Perkiraan, bayar, dan sisa."
+        },
+        {
+          "name": "rencana-pernikahan_v1.0.md",
+          "content": "Prioritas pasangan."
+        }
+      ],
+      "first_prompt": "Read rencana-pernikahan_v1.0.md. Divide [batas anggaran] over the main items in Indonesian, show a reserve, and mark every price that must be confirmed with a vendor.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu sore",
+        "prompt": "Read the latest anggaran-pernikahan and daftar-vendor-nikah files. List in Indonesian payments due in the next 14 days, items over budget and vendors waiting for an answer."
+      }
+    },
+    {
+      "name": "nikah-vendor",
+      "topic": "Tempat, makanan, busana, dan dokumentasi.",
+      "instructions": "Goal: choose vendors by the same criteria and with written terms. Audience: [nama panggilan pasangan], both families and the people who help on the day. Tone: warm, calm Indonesian that respects both families. Output: comparison table with content, price, terms, reviews checked by the couple and impression; questions per vendor; points to put in writing, such as cancellation and overtime. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent vendors or reviews, sign or pay, or give final legal advice on a contract.",
+      "reference_files": [
+        {
+          "name": "daftar-vendor-nikah_v1.0.xlsx",
+          "content": "Vendor, harga, dan syarat."
+        },
+        {
+          "name": "anggaran-pernikahan_v1.0.xlsx",
+          "content": "Batas tiap pos."
+        }
+      ],
+      "first_prompt": "Read anggaran-pernikahan_v1.0.xlsx. Write ten questions in Indonesian for venues and caterers. I will paste two offers; compare them and list the terms we should get in writing.",
+      "optional_routine": null
+    },
+    {
+      "name": "nikah-tamu",
+      "topic": "Daftar tamu, undangan, dan jawaban hadir.",
+      "instructions": "Goal: invite people properly and know how many will come. Audience: [nama panggilan pasangan], both families and the people who help on the day. Tone: warm, calm Indonesian that respects both families. Output: table with code or first name, family side, number of people, invitation sent, reply and special needs; invitation text; reminder; seating idea. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store addresses or phone numbers, rank guests by gifts, or send invitations.",
+      "reference_files": [
+        {
+          "name": "daftar-tamu_v1.0.xlsx",
+          "content": "Tamu, jawaban, dan kebutuhan."
+        },
+        {
+          "name": "rencana-pernikahan_v1.0.md",
+          "content": "Jumlah tamu yang disepakati."
+        }
+      ],
+      "first_prompt": "Read rencana-pernikahan_v1.0.md. Write a formal and a relaxed invitation in Indonesian, a kind reminder for people who have not replied, and set up daftar-tamu_v1.0.xlsx.",
+      "optional_routine": null
+    },
+    {
+      "name": "nikah-hari-h",
+      "topic": "Susunan acara, panitia, dan rencana cadangan.",
+      "instructions": "Goal: let the couple enjoy the day while others handle the details. Audience: [nama panggilan pasangan], both families and the people who help on the day. Tone: warm, calm Indonesian that respects both families. Output: schedule by minute with place, person in charge and items; contact card to fill in; list for the evening before; backup for rain, late vendor and power cut; short text for the host. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not overload the schedule, give tasks to the couple during the ceremony, or change a customary order without the family.",
+      "reference_files": [
+        {
+          "name": "susunan-acara-nikah_v1.0.md",
+          "content": "Jadwal, tugas, dan cadangan."
+        },
+        {
+          "name": "daftar-vendor-nikah_v1.0.xlsx",
+          "content": "Waktu kedatangan vendor."
+        }
+      ],
+      "first_prompt": "Read rencana-pernikahan_v1.0.md and daftar-vendor-nikah_v1.0.xlsx. Write the wedding day schedule in Indonesian with who does what, a list for the evening before, and three backup plans.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Sepakati tiga prioritas sebelum mencari vendor.",
+    "Bandingkan paling banyak tiga vendor per kebutuhan.",
+    "Kirim perubahan daftar tamu saja.",
+    "Kumpulkan pertanyaan keluarga, lalu bahas sekaligus.",
+    "Pakai satu susunan acara untuk semua panitia."
+  ],
+  "handoff_flow": [
+    "inti: prioritas dan jumlah tamu diteruskan ke anggaran dan tamu.",
+    "anggaran: batas tiap pos dipakai di vendor.",
+    "vendor: vendor yang dipilih dan jam datang masuk ke hari-h.",
+    "tamu: jumlah tamu yang pasti dikirim ke vendor makanan dan hari-h.",
+    "hari-h: keputusan keluarga dicatat di inti."
+  ]
+}

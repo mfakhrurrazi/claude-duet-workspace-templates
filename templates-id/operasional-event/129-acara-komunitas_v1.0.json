@@ -1,0 +1,110 @@
+{
+  "group_name": "Acara Komunitas: [nama komunitas] - [nama acara]",
+  "group_purpose": "Mengadakan [nama acara] untuk [nama komunitas] yang ramah, hemat, dan membuat orang saling mengenal.",
+  "target_user": "Pengurus komunitas, relawan, alumni, atau panitia warga",
+  "channels": [
+    {
+      "name": "komunitas-inti",
+      "topic": "Tujuan, peserta, tempat, dan anggaran.",
+      "instructions": "Goal: keep the event small enough to manage and clear enough to enjoy. Audience: members of [nama komunitas], including people who come for the first time. Tone: friendly, open Indonesian. Output: one-page concept with purpose, participants, [perkiraan peserta], place, date choices, budget with free options, rules for a safe and welcoming event and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent permits or rules, plan beyond the number of volunteers, or exclude people without a good reason.",
+      "reference_files": [
+        {
+          "name": "konsep-acara_v1.0.md",
+          "content": "Tujuan, tempat, dan anggaran."
+        },
+        {
+          "name": "catatan-acara_v1.0.md",
+          "content": "Pelajaran acara sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama komunitas] wants to hold [nama acara] for about [perkiraan peserta]. Ask me up to seven questions, then write konsep-acara_v1.0.md in Indonesian with a low-cost version.",
+      "optional_routine": null
+    },
+    {
+      "name": "komunitas-kegiatan",
+      "topic": "Kegiatan kenalan, permainan, dan alur acara.",
+      "instructions": "Goal: help strangers talk to each other without feeling awkward. Audience: members of [nama komunitas], including people who come for the first time. Tone: friendly, open Indonesian. Output: flow by time, three activities with aim, steps, tools and time, option for shy people and people with disabilities, two reserve activities. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not force anyone to speak or touch, plan jokes about groups of people, or fill all the free time.",
+      "reference_files": [
+        {
+          "name": "susunan-kegiatan_v1.0.md",
+          "content": "Alur dan kegiatan."
+        },
+        {
+          "name": "konsep-acara_v1.0.md",
+          "content": "Peserta dan tempat."
+        }
+      ],
+      "first_prompt": "Read konsep-acara_v1.0.md. Plan the flow in Indonesian with three activities for [perkiraan peserta], step by step, and explain how a shy newcomer can join.",
+      "optional_routine": null
+    },
+    {
+      "name": "komunitas-relawan",
+      "topic": "Tugas, jadwal, dan barang yang dibawa.",
+      "instructions": "Goal: divide the work fairly so that no one does everything. Audience: members of [nama komunitas], including people who come for the first time. Tone: friendly, open Indonesian. Output: table with task, time, volunteer, item and status; short instruction per role; list of things to borrow; reminder text; thanks. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not give a task without consent, leave safety or cleaning without a person, or send messages.",
+      "reference_files": [
+        {
+          "name": "tugas-relawan_v1.0.xlsx",
+          "content": "Tugas dan status."
+        },
+        {
+          "name": "susunan-kegiatan_v1.0.md",
+          "content": "Kebutuhan tiap kegiatan."
+        }
+      ],
+      "first_prompt": "Read susunan-kegiatan_v1.0.md and konsep-acara_v1.0.md. List all tasks in Indonesian before, during and after the event, estimate the time, and write a kind request for volunteers.",
+      "optional_routine": {
+        "frequency": "Setiap minggu sebelum acara",
+        "prompt": "Read the latest tugas-relawan file. List in Indonesian tasks without a volunteer, tasks due this week and a short reminder draft for the group chat."
+      }
+    },
+    {
+      "name": "komunitas-undangan",
+      "topic": "Teks undangan, pengingat, dan jawaban.",
+      "instructions": "Goal: tell people clearly why they should come and what to expect. Audience: members of [nama komunitas], including people who come for the first time. Tone: friendly, open Indonesian. Output: invitation of at most 100 words, poster text, reminder for one week and one day before, answers to eight questions, registration of at most four questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not exaggerate, collect unnecessary data, or publish photos of people without consent.",
+      "reference_files": [
+        {
+          "name": "undangan-peserta_v1.0.md",
+          "content": "Undangan dan jawaban."
+        },
+        {
+          "name": "konsep-acara_v1.0.md",
+          "content": "Fakta acara."
+        }
+      ],
+      "first_prompt": "Read konsep-acara_v1.0.md. Write an invitation for [nama acara] in Indonesian of at most 100 words, a poster text, two reminders and answers to eight questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "komunitas-catatan",
+      "topic": "Kehadiran, masukan, dan acara berikutnya.",
+      "instructions": "Goal: thank people and make the next event easier. Audience: members of [nama komunitas], including people who come for the first time. Tone: friendly, open Indonesian. Output: thank-you text, three feedback questions, summary of what worked, cost against budget, list of things to repeat, one improvement. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not name people in negative feedback, invent attendance, or wait more than a week to say thanks.",
+      "reference_files": [
+        {
+          "name": "catatan-acara_v1.0.md",
+          "content": "Hasil dan pelajaran."
+        },
+        {
+          "name": "tugas-relawan_v1.0.xlsx",
+          "content": "Tugas yang selesai."
+        }
+      ],
+      "first_prompt": "Write a thank-you message and three feedback questions in Indonesian. After I paste the answers, write catatan-acara_v1.0.md on half a page with one improvement.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari satu kegiatan utama.",
+    "Pakai satu daftar tugas untuk semua relawan.",
+    "Buat teks undangan sekali, lalu ubah panjangnya.",
+    "Kirim masukan yang sudah digabung.",
+    "Simpan catatan untuk panitia berikutnya."
+  ],
+  "handoff_flow": [
+    "inti: tujuan dan anggaran diteruskan ke kegiatan.",
+    "kegiatan: kebutuhan kegiatan menjadi tugas di relawan.",
+    "relawan: fakta yang sudah pasti dipakai di undangan.",
+    "undangan: jumlah pendaftar memperbarui kegiatan dan relawan.",
+    "catatan: pelajaran di catatan dibawa ke inti."
+  ]
+}

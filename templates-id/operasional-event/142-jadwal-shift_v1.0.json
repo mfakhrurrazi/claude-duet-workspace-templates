@@ -1,0 +1,110 @@
+{
+  "group_name": "Jadwal Shift: [nama tim] - [periode jadwal]",
+  "group_purpose": "Menyusun jadwal [nama tim] untuk [periode jadwal] yang adil, cukup orang, dan memberi waktu istirahat.",
+  "target_user": "Supervisor toko, restoran, klinik, gudang, atau layanan",
+  "channels": [
+    {
+      "name": "shift-inti",
+      "topic": "Aturan kerja, istirahat, dan keadilan.",
+      "instructions": "Goal: set rules before filling in names. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Indonesian. Output: one page with [jam operasional], company rules, official working time rules with source, rest between shifts, fair division of nights and holidays, notice time, who approves and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state working time or overtime law from memory, accept unsafe hours, or treat a group of people worse.",
+      "reference_files": [
+        {
+          "name": "aturan-shift_v1.0.md",
+          "content": "Aturan dan sumber resmi."
+        },
+        {
+          "name": "evaluasi-jadwal_v1.0.md",
+          "content": "Keluhan jadwal sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama tim] works [jam operasional]. Ask me up to seven questions, then write aturan-shift_v1.0.md in Indonesian and list the official working time rules we must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "shift-kebutuhan",
+      "topic": "Jumlah dan keahlian orang di tiap shift.",
+      "instructions": "Goal: match the number of people to the real workload. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Indonesian. Output: table with day, hour, expected work with source, people needed, skills required and minimum; quiet and busy hours; gaps in skills. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess customer numbers, go below a safe minimum, or plan everyone for the busiest hour.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-orang-shift_v1.0.xlsx",
+          "content": "Orang dan keahlian per shift."
+        },
+        {
+          "name": "aturan-shift_v1.0.md",
+          "content": "Batas aman."
+        }
+      ],
+      "first_prompt": "Read aturan-shift_v1.0.md. I will paste sales or visits per hour. Work out people and skills needed per shift in Indonesian, and show quiet and busy hours.",
+      "optional_routine": null
+    },
+    {
+      "name": "shift-jadwal",
+      "topic": "Pembagian shift dan pemeriksaan aturan.",
+      "instructions": "Goal: create a schedule people can live with. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Indonesian. Output: table by employee code with shifts, hours, nights and days off; check of every rule; requests met and not met with reason; empty shifts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use names or health reasons, break a rest rule to fill a gap, or publish without approval.",
+      "reference_files": [
+        {
+          "name": "jadwal-shift_v1.0.xlsx",
+          "content": "Jadwal per kode karyawan."
+        },
+        {
+          "name": "kebutuhan-orang-shift_v1.0.xlsx",
+          "content": "Kebutuhan tiap shift."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-orang-shift_v1.0.xlsx and aturan-shift_v1.0.md. I will paste codes, skills and requests. Make a draft schedule for [periode jadwal] in Indonesian, then check each rule and show empty shifts.",
+      "optional_routine": null
+    },
+    {
+      "name": "shift-tukar-shift",
+      "topic": "Permintaan tukar, sakit, dan pengganti.",
+      "instructions": "Goal: solve changes quickly without unfair pressure. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Indonesian. Output: table with request, date, codes, effect on rules, choices and decision by the supervisor; message asking for a volunteer; order for calling replacements. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not approve a swap, ask for medical details, or always call the same person.",
+      "reference_files": [
+        {
+          "name": "tukar-shift_v1.0.xlsx",
+          "content": "Permintaan dan keputusan."
+        },
+        {
+          "name": "jadwal-shift_v1.0.xlsx",
+          "content": "Jadwal yang berlaku."
+        }
+      ],
+      "first_prompt": "Read jadwal-shift_v1.0.xlsx and aturan-shift_v1.0.md. I will describe a swap or absence by code. Show safe choices in Indonesian, check the rules, and write a friendly message to find a volunteer.",
+      "optional_routine": {
+        "frequency": "Setiap sore",
+        "prompt": "Read the latest jadwal-shift and tukar-shift files. List in Indonesian empty shifts and undecided requests for the next three days, with choices that follow the rules."
+      }
+    },
+    {
+      "name": "shift-evaluasi",
+      "topic": "Lembur, keadilan, dan perbaikan jadwal.",
+      "instructions": "Goal: make the next schedule fairer and calmer. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear Indonesian. Output: one page with hours, nights, weekends and changes per code, shifts too full or too thin, comments without names and one change. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not compare people as good or bad, hide overtime, or draw conclusions from one week.",
+      "reference_files": [
+        {
+          "name": "evaluasi-jadwal_v1.0.md",
+          "content": "Angka dan perubahan."
+        },
+        {
+          "name": "tukar-shift_v1.0.xlsx",
+          "content": "Pola perubahan."
+        }
+      ],
+      "first_prompt": "Read jadwal-shift_v1.0.xlsx and tukar-shift_v1.0.xlsx. Write a one-page review in Indonesian: is the work divided fairly, where were we short, and what one rule should change?",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai kode karyawan, bukan nama.",
+    "Kumpulkan permintaan libur sebelum tanggal tertentu.",
+    "Buat pola dua minggu yang bisa diulang.",
+    "Kirim perubahan saja, bukan seluruh jadwal.",
+    "Minta pemeriksaan aturan terpisah dari pembuatan jadwal."
+  ],
+  "handoff_flow": [
+    "inti: aturan diteruskan ke kebutuhan dan jadwal.",
+    "kebutuhan: kebutuhan orang dilampirkan ke jadwal.",
+    "jadwal: jadwal yang disetujui dibagikan, lalu perubahan masuk ke tukar-shift.",
+    "tukar-shift: pola perubahan dibahas di evaluasi.",
+    "evaluasi: aturan yang diperbaiki dicatat di inti."
+  ]
+}

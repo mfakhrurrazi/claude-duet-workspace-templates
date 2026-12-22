@@ -1,0 +1,110 @@
+{
+  "group_name": "资产维护：[机构名称] - [年份]",
+  "group_purpose": "维护[机构名称]的设备、建筑和车辆，使其耐用、安全、少故障。",
+  "target_user": "总务人员、技术员、物业管理者或企业主",
+  "channels": [
+    {
+      "name": "assets-core",
+      "topic": "关键资产、责任和使用规则。",
+      "instructions": "Goal: decide which assets matter most and who takes care of them. Audience: users, technicians and the person who approves costs. Tone: practical, exact Simplified Chinese. Output: one page with [资产类型], importance, owner role, rules for borrowing and use, when to stop using something, who approves repairs and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state technical limits or legal inspections from memory, or let anyone repair dangerous equipment.",
+      "reference_files": [
+        {
+          "name": "asset-rules_v1.0.md",
+          "content": "责任和规则。"
+        },
+        {
+          "name": "asset-cost-report_v1.0.md",
+          "content": "以往成本和问题。"
+        }
+      ],
+      "first_prompt": "[机构名称] owns [资产类型]. Ask me up to seven questions, then write asset-rules_v1.0.md in Simplified Chinese and show which five assets need attention first.",
+      "optional_routine": null
+    },
+    {
+      "name": "assets-register",
+      "topic": "编码、位置、状态和保修。",
+      "instructions": "Goal: know what [机构名称] owns, where it is and in what state. Audience: users, technicians and the person who approves costs. Tone: practical, exact Simplified Chinese. Output: table with code, name, place, user role, purchase date, condition with evidence, warranty end, manual and value supplied; label format; items not found. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess a value or condition, remove an asset from the list without approval, or store registration documents here.",
+      "reference_files": [
+        {
+          "name": "asset-list_v1.0.xlsx",
+          "content": "资产、位置和状态。"
+        },
+        {
+          "name": "asset-rules_v1.0.md",
+          "content": "编码格式。"
+        }
+      ],
+      "first_prompt": "Read asset-rules_v1.0.md. I will paste our assets in free text. Build asset-list_v1.0.xlsx in Simplified Chinese, suggest codes, and mark missing data and warranties that end soon.",
+      "optional_routine": null
+    },
+    {
+      "name": "assets-schedule",
+      "topic": "按手册进行的定期维护。",
+      "instructions": "Goal: maintain before something breaks. Audience: users, technicians and the person who approves costs. Tone: practical, exact Simplified Chinese. Output: calendar with asset, task, interval copied from the manual, who may do it, parts, time and proof; daily check of five points for users. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent an interval, open electrical or gas equipment without a qualified person, or skip an official inspection.",
+      "reference_files": [
+        {
+          "name": "maintenance-schedule_v1.0.xlsx",
+          "content": "任务、间隔和凭证。"
+        },
+        {
+          "name": "asset-list_v1.0.xlsx",
+          "content": "维护的资产。"
+        }
+      ],
+      "first_prompt": "Read asset-list_v1.0.xlsx. I will paste the maintenance pages of the manuals. Make a yearly calendar in Simplified Chinese and a five-point daily check for the users.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest maintenance-schedule and repair-log files. List in Simplified Chinese maintenance due this week, overdue tasks, open repairs that affect safety and warranties ending within 60 days."
+      }
+    },
+    {
+      "name": "assets-repairs",
+      "topic": "报修、优先级和技术员。",
+      "instructions": "Goal: repair the right thing first and keep people safe. Audience: users, technicians and the person who approves costs. Tone: practical, exact Simplified Chinese. Output: table with code, problem, safety risk, priority, action, technician, cost quoted, status and result; questions for the user; comparison of repair and replacement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guide a dangerous repair, guess the cause as certain, or approve a cost. Suggest switching off and calling a qualified technician when there is danger.",
+      "reference_files": [
+        {
+          "name": "repair-log_v1.0.xlsx",
+          "content": "故障和状态。"
+        },
+        {
+          "name": "asset-list_v1.0.xlsx",
+          "content": "保修和历史。"
+        }
+      ],
+      "first_prompt": "Read asset-list_v1.0.xlsx. I will paste damage reports. Sort them in Simplified Chinese by safety and effect on work, write questions for the users, and prepare a request for the technician.",
+      "optional_routine": null
+    },
+    {
+      "name": "assets-costs",
+      "topic": "维护成本、使用年限和更换决定。",
+      "instructions": "Goal: decide with figures when to repair, replace or sell. Audience: users, technicians and the person who approves costs. Tone: practical, exact Simplified Chinese. Output: one page with cost per asset, downtime, most expensive items, comparison of keeping and replacing with assumptions, and budget for next year. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, hide a safety reason, or decide on a purchase.",
+      "reference_files": [
+        {
+          "name": "asset-cost-report_v1.0.md",
+          "content": "成本和建议。"
+        },
+        {
+          "name": "repair-log_v1.0.xlsx",
+          "content": "维修记录。"
+        }
+      ],
+      "first_prompt": "Read repair-log_v1.0.xlsx and asset-list_v1.0.xlsx. Write a one-page cost report in Simplified Chinese, name the three most expensive assets, and compare repair with replacement for one.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从二十项最重要的资产开始。",
+    "只粘贴手册中的维护页面。",
+    "每份报告使用资产编码。",
+    "汇总报修，每天排序一次。",
+    "每三个月检视一次成本。"
+  ],
+  "handoff_flow": [
+    "core：规则和关键资产转到 register。",
+    "register：资产清单附到 schedule。",
+    "schedule：维护中发现的问题在 repairs 中登记。",
+    "repairs：维修记录转到 costs。",
+    "costs：更换或出售的决定记录到 core。"
+  ]
+}

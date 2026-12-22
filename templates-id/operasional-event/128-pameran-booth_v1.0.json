@@ -1,0 +1,110 @@
+{
+  "group_name": "Pameran: [nama pameran] - [nama usaha]",
+  "group_purpose": "Menyiapkan [nama usaha] ikut pameran [nama pameran] agar booth ramai, kontak tercatat, dan tindak lanjut berjalan.",
+  "target_user": "Pemilik usaha, tim pemasaran, atau UMKM peserta pameran",
+  "channels": [
+    {
+      "name": "pameran-inti",
+      "topic": "Target, anggaran, dan aturan penyelenggara.",
+      "instructions": "Goal: decide what [nama usaha] wants from [nama pameran] and whether it is worth the cost. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Indonesian. Output: one-page plan with [target pameran] in numbers, visitors to meet, budget, organiser rules and dates copied from the official guide, tasks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent visitor numbers, state organiser rules from memory, or set more than two goals.",
+      "reference_files": [
+        {
+          "name": "rencana-pameran_v1.0.md",
+          "content": "Target, biaya, dan tenggat."
+        },
+        {
+          "name": "hasil-pameran_v1.0.md",
+          "content": "Hasil pameran sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama usaha] will join [nama pameran] with the goal [target pameran]. Ask me up to seven questions, then write rencana-pameran_v1.0.md in Indonesian and list the organiser rules I must paste.",
+      "optional_routine": null
+    },
+    {
+      "name": "pameran-booth",
+      "topic": "Pesan utama, tata letak, dan materi.",
+      "instructions": "Goal: make visitors understand [nama usaha] within five seconds. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Indonesian. Output: one main sentence, layout in words with entrance, product and talking area, material list with size and deadline, simple activity, safety and access check. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not crowd the space, use claims without proof, or order materials.",
+      "reference_files": [
+        {
+          "name": "konsep-booth_v1.0.md",
+          "content": "Pesan, tata letak, dan materi."
+        },
+        {
+          "name": "rencana-pameran_v1.0.md",
+          "content": "Ukuran booth dan anggaran."
+        }
+      ],
+      "first_prompt": "Read rencana-pameran_v1.0.md. Suggest three main messages of at most eight words in Indonesian, a layout, and a material list that fits the budget.",
+      "optional_routine": null
+    },
+    {
+      "name": "pameran-tim",
+      "topic": "Jadwal jaga, naskah sapaan, dan latihan.",
+      "instructions": "Goal: prepare the team to start good conversations and stay fit. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Indonesian. Output: shifts with breaks, roles, three opening questions, two-minute explanation, answers to ten questions, bag list, rules for guests who want a discount or have a complaint. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not plan shifts without breaks, teach pressure tactics, or let the team make promises they cannot keep.",
+      "reference_files": [
+        {
+          "name": "jadwal-tim-booth_v1.0.xlsx",
+          "content": "Jadwal dan tugas."
+        },
+        {
+          "name": "konsep-booth_v1.0.md",
+          "content": "Pesan utama."
+        }
+      ],
+      "first_prompt": "Read konsep-booth_v1.0.md. Write three opening questions, a two-minute explanation and answers to ten visitor questions in Indonesian, then practise with me as a visitor.",
+      "optional_routine": null
+    },
+    {
+      "name": "pameran-kontak",
+      "topic": "Data pengunjung, minat, dan tindak lanjut.",
+      "instructions": "Goal: follow up on good conversations while people still remember them. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Indonesian. Output: short form with permission text, table with code, need, interest level, promise and next step; thank-you messages for three groups; plan for the first week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not collect data without permission, store phone numbers here, or send messages.",
+      "reference_files": [
+        {
+          "name": "kontak-pameran_v1.0.xlsx",
+          "content": "Kode, minat, dan langkah."
+        },
+        {
+          "name": "rencana-pameran_v1.0.md",
+          "content": "Arti kontak yang bagus."
+        }
+      ],
+      "first_prompt": "Read rencana-pameran_v1.0.md. Make a contact form of five questions in Indonesian with permission text, and thank-you messages for people with high, medium and low interest.",
+      "optional_routine": null
+    },
+    {
+      "name": "pameran-hasil",
+      "topic": "Biaya, kontak, penjualan, dan keputusan.",
+      "instructions": "Goal: decide with figures whether to join again. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Indonesian. Output: one page with cost, contacts, talks, sales until now, cost per good contact with formula, what visitors asked, three lessons and a decision to propose. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not count every visitor as a success, invent later sales, or hide costs.",
+      "reference_files": [
+        {
+          "name": "hasil-pameran_v1.0.md",
+          "content": "Angka dan pelajaran."
+        },
+        {
+          "name": "kontak-pameran_v1.0.xlsx",
+          "content": "Perkembangan kontak."
+        }
+      ],
+      "first_prompt": "Read kontak-pameran_v1.0.xlsx and rencana-pameran_v1.0.md. I will paste costs and sales. Write hasil-pameran_v1.0.md in Indonesian and say with reasons whether we should join again.",
+      "optional_routine": {
+        "frequency": "Setiap minggu setelah pameran",
+        "prompt": "Read the latest kontak-pameran file. List in Indonesian contacts not yet followed up, promises that are due and a short draft for each group. Do not send anything."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tetapkan satu target utama.",
+    "Tempel bagian aturan yang penting dari buku panduan.",
+    "Latih naskah sapaan sebelum hari pameran.",
+    "Masukkan kontak dengan kode setiap malam.",
+    "Simpan daftar barang untuk pameran berikutnya."
+  ],
+  "handoff_flow": [
+    "inti: target dan ukuran booth diteruskan ke booth.",
+    "booth: pesan utama dipakai di tim.",
+    "tim: percakapan di booth dicatat di kontak.",
+    "kontak: perkembangan kontak dilampirkan ke hasil.",
+    "hasil: keputusan dan daftar perbaikan dicatat di inti."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "活动物流：[活动名称] - [日期]",
+  "group_purpose": "安排[活动名称]在[日期]的场地、供应商、物资和人员，确保准时就绪。",
+  "target_user": "活动协调员、制作团队或主办方",
+  "channels": [
+    {
+      "name": "logistics-core",
+      "topic": "技术需求、场地和预算。",
+      "instructions": "Goal: write down everything the event needs before asking for prices. Audience: crew, vendors and venue staff who need exact instructions. Tone: short, exact Simplified Chinese with times and names of roles. Output: list per area such as stage, sound, power, seats, food, toilets, signs, access and waste; venue rules supplied by [场地]; budget; questions; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess power, load or capacity, state permit rules from memory, or forget people with disabilities.",
+      "reference_files": [
+        {
+          "name": "technical-needs_v1.0.md",
+          "content": "各区域需求。"
+        },
+        {
+          "name": "risk-plan_v1.0.md",
+          "content": "以往活动经验。"
+        }
+      ],
+      "first_prompt": "[活动名称] takes place at [场地] on [日期]. Ask me up to eight questions, then write technical-needs_v1.0.md in Simplified Chinese per area with the questions for the venue.",
+      "optional_routine": null
+    },
+    {
+      "name": "logistics-vendors",
+      "topic": "询价、比较和合同。",
+      "instructions": "Goal: get comparable offers and clear responsibilities. Audience: crew, vendors and venue staff who need exact instructions. Tone: short, exact Simplified Chinese with times and names of roles. Output: request text with exact needs, comparison table with content, price, terms and risk; list of points for the contract; vendor schedule and contact role. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, choose by price alone, sign or order, or give final legal advice.",
+      "reference_files": [
+        {
+          "name": "event-vendors_v1.0.xlsx",
+          "content": "供应商、价格和任务。"
+        },
+        {
+          "name": "technical-needs_v1.0.md",
+          "content": "询价需求。"
+        }
+      ],
+      "first_prompt": "Read technical-needs_v1.0.md. Write a request for prices in Simplified Chinese for the most important area. I will paste the offers; compare them and show what is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "logistics-equipment",
+      "topic": "物资、运输、搭建和归还。",
+      "instructions": "Goal: know where each item is from loading to return. Audience: crew, vendors and venue staff who need exact instructions. Tone: short, exact Simplified Chinese with times and names of roles. Output: table with item, number, source, size or weight supplied, delivery time, place, owner, condition and return date; loading order; labels per area. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess weight, plan heavy lifting without help, or leave borrowed items without an owner.",
+      "reference_files": [
+        {
+          "name": "equipment-list_v1.0.xlsx",
+          "content": "物资、数量和状态。"
+        },
+        {
+          "name": "event-vendors_v1.0.xlsx",
+          "content": "供应商自带物资。"
+        }
+      ],
+      "first_prompt": "Read technical-needs_v1.0.md and event-vendors_v1.0.xlsx. Make the equipment list in Simplified Chinese, separate own, borrowed and rented items, and suggest a loading order by set-up time.",
+      "optional_routine": null
+    },
+    {
+      "name": "logistics-rundown",
+      "topic": "人员安排、搭建、活动和拆除。",
+      "instructions": "Goal: give every crew member one clear schedule. Audience: crew, vendors and venue staff who need exact instructions. Tone: short, exact Simplified Chinese with times and names of roles. Output: table with time, place, task, role, vendor, items and check; meal and rest times; three moments to decide go or stop; short version per role. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan long shifts without rest, let two teams use one space at the same time, or change times without a note.",
+      "reference_files": [
+        {
+          "name": "technical-rundown_v1.0.xlsx",
+          "content": "时间、任务和角色。"
+        },
+        {
+          "name": "equipment-list_v1.0.xlsx",
+          "content": "物资到达时间。"
+        }
+      ],
+      "first_prompt": "Read event-vendors_v1.0.xlsx and equipment-list_v1.0.xlsx. Write the technical rundown in Simplified Chinese from first delivery to last pickup, check for clashes, and make a short version for the stage crew.",
+      "optional_routine": {
+        "frequency": "最后一周每天",
+        "prompt": "Read the latest technical-rundown and event-vendors files. List in Simplified Chinese tasks due today, vendors that have not confirmed and the largest risk for tomorrow."
+      }
+    },
+    {
+      "name": "logistics-risks",
+      "topic": "天气、电力、人流和紧急情况。",
+      "instructions": "Goal: decide before the event what to do when something fails. Audience: crew, vendors and venue staff who need exact instructions. Tone: short, exact Simplified Chinese with times and names of roles. Output: table with risk, sign, prevention, action, role in charge and point to stop; emergency card with official contacts to fill in; evaluation after the event. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not declare the event safe, replace police, medical or fire advice, or invent emergency numbers. Suggest official approval where needed.",
+      "reference_files": [
+        {
+          "name": "risk-plan_v1.0.md",
+          "content": "风险和措施。"
+        },
+        {
+          "name": "technical-needs_v1.0.md",
+          "content": "场地和人数。"
+        }
+      ],
+      "first_prompt": "Read technical-needs_v1.0.md and technical-rundown_v1.0.xlsx. List the ten most important risks in Simplified Chinese with prevention and action, and mark those that need an expert or official office.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定技术需求，再询价。",
+    "所有区域使用同一供应商表。",
+    "只发送流程变动。",
+    "为每个角色要求简短版本。",
+    "保存物资清单供下次使用。"
+  ],
+  "handoff_flow": [
+    "core：已确认的需求转到 vendors 和 equipment。",
+    "vendors：选定的供应商为 rundown 提供到场时间。",
+    "equipment：物资清单附到 rundown。",
+    "rundown：流程中的薄弱点在 risks 中讨论。",
+    "risks：评估和供应商评分记录到 core。"
+  ]
+}

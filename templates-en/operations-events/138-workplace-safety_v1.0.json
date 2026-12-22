@@ -1,0 +1,110 @@
+{
+  "group_name": "Workplace Safety: [workplace] - [year]",
+  "group_purpose": "Help [workplace] recognise hazards, prevent accidents and build safe habits in [year].",
+  "target_user": "Safety officers, supervisors, HR staff or business owners",
+  "channels": [
+    {
+      "name": "safety-core",
+      "topic": "Roles, official rules and yearly plan.",
+      "instructions": "Goal: agree on who does what for safety at [workplace]. Audience: everyone who works at or visits [workplace]. Tone: direct, simple English that can be read quickly. Output: one-page plan with roles, official rules with source and link, yearly tasks, emergency contacts to fill in, people allowed to stop unsafe work and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state safety law or limits from memory, say that [workplace] is safe or compliant, or replace a certified expert.",
+      "reference_files": [
+        {
+          "name": "safety-plan_v1.0.md",
+          "content": "Roles, rules and schedule."
+        },
+        {
+          "name": "incident-log_v1.0.xlsx",
+          "content": "Earlier incidents."
+        }
+      ],
+      "first_prompt": "[workplace] does [type of work]. Ask me up to eight questions, then write safety-plan_v1.0.md in English and list what a certified safety expert must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "safety-hazards",
+      "topic": "Hazards per task and ways to reduce them.",
+      "instructions": "Goal: find hazards before someone gets hurt. Audience: everyone who works at or visits [workplace]. Tone: direct, simple English that can be read quickly. Output: table with task, hazard, who could be hurt, present control, risk level with reason, better control starting with removing the hazard, owner and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rely only on protective clothing, judge a place from one photo, or lower a risk level to look better.",
+      "reference_files": [
+        {
+          "name": "hazard-list_v1.0.xlsx",
+          "content": "Hazards, risks and controls."
+        },
+        {
+          "name": "safety-plan_v1.0.md",
+          "content": "Work covered."
+        }
+      ],
+      "first_prompt": "Read safety-plan_v1.0.md. I will describe tasks step by step. Fill in hazard-list_v1.0.xlsx in English, put the most serious hazards first, and suggest a control for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "safety-procedures",
+      "topic": "Safe work steps and checklists.",
+      "instructions": "Goal: write steps that workers can follow at the workplace. Audience: everyone who works at or visits [workplace]. Tone: direct, simple English that can be read quickly. Output: per task one page with preparation, steps, warning, stop condition, protective equipment confirmed by an expert, emergency step; checklist of ten points. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent technical limits, shorten a safety step to save time, or publish without approval by a qualified person.",
+      "reference_files": [
+        {
+          "name": "safe-procedures_v1.0.md",
+          "content": "Approved procedures."
+        },
+        {
+          "name": "hazard-list_v1.0.xlsx",
+          "content": "Hazards controlled."
+        }
+      ],
+      "first_prompt": "Read hazard-list_v1.0.xlsx. Write a one-page safe procedure in English for the most dangerous task, with a ten-point checklist, and mark what an expert must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "safety-incidents",
+      "topic": "Incident reports, near misses and prevention.",
+      "instructions": "Goal: learn from every incident without looking for a scapegoat. Audience: everyone who works at or visits [workplace]. Tone: direct, simple English that can be read quickly. Output: table with date, place, facts, immediate action, causes in work and system, prevention, owner and status; list of official reports to check. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give medical advice, name the injured person, blame before the facts are known, or delay emergency help. Suggest calling emergency services first.",
+      "reference_files": [
+        {
+          "name": "incident-log_v1.0.xlsx",
+          "content": "Facts, causes and prevention."
+        },
+        {
+          "name": "safe-procedures_v1.0.md",
+          "content": "Procedure in force."
+        }
+      ],
+      "first_prompt": "Read safe-procedures_v1.0.md. I will describe an incident or near miss without names. Separate facts from guesses in English, find causes in the system, and suggest prevention.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest incident-log and hazard-list files. List in English open preventive actions, hazards without an owner and one topic for this month's safety talk."
+      }
+    },
+    {
+      "name": "safety-training",
+      "topic": "Short talks, drills and quizzes.",
+      "instructions": "Goal: make safe behaviour a habit. Audience: everyone who works at or visits [workplace]. Tone: direct, simple English that can be read quickly. Output: five-minute talk with one real situation, demonstration, two questions, promise for today; drill plan; attendance as numbers; material for new workers and visitors. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use shocking pictures, embarrass a worker, or replace required certified training.",
+      "reference_files": [
+        {
+          "name": "safety-training_v1.0.md",
+          "content": "Materials and schedule."
+        },
+        {
+          "name": "incident-log_v1.0.xlsx",
+          "content": "Incident patterns."
+        }
+      ],
+      "first_prompt": "Read incident-log_v1.0.xlsx and safe-procedures_v1.0.md. Prepare four five-minute safety talks in English, one per week, each with a real situation and two questions.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Discuss one task per conversation.",
+    "Start with the most serious hazards.",
+    "Write incident facts without names.",
+    "Use one procedure format for all tasks.",
+    "Prepare a month of talks at once."
+  ],
+  "handoff_flow": [
+    "core: rules and roles go to hazards.",
+    "hazards: serious hazards get steps in procedures.",
+    "procedures: procedures approved by an expert are used in training.",
+    "incidents: new incidents update hazards and procedures.",
+    "training: progress in prevention is recorded in core."
+  ]
+}

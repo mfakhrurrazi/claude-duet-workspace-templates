@@ -1,0 +1,110 @@
+{
+  "group_name": "Retreat: [team name] - [date]",
+  "group_purpose": "Prepare a retreat for [team name] in [place] that leads to decisions and a stronger team.",
+  "target_user": "HR staff, secretaries, team leaders or office committees",
+  "channels": [
+    {
+      "name": "retreat-core",
+      "topic": "Goals, participants, budget and approvals.",
+      "instructions": "Goal: decide what must be different after the retreat. Audience: members of [team name] with different ages, abilities and family duties. Tone: positive, practical English. Output: one-page plan with at most three goals, participants, [budget], work and free time balance, approvals, timeline and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent company policy, plan compulsory fun on rest days without discussion, or exceed the budget silently.",
+      "reference_files": [
+        {
+          "name": "retreat-goals_v1.0.md",
+          "content": "Goals, budget and approvals."
+        },
+        {
+          "name": "retreat-decisions_v1.0.xlsx",
+          "content": "Decisions of the last retreat."
+        }
+      ],
+      "first_prompt": "[team name] plans a retreat in [place] on [date] with [budget]. Ask me up to seven questions, then write retreat-goals_v1.0.md in English with no more than three goals.",
+      "optional_routine": null
+    },
+    {
+      "name": "retreat-agenda",
+      "topic": "Work sessions, materials and ways to decide.",
+      "instructions": "Goal: use the time together for things that cannot be done by email. Audience: members of [team name] with different ages, abilities and family duties. Tone: positive, practical English. Output: agenda with session, question to answer, method, time, leader, materials and result; preparation of at most 30 minutes; breaks; reserve time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill the day with presentations, plan sessions without a result, or go on late into the evening.",
+      "reference_files": [
+        {
+          "name": "retreat-agenda_v1.0.md",
+          "content": "Sessions, methods and results."
+        },
+        {
+          "name": "retreat-goals_v1.0.md",
+          "content": "Three main goals."
+        }
+      ],
+      "first_prompt": "Read retreat-goals_v1.0.md. Design the agenda in English, turn every topic into a question, choose a method for each, and list what people should read before.",
+      "optional_routine": null
+    },
+    {
+      "name": "retreat-travel",
+      "topic": "Transport, accommodation, food and safety.",
+      "instructions": "Goal: get everyone there and back safely and comfortably. Audience: members of [team name] with different ages, abilities and family duties. Tone: positive, practical English. Output: comparison of options with prices to confirm, travel schedule, room and food needs by code, first aid and emergency contacts to fill in, packing list. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices or timetables, publish health information, or book anything.",
+      "reference_files": [
+        {
+          "name": "travel-accommodation_v1.0.xlsx",
+          "content": "Options, schedule and costs."
+        },
+        {
+          "name": "retreat-goals_v1.0.md",
+          "content": "Number of participants and budget."
+        }
+      ],
+      "first_prompt": "Read retreat-goals_v1.0.md. Make a comparison table for transport and accommodation in English, list ten questions for providers, and write a packing list for participants.",
+      "optional_routine": null
+    },
+    {
+      "name": "retreat-activities",
+      "topic": "Team games, free time and safe choices.",
+      "instructions": "Goal: choose activities that everyone can join with pleasure. Audience: members of [team name] with different ages, abilities and family duties. Tone: positive, practical English. Output: three activities with aim, steps, time, tools, risk and an easier option; free time; plan for rain; voluntary participation. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose dangerous or embarrassing games, assume that everybody can swim or run, or centre the event on alcohol.",
+      "reference_files": [
+        {
+          "name": "team-activities_v1.0.md",
+          "content": "Activities and alternatives."
+        },
+        {
+          "name": "travel-accommodation_v1.0.xlsx",
+          "content": "Place and time available."
+        }
+      ],
+      "first_prompt": "Read retreat-goals_v1.0.md and travel-accommodation_v1.0.xlsx. Suggest three team activities in English for all ages and abilities, with steps, risks and an option for rain.",
+      "optional_routine": null
+    },
+    {
+      "name": "retreat-decisions",
+      "topic": "Results, tasks and follow-up after returning.",
+      "instructions": "Goal: make sure good ideas do not stay at the hotel. Audience: members of [team name] with different ages, abilities and family duties. Tone: positive, practical English. Output: table with decision, task, owner, date and first step; summary of one page within two days; short survey; check after 30 days. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not record a decision that was not made, give a task to someone absent without telling them, or share private talks.",
+      "reference_files": [
+        {
+          "name": "retreat-decisions_v1.0.xlsx",
+          "content": "Decisions, owners and dates."
+        },
+        {
+          "name": "retreat-agenda_v1.0.md",
+          "content": "Question per session."
+        }
+      ],
+      "first_prompt": "Read retreat-agenda_v1.0.md. I will paste rough notes. Turn them into decisions and tasks in English with owners and dates, and list questions that are still open.",
+      "optional_routine": {
+        "frequency": "Every two weeks",
+        "prompt": "Read the latest retreat-decisions file. List in English tasks that are late or due soon, decisions without a first step and one question for the team leader."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Limit the retreat to three goals.",
+    "Send short summaries as reading material.",
+    "Collect participants' needs in one form.",
+    "Paste rough notes per session.",
+    "Reuse last year's cost table."
+  ],
+  "handoff_flow": [
+    "core: goals and budget go to agenda and travel.",
+    "agenda: the fixed work time decides the schedule in activities.",
+    "travel: participants' needs in travel are used in activities.",
+    "activities: notes of each session go to decisions.",
+    "decisions: results after 30 days are recorded in core."
+  ]
+}

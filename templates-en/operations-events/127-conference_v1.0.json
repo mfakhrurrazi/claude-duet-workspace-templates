@@ -1,0 +1,110 @@
+{
+  "group_name": "Conference: [conference name] - [year]",
+  "group_purpose": "Plan the conference [conference name] over [length] with many sessions, speakers and participants.",
+  "target_user": "Conference committees, associations, universities or event organisers",
+  "channels": [
+    {
+      "name": "conference-core",
+      "topic": "Goal, theme, team and preparation schedule.",
+      "instructions": "Goal: agree on why [conference name] exists and what must be true at the end. Audience: participants, speakers, the committee and partners of [conference name]. Tone: professional, welcoming English. Output: concept with [main goal], theme, target participants, size, budget range, team roles, timeline working back from the date, main risks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent numbers from earlier editions, promise speakers who have not agreed, or announce a date that is not final.",
+      "reference_files": [
+        {
+          "name": "conference-concept_v1.0.md",
+          "content": "Goal, theme and team."
+        },
+        {
+          "name": "running-plan_v1.0.xlsx",
+          "content": "Budget and venue limits."
+        }
+      ],
+      "first_prompt": "We are planning [conference name] with the goal [main goal] over [length]. Ask me up to eight questions, then write conference-concept_v1.0.md in English with a timeline and five main risks.",
+      "optional_routine": null
+    },
+    {
+      "name": "conference-programme",
+      "topic": "Flow of days, parallel sessions and breaks.",
+      "instructions": "Goal: build a programme that people can follow without getting tired. Audience: participants, speakers, the committee and partners of [conference name]. Tone: professional, welcoming English. Output: table with day, time, room, session, format, moderator and capacity; check for clashes of topic or speaker; time to move between rooms; two empty slots as reserve. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill every minute, place a speaker in two rooms, or fix a session before the speaker agrees.",
+      "reference_files": [
+        {
+          "name": "session-programme_v1.0.xlsx",
+          "content": "Sessions, rooms and times."
+        },
+        {
+          "name": "conference-concept_v1.0.md",
+          "content": "Theme and participants."
+        }
+      ],
+      "first_prompt": "Read conference-concept_v1.0.md. Draft a programme for [length] in English with plenary and parallel sessions, then check it for clashes and tired moments.",
+      "optional_routine": null
+    },
+    {
+      "name": "conference-speakers",
+      "topic": "Invitations, paper selection and speaker needs.",
+      "instructions": "Goal: treat every speaker and author fairly and on time. Audience: participants, speakers, the committee and partners of [conference name]. Tone: professional, welcoming English. Output: invitation text; call for papers; scoring sheet with criteria; table with code, title, status, materials and needs; reminder schedule; notice of acceptance and refusal. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose papers alone, reveal reviewers, invent a biography, or send messages.",
+      "reference_files": [
+        {
+          "name": "speakers-papers_v1.0.xlsx",
+          "content": "Codes, status and materials."
+        },
+        {
+          "name": "session-programme_v1.0.xlsx",
+          "content": "Available slots."
+        }
+      ],
+      "first_prompt": "Read session-programme_v1.0.xlsx. Write an invitation for a main speaker and a call for papers in English, then a scoring sheet with five criteria for the reviewers.",
+      "optional_routine": null
+    },
+    {
+      "name": "conference-participants",
+      "topic": "Registration, information and access for everyone.",
+      "instructions": "Goal: help participants arrive prepared and feel welcome. Audience: participants, speakers, the committee and partners of [conference name]. Tone: professional, welcoming English. Output: registration steps, information page, answers to 15 questions, messages before, during and after, check on access for people with disabilities, food needs and quiet space. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not collect more personal data than needed, invent hotel prices, or promise visa help.",
+      "reference_files": [
+        {
+          "name": "participant-services_v1.0.md",
+          "content": "Information and answers."
+        },
+        {
+          "name": "session-programme_v1.0.xlsx",
+          "content": "Confirmed schedule."
+        }
+      ],
+      "first_prompt": "Read conference-concept_v1.0.md and session-programme_v1.0.xlsx. Write the participant page in English, answers to 15 likely questions, and the message for one week before the event.",
+      "optional_routine": null
+    },
+    {
+      "name": "conference-running",
+      "topic": "Event day tasks, problems and evaluation.",
+      "instructions": "Goal: run [length] smoothly and learn from them. Audience: participants, speakers, the committee and partners of [conference name]. Tone: professional, welcoming English. Output: task plan per room and hour, contact card to fill in, five backup plans, end-of-day check, short survey and final report outline. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not leave a room without a person in charge, hide a safety problem, or invent satisfaction scores.",
+      "reference_files": [
+        {
+          "name": "running-plan_v1.0.xlsx",
+          "content": "Tasks, rooms and backup."
+        },
+        {
+          "name": "participant-services_v1.0.md",
+          "content": "Participant needs."
+        }
+      ],
+      "first_prompt": "Read session-programme_v1.0.xlsx and speakers-papers_v1.0.xlsx. Make a running plan in English per room and hour, five backup plans, and a check of 15 minutes at the end of each day.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest running-plan and speakers-papers files. List in English tasks due this week, speakers without materials and the biggest risk for the committee to discuss."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix the theme and number of rooms before planning sessions.",
+    "Use a code for every session and paper.",
+    "Send only schedule changes, not the full programme.",
+    "Make one page of answers for all participants.",
+    "Discuss one event day per conversation."
+  ],
+  "handoff_flow": [
+    "core: the approved concept goes to programme.",
+    "programme: available slots are used in speakers.",
+    "speakers: confirmed speakers update programme and participants.",
+    "participants: the final schedule is attached to running.",
+    "running: evaluation results are recorded in core for next year."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "团建：[团队名称] - [日期]",
+  "group_purpose": "为[团队名称]在[地点]筹备能形成决策并增进团队凝聚力的活动。",
+  "target_user": "人力资源人员、秘书、团队负责人或公司筹备组",
+  "channels": [
+    {
+      "name": "retreat-core",
+      "topic": "目标、参与者、预算和审批。",
+      "instructions": "Goal: decide what must be different after the retreat. Audience: members of [团队名称] with different ages, abilities and family duties. Tone: positive, practical Simplified Chinese. Output: one-page plan with at most three goals, participants, [预算], work and free time balance, approvals, timeline and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent company policy, plan compulsory fun on rest days without discussion, or exceed the budget silently.",
+      "reference_files": [
+        {
+          "name": "retreat-goals_v1.0.md",
+          "content": "目标、预算和审批。"
+        },
+        {
+          "name": "retreat-decisions_v1.0.xlsx",
+          "content": "上次会议决定。"
+        }
+      ],
+      "first_prompt": "[团队名称] plans a retreat in [地点] on [日期] with [预算]. Ask me up to seven questions, then write retreat-goals_v1.0.md in Simplified Chinese with no more than three goals.",
+      "optional_routine": null
+    },
+    {
+      "name": "retreat-agenda",
+      "topic": "工作环节、资料和决策方式。",
+      "instructions": "Goal: use the time together for things that cannot be done by email. Audience: members of [团队名称] with different ages, abilities and family duties. Tone: positive, practical Simplified Chinese. Output: agenda with session, question to answer, method, time, leader, materials and result; preparation of at most 30 minutes; breaks; reserve time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill the day with presentations, plan sessions without a result, or go on late into the evening.",
+      "reference_files": [
+        {
+          "name": "retreat-agenda_v1.0.md",
+          "content": "环节、方法和成果。"
+        },
+        {
+          "name": "retreat-goals_v1.0.md",
+          "content": "三个主要目标。"
+        }
+      ],
+      "first_prompt": "Read retreat-goals_v1.0.md. Design the agenda in Simplified Chinese, turn every topic into a question, choose a method for each, and list what people should read before.",
+      "optional_routine": null
+    },
+    {
+      "name": "retreat-travel",
+      "topic": "交通、住宿、餐饮和安全。",
+      "instructions": "Goal: get everyone there and back safely and comfortably. Audience: members of [团队名称] with different ages, abilities and family duties. Tone: positive, practical Simplified Chinese. Output: comparison of options with prices to confirm, travel schedule, room and food needs by code, first aid and emergency contacts to fill in, packing list. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices or timetables, publish health information, or book anything.",
+      "reference_files": [
+        {
+          "name": "travel-accommodation_v1.0.xlsx",
+          "content": "方案、日程和费用。"
+        },
+        {
+          "name": "retreat-goals_v1.0.md",
+          "content": "参与人数和预算。"
+        }
+      ],
+      "first_prompt": "Read retreat-goals_v1.0.md. Make a comparison table for transport and accommodation in Simplified Chinese, list ten questions for providers, and write a packing list for participants.",
+      "optional_routine": null
+    },
+    {
+      "name": "retreat-activities",
+      "topic": "团队游戏、自由时间和安全选择。",
+      "instructions": "Goal: choose activities that everyone can join with pleasure. Audience: members of [团队名称] with different ages, abilities and family duties. Tone: positive, practical Simplified Chinese. Output: three activities with aim, steps, time, tools, risk and an easier option; free time; plan for rain; voluntary participation. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose dangerous or embarrassing games, assume that everybody can swim or run, or centre the event on alcohol.",
+      "reference_files": [
+        {
+          "name": "team-activities_v1.0.md",
+          "content": "活动和替代方案。"
+        },
+        {
+          "name": "travel-accommodation_v1.0.xlsx",
+          "content": "可用场地和时间。"
+        }
+      ],
+      "first_prompt": "Read retreat-goals_v1.0.md and travel-accommodation_v1.0.xlsx. Suggest three team activities in Simplified Chinese for all ages and abilities, with steps, risks and an option for rain.",
+      "optional_routine": null
+    },
+    {
+      "name": "retreat-decisions",
+      "topic": "成果、任务和返岗后的跟进。",
+      "instructions": "Goal: make sure good ideas do not stay at the hotel. Audience: members of [团队名称] with different ages, abilities and family duties. Tone: positive, practical Simplified Chinese. Output: table with decision, task, owner, date and first step; summary of one page within two days; short survey; check after 30 days. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not record a decision that was not made, give a task to someone absent without telling them, or share private talks.",
+      "reference_files": [
+        {
+          "name": "retreat-decisions_v1.0.xlsx",
+          "content": "决定、负责人和日期。"
+        },
+        {
+          "name": "retreat-agenda_v1.0.md",
+          "content": "各环节问题。"
+        }
+      ],
+      "first_prompt": "Read retreat-agenda_v1.0.md. I will paste rough notes. Turn them into decisions and tasks in Simplified Chinese with owners and dates, and list questions that are still open.",
+      "optional_routine": {
+        "frequency": "每两周",
+        "prompt": "Read the latest retreat-decisions file. List in Simplified Chinese tasks that are late or due soon, decisions without a first step and one question for the team leader."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "会议目标不超过三个。",
+    "发送简短摘要作为阅读资料。",
+    "用一份表格收集参与者需求。",
+    "按环节粘贴粗略笔记。",
+    "重复使用去年的费用表。"
+  ],
+  "handoff_flow": [
+    "core：目标和预算转到 agenda 和 travel。",
+    "agenda：确定的工作时间决定 activities 的安排。",
+    "travel：travel 中的参与者需求用于 activities。",
+    "activities：各环节笔记转到 decisions。",
+    "decisions：30 天后的成果记录到 core。"
+  ]
+}

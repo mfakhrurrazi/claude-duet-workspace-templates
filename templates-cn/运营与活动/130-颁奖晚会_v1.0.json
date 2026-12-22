@@ -1,0 +1,110 @@
+{
+  "group_name": "颁奖：[活动名称] - [机构名称]",
+  "group_purpose": "为[机构名称]举办评选公平、令人难忘、宾客服务周到的[活动名称]。",
+  "target_user": "企业、协会、学校或评奖委员会",
+  "channels": [
+    {
+      "name": "gala-core",
+      "topic": "目的、主题、预算和分工。",
+      "instructions": "Goal: agree on what the evening should celebrate and how it should feel. Audience: nominees, guests, judges and the leaders of [机构名称]. Tone: elegant, sincere Simplified Chinese. Output: concept with purpose, theme, guests, budget range, roles, timeline to [活动日期], confidential matters and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name winners, invent sponsors, or plan a show that costs more than the budget.",
+      "reference_files": [
+        {
+          "name": "gala-concept_v1.0.md",
+          "content": "目的、主题和时间表。"
+        },
+        {
+          "name": "evening-rundown_v1.0.xlsx",
+          "content": "场地时间限制。"
+        }
+      ],
+      "first_prompt": "[机构名称] plans [活动名称] on [活动日期]. Ask me up to seven questions, then write gala-concept_v1.0.md in Simplified Chinese with a timeline and a list of confidential matters.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-awards",
+      "topic": "奖项、标准、提名和评审。",
+      "instructions": "Goal: choose winners in a way that everybody can trust. Audience: nominees, guests, judges and the leaders of [机构名称]. Tone: elegant, sincere Simplified Chinese. Output: at most eight categories with purpose and criteria, nomination form, scoring sheet with weights, rules for conflicts of interest and equal scores, schedule for judges. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose a winner, change a score, or share results before the evening.",
+      "reference_files": [
+        {
+          "name": "categories-judging_v1.0.xlsx",
+          "content": "奖项、标准和评分。"
+        },
+        {
+          "name": "gala-concept_v1.0.md",
+          "content": "评奖目的。"
+        }
+      ],
+      "first_prompt": "Read gala-concept_v1.0.md. Suggest categories with criteria in Simplified Chinese, a nomination form of one page, and a scoring sheet with a rule for conflicts of interest.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-stage",
+      "topic": "主持稿、提名介绍和表演。",
+      "instructions": "Goal: keep the evening lively and give every nominee respect. Audience: nominees, guests, judges and the leaders of [机构名称]. Tone: elegant, sincere Simplified Chinese. Output: host script with time per part, introduction of nominees of at most 40 words from confirmed facts, short speech for a leader, line for technical delay. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not joke about nominees, invent achievements, or write a name without a check of spelling and pronunciation.",
+      "reference_files": [
+        {
+          "name": "stage-script_v1.0.md",
+          "content": "稿件和时间。"
+        },
+        {
+          "name": "categories-judging_v1.0.xlsx",
+          "content": "奖项和提名，不含获奖者。"
+        }
+      ],
+      "first_prompt": "Read categories-judging_v1.0.xlsx and gala-concept_v1.0.md. Write the opening and the script for the first category in Simplified Chinese, and list every name whose pronunciation must be checked.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-guests",
+      "topic": "邀请、座位、餐食和特殊需求。",
+      "instructions": "Goal: make each guest feel expected. Audience: nominees, guests, judges and the leaders of [机构名称]. Tone: elegant, sincere Simplified Chinese. Output: invitation, reply table with code, table number, food needs and access; seating suggestions with a reason; answers for the front desk. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store phone numbers, rank guests in public documents, or send invitations.",
+      "reference_files": [
+        {
+          "name": "guests-tables_v1.0.xlsx",
+          "content": "宾客、座位和需求。"
+        },
+        {
+          "name": "gala-concept_v1.0.md",
+          "content": "宾客人数和类型。"
+        }
+      ],
+      "first_prompt": "Read gala-concept_v1.0.md. Write a formal invitation in Simplified Chinese, a reminder, and set up guests-tables_v1.0.xlsx. Then suggest seating rules that avoid awkward situations.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-rundown",
+      "topic": "晚会流程、技术和备用方案。",
+      "instructions": "Goal: let stage, kitchen and front desk work from one plan. Audience: nominees, guests, judges and the leaders of [机构名称]. Tone: elegant, sincere Simplified Chinese. Output: table by minute with stage, sound, screen, food, person in charge and cue; rehearsal list; sealed way to pass on winners' names; five backup plans; thanks and evaluation. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not put winners' names in a shared file, forget time for photos, or skip the rehearsal.",
+      "reference_files": [
+        {
+          "name": "evening-rundown_v1.0.xlsx",
+          "content": "流程、任务和备用方案。"
+        },
+        {
+          "name": "stage-script_v1.0.md",
+          "content": "已确认的稿件。"
+        }
+      ],
+      "first_prompt": "Read stage-script_v1.0.md and guests-tables_v1.0.xlsx. Write the rundown in Simplified Chinese by minute with cues for stage, screen and kitchen, a rehearsal list and five backup plans.",
+      "optional_routine": {
+        "frequency": "活动前每周",
+        "prompt": "Read the latest evening-rundown and guests-tables files. List in Simplified Chinese tasks due this week, guests without a reply and the biggest risk. Do not mention winners."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "开放提名前先确定标准。",
+    "获奖者名单不要放在本频道组。",
+    "各奖项使用相同的稿件结构。",
+    "每天发送一次宾客变动。",
+    "要求把流程放在一张表中。"
+  ],
+  "handoff_flow": [
+    "core：主题和目的转到 awards 和 stage。",
+    "awards：确认的提名名单用于 stage。",
+    "stage：稿件和宾客人数附到 rundown。",
+    "guests：由筹备组把宾客餐食需求告知供应商。",
+    "rundown：评估和标准改进记录到 core。"
+  ]
+}

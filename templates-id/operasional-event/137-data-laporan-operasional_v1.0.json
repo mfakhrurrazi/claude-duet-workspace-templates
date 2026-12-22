@@ -1,0 +1,110 @@
+{
+  "group_name": "Data Operasional: [nama lembaga] - [tahun]",
+  "group_purpose": "Merapikan data harian [nama lembaga] dan mengubahnya menjadi laporan yang dipakai untuk bertindak.",
+  "target_user": "Admin operasional, supervisor, atau analis",
+  "channels": [
+    {
+      "name": "dataoperasi-inti",
+      "topic": "Keputusan, ukuran, dan definisi data.",
+      "instructions": "Goal: collect only data that helps a decision. Audience: supervisors and leaders who act on [proses yang dipantau]. Tone: factual, simple Indonesian. Output: one page with decisions, at most seven measures, exact definition, source, owner, schedule, privacy rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add a measure without a decision, change a definition silently, or collect personal data without a need.",
+      "reference_files": [
+        {
+          "name": "definisi-data_v1.0.md",
+          "content": "Ukuran, definisi, dan sumber."
+        },
+        {
+          "name": "laporan-operasional_v1.0.md",
+          "content": "Laporan yang dipakai sekarang."
+        }
+      ],
+      "first_prompt": "[nama lembaga] wants to follow [proses yang dipantau]. Ask me up to seven questions, then write definisi-data_v1.0.md in Indonesian with no more than seven measures and an example for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "dataoperasi-pembersihan",
+      "topic": "Data ganda, kosong, dan format berbeda.",
+      "instructions": "Goal: make data reliable and keep a trace of every change. Audience: supervisors and leaders who act on [proses yang dipantau]. Tone: factual, simple Indonesian. Output: rules for dates, names, units and codes; cleaned table; list of changes; rows that need a person to decide; check of totals before and after. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not fill gaps with guesses, delete rows silently, or keep names and phone numbers that are not needed.",
+      "reference_files": [
+        {
+          "name": "data-bersih_v1.0.xlsx",
+          "content": "Data yang sudah rapi."
+        },
+        {
+          "name": "definisi-data_v1.0.md",
+          "content": "Format yang disepakati."
+        }
+      ],
+      "first_prompt": "Read definisi-data_v1.0.md. I will paste a sample of the raw data. Suggest cleaning rules in Indonesian, apply them, and show every change and doubtful row.",
+      "optional_routine": null
+    },
+    {
+      "name": "dataoperasi-ukuran",
+      "topic": "Perhitungan, target, dan batas peringatan.",
+      "instructions": "Goal: calculate the same way every time. Audience: supervisors and leaders who act on [proses yang dipantau]. Tone: factual, simple Indonesian. Output: table with measure, formula, result, last period, target set by [nama lembaga], warning limit and quality of data; unusual values to check. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent a target, compare periods with different definitions, or hide missing data.",
+      "reference_files": [
+        {
+          "name": "ukuran-kinerja_v1.0.xlsx",
+          "content": "Rumus dan hasil."
+        },
+        {
+          "name": "data-bersih_v1.0.xlsx",
+          "content": "Data periode ini."
+        }
+      ],
+      "first_prompt": "Read data-bersih_v1.0.xlsx and definisi-data_v1.0.md. Calculate the measures in Indonesian, show the formulas, compare with last period, and mark results based on weak data.",
+      "optional_routine": null
+    },
+    {
+      "name": "dataoperasi-laporan",
+      "topic": "Ringkasan, sebab, dan keputusan.",
+      "instructions": "Goal: say in one page what happened and what to do. Audience: supervisors and leaders who act on [proses yang dipantau]. Tone: factual, simple Indonesian. Output: conclusion, three changes with evidence, chart suggestion, possible causes marked as checked or not, decision needed; chat version of eight lines. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not explain without evidence, name individuals for bad results, or fill the page with every number.",
+      "reference_files": [
+        {
+          "name": "laporan-operasional_v1.0.md",
+          "content": "Laporan periode ini."
+        },
+        {
+          "name": "ukuran-kinerja_v1.0.xlsx",
+          "content": "Hasil ukuran."
+        }
+      ],
+      "first_prompt": "Read ukuran-kinerja_v1.0.xlsx. Write a one-page report in Indonesian for the leaders of [proses yang dipantau], starting with the conclusion, then a chat version of eight lines.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest ukuran-kinerja and perbaikan-proses files. Draft a one-page report in Indonesian: main change, measures beyond the limit, late improvements and one decision needed."
+      }
+    },
+    {
+      "name": "dataoperasi-perbaikan",
+      "topic": "Akar masalah, percobaan, dan hasil.",
+      "instructions": "Goal: change the process and check whether it helped. Audience: supervisors and leaders who act on [proses yang dipantau]. Tone: factual, simple Indonesian. Output: table with problem, evidence, cause, trial, owner, date, measure before and after; decision to keep, adjust or stop. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not stop at human error as the cause, run many trials at once, or claim success from a few days.",
+      "reference_files": [
+        {
+          "name": "perbaikan-proses_v1.0.xlsx",
+          "content": "Percobaan dan hasil."
+        },
+        {
+          "name": "laporan-operasional_v1.0.md",
+          "content": "Masalah utama."
+        }
+      ],
+      "first_prompt": "Read laporan-operasional_v1.0.md. Take the largest problem, ask me \"why\" up to five times, then propose one trial of two weeks in Indonesian with a clear measure.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tetapkan definisi sebelum menghitung.",
+    "Kirim contoh 30 baris untuk membuat aturan pembersihan.",
+    "Batasi tujuh ukuran.",
+    "Pakai rumus yang tersimpan setiap periode.",
+    "Jalankan satu percobaan dalam satu waktu."
+  ],
+  "handoff_flow": [
+    "inti: definisi diteruskan ke pembersihan dan ukuran.",
+    "pembersihan: data bersih dilampirkan ke ukuran.",
+    "ukuran: hasil yang melewati batas dibahas di laporan.",
+    "laporan: masalah utama dibawa ke perbaikan.",
+    "perbaikan: cara baru dan perubahan definisi dicatat di inti."
+  ]
+}

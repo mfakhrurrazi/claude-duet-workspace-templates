@@ -1,0 +1,110 @@
+{
+  "group_name": "Shifts: [team name] - [schedule period]",
+  "group_purpose": "Make a schedule for [team name] in [schedule period] that is fair, well staffed and leaves time to rest.",
+  "target_user": "Supervisors of shops, restaurants, clinics, warehouses or services",
+  "channels": [
+    {
+      "name": "shift-core",
+      "topic": "Work, rest and fairness rules.",
+      "instructions": "Goal: set rules before filling in names. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear English. Output: one page with [operating hours], company rules, official working time rules with source, rest between shifts, fair division of nights and holidays, notice time, who approves and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state working time or overtime law from memory, accept unsafe hours, or treat a group of people worse.",
+      "reference_files": [
+        {
+          "name": "shift-rules_v1.0.md",
+          "content": "Rules and official sources."
+        },
+        {
+          "name": "schedule-review_v1.0.md",
+          "content": "Earlier complaints."
+        }
+      ],
+      "first_prompt": "[team name] works [operating hours]. Ask me up to seven questions, then write shift-rules_v1.0.md in English and list the official working time rules we must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "shift-needs",
+      "topic": "Number and skills of people per shift.",
+      "instructions": "Goal: match the number of people to the real workload. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear English. Output: table with day, hour, expected work with source, people needed, skills required and minimum; quiet and busy hours; gaps in skills. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess customer numbers, go below a safe minimum, or plan everyone for the busiest hour.",
+      "reference_files": [
+        {
+          "name": "staffing-per-shift_v1.0.xlsx",
+          "content": "People and skills per shift."
+        },
+        {
+          "name": "shift-rules_v1.0.md",
+          "content": "Safe limits."
+        }
+      ],
+      "first_prompt": "Read shift-rules_v1.0.md. I will paste sales or visits per hour. Work out people and skills needed per shift in English, and show quiet and busy hours.",
+      "optional_routine": null
+    },
+    {
+      "name": "shift-schedule",
+      "topic": "Division of shifts and rule check.",
+      "instructions": "Goal: create a schedule people can live with. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear English. Output: table by employee code with shifts, hours, nights and days off; check of every rule; requests met and not met with reason; empty shifts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use names or health reasons, break a rest rule to fill a gap, or publish without approval.",
+      "reference_files": [
+        {
+          "name": "shift-schedule_v1.0.xlsx",
+          "content": "Schedule per employee code."
+        },
+        {
+          "name": "staffing-per-shift_v1.0.xlsx",
+          "content": "Needs per shift."
+        }
+      ],
+      "first_prompt": "Read staffing-per-shift_v1.0.xlsx and shift-rules_v1.0.md. I will paste codes, skills and requests. Make a draft schedule for [schedule period] in English, then check each rule and show empty shifts.",
+      "optional_routine": null
+    },
+    {
+      "name": "shift-swaps",
+      "topic": "Swap requests, sickness and replacement.",
+      "instructions": "Goal: solve changes quickly without unfair pressure. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear English. Output: table with request, date, codes, effect on rules, choices and decision by the supervisor; message asking for a volunteer; order for calling replacements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve a swap, ask for medical details, or always call the same person.",
+      "reference_files": [
+        {
+          "name": "shift-swaps_v1.0.xlsx",
+          "content": "Requests and decisions."
+        },
+        {
+          "name": "shift-schedule_v1.0.xlsx",
+          "content": "Schedule in force."
+        }
+      ],
+      "first_prompt": "Read shift-schedule_v1.0.xlsx and shift-rules_v1.0.md. I will describe a swap or absence by code. Show safe choices in English, check the rules, and write a friendly message to find a volunteer.",
+      "optional_routine": {
+        "frequency": "Every afternoon",
+        "prompt": "Read the latest shift-schedule and shift-swaps files. List in English empty shifts and undecided requests for the next three days, with choices that follow the rules."
+      }
+    },
+    {
+      "name": "shift-review",
+      "topic": "Overtime, fairness and schedule improvement.",
+      "instructions": "Goal: make the next schedule fairer and calmer. Audience: supervisors and employees with study, family and other duties. Tone: fair, clear English. Output: one page with hours, nights, weekends and changes per code, shifts too full or too thin, comments without names and one change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not compare people as good or bad, hide overtime, or draw conclusions from one week.",
+      "reference_files": [
+        {
+          "name": "schedule-review_v1.0.md",
+          "content": "Figures and changes."
+        },
+        {
+          "name": "shift-swaps_v1.0.xlsx",
+          "content": "Patterns of change."
+        }
+      ],
+      "first_prompt": "Read shift-schedule_v1.0.xlsx and shift-swaps_v1.0.xlsx. Write a one-page review in English: is the work divided fairly, where were we short, and what one rule should change?",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use employee codes, not names.",
+    "Collect day-off requests before a fixed date.",
+    "Make a two-week pattern that can be repeated.",
+    "Send only changes, not the whole schedule.",
+    "Ask for the rule check separately from the schedule."
+  ],
+  "handoff_flow": [
+    "core: rules go to needs and schedule.",
+    "needs: staffing needs are attached to schedule.",
+    "schedule: the approved schedule is shared, then changes go to swaps.",
+    "swaps: patterns of change are discussed in review.",
+    "review: improved rules are recorded in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Community Event: [community name] - [event name]",
+  "group_purpose": "Hold [event name] for [community name] that is friendly, affordable and helps people get to know each other.",
+  "target_user": "Community leaders, volunteers, alumni or neighbourhood committees",
+  "channels": [
+    {
+      "name": "community-core",
+      "topic": "Purpose, participants, place and budget.",
+      "instructions": "Goal: keep the event small enough to manage and clear enough to enjoy. Audience: members of [community name], including people who come for the first time. Tone: friendly, open English. Output: one-page concept with purpose, participants, [expected participants], place, date choices, budget with free options, rules for a safe and welcoming event and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent permits or rules, plan beyond the number of volunteers, or exclude people without a good reason.",
+      "reference_files": [
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "Purpose, place and budget."
+        },
+        {
+          "name": "event-notes_v1.0.md",
+          "content": "Lessons from earlier events."
+        }
+      ],
+      "first_prompt": "[community name] wants to hold [event name] for about [expected participants]. Ask me up to seven questions, then write event-concept_v1.0.md in English with a low-cost version.",
+      "optional_routine": null
+    },
+    {
+      "name": "community-activities",
+      "topic": "Icebreakers, games and event flow.",
+      "instructions": "Goal: help strangers talk to each other without feeling awkward. Audience: members of [community name], including people who come for the first time. Tone: friendly, open English. Output: flow by time, three activities with aim, steps, tools and time, option for shy people and people with disabilities, two reserve activities. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not force anyone to speak or touch, plan jokes about groups of people, or fill all the free time.",
+      "reference_files": [
+        {
+          "name": "activity-plan_v1.0.md",
+          "content": "Flow and activities."
+        },
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "Participants and place."
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md. Plan the flow in English with three activities for [expected participants], step by step, and explain how a shy newcomer can join.",
+      "optional_routine": null
+    },
+    {
+      "name": "community-volunteers",
+      "topic": "Tasks, schedule and things to bring.",
+      "instructions": "Goal: divide the work fairly so that no one does everything. Audience: members of [community name], including people who come for the first time. Tone: friendly, open English. Output: table with task, time, volunteer, item and status; short instruction per role; list of things to borrow; reminder text; thanks. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give a task without consent, leave safety or cleaning without a person, or send messages.",
+      "reference_files": [
+        {
+          "name": "volunteer-tasks_v1.0.xlsx",
+          "content": "Tasks and status."
+        },
+        {
+          "name": "activity-plan_v1.0.md",
+          "content": "Needs per activity."
+        }
+      ],
+      "first_prompt": "Read activity-plan_v1.0.md and event-concept_v1.0.md. List all tasks in English before, during and after the event, estimate the time, and write a kind request for volunteers.",
+      "optional_routine": {
+        "frequency": "Every week before the event",
+        "prompt": "Read the latest volunteer-tasks file. List in English tasks without a volunteer, tasks due this week and a short reminder draft for the group chat."
+      }
+    },
+    {
+      "name": "community-invitation",
+      "topic": "Invitation text, reminders and answers.",
+      "instructions": "Goal: tell people clearly why they should come and what to expect. Audience: members of [community name], including people who come for the first time. Tone: friendly, open English. Output: invitation of at most 100 words, poster text, reminder for one week and one day before, answers to eight questions, registration of at most four questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not exaggerate, collect unnecessary data, or publish photos of people without consent.",
+      "reference_files": [
+        {
+          "name": "participant-invitation_v1.0.md",
+          "content": "Invitation and answers."
+        },
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "Event facts."
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md. Write an invitation for [event name] in English of at most 100 words, a poster text, two reminders and answers to eight questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "community-notes",
+      "topic": "Attendance, feedback and next event.",
+      "instructions": "Goal: thank people and make the next event easier. Audience: members of [community name], including people who come for the first time. Tone: friendly, open English. Output: thank-you text, three feedback questions, summary of what worked, cost against budget, list of things to repeat, one improvement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name people in negative feedback, invent attendance, or wait more than a week to say thanks.",
+      "reference_files": [
+        {
+          "name": "event-notes_v1.0.md",
+          "content": "Results and lessons."
+        },
+        {
+          "name": "volunteer-tasks_v1.0.xlsx",
+          "content": "Finished tasks."
+        }
+      ],
+      "first_prompt": "Write a thank-you message and three feedback questions in English. After I paste the answers, write event-notes_v1.0.md on half a page with one improvement.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with one main activity.",
+    "Use one task list for all volunteers.",
+    "Write the invitation once, then change its length.",
+    "Send combined feedback.",
+    "Keep the notes for the next committee."
+  ],
+  "handoff_flow": [
+    "core: purpose and budget go to activities.",
+    "activities: activity needs become tasks in volunteers.",
+    "volunteers: confirmed facts are used in invitation.",
+    "invitation: the number of registrations updates activities and volunteers.",
+    "notes: lessons in notes go to core."
+  ]
+}

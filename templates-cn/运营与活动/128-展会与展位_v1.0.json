@@ -1,0 +1,110 @@
+{
+  "group_name": "展会：[展会名称] - [企业名称]",
+  "group_purpose": "帮助[企业名称]参加[展会名称]，让展位吸引访客、记录联系人并做好跟进。",
+  "target_user": "参展的企业主、市场团队或小微企业",
+  "channels": [
+    {
+      "name": "exhibition-core",
+      "topic": "目标、预算和主办方规则。",
+      "instructions": "Goal: decide what [企业名称] wants from [展会名称] and whether it is worth the cost. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Simplified Chinese. Output: one-page plan with [参展目标] in numbers, visitors to meet, budget, organiser rules and dates copied from the official guide, tasks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent visitor numbers, state organiser rules from memory, or set more than two goals.",
+      "reference_files": [
+        {
+          "name": "exhibition-plan_v1.0.md",
+          "content": "目标、费用和截止日期。"
+        },
+        {
+          "name": "exhibition-results_v1.0.md",
+          "content": "以往参展成果。"
+        }
+      ],
+      "first_prompt": "[企业名称] will join [展会名称] with the goal [参展目标]. Ask me up to seven questions, then write exhibition-plan_v1.0.md in Simplified Chinese and list the organiser rules I must paste.",
+      "optional_routine": null
+    },
+    {
+      "name": "exhibition-booth",
+      "topic": "主要信息、布局和物料。",
+      "instructions": "Goal: make visitors understand [企业名称] within five seconds. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Simplified Chinese. Output: one main sentence, layout in words with entrance, product and talking area, material list with size and deadline, simple activity, safety and access check. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not crowd the space, use claims without proof, or order materials.",
+      "reference_files": [
+        {
+          "name": "booth-concept_v1.0.md",
+          "content": "信息、布局和物料。"
+        },
+        {
+          "name": "exhibition-plan_v1.0.md",
+          "content": "展位尺寸和预算。"
+        }
+      ],
+      "first_prompt": "Read exhibition-plan_v1.0.md. Suggest three main messages of at most eight words in Simplified Chinese, a layout, and a material list that fits the budget.",
+      "optional_routine": null
+    },
+    {
+      "name": "exhibition-team",
+      "topic": "值班、开场话术和练习。",
+      "instructions": "Goal: prepare the team to start good conversations and stay fit. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Simplified Chinese. Output: shifts with breaks, roles, three opening questions, two-minute explanation, answers to ten questions, bag list, rules for guests who want a discount or have a complaint. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan shifts without breaks, teach pressure tactics, or let the team make promises they cannot keep.",
+      "reference_files": [
+        {
+          "name": "booth-team-schedule_v1.0.xlsx",
+          "content": "日程和任务。"
+        },
+        {
+          "name": "booth-concept_v1.0.md",
+          "content": "主要信息。"
+        }
+      ],
+      "first_prompt": "Read booth-concept_v1.0.md. Write three opening questions, a two-minute explanation and answers to ten visitor questions in Simplified Chinese, then practise with me as a visitor.",
+      "optional_routine": null
+    },
+    {
+      "name": "exhibition-contacts",
+      "topic": "访客信息、兴趣和跟进。",
+      "instructions": "Goal: follow up on good conversations while people still remember them. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Simplified Chinese. Output: short form with permission text, table with code, need, interest level, promise and next step; thank-you messages for three groups; plan for the first week. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not collect data without permission, store phone numbers here, or send messages.",
+      "reference_files": [
+        {
+          "name": "show-contacts_v1.0.xlsx",
+          "content": "编号、兴趣和下一步。"
+        },
+        {
+          "name": "exhibition-plan_v1.0.md",
+          "content": "优质联系人的定义。"
+        }
+      ],
+      "first_prompt": "Read exhibition-plan_v1.0.md. Make a contact form of five questions in Simplified Chinese with permission text, and thank-you messages for people with high, medium and low interest.",
+      "optional_routine": null
+    },
+    {
+      "name": "exhibition-results",
+      "topic": "费用、联系人、销售和决定。",
+      "instructions": "Goal: decide with figures whether to join again. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief Simplified Chinese. Output: one page with cost, contacts, talks, sales until now, cost per good contact with formula, what visitors asked, three lessons and a decision to propose. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not count every visitor as a success, invent later sales, or hide costs.",
+      "reference_files": [
+        {
+          "name": "exhibition-results_v1.0.md",
+          "content": "数据和经验。"
+        },
+        {
+          "name": "show-contacts_v1.0.xlsx",
+          "content": "联系人进展。"
+        }
+      ],
+      "first_prompt": "Read show-contacts_v1.0.xlsx and exhibition-plan_v1.0.md. I will paste costs and sales. Write exhibition-results_v1.0.md in Simplified Chinese and say with reasons whether we should join again.",
+      "optional_routine": {
+        "frequency": "展会后每周",
+        "prompt": "Read the latest show-contacts file. List in Simplified Chinese contacts not yet followed up, promises that are due and a short draft for each group. Do not send anything."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "只定一个主要目标。",
+    "粘贴主办方指南中的重要规则。",
+    "展会前练习开场话术。",
+    "每晚用编号录入联系人。",
+    "保存物品清单供下次使用。"
+  ],
+  "handoff_flow": [
+    "core：目标和展位尺寸转到 booth。",
+    "booth：主要信息用于 team。",
+    "team：展位沟通记录到 contacts。",
+    "contacts：联系人进展附到 results。",
+    "results：决定和改进记录到 core。"
+  ]
+}

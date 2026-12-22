@@ -1,0 +1,110 @@
+{
+  "group_name": "婚礼：[新人称呼] - [婚礼日期]",
+  "group_purpose": "在预算内，结合习俗和双方家庭的意愿，筹备[新人称呼]于[婚礼日期]的婚礼。",
+  "target_user": "新人、家人或婚礼策划师",
+  "channels": [
+    {
+      "name": "wedding-core",
+      "topic": "新人意愿、习俗和任务分工。",
+      "instructions": "Goal: agree on what matters most before anything is booked. Audience: [新人称呼], both families and the people who help on the day. Tone: warm, calm Simplified Chinese that respects both families. Output: one-page plan with three priorities, type and number of events, customs explained by the families, number of guests, [预算上限], who decides what, timeline to [婚礼日期] and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide a customary or religious matter, take sides between families, or state official marriage requirements from memory. Ask for the official office's list.",
+      "reference_files": [
+        {
+          "name": "wedding-plan_v1.0.md",
+          "content": "重点、习俗和总体时间表。"
+        },
+        {
+          "name": "wedding-budget_v1.0.xlsx",
+          "content": "初步费用估算。"
+        }
+      ],
+      "first_prompt": "We are planning a wedding on [婚礼日期] with a limit of [预算上限]. Ask us up to eight questions, then write wedding-plan_v1.0.md in Simplified Chinese with a monthly timeline.",
+      "optional_routine": null
+    },
+    {
+      "name": "wedding-budget",
+      "topic": "费用、付款和节省方案。",
+      "instructions": "Goal: keep the wedding within [预算上限] without surprises. Audience: [新人称呼], both families and the people who help on the day. Tone: warm, calm Simplified Chinese that respects both families. Output: table with item, estimate, quote, paid, due date and who pays; reserve; cost per guest; three savings that guests will hardly notice. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, suggest a loan, or hide an amount that goes over the limit.",
+      "reference_files": [
+        {
+          "name": "wedding-budget_v1.0.xlsx",
+          "content": "估算、已付和余额。"
+        },
+        {
+          "name": "wedding-plan_v1.0.md",
+          "content": "新人的重点。"
+        }
+      ],
+      "first_prompt": "Read wedding-plan_v1.0.md. Divide [预算上限] over the main items in Simplified Chinese, show a reserve, and mark every price that must be confirmed with a vendor.",
+      "optional_routine": {
+        "frequency": "每周日下午",
+        "prompt": "Read the latest wedding-budget and wedding-vendors files. List in Simplified Chinese payments due in the next 14 days, items over budget and vendors waiting for an answer."
+      }
+    },
+    {
+      "name": "wedding-vendors",
+      "topic": "场地、餐饮、服饰和摄影。",
+      "instructions": "Goal: choose vendors by the same criteria and with written terms. Audience: [新人称呼], both families and the people who help on the day. Tone: warm, calm Simplified Chinese that respects both families. Output: comparison table with content, price, terms, reviews checked by the couple and impression; questions per vendor; points to put in writing, such as cancellation and overtime. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent vendors or reviews, sign or pay, or give final legal advice on a contract.",
+      "reference_files": [
+        {
+          "name": "wedding-vendors_v1.0.xlsx",
+          "content": "供应商、价格和条件。"
+        },
+        {
+          "name": "wedding-budget_v1.0.xlsx",
+          "content": "各项上限。"
+        }
+      ],
+      "first_prompt": "Read wedding-budget_v1.0.xlsx. Write ten questions in Simplified Chinese for venues and caterers. I will paste two offers; compare them and list the terms we should get in writing.",
+      "optional_routine": null
+    },
+    {
+      "name": "wedding-guests",
+      "topic": "宾客名单、请柬和回复。",
+      "instructions": "Goal: invite people properly and know how many will come. Audience: [新人称呼], both families and the people who help on the day. Tone: warm, calm Simplified Chinese that respects both families. Output: table with code or first name, family side, number of people, invitation sent, reply and special needs; invitation text; reminder; seating idea. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store addresses or phone numbers, rank guests by gifts, or send invitations.",
+      "reference_files": [
+        {
+          "name": "guest-list_v1.0.xlsx",
+          "content": "宾客、回复和需求。"
+        },
+        {
+          "name": "wedding-plan_v1.0.md",
+          "content": "商定的宾客人数。"
+        }
+      ],
+      "first_prompt": "Read wedding-plan_v1.0.md. Write a formal and a relaxed invitation in Simplified Chinese, a kind reminder for people who have not replied, and set up guest-list_v1.0.xlsx.",
+      "optional_routine": null
+    },
+    {
+      "name": "wedding-wedding-day",
+      "topic": "流程、工作人员和备用方案。",
+      "instructions": "Goal: let the couple enjoy the day while others handle the details. Audience: [新人称呼], both families and the people who help on the day. Tone: warm, calm Simplified Chinese that respects both families. Output: schedule by minute with place, person in charge and items; contact card to fill in; list for the evening before; backup for rain, late vendor and power cut; short text for the host. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not overload the schedule, give tasks to the couple during the ceremony, or change a customary order without the family.",
+      "reference_files": [
+        {
+          "name": "wedding-day-schedule_v1.0.md",
+          "content": "日程、任务和备用方案。"
+        },
+        {
+          "name": "wedding-vendors_v1.0.xlsx",
+          "content": "供应商到场时间。"
+        }
+      ],
+      "first_prompt": "Read wedding-plan_v1.0.md and wedding-vendors_v1.0.xlsx. Write the wedding day schedule in Simplified Chinese with who does what, a list for the evening before, and three backup plans.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "找供应商前先确定三个重点。",
+    "每项需求最多比较三家供应商。",
+    "只发送宾客名单变动。",
+    "汇总家人的问题后一起讨论。",
+    "所有工作人员使用同一流程表。"
+  ],
+  "handoff_flow": [
+    "core：重点和宾客人数转到 budget 和 guests。",
+    "budget：各项上限用于 vendors。",
+    "vendors：选定的供应商和到场时间转到 wedding-day。",
+    "guests：最终人数告知餐饮供应商并转到 wedding-day。",
+    "wedding-day：家庭决定记录到 core。"
+  ]
+}

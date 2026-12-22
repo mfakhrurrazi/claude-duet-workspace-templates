@@ -1,0 +1,110 @@
+{
+  "group_name": "Restaurant: [business name] - [year]",
+  "group_purpose": "Run [business name] every day with a ready kitchen, friendly service and little waste.",
+  "target_user": "Owners or managers of restaurants, cafés and food stalls",
+  "channels": [
+    {
+      "name": "restaurant-core",
+      "topic": "Standards, roles and official hygiene rules.",
+      "instructions": "Goal: set a standard the team can keep on the busiest day. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly English. Output: one-page standards with roles, [opening hours], service times set by the owner, hygiene rules with official source, allergy procedure, who decides on complaints and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state food safety limits from memory, call food free from allergens without proof, or copy another restaurant's rules.",
+      "reference_files": [
+        {
+          "name": "restaurant-standards_v1.0.md",
+          "content": "Roles, standards and official sources."
+        },
+        {
+          "name": "daily-report_v1.0.xlsx",
+          "content": "Frequent daily problems."
+        }
+      ],
+      "first_prompt": "[business name] opens [opening hours]. Ask me up to seven questions, then write restaurant-standards_v1.0.md in English and list the official hygiene rules I must look up.",
+      "optional_routine": null
+    },
+    {
+      "name": "restaurant-open-close",
+      "topic": "Preparation, change of team and closing.",
+      "instructions": "Goal: open ready and close clean every time. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly English. Output: checklist for opening, change of shift and closing per area with time and role; safety check for gas, power, water and doors; notes for the next team. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not skip a safety or cleaning step, give one person every task, or make lists longer than one page.",
+      "reference_files": [
+        {
+          "name": "opening-closing_v1.0.md",
+          "content": "Opening and closing lists."
+        },
+        {
+          "name": "restaurant-standards_v1.0.md",
+          "content": "Roles and standards."
+        }
+      ],
+      "first_prompt": "Read restaurant-standards_v1.0.md. Write opening, handover and closing checklists in English for kitchen, service and cashier, each at most ten points.",
+      "optional_routine": null
+    },
+    {
+      "name": "restaurant-ingredients",
+      "topic": "Shopping, stock, dates and waste.",
+      "instructions": "Goal: have enough fresh ingredients and throw away less. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly English. Output: table with ingredient, stock, minimum, date, daily use, order and waste with reason; shopping list for tomorrow; three largest losses. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest using food past its safe date, guess prices, or place an order.",
+      "reference_files": [
+        {
+          "name": "ingredients-waste_v1.0.xlsx",
+          "content": "Stock, shopping and waste."
+        },
+        {
+          "name": "daily-report_v1.0.xlsx",
+          "content": "Menu sales."
+        }
+      ],
+      "first_prompt": "Use the columns of ingredients-waste_v1.0.xlsx. I will paste stock, sales and waste. Write the shopping list for tomorrow in English and show the three most expensive losses.",
+      "optional_routine": {
+        "frequency": "Every afternoon before shopping",
+        "prompt": "Read the latest ingredients-waste file. List in English ingredients below the minimum, those to use first by date and the draft shopping list. Do not order anything."
+      }
+    },
+    {
+      "name": "restaurant-service",
+      "topic": "Greeting, orders, allergies and complaints.",
+      "instructions": "Goal: make guests feel seen and solve problems at the table. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly English. Output: service steps, sentences for greeting, waiting, allergy question, mistake and farewell; what staff may offer; practice situations; answers to online reviews. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise that food is safe for an allergy, argue with a guest, or pressure guests to order more.",
+      "reference_files": [
+        {
+          "name": "service-guide_v1.0.md",
+          "content": "Service steps and sentences."
+        },
+        {
+          "name": "restaurant-standards_v1.0.md",
+          "content": "Authority of the team."
+        }
+      ],
+      "first_prompt": "Read restaurant-standards_v1.0.md. Write a service guide in English on one page, with sentences for five difficult situations, then practise one with me.",
+      "optional_routine": null
+    },
+    {
+      "name": "restaurant-report",
+      "topic": "Sales, busy hours and improvements.",
+      "instructions": "Goal: learn each week what to prepare, promote or drop. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly English. Output: table with day, sales, guests, busy hours, best and weakest items, waste and complaints; one improvement for next week. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, judge staff by one day, or change the menu without the owner.",
+      "reference_files": [
+        {
+          "name": "daily-report_v1.0.xlsx",
+          "content": "Daily figures."
+        },
+        {
+          "name": "ingredients-waste_v1.0.xlsx",
+          "content": "Waste."
+        }
+      ],
+      "first_prompt": "I will paste this week's figures. Fill in daily-report_v1.0.xlsx in English, show busy hours and weak items, and suggest one improvement with a way to check it.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Paste daily notes once after closing.",
+    "Limit checklists to ten points.",
+    "Track the ten most expensive ingredients first.",
+    "Practise one service situation a day.",
+    "Change one thing per week."
+  ],
+  "handoff_flow": [
+    "core: standards and roles go to open-close and service.",
+    "open-close: closing notes feed ingredients and report.",
+    "ingredients: menu sales are attached to ingredients.",
+    "service: guest complaints are discussed in the weekly report.",
+    "report: improvements that work enter the standards in core."
+  ]
+}

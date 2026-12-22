@@ -1,0 +1,110 @@
+{
+  "group_name": "Surat dan Arsip: [nama lembaga] - [tahun]",
+  "group_purpose": "Merapikan surat, surel, dan arsip [nama lembaga] supaya cepat dibalas dan mudah ditemukan.",
+  "target_user": "Sekretaris, staf administrasi, atau pengurus organisasi",
+  "channels": [
+    {
+      "name": "arsip-inti",
+      "topic": "Aturan surat, penamaan, dan akses arsip.",
+      "instructions": "Goal: agree on one way to number, name, store and find documents. Audience: staff of [nama lembaga], partners and people who look for a file years later. Tone: formal but simple Indonesian. Output: one-page rules with numbering, file name format, folders, who approves and signs, who may open what, storage time to check with official rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent storage periods or legal rules, give everyone access to confidential files, or change old numbers.",
+      "reference_files": [
+        {
+          "name": "aturan-surat-arsip_v1.0.md",
+          "content": "Nomor, nama, dan akses."
+        },
+        {
+          "name": "indeks-arsip_v1.0.xlsx",
+          "content": "Susunan arsip saat ini."
+        }
+      ],
+      "first_prompt": "[nama lembaga] handles [jenis dokumen]. Ask me up to seven questions, then write aturan-surat-arsip_v1.0.md in Indonesian with an example of a letter number and a file name.",
+      "optional_routine": null
+    },
+    {
+      "name": "arsip-masuk-keluar",
+      "topic": "Surat masuk, tenggat jawaban, dan penerusan.",
+      "instructions": "Goal: make sure no letter waits without an owner. Audience: staff of [nama lembaga], partners and people who look for a file years later. Tone: formal but simple Indonesian. Output: table with number, date, sender type, subject, urgency, owner, reply date and status; summary of a long letter in five lines; list for today. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not open or copy confidential content without permission, decide on behalf of a leader, or mark a letter done without proof.",
+      "reference_files": [
+        {
+          "name": "agenda-surat_v1.0.xlsx",
+          "content": "Surat, pemilik, dan status."
+        },
+        {
+          "name": "aturan-surat-arsip_v1.0.md",
+          "content": "Aturan penomoran."
+        }
+      ],
+      "first_prompt": "Read aturan-surat-arsip_v1.0.md. I will paste incoming letters without private data. Summarise each in Indonesian, put them in agenda-surat_v1.0.xlsx, and show what must be answered first.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pagi",
+        "prompt": "Read the latest agenda-surat file. List in Indonesian letters to answer today, letters without an owner and replies that are late."
+      }
+    },
+    {
+      "name": "arsip-naskah",
+      "topic": "Surat, surel, dan contoh siap pakai.",
+      "instructions": "Goal: write correct letters quickly in the style of [nama lembaga]. Audience: staff of [nama lembaga], partners and people who look for a file years later. Tone: formal but simple Indonesian. Output: draft with subject, clear request, date, polite close and list of facts to check; templates for invitation, reply, request, notice and thanks. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not sign or send, invent a fact or number, or use old-fashioned long phrases.",
+      "reference_files": [
+        {
+          "name": "contoh-surat_v1.0.md",
+          "content": "Contoh surat baku."
+        },
+        {
+          "name": "aturan-surat-arsip_v1.0.md",
+          "content": "Gaya dan pejabat penanda tangan."
+        }
+      ],
+      "first_prompt": "Read aturan-surat-arsip_v1.0.md. Write five letter templates in Indonesian for invitation, reply, request, notice and thanks, each on at most half a page with blanks.",
+      "optional_routine": null
+    },
+    {
+      "name": "arsip-arsip",
+      "topic": "Folder, nama berkas, dan indeks pencarian.",
+      "instructions": "Goal: find any document within one minute. Audience: staff of [nama lembaga], partners and people who look for a file years later. Tone: formal but simple Indonesian. Output: folder tree with at most three levels, new names for old files, index with title, date, code, place and access; duplicates to check; steps for paper files. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not delete a file, move the only copy, or put personal data in a file name.",
+      "reference_files": [
+        {
+          "name": "indeks-arsip_v1.0.xlsx",
+          "content": "Berkas, tempat, dan akses."
+        },
+        {
+          "name": "aturan-surat-arsip_v1.0.md",
+          "content": "Format nama berkas."
+        }
+      ],
+      "first_prompt": "Read aturan-surat-arsip_v1.0.md. I will paste a list of file names. Suggest folders and new names in Indonesian, mark possible duplicates, and build indeks-arsip_v1.0.xlsx.",
+      "optional_routine": null
+    },
+    {
+      "name": "arsip-evaluasi",
+      "topic": "Surat terlambat, contoh baru, dan penghapusan.",
+      "instructions": "Goal: make administration lighter every quarter. Audience: staff of [nama lembaga], partners and people who look for a file years later. Tone: formal but simple Indonesian. Output: one page with number of letters, late replies and reason, letters that need a template, files due for a disposal decision and two improvements. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not destroy documents, blame staff by name, or invent figures.",
+      "reference_files": [
+        {
+          "name": "evaluasi-administrasi_v1.0.md",
+          "content": "Angka dan perbaikan."
+        },
+        {
+          "name": "agenda-surat_v1.0.xlsx",
+          "content": "Data surat."
+        }
+      ],
+      "first_prompt": "Read agenda-surat_v1.0.xlsx and indeks-arsip_v1.0.xlsx. Write a one-page review in Indonesian: late replies and why, two templates we need, and files for which a leader must decide.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Proses surat dua kali sehari, bukan terus-menerus.",
+    "Simpan contoh surat, lalu ubah faktanya saja.",
+    "Kirim daftar nama berkas, bukan isi berkasnya.",
+    "Batasi folder sampai tiga tingkat.",
+    "Tutup data pribadi sebelum menempel surat."
+  ],
+  "handoff_flow": [
+    "inti: aturan nomor dan nama diteruskan ke semua channel.",
+    "masuk-keluar: surat yang perlu dijawab dibawa ke naskah.",
+    "naskah: surat yang sudah dikirim dicatat dan masuk ke arsip.",
+    "arsip: indeks dan data surat dilampirkan ke evaluasi.",
+    "evaluasi: aturan yang diperbaiki dicatat di inti."
+  ]
+}

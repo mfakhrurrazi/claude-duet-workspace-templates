@@ -1,0 +1,110 @@
+{
+  "group_name": "Penginapan: [nama penginapan] - [tahun]",
+  "group_purpose": "Mengelola [nama penginapan] agar tamu nyaman, kamar siap, dan usaha tetap untung.",
+  "target_user": "Pemilik homestay, vila, kos harian, atau hotel kecil",
+  "channels": [
+    {
+      "name": "penginapan-inti",
+      "topic": "Jenis tamu, standar, izin, dan aturan rumah.",
+      "instructions": "Goal: define the stay [nama penginapan] promises. Audience: guests from different places and the small team of [nama penginapan]. Tone: hospitable, clear Indonesian. Output: one-page standards with guests, promise, [jumlah dan jenis kamar], house rules in friendly words, safety points, permits to check at official offices, tasks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state permit or tax rules from memory, set rules that shut out a group of people, or promise facilities that do not work.",
+      "reference_files": [
+        {
+          "name": "standar-penginapan_v1.0.md",
+          "content": "Janji, standar, dan aturan."
+        },
+        {
+          "name": "ulasan-perbaikan_v1.0.md",
+          "content": "Keluhan yang sering."
+        }
+      ],
+      "first_prompt": "[nama penginapan] has [jumlah dan jenis kamar]. Ask me up to seven questions, then write standar-penginapan_v1.0.md in Indonesian with friendly house rules of at most 120 words.",
+      "optional_routine": null
+    },
+    {
+      "name": "penginapan-tamu",
+      "topic": "Pertanyaan, pemesanan, kedatangan, dan bantuan.",
+      "instructions": "Goal: answer guests quickly and make arrival easy. Audience: guests from different places and the small team of [nama penginapan]. Tone: hospitable, clear Indonesian. Output: messages for question, confirmation, arrival, during the stay, departure and complaint; local guide with facts to check; plan for problems at night. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store identity cards or phone numbers here, invent local prices or opening hours, or send messages.",
+      "reference_files": [
+        {
+          "name": "pesan-tamu_v1.0.md",
+          "content": "Pesan dan panduan tamu."
+        },
+        {
+          "name": "standar-penginapan_v1.0.md",
+          "content": "Aturan dan fasilitas."
+        }
+      ],
+      "first_prompt": "Read standar-penginapan_v1.0.md. Write the six guest messages in Indonesian and an English version, then a one-page welcome guide with facts I must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "penginapan-kamar",
+      "topic": "Kebersihan, perlengkapan, dan kerusakan.",
+      "instructions": "Goal: have every room ready to the same standard. Audience: guests from different places and the small team of [nama penginapan]. Tone: hospitable, clear Indonesian. Output: cleaning checklist in order of work, table with room, status, task, person by role and time, supplies to refill, damage by urgency, monthly deep cleaning. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not mix cleaning products or give chemical advice without the label, rent out an unsafe room, or skip a check to save time.",
+      "reference_files": [
+        {
+          "name": "kamar-kebersihan_v1.0.xlsx",
+          "content": "Status kamar dan tugas."
+        },
+        {
+          "name": "standar-penginapan_v1.0.md",
+          "content": "Standar kamar."
+        }
+      ],
+      "first_prompt": "Read standar-penginapan_v1.0.md. Make a cleaning checklist in Indonesian that takes 45 minutes per room, and set up kamar-kebersihan_v1.0.xlsx for [jumlah dan jenis kamar] with supplies and repairs.",
+      "optional_routine": {
+        "frequency": "Setiap pagi",
+        "prompt": "Read the latest kamar-kebersihan file. List in Indonesian rooms to prepare today in order of arrival, repairs that affect guests and supplies to buy."
+      }
+    },
+    {
+      "name": "penginapan-harga",
+      "topic": "Harga musiman, hunian, dan hasil per kamar.",
+      "instructions": "Goal: set prices that cover costs in quiet and busy times. Audience: guests from different places and the small team of [nama penginapan]. Tone: hospitable, clear Indonesian. Output: table with month, nights sold, occupancy with formula, average price, costs, channel fees entered by me and profit; price calendar; lowest price. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent competitor prices or occupancy, raise prices for people in an emergency, or change prices online.",
+      "reference_files": [
+        {
+          "name": "harga-hunian_v1.0.xlsx",
+          "content": "Harga, hunian, dan biaya."
+        },
+        {
+          "name": "standar-penginapan_v1.0.md",
+          "content": "Jenis tamu."
+        }
+      ],
+      "first_prompt": "I will paste nights sold, prices and costs per month. Calculate occupancy and profit in Indonesian with formulas, and suggest a price calendar for the next three months.",
+      "optional_routine": null
+    },
+    {
+      "name": "penginapan-ulasan",
+      "topic": "Jawaban ulasan, pola keluhan, dan perbaikan.",
+      "instructions": "Goal: use reviews to improve what guests really notice. Audience: guests from different places and the small team of [nama penginapan]. Tone: hospitable, clear Indonesian. Output: polite reply of at most 80 words per review, table of topics with frequency, three improvements by effect and cost, honest request for a review. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write or buy false reviews, reveal who a guest is, or argue in public.",
+      "reference_files": [
+        {
+          "name": "ulasan-perbaikan_v1.0.md",
+          "content": "Pola dan perbaikan."
+        },
+        {
+          "name": "kamar-kebersihan_v1.0.xlsx",
+          "content": "Kerusakan yang tercatat."
+        }
+      ],
+      "first_prompt": "I will paste guest reviews without names. Write replies in Indonesian, group the complaints, and suggest three improvements with low cost first.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Buat enam pesan tamu sekali, lalu pakai berulang.",
+    "Kirim status kamar yang berubah saja.",
+    "Pakai satu daftar kebersihan untuk semua kamar.",
+    "Tinjau harga sebulan sekali.",
+    "Tempel ulasan dalam kelompok sepuluh."
+  ],
+  "handoff_flow": [
+    "inti: standar dan aturan diteruskan ke tamu dan kamar.",
+    "tamu: jadwal kedatangan dipakai di kamar.",
+    "kamar: kamar yang belum layak tidak dijual di harga.",
+    "harga: keluhan yang berulang dibawa ke kamar dan inti.",
+    "ulasan: perbaikan yang selesai memperbarui standar di inti."
+  ]
+}

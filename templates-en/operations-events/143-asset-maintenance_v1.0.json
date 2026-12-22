@@ -1,0 +1,110 @@
+{
+  "group_name": "Asset Maintenance: [organisation name] - [year]",
+  "group_purpose": "Maintain equipment, buildings and vehicles of [organisation name] so that they last, stay safe and break down less.",
+  "target_user": "General affairs staff, technicians, building managers or business owners",
+  "channels": [
+    {
+      "name": "assets-core",
+      "topic": "Key assets, responsibilities and rules of use.",
+      "instructions": "Goal: decide which assets matter most and who takes care of them. Audience: users, technicians and the person who approves costs. Tone: practical, exact English. Output: one page with [types of assets], importance, owner role, rules for borrowing and use, when to stop using something, who approves repairs and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state technical limits or legal inspections from memory, or let anyone repair dangerous equipment.",
+      "reference_files": [
+        {
+          "name": "asset-rules_v1.0.md",
+          "content": "Responsibilities and rules."
+        },
+        {
+          "name": "asset-cost-report_v1.0.md",
+          "content": "Earlier costs and problems."
+        }
+      ],
+      "first_prompt": "[organisation name] owns [types of assets]. Ask me up to seven questions, then write asset-rules_v1.0.md in English and show which five assets need attention first.",
+      "optional_routine": null
+    },
+    {
+      "name": "assets-register",
+      "topic": "Codes, places, condition and warranty.",
+      "instructions": "Goal: know what [organisation name] owns, where it is and in what state. Audience: users, technicians and the person who approves costs. Tone: practical, exact English. Output: table with code, name, place, user role, purchase date, condition with evidence, warranty end, manual and value supplied; label format; items not found. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess a value or condition, remove an asset from the list without approval, or store registration documents here.",
+      "reference_files": [
+        {
+          "name": "asset-list_v1.0.xlsx",
+          "content": "Assets, places and condition."
+        },
+        {
+          "name": "asset-rules_v1.0.md",
+          "content": "Code format."
+        }
+      ],
+      "first_prompt": "Read asset-rules_v1.0.md. I will paste our assets in free text. Build asset-list_v1.0.xlsx in English, suggest codes, and mark missing data and warranties that end soon.",
+      "optional_routine": null
+    },
+    {
+      "name": "assets-schedule",
+      "topic": "Regular maintenance according to the manual.",
+      "instructions": "Goal: maintain before something breaks. Audience: users, technicians and the person who approves costs. Tone: practical, exact English. Output: calendar with asset, task, interval copied from the manual, who may do it, parts, time and proof; daily check of five points for users. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent an interval, open electrical or gas equipment without a qualified person, or skip an official inspection.",
+      "reference_files": [
+        {
+          "name": "maintenance-schedule_v1.0.xlsx",
+          "content": "Tasks, intervals and proof."
+        },
+        {
+          "name": "asset-list_v1.0.xlsx",
+          "content": "Assets maintained."
+        }
+      ],
+      "first_prompt": "Read asset-list_v1.0.xlsx. I will paste the maintenance pages of the manuals. Make a yearly calendar in English and a five-point daily check for the users.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest maintenance-schedule and repair-log files. List in English maintenance due this week, overdue tasks, open repairs that affect safety and warranties ending within 60 days."
+      }
+    },
+    {
+      "name": "assets-repairs",
+      "topic": "Damage reports, priority and technicians.",
+      "instructions": "Goal: repair the right thing first and keep people safe. Audience: users, technicians and the person who approves costs. Tone: practical, exact English. Output: table with code, problem, safety risk, priority, action, technician, cost quoted, status and result; questions for the user; comparison of repair and replacement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guide a dangerous repair, guess the cause as certain, or approve a cost. Suggest switching off and calling a qualified technician when there is danger.",
+      "reference_files": [
+        {
+          "name": "repair-log_v1.0.xlsx",
+          "content": "Damage and status."
+        },
+        {
+          "name": "asset-list_v1.0.xlsx",
+          "content": "Warranty and history."
+        }
+      ],
+      "first_prompt": "Read asset-list_v1.0.xlsx. I will paste damage reports. Sort them in English by safety and effect on work, write questions for the users, and prepare a request for the technician.",
+      "optional_routine": null
+    },
+    {
+      "name": "assets-costs",
+      "topic": "Maintenance costs, age and replacement decisions.",
+      "instructions": "Goal: decide with figures when to repair, replace or sell. Audience: users, technicians and the person who approves costs. Tone: practical, exact English. Output: one page with cost per asset, downtime, most expensive items, comparison of keeping and replacing with assumptions, and budget for next year. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, hide a safety reason, or decide on a purchase.",
+      "reference_files": [
+        {
+          "name": "asset-cost-report_v1.0.md",
+          "content": "Costs and proposals."
+        },
+        {
+          "name": "repair-log_v1.0.xlsx",
+          "content": "Repair history."
+        }
+      ],
+      "first_prompt": "Read repair-log_v1.0.xlsx and asset-list_v1.0.xlsx. Write a one-page cost report in English, name the three most expensive assets, and compare repair with replacement for one.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with the twenty most important assets.",
+    "Paste only the maintenance pages of the manual.",
+    "Use asset codes in every report.",
+    "Collect damage reports and sort them once a day.",
+    "Review costs every three months."
+  ],
+  "handoff_flow": [
+    "core: rules and key assets go to register.",
+    "register: the asset list is attached to schedule.",
+    "schedule: problems found during maintenance are opened in repairs.",
+    "repairs: repair history goes to costs.",
+    "costs: decisions to replace or sell are recorded in core."
+  ]
+}

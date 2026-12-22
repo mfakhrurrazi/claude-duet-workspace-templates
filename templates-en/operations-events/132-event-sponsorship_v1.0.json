@@ -1,0 +1,110 @@
+{
+  "group_name": "Sponsorship: [event name] - [year]",
+  "group_purpose": "Find and serve sponsors for [event name] with an honest offer until the target of [funding target] is reached.",
+  "target_user": "Event committees, communities, schools or organisers",
+  "channels": [
+    {
+      "name": "sponsor-core",
+      "topic": "Funding need, audience data and sponsor limits.",
+      "instructions": "Goal: know what [event name] needs and what it can really offer. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere English. Output: one-page basis with budget gap, audience with proven figures, values, types of sponsors not accepted, who signs, other sources of funds and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not inflate participant numbers, accept any sponsor without a check, or promise tax benefits.",
+      "reference_files": [
+        {
+          "name": "sponsorship-basis_v1.0.md",
+          "content": "Need, data and limits."
+        },
+        {
+          "name": "sponsor-report_v1.0.md",
+          "content": "Earlier sponsor results."
+        }
+      ],
+      "first_prompt": "[event name] needs [funding target]. Ask me up to seven questions, then write sponsorship-basis_v1.0.md in English and mark every figure that needs proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "sponsor-packages",
+      "topic": "Packages, benefits, prices and proposal.",
+      "instructions": "Goal: offer benefits the team can deliver and sponsors can use. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere English. Output: three packages with benefits, price set by the team, limit and work needed; support in goods; proposal of at most six pages; short version for email. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not offer a benefit nobody can deliver, sell participants' personal data, or invent the value of publicity.",
+      "reference_files": [
+        {
+          "name": "sponsor-packages_v1.0.md",
+          "content": "Packages and proposal."
+        },
+        {
+          "name": "sponsorship-basis_v1.0.md",
+          "content": "Proven audience data."
+        }
+      ],
+      "first_prompt": "Read sponsorship-basis_v1.0.md. Design three packages in English, estimate the work behind each benefit, and write the outline of a six-page proposal.",
+      "optional_routine": null
+    },
+    {
+      "name": "sponsor-prospects",
+      "topic": "List of prospects, reasons for fit and first message.",
+      "instructions": "Goal: contact a few suitable sponsors with a personal reason. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere English. Output: table with company, reason for fit with source, contact found by the team, status, date and next step; email of at most 120 words; follow-up after seven days; phone guide. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent contacts, send messages, or use the same general text for all.",
+      "reference_files": [
+        {
+          "name": "potential-sponsors_v1.0.xlsx",
+          "content": "Prospects, reasons and status."
+        },
+        {
+          "name": "sponsor-packages_v1.0.md",
+          "content": "Packages offered."
+        }
+      ],
+      "first_prompt": "Read sponsor-packages_v1.0.md and sponsorship-basis_v1.0.md. I will name companies. Give each a reason for fit in English, mark what must be checked, and write the first email for the best three.",
+      "optional_routine": {
+        "frequency": "Every Wednesday morning",
+        "prompt": "Read the latest potential-sponsors file. List in English follow-ups due this week, total agreed against the target and a draft message for each follow-up. Do not send anything."
+      }
+    },
+    {
+      "name": "sponsor-delivery",
+      "topic": "Promises to sponsors, proof and deadlines.",
+      "instructions": "Goal: keep every promise and collect the proof. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere English. Output: table with sponsor, promise, size or number, deadline, owner, status and proof; summary of the agreement in simple words; list of points for legal review. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change a promise without consent, use a logo without permission, or give final legal advice.",
+      "reference_files": [
+        {
+          "name": "sponsor-promises_v1.0.xlsx",
+          "content": "Promises, deadlines and proof."
+        },
+        {
+          "name": "sponsor-packages_v1.0.md",
+          "content": "Promised benefits."
+        }
+      ],
+      "first_prompt": "Read sponsor-packages_v1.0.md. I will tell you who agreed. Turn the packages into a delivery table in English with deadlines before [event name], and show promises at risk.",
+      "optional_routine": null
+    },
+    {
+      "name": "sponsor-report",
+      "topic": "Report, thanks and next cooperation.",
+      "instructions": "Goal: give sponsors a reason to return. Audience: companies and donors who ask \"what do we get and can we trust you?\". Tone: professional, sincere English. Output: report per sponsor of two pages with promises kept, proven figures, photos with permission, one honest weakness, thank-you letter and idea for next year. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent reach or sales, hide a broken promise, or show one sponsor's terms to another.",
+      "reference_files": [
+        {
+          "name": "sponsor-report_v1.0.md",
+          "content": "Report per sponsor."
+        },
+        {
+          "name": "sponsor-promises_v1.0.xlsx",
+          "content": "Collected proof."
+        }
+      ],
+      "first_prompt": "Read sponsor-promises_v1.0.xlsx. Write a two-page sponsor report in English for one sponsor I name, a thank-you letter, and one idea for next year.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Prove the audience data before making packages.",
+    "Choose ten suitable prospects, not a hundred.",
+    "Use one proposal and change the reason for fit.",
+    "Record promises as soon as they are agreed.",
+    "Collect proof during the event, not after it."
+  ],
+  "handoff_flow": [
+    "core: need and limits go to packages.",
+    "packages: approved packages are offered through prospects.",
+    "prospects: sponsors who agree go to delivery.",
+    "delivery: proof of promises is attached to report.",
+    "report: sponsor feedback is recorded in core."
+  ]
+}

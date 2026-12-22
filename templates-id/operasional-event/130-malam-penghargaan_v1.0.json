@@ -1,0 +1,110 @@
+{
+  "group_name": "Penghargaan: [nama acara] - [nama lembaga]",
+  "group_purpose": "Menyelenggarakan [nama acara] di [nama lembaga] dengan penilaian adil, acara berkesan, dan tamu yang terlayani.",
+  "target_user": "Perusahaan, asosiasi, sekolah, atau panitia penghargaan",
+  "channels": [
+    {
+      "name": "gala-inti",
+      "topic": "Tujuan, tema, anggaran, dan pembagian tugas.",
+      "instructions": "Goal: agree on what the evening should celebrate and how it should feel. Audience: nominees, guests, judges and the leaders of [nama lembaga]. Tone: elegant, sincere Indonesian. Output: concept with purpose, theme, guests, budget range, roles, timeline to [tanggal acara], confidential matters and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not name winners, invent sponsors, or plan a show that costs more than the budget.",
+      "reference_files": [
+        {
+          "name": "konsep-gala_v1.0.md",
+          "content": "Tujuan, tema, dan jadwal."
+        },
+        {
+          "name": "rundown-malam_v1.0.xlsx",
+          "content": "Batas waktu tempat acara."
+        }
+      ],
+      "first_prompt": "[nama lembaga] plans [nama acara] on [tanggal acara]. Ask me up to seven questions, then write konsep-gala_v1.0.md in Indonesian with a timeline and a list of confidential matters.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-penghargaan",
+      "topic": "Kategori, kriteria, nominasi, dan penjurian.",
+      "instructions": "Goal: choose winners in a way that everybody can trust. Audience: nominees, guests, judges and the leaders of [nama lembaga]. Tone: elegant, sincere Indonesian. Output: at most eight categories with purpose and criteria, nomination form, scoring sheet with weights, rules for conflicts of interest and equal scores, schedule for judges. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not choose a winner, change a score, or share results before the evening.",
+      "reference_files": [
+        {
+          "name": "kategori-juri_v1.0.xlsx",
+          "content": "Kategori, kriteria, dan nilai."
+        },
+        {
+          "name": "konsep-gala_v1.0.md",
+          "content": "Tujuan penghargaan."
+        }
+      ],
+      "first_prompt": "Read konsep-gala_v1.0.md. Suggest categories with criteria in Indonesian, a nomination form of one page, and a scoring sheet with a rule for conflicts of interest.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-panggung",
+      "topic": "Naskah pembawa acara, profil nominasi, dan hiburan.",
+      "instructions": "Goal: keep the evening lively and give every nominee respect. Audience: nominees, guests, judges and the leaders of [nama lembaga]. Tone: elegant, sincere Indonesian. Output: host script with time per part, introduction of nominees of at most 40 words from confirmed facts, short speech for a leader, line for technical delay. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not joke about nominees, invent achievements, or write a name without a check of spelling and pronunciation.",
+      "reference_files": [
+        {
+          "name": "naskah-panggung_v1.0.md",
+          "content": "Naskah dan waktu."
+        },
+        {
+          "name": "kategori-juri_v1.0.xlsx",
+          "content": "Kategori dan nominasi, tanpa pemenang."
+        }
+      ],
+      "first_prompt": "Read kategori-juri_v1.0.xlsx and konsep-gala_v1.0.md. Write the opening and the script for the first category in Indonesian, and list every name whose pronunciation must be checked.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-tamu",
+      "topic": "Undangan, meja, makanan, dan kebutuhan khusus.",
+      "instructions": "Goal: make each guest feel expected. Audience: nominees, guests, judges and the leaders of [nama lembaga]. Tone: elegant, sincere Indonesian. Output: invitation, reply table with code, table number, food needs and access; seating suggestions with a reason; answers for the front desk. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store phone numbers, rank guests in public documents, or send invitations.",
+      "reference_files": [
+        {
+          "name": "tamu-meja_v1.0.xlsx",
+          "content": "Tamu, meja, dan kebutuhan."
+        },
+        {
+          "name": "konsep-gala_v1.0.md",
+          "content": "Jumlah dan jenis tamu."
+        }
+      ],
+      "first_prompt": "Read konsep-gala_v1.0.md. Write a formal invitation in Indonesian, a reminder, and set up tamu-meja_v1.0.xlsx. Then suggest seating rules that avoid awkward situations.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-rundown",
+      "topic": "Urutan malam, teknis, dan rencana cadangan.",
+      "instructions": "Goal: let stage, kitchen and front desk work from one plan. Audience: nominees, guests, judges and the leaders of [nama lembaga]. Tone: elegant, sincere Indonesian. Output: table by minute with stage, sound, screen, food, person in charge and cue; rehearsal list; sealed way to pass on winners' names; five backup plans; thanks and evaluation. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not put winners' names in a shared file, forget time for photos, or skip the rehearsal.",
+      "reference_files": [
+        {
+          "name": "rundown-malam_v1.0.xlsx",
+          "content": "Urutan, tugas, dan cadangan."
+        },
+        {
+          "name": "naskah-panggung_v1.0.md",
+          "content": "Naskah yang disetujui."
+        }
+      ],
+      "first_prompt": "Read naskah-panggung_v1.0.md and tamu-meja_v1.0.xlsx. Write the rundown in Indonesian by minute with cues for stage, screen and kitchen, a rehearsal list and five backup plans.",
+      "optional_routine": {
+        "frequency": "Setiap minggu sebelum acara",
+        "prompt": "Read the latest rundown-malam and tamu-meja files. List in Indonesian tasks due this week, guests without a reply and the biggest risk. Do not mention winners."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tetapkan kriteria sebelum membuka nominasi.",
+    "Simpan nama pemenang di luar grup ini.",
+    "Pakai pola yang sama untuk naskah tiap kategori.",
+    "Kirim perubahan tamu sekali sehari.",
+    "Minta rundown dalam satu tabel."
+  ],
+  "handoff_flow": [
+    "inti: tema dan tujuan diteruskan ke penghargaan dan panggung.",
+    "penghargaan: daftar nominasi yang sah dipakai di panggung.",
+    "panggung: naskah dan jumlah tamu dilampirkan ke rundown.",
+    "tamu: kebutuhan makanan tamu dikirim ke penyedia oleh panitia.",
+    "rundown: evaluasi dan perbaikan kriteria dicatat di inti."
+  ]
+}

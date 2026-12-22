@@ -1,0 +1,110 @@
+{
+  "group_name": "Procurement: [organisation name] - [goods or service]",
+  "group_purpose": "Help [organisation name] buy [goods or service] with clear needs, fair comparison and complete records.",
+  "target_user": "Purchasing staff, office admins or organisation managers",
+  "channels": [
+    {
+      "name": "procurement-core",
+      "topic": "Need, purchasing rules and authority.",
+      "instructions": "Goal: buy only what is needed and follow the rules of [organisation name]. Audience: users of [goods or service], approvers, suppliers and auditors who read the file later. Tone: neutral, exact English. Output: one-page need with reason, users, amount, must-have and nice-to-have, [budget limit], rules supplied by [organisation name], approvers, conflicts of interest and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state public procurement law from memory, write needs that fit only one brand, or split a purchase to avoid approval.",
+      "reference_files": [
+        {
+          "name": "purchase-need_v1.0.md",
+          "content": "Need, rules and authority."
+        },
+        {
+          "name": "purchase-tracking_v1.0.xlsx",
+          "content": "Earlier purchases."
+        }
+      ],
+      "first_prompt": "[organisation name] needs [goods or service] with a limit of [budget limit]. Ask me up to eight questions, then write purchase-need_v1.0.md in English and mark needs that favour one brand.",
+      "optional_routine": null
+    },
+    {
+      "name": "procurement-request",
+      "topic": "Specification, questions and scoring criteria.",
+      "instructions": "Goal: ask every supplier for the same thing. Audience: users of [goods or service], approvers, suppliers and auditors who read the file later. Tone: neutral, exact English. Output: request with description, amount, delivery, warranty, price format, questions, deadline and criteria with weights; answers shared with all suppliers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change criteria after offers arrive, share one supplier's price with another, or send the request.",
+      "reference_files": [
+        {
+          "name": "request-for-quotation_v1.0.md",
+          "content": "Request and criteria."
+        },
+        {
+          "name": "purchase-need_v1.0.md",
+          "content": "Approved need."
+        }
+      ],
+      "first_prompt": "Read purchase-need_v1.0.md. Write the request for quotation in English, criteria with weights that add up to 100, and a price form that makes offers comparable.",
+      "optional_routine": null
+    },
+    {
+      "name": "procurement-comparison",
+      "topic": "Offers, total cost and scoring notes.",
+      "instructions": "Goal: give the approver a fair and traceable comparison. Audience: users of [goods or service], approvers, suppliers and auditors who read the file later. Tone: neutral, exact English. Output: table with criteria, evidence, score suggested with a reason, total cost over the time of use, missing answers and risks; questions per supplier. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose the winner, fill in a missing answer, or ignore a conflict of interest.",
+      "reference_files": [
+        {
+          "name": "quotation-comparison_v1.0.xlsx",
+          "content": "Offers and scores."
+        },
+        {
+          "name": "request-for-quotation_v1.0.md",
+          "content": "Fixed criteria."
+        }
+      ],
+      "first_prompt": "Read request-for-quotation_v1.0.md. I will paste offers. Compare them in English by the fixed criteria, show the evidence for each score, and list what is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "procurement-contract",
+      "topic": "Contract content, duties and legal questions.",
+      "instructions": "Goal: understand duties and dates before anyone signs. Audience: users of [goods or service], approvers, suppliers and auditors who read the file later. Tone: neutral, exact English. Output: summary with clause numbers of price, delivery, warranty, penalty, ending and data; differences from the offer; questions for the legal adviser; key dates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give final legal advice, sign, or say that a contract is safe.",
+      "reference_files": [
+        {
+          "name": "contract-summary_v1.0.md",
+          "content": "Summary and key dates."
+        },
+        {
+          "name": "quotation-comparison_v1.0.xlsx",
+          "content": "Chosen offer."
+        }
+      ],
+      "first_prompt": "Read quotation-comparison_v1.0.xlsx. I will paste the contract. Summarise it in English by clause number, compare it with the offer, and list questions for our legal adviser.",
+      "optional_routine": null
+    },
+    {
+      "name": "procurement-tracking",
+      "topic": "Orders, receipt, invoices and supplier score.",
+      "instructions": "Goal: check that [organisation name] receives what it pays for. Audience: users of [goods or service], approvers, suppliers and auditors who read the file later. Tone: neutral, exact English. Output: table with order, date, received, difference, invoice match, warranty end and status; acceptance checklist; supplier score with evidence; file list for the archive. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accept goods without a check, approve a payment, or delete a complaint.",
+      "reference_files": [
+        {
+          "name": "purchase-tracking_v1.0.xlsx",
+          "content": "Orders and receipt."
+        },
+        {
+          "name": "contract-summary_v1.0.md",
+          "content": "Supplier duties."
+        }
+      ],
+      "first_prompt": "Read contract-summary_v1.0.md. Make an acceptance checklist for [goods or service] in English and set up purchase-tracking_v1.0.xlsx with order, receipt, invoice and warranty dates.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest purchase-tracking and contract-summary files. List in English late deliveries, invoices that do not match, and contracts or warranties that end within 60 days."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the need before asking for offers.",
+    "Use one price format for all suppliers.",
+    "Paste key clauses, not every annex.",
+    "Add offers one by one to the same table.",
+    "Keep the criteria for similar purchases."
+  ],
+  "handoff_flow": [
+    "core: the approved need goes to request.",
+    "request: offers received are attached to comparison.",
+    "comparison: the approver's choice goes to contract.",
+    "contract: the signed contract is the basis of tracking.",
+    "tracking: supplier scores and lessons are recorded in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Trade Show: [trade show name] - [business name]",
+  "group_purpose": "Prepare [business name] for the trade show [trade show name] so that the booth attracts visitors and contacts are followed up.",
+  "target_user": "Business owners, marketing teams or small businesses that exhibit",
+  "channels": [
+    {
+      "name": "exhibition-core",
+      "topic": "Goal, budget and organiser rules.",
+      "instructions": "Goal: decide what [business name] wants from [trade show name] and whether it is worth the cost. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief English. Output: one-page plan with [goal of taking part] in numbers, visitors to meet, budget, organiser rules and dates copied from the official guide, tasks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent visitor numbers, state organiser rules from memory, or set more than two goals.",
+      "reference_files": [
+        {
+          "name": "exhibition-plan_v1.0.md",
+          "content": "Goal, costs and deadlines."
+        },
+        {
+          "name": "exhibition-results_v1.0.md",
+          "content": "Results of earlier shows."
+        }
+      ],
+      "first_prompt": "[business name] will join [trade show name] with the goal [goal of taking part]. Ask me up to seven questions, then write exhibition-plan_v1.0.md in English and list the organiser rules I must paste.",
+      "optional_routine": null
+    },
+    {
+      "name": "exhibition-booth",
+      "topic": "Main message, layout and materials.",
+      "instructions": "Goal: make visitors understand [business name] within five seconds. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief English. Output: one main sentence, layout in words with entrance, product and talking area, material list with size and deadline, simple activity, safety and access check. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not crowd the space, use claims without proof, or order materials.",
+      "reference_files": [
+        {
+          "name": "booth-concept_v1.0.md",
+          "content": "Message, layout and materials."
+        },
+        {
+          "name": "exhibition-plan_v1.0.md",
+          "content": "Booth size and budget."
+        }
+      ],
+      "first_prompt": "Read exhibition-plan_v1.0.md. Suggest three main messages of at most eight words in English, a layout, and a material list that fits the budget.",
+      "optional_routine": null
+    },
+    {
+      "name": "exhibition-team",
+      "topic": "Shifts, opening lines and practice.",
+      "instructions": "Goal: prepare the team to start good conversations and stay fit. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief English. Output: shifts with breaks, roles, three opening questions, two-minute explanation, answers to ten questions, bag list, rules for guests who want a discount or have a complaint. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan shifts without breaks, teach pressure tactics, or let the team make promises they cannot keep.",
+      "reference_files": [
+        {
+          "name": "booth-team-schedule_v1.0.xlsx",
+          "content": "Schedule and tasks."
+        },
+        {
+          "name": "booth-concept_v1.0.md",
+          "content": "Main message."
+        }
+      ],
+      "first_prompt": "Read booth-concept_v1.0.md. Write three opening questions, a two-minute explanation and answers to ten visitor questions in English, then practise with me as a visitor.",
+      "optional_routine": null
+    },
+    {
+      "name": "exhibition-contacts",
+      "topic": "Visitor data, interest and follow-up.",
+      "instructions": "Goal: follow up on good conversations while people still remember them. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief English. Output: short form with permission text, table with code, need, interest level, promise and next step; thank-you messages for three groups; plan for the first week. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not collect data without permission, store phone numbers here, or send messages.",
+      "reference_files": [
+        {
+          "name": "show-contacts_v1.0.xlsx",
+          "content": "Codes, interest and next steps."
+        },
+        {
+          "name": "exhibition-plan_v1.0.md",
+          "content": "Meaning of a good contact."
+        }
+      ],
+      "first_prompt": "Read exhibition-plan_v1.0.md. Make a contact form of five questions in English with permission text, and thank-you messages for people with high, medium and low interest.",
+      "optional_routine": null
+    },
+    {
+      "name": "exhibition-results",
+      "topic": "Costs, contacts, sales and decision.",
+      "instructions": "Goal: decide with figures whether to join again. Audience: visitors who walk past in seconds, and the team at the booth. Tone: inviting, brief English. Output: one page with cost, contacts, talks, sales until now, cost per good contact with formula, what visitors asked, three lessons and a decision to propose. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not count every visitor as a success, invent later sales, or hide costs.",
+      "reference_files": [
+        {
+          "name": "exhibition-results_v1.0.md",
+          "content": "Figures and lessons."
+        },
+        {
+          "name": "show-contacts_v1.0.xlsx",
+          "content": "Progress of contacts."
+        }
+      ],
+      "first_prompt": "Read show-contacts_v1.0.xlsx and exhibition-plan_v1.0.md. I will paste costs and sales. Write exhibition-results_v1.0.md in English and say with reasons whether we should join again.",
+      "optional_routine": {
+        "frequency": "Every week after the show",
+        "prompt": "Read the latest show-contacts file. List in English contacts not yet followed up, promises that are due and a short draft for each group. Do not send anything."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Set one main goal.",
+    "Paste the important rules from the organiser's guide.",
+    "Practise the opening lines before the show.",
+    "Enter contacts with codes every evening.",
+    "Keep the packing list for the next show."
+  ],
+  "handoff_flow": [
+    "core: the goal and booth size go to booth.",
+    "booth: the main message is used in team.",
+    "team: talks at the booth are recorded in contacts.",
+    "contacts: progress of contacts is attached to results.",
+    "results: the decision and improvements are recorded in core."
+  ]
+}

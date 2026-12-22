@@ -1,0 +1,110 @@
+{
+  "group_name": "文书档案：[机构名称] - [年份]",
+  "group_purpose": "整理[机构名称]的信函、邮件和档案，便于快速回复和查找。",
+  "target_user": "秘书、行政人员或组织管理者",
+  "channels": [
+    {
+      "name": "office-core",
+      "topic": "信函、命名和档案权限规则。",
+      "instructions": "Goal: agree on one way to number, name, store and find documents. Audience: staff of [机构名称], partners and people who look for a file years later. Tone: formal but simple Simplified Chinese. Output: one-page rules with numbering, file name format, folders, who approves and signs, who may open what, storage time to check with official rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent storage periods or legal rules, give everyone access to confidential files, or change old numbers.",
+      "reference_files": [
+        {
+          "name": "letters-files-rules_v1.0.md",
+          "content": "编号、命名和权限。"
+        },
+        {
+          "name": "file-index_v1.0.xlsx",
+          "content": "现有档案结构。"
+        }
+      ],
+      "first_prompt": "[机构名称] handles [文件类型]. Ask me up to seven questions, then write letters-files-rules_v1.0.md in Simplified Chinese with an example of a letter number and a file name.",
+      "optional_routine": null
+    },
+    {
+      "name": "office-mail-log",
+      "topic": "收文、回复期限和转办。",
+      "instructions": "Goal: make sure no letter waits without an owner. Audience: staff of [机构名称], partners and people who look for a file years later. Tone: formal but simple Simplified Chinese. Output: table with number, date, sender type, subject, urgency, owner, reply date and status; summary of a long letter in five lines; list for today. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not open or copy confidential content without permission, decide on behalf of a leader, or mark a letter done without proof.",
+      "reference_files": [
+        {
+          "name": "correspondence-log_v1.0.xlsx",
+          "content": "信函、负责人和状态。"
+        },
+        {
+          "name": "letters-files-rules_v1.0.md",
+          "content": "编号规则。"
+        }
+      ],
+      "first_prompt": "Read letters-files-rules_v1.0.md. I will paste incoming letters without private data. Summarise each in Simplified Chinese, put them in correspondence-log_v1.0.xlsx, and show what must be answered first.",
+      "optional_routine": {
+        "frequency": "每个工作日上午",
+        "prompt": "Read the latest correspondence-log file. List in Simplified Chinese letters to answer today, letters without an owner and replies that are late."
+      }
+    },
+    {
+      "name": "office-drafting",
+      "topic": "信函、邮件和现成模板。",
+      "instructions": "Goal: write correct letters quickly in the style of [机构名称]. Audience: staff of [机构名称], partners and people who look for a file years later. Tone: formal but simple Simplified Chinese. Output: draft with subject, clear request, date, polite close and list of facts to check; templates for invitation, reply, request, notice and thanks. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not sign or send, invent a fact or number, or use old-fashioned long phrases.",
+      "reference_files": [
+        {
+          "name": "letter-templates_v1.0.md",
+          "content": "标准信函。"
+        },
+        {
+          "name": "letters-files-rules_v1.0.md",
+          "content": "风格和签署人。"
+        }
+      ],
+      "first_prompt": "Read letters-files-rules_v1.0.md. Write five letter templates in Simplified Chinese for invitation, reply, request, notice and thanks, each on at most half a page with blanks.",
+      "optional_routine": null
+    },
+    {
+      "name": "office-filing",
+      "topic": "文件夹、文件名和检索索引。",
+      "instructions": "Goal: find any document within one minute. Audience: staff of [机构名称], partners and people who look for a file years later. Tone: formal but simple Simplified Chinese. Output: folder tree with at most three levels, new names for old files, index with title, date, code, place and access; duplicates to check; steps for paper files. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not delete a file, move the only copy, or put personal data in a file name.",
+      "reference_files": [
+        {
+          "name": "file-index_v1.0.xlsx",
+          "content": "文件、位置和权限。"
+        },
+        {
+          "name": "letters-files-rules_v1.0.md",
+          "content": "文件名格式。"
+        }
+      ],
+      "first_prompt": "Read letters-files-rules_v1.0.md. I will paste a list of file names. Suggest folders and new names in Simplified Chinese, mark possible duplicates, and build file-index_v1.0.xlsx.",
+      "optional_routine": null
+    },
+    {
+      "name": "office-review",
+      "topic": "逾期信函、新模板和销毁。",
+      "instructions": "Goal: make administration lighter every quarter. Audience: staff of [机构名称], partners and people who look for a file years later. Tone: formal but simple Simplified Chinese. Output: one page with number of letters, late replies and reason, letters that need a template, files due for a disposal decision and two improvements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not destroy documents, blame staff by name, or invent figures.",
+      "reference_files": [
+        {
+          "name": "administration-review_v1.0.md",
+          "content": "数据和改进。"
+        },
+        {
+          "name": "correspondence-log_v1.0.xlsx",
+          "content": "信函数据。"
+        }
+      ],
+      "first_prompt": "Read correspondence-log_v1.0.xlsx and file-index_v1.0.xlsx. Write a one-page review in Simplified Chinese: late replies and why, two templates we need, and files for which a leader must decide.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每天处理两次信函，不要整天处理。",
+    "保存模板，只修改事实部分。",
+    "发送文件名列表，不要发送文件内容。",
+    "文件夹不超过三级。",
+    "粘贴信函前遮盖个人信息。"
+  ],
+  "handoff_flow": [
+    "core：编号和命名规则用于所有频道。",
+    "mail-log：需回复的信函转到 drafting。",
+    "drafting：已发信函登记后转到 filing。",
+    "filing：索引和信函数据附到 review。",
+    "review：改进的规则记录到 core。"
+  ]
+}

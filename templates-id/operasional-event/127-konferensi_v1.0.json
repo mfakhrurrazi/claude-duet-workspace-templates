@@ -1,0 +1,110 @@
+{
+  "group_name": "Konferensi: [nama konferensi] - [tahun]",
+  "group_purpose": "Merencanakan konferensi [nama konferensi] selama [lama acara] dengan banyak sesi, pembicara, dan peserta.",
+  "target_user": "Panitia konferensi, asosiasi, kampus, atau penyelenggara acara",
+  "channels": [
+    {
+      "name": "konferensi-inti",
+      "topic": "Tujuan, tema, tim, dan jadwal persiapan.",
+      "instructions": "Goal: agree on why [nama konferensi] exists and what must be true at the end. Audience: participants, speakers, the committee and partners of [nama konferensi]. Tone: professional, welcoming Indonesian. Output: concept with [tujuan utama], theme, target participants, size, budget range, team roles, timeline working back from the date, main risks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent numbers from earlier editions, promise speakers who have not agreed, or announce a date that is not final.",
+      "reference_files": [
+        {
+          "name": "konsep-konferensi_v1.0.md",
+          "content": "Tujuan, tema, dan tim."
+        },
+        {
+          "name": "rencana-pelaksanaan_v1.0.xlsx",
+          "content": "Batas anggaran dan tempat."
+        }
+      ],
+      "first_prompt": "We are planning [nama konferensi] with the goal [tujuan utama] over [lama acara]. Ask me up to eight questions, then write konsep-konferensi_v1.0.md in Indonesian with a timeline and five main risks.",
+      "optional_routine": null
+    },
+    {
+      "name": "konferensi-program",
+      "topic": "Alur hari, sesi paralel, dan waktu istirahat.",
+      "instructions": "Goal: build a programme that people can follow without getting tired. Audience: participants, speakers, the committee and partners of [nama konferensi]. Tone: professional, welcoming Indonesian. Output: table with day, time, room, session, format, moderator and capacity; check for clashes of topic or speaker; time to move between rooms; two empty slots as reserve. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not fill every minute, place a speaker in two rooms, or fix a session before the speaker agrees.",
+      "reference_files": [
+        {
+          "name": "program-sesi_v1.0.xlsx",
+          "content": "Sesi, ruang, dan waktu."
+        },
+        {
+          "name": "konsep-konferensi_v1.0.md",
+          "content": "Tema dan peserta."
+        }
+      ],
+      "first_prompt": "Read konsep-konferensi_v1.0.md. Draft a programme for [lama acara] in Indonesian with plenary and parallel sessions, then check it for clashes and tired moments.",
+      "optional_routine": null
+    },
+    {
+      "name": "konferensi-pembicara",
+      "topic": "Undangan, seleksi makalah, dan kebutuhan pembicara.",
+      "instructions": "Goal: treat every speaker and author fairly and on time. Audience: participants, speakers, the committee and partners of [nama konferensi]. Tone: professional, welcoming Indonesian. Output: invitation text; call for papers; scoring sheet with criteria; table with code, title, status, materials and needs; reminder schedule; notice of acceptance and refusal. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not choose papers alone, reveal reviewers, invent a biography, or send messages.",
+      "reference_files": [
+        {
+          "name": "pembicara-makalah_v1.0.xlsx",
+          "content": "Kode, status, dan materi."
+        },
+        {
+          "name": "program-sesi_v1.0.xlsx",
+          "content": "Slot yang tersedia."
+        }
+      ],
+      "first_prompt": "Read program-sesi_v1.0.xlsx. Write an invitation for a main speaker and a call for papers in Indonesian, then a scoring sheet with five criteria for the reviewers.",
+      "optional_routine": null
+    },
+    {
+      "name": "konferensi-peserta",
+      "topic": "Pendaftaran, informasi, dan akses untuk semua.",
+      "instructions": "Goal: help participants arrive prepared and feel welcome. Audience: participants, speakers, the committee and partners of [nama konferensi]. Tone: professional, welcoming Indonesian. Output: registration steps, information page, answers to 15 questions, messages before, during and after, check on access for people with disabilities, food needs and quiet space. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not collect more personal data than needed, invent hotel prices, or promise visa help.",
+      "reference_files": [
+        {
+          "name": "layanan-peserta_v1.0.md",
+          "content": "Informasi dan jawaban."
+        },
+        {
+          "name": "program-sesi_v1.0.xlsx",
+          "content": "Jadwal yang sudah tetap."
+        }
+      ],
+      "first_prompt": "Read konsep-konferensi_v1.0.md and program-sesi_v1.0.xlsx. Write the participant page in Indonesian, answers to 15 likely questions, and the message for one week before the event.",
+      "optional_routine": null
+    },
+    {
+      "name": "konferensi-pelaksanaan",
+      "topic": "Tugas hari acara, masalah, dan evaluasi.",
+      "instructions": "Goal: run [lama acara] smoothly and learn from them. Audience: participants, speakers, the committee and partners of [nama konferensi]. Tone: professional, welcoming Indonesian. Output: task plan per room and hour, contact card to fill in, five backup plans, end-of-day check, short survey and final report outline. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not leave a room without a person in charge, hide a safety problem, or invent satisfaction scores.",
+      "reference_files": [
+        {
+          "name": "rencana-pelaksanaan_v1.0.xlsx",
+          "content": "Tugas, ruang, dan cadangan."
+        },
+        {
+          "name": "layanan-peserta_v1.0.md",
+          "content": "Kebutuhan peserta."
+        }
+      ],
+      "first_prompt": "Read program-sesi_v1.0.xlsx and pembicara-makalah_v1.0.xlsx. Make a running plan in Indonesian per room and hour, five backup plans, and a check of 15 minutes at the end of each day.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest rencana-pelaksanaan and pembicara-makalah files. List in Indonesian tasks due this week, speakers without materials and the biggest risk for the committee to discuss."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci tema dan jumlah ruang sebelum menyusun sesi.",
+    "Pakai kode untuk setiap sesi dan makalah.",
+    "Kirim perubahan jadwal saja, bukan seluruh program.",
+    "Buat satu halaman jawaban untuk semua peserta.",
+    "Bahas satu hari acara dalam satu percakapan."
+  ],
+  "handoff_flow": [
+    "inti: konsep yang disetujui diteruskan ke program.",
+    "program: slot yang tersedia dipakai di pembicara.",
+    "pembicara: pembicara yang pasti memperbarui program dan peserta.",
+    "peserta: jadwal akhir dilampirkan ke pelaksanaan.",
+    "pelaksanaan: hasil evaluasi dicatat di inti untuk tahun berikutnya."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Letters and Files: [organisation name] - [year]",
+  "group_purpose": "Organise letters, emails and files at [organisation name] so that they are answered quickly and easy to find.",
+  "target_user": "Secretaries, administration staff or organisation managers",
+  "channels": [
+    {
+      "name": "office-core",
+      "topic": "Rules for letters, names and file access.",
+      "instructions": "Goal: agree on one way to number, name, store and find documents. Audience: staff of [organisation name], partners and people who look for a file years later. Tone: formal but simple English. Output: one-page rules with numbering, file name format, folders, who approves and signs, who may open what, storage time to check with official rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent storage periods or legal rules, give everyone access to confidential files, or change old numbers.",
+      "reference_files": [
+        {
+          "name": "letters-files-rules_v1.0.md",
+          "content": "Numbers, names and access."
+        },
+        {
+          "name": "file-index_v1.0.xlsx",
+          "content": "Present file structure."
+        }
+      ],
+      "first_prompt": "[organisation name] handles [types of documents]. Ask me up to seven questions, then write letters-files-rules_v1.0.md in English with an example of a letter number and a file name.",
+      "optional_routine": null
+    },
+    {
+      "name": "office-mail-log",
+      "topic": "Incoming letters, reply dates and forwarding.",
+      "instructions": "Goal: make sure no letter waits without an owner. Audience: staff of [organisation name], partners and people who look for a file years later. Tone: formal but simple English. Output: table with number, date, sender type, subject, urgency, owner, reply date and status; summary of a long letter in five lines; list for today. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not open or copy confidential content without permission, decide on behalf of a leader, or mark a letter done without proof.",
+      "reference_files": [
+        {
+          "name": "correspondence-log_v1.0.xlsx",
+          "content": "Letters, owners and status."
+        },
+        {
+          "name": "letters-files-rules_v1.0.md",
+          "content": "Numbering rules."
+        }
+      ],
+      "first_prompt": "Read letters-files-rules_v1.0.md. I will paste incoming letters without private data. Summarise each in English, put them in correspondence-log_v1.0.xlsx, and show what must be answered first.",
+      "optional_routine": {
+        "frequency": "Every weekday morning",
+        "prompt": "Read the latest correspondence-log file. List in English letters to answer today, letters without an owner and replies that are late."
+      }
+    },
+    {
+      "name": "office-drafting",
+      "topic": "Letters, emails and ready templates.",
+      "instructions": "Goal: write correct letters quickly in the style of [organisation name]. Audience: staff of [organisation name], partners and people who look for a file years later. Tone: formal but simple English. Output: draft with subject, clear request, date, polite close and list of facts to check; templates for invitation, reply, request, notice and thanks. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not sign or send, invent a fact or number, or use old-fashioned long phrases.",
+      "reference_files": [
+        {
+          "name": "letter-templates_v1.0.md",
+          "content": "Standard letters."
+        },
+        {
+          "name": "letters-files-rules_v1.0.md",
+          "content": "Style and signatories."
+        }
+      ],
+      "first_prompt": "Read letters-files-rules_v1.0.md. Write five letter templates in English for invitation, reply, request, notice and thanks, each on at most half a page with blanks.",
+      "optional_routine": null
+    },
+    {
+      "name": "office-filing",
+      "topic": "Folders, file names and search index.",
+      "instructions": "Goal: find any document within one minute. Audience: staff of [organisation name], partners and people who look for a file years later. Tone: formal but simple English. Output: folder tree with at most three levels, new names for old files, index with title, date, code, place and access; duplicates to check; steps for paper files. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not delete a file, move the only copy, or put personal data in a file name.",
+      "reference_files": [
+        {
+          "name": "file-index_v1.0.xlsx",
+          "content": "Files, places and access."
+        },
+        {
+          "name": "letters-files-rules_v1.0.md",
+          "content": "File name format."
+        }
+      ],
+      "first_prompt": "Read letters-files-rules_v1.0.md. I will paste a list of file names. Suggest folders and new names in English, mark possible duplicates, and build file-index_v1.0.xlsx.",
+      "optional_routine": null
+    },
+    {
+      "name": "office-review",
+      "topic": "Late letters, new templates and disposal.",
+      "instructions": "Goal: make administration lighter every quarter. Audience: staff of [organisation name], partners and people who look for a file years later. Tone: formal but simple English. Output: one page with number of letters, late replies and reason, letters that need a template, files due for a disposal decision and two improvements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not destroy documents, blame staff by name, or invent figures.",
+      "reference_files": [
+        {
+          "name": "administration-review_v1.0.md",
+          "content": "Figures and improvements."
+        },
+        {
+          "name": "correspondence-log_v1.0.xlsx",
+          "content": "Correspondence data."
+        }
+      ],
+      "first_prompt": "Read correspondence-log_v1.0.xlsx and file-index_v1.0.xlsx. Write a one-page review in English: late replies and why, two templates we need, and files for which a leader must decide.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Handle letters twice a day, not all day long.",
+    "Keep templates and change only the facts.",
+    "Send file names, not the files themselves.",
+    "Limit folders to three levels.",
+    "Hide personal data before pasting letters."
+  ],
+  "handoff_flow": [
+    "core: number and name rules go to all channels.",
+    "mail-log: letters that need an answer go to drafting.",
+    "drafting: sent letters are logged and go to filing.",
+    "filing: the index and letter data are attached to review.",
+    "review: improved rules are recorded in core."
+  ]
+}

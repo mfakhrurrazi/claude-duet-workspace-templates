@@ -1,0 +1,110 @@
+{
+  "group_name": "Rapat: [nama tim atau organisasi] - [tahun]",
+  "group_purpose": "Membuat rapat [nama tim atau organisasi] lebih singkat, jelas hasilnya, dan ditindaklanjuti.",
+  "target_user": "Sekretaris, asisten, pemimpin tim, atau pengurus organisasi",
+  "channels": [
+    {
+      "name": "rapat-inti",
+      "topic": "Jenis rapat, peran, dan aturan.",
+      "instructions": "Goal: decide which meetings are really needed. Audience: people who attend and people who only read the result. Tone: neutral, short Indonesian. Output: table of [jenis rapat] with purpose, length, people needed, result and choice to keep, shorten, combine or replace by text; one-page rules; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not cancel a meeting required by statutes or law, invite people without a role, or record without consent.",
+      "reference_files": [
+        {
+          "name": "aturan-rapat_v1.0.md",
+          "content": "Jenis, peran, dan aturan."
+        },
+        {
+          "name": "evaluasi-rapat_v1.0.md",
+          "content": "Masalah rapat saat ini."
+        }
+      ],
+      "first_prompt": "[nama tim atau organisasi] holds [jenis rapat]. Ask me up to seven questions, then write aturan-rapat_v1.0.md in Indonesian and suggest which meetings to shorten or replace.",
+      "optional_routine": null
+    },
+    {
+      "name": "rapat-agenda",
+      "topic": "Pertanyaan utama, waktu, dan bahan.",
+      "instructions": "Goal: make every topic a question that can be answered. Audience: people who attend and people who only read the result. Tone: neutral, short Indonesian. Output: agenda with question, leader, time, type as inform, discuss or decide, and preparation; invitation text; open tasks from last time. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not put more topics than the time allows, hide a sensitive topic, or send the invitation.",
+      "reference_files": [
+        {
+          "name": "agenda-rapat_v1.0.md",
+          "content": "Pertanyaan, waktu, dan bahan."
+        },
+        {
+          "name": "tugas-rapat_v1.0.xlsx",
+          "content": "Tugas yang belum selesai."
+        }
+      ],
+      "first_prompt": "Read tugas-rapat_v1.0.xlsx and aturan-rapat_v1.0.md. I will name topics. Turn them into an agenda in Indonesian for the time I give, and say what can be handled by message.",
+      "optional_routine": null
+    },
+    {
+      "name": "rapat-notulen",
+      "topic": "Keputusan, alasan, dan pertanyaan terbuka.",
+      "instructions": "Goal: record what matters in a way everyone accepts. Audience: people who attend and people who only read the result. Tone: neutral, short Indonesian. Output: one page with date, roles present, decisions with reason, tasks with owner and date, open questions; parts of the notes that are unclear. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent a decision or owner, quote a private remark, or decide which side was right.",
+      "reference_files": [
+        {
+          "name": "notulen_v1.0.md",
+          "content": "Notulen yang disetujui."
+        },
+        {
+          "name": "agenda-rapat_v1.0.md",
+          "content": "Pertanyaan yang dibahas."
+        }
+      ],
+      "first_prompt": "Read agenda-rapat_v1.0.md. I will paste rough notes. Write the minutes in Indonesian on one page, separate decisions from opinions, and list points I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "rapat-tugas",
+      "topic": "Tugas, pemilik, tenggat, dan pengingat.",
+      "instructions": "Goal: make sure decisions turn into work. Audience: people who attend and people who only read the result. Tone: neutral, short Indonesian. Output: table with task, owner, date, status, source meeting and next step; tasks late or without an owner; friendly reminder text. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not give a task without consent, change a deadline alone, or send reminders.",
+      "reference_files": [
+        {
+          "name": "tugas-rapat_v1.0.xlsx",
+          "content": "Tugas dan status."
+        },
+        {
+          "name": "notulen_v1.0.md",
+          "content": "Sumber tugas."
+        }
+      ],
+      "first_prompt": "Read notulen_v1.0.md. Move all tasks to tugas-rapat_v1.0.xlsx in Indonesian, check that each has an owner and date, and write a short reminder for tasks due this week.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest tugas-rapat file. List in Indonesian tasks that are late, due this week or without an owner, and draft one friendly reminder. Do not send it."
+      }
+    },
+    {
+      "name": "rapat-evaluasi",
+      "topic": "Waktu yang terpakai dan mutu keputusan.",
+      "instructions": "Goal: win back time every month. Audience: people who attend and people who only read the result. Tone: neutral, short Indonesian. Output: half page with number and hours of meetings, decisions made, repeated topics, tasks finished and one change to try. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rate individuals, invent hours, or start several changes at once.",
+      "reference_files": [
+        {
+          "name": "evaluasi-rapat_v1.0.md",
+          "content": "Angka dan perubahan."
+        },
+        {
+          "name": "tugas-rapat_v1.0.xlsx",
+          "content": "Tugas yang selesai."
+        }
+      ],
+      "first_prompt": "Read tugas-rapat_v1.0.xlsx and notulen_v1.0.md. I will add the number and length of meetings. Write a half-page review in Indonesian with one change for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tempel catatan kasar, bukan rekaman lengkap.",
+    "Pakai satu bentuk notulen untuk semua rapat.",
+    "Gabungkan topik kecil menjadi satu pesan tertulis.",
+    "Bahas tugas yang terlambat dulu.",
+    "Batasi notulen satu halaman."
+  ],
+  "handoff_flow": [
+    "inti: aturan rapat diteruskan ke agenda.",
+    "agenda: agenda dilampirkan ke notulen.",
+    "notulen: notulen yang disetujui mengisi tugas.",
+    "tugas: tugas terbuka kembali ke agenda berikutnya.",
+    "evaluasi: perubahan yang berhasil dicatat di inti."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Awards: [event name] - [organisation name]",
+  "group_purpose": "Hold [event name] at [organisation name] with fair judging, a memorable show and well-served guests.",
+  "target_user": "Companies, associations, schools or award committees",
+  "channels": [
+    {
+      "name": "gala-core",
+      "topic": "Purpose, theme, budget and roles.",
+      "instructions": "Goal: agree on what the evening should celebrate and how it should feel. Audience: nominees, guests, judges and the leaders of [organisation name]. Tone: elegant, sincere English. Output: concept with purpose, theme, guests, budget range, roles, timeline to [event date], confidential matters and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name winners, invent sponsors, or plan a show that costs more than the budget.",
+      "reference_files": [
+        {
+          "name": "gala-concept_v1.0.md",
+          "content": "Purpose, theme and timeline."
+        },
+        {
+          "name": "evening-rundown_v1.0.xlsx",
+          "content": "Time limits of the venue."
+        }
+      ],
+      "first_prompt": "[organisation name] plans [event name] on [event date]. Ask me up to seven questions, then write gala-concept_v1.0.md in English with a timeline and a list of confidential matters.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-awards",
+      "topic": "Categories, criteria, nominations and judging.",
+      "instructions": "Goal: choose winners in a way that everybody can trust. Audience: nominees, guests, judges and the leaders of [organisation name]. Tone: elegant, sincere English. Output: at most eight categories with purpose and criteria, nomination form, scoring sheet with weights, rules for conflicts of interest and equal scores, schedule for judges. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose a winner, change a score, or share results before the evening.",
+      "reference_files": [
+        {
+          "name": "categories-judging_v1.0.xlsx",
+          "content": "Categories, criteria and scores."
+        },
+        {
+          "name": "gala-concept_v1.0.md",
+          "content": "Purpose of the awards."
+        }
+      ],
+      "first_prompt": "Read gala-concept_v1.0.md. Suggest categories with criteria in English, a nomination form of one page, and a scoring sheet with a rule for conflicts of interest.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-stage",
+      "topic": "Host script, nominee profiles and entertainment.",
+      "instructions": "Goal: keep the evening lively and give every nominee respect. Audience: nominees, guests, judges and the leaders of [organisation name]. Tone: elegant, sincere English. Output: host script with time per part, introduction of nominees of at most 40 words from confirmed facts, short speech for a leader, line for technical delay. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not joke about nominees, invent achievements, or write a name without a check of spelling and pronunciation.",
+      "reference_files": [
+        {
+          "name": "stage-script_v1.0.md",
+          "content": "Script and timing."
+        },
+        {
+          "name": "categories-judging_v1.0.xlsx",
+          "content": "Categories and nominees, without winners."
+        }
+      ],
+      "first_prompt": "Read categories-judging_v1.0.xlsx and gala-concept_v1.0.md. Write the opening and the script for the first category in English, and list every name whose pronunciation must be checked.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-guests",
+      "topic": "Invitations, tables, food and special needs.",
+      "instructions": "Goal: make each guest feel expected. Audience: nominees, guests, judges and the leaders of [organisation name]. Tone: elegant, sincere English. Output: invitation, reply table with code, table number, food needs and access; seating suggestions with a reason; answers for the front desk. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store phone numbers, rank guests in public documents, or send invitations.",
+      "reference_files": [
+        {
+          "name": "guests-tables_v1.0.xlsx",
+          "content": "Guests, tables and needs."
+        },
+        {
+          "name": "gala-concept_v1.0.md",
+          "content": "Number and type of guests."
+        }
+      ],
+      "first_prompt": "Read gala-concept_v1.0.md. Write a formal invitation in English, a reminder, and set up guests-tables_v1.0.xlsx. Then suggest seating rules that avoid awkward situations.",
+      "optional_routine": null
+    },
+    {
+      "name": "gala-rundown",
+      "topic": "Order of the evening, technical matters and backup.",
+      "instructions": "Goal: let stage, kitchen and front desk work from one plan. Audience: nominees, guests, judges and the leaders of [organisation name]. Tone: elegant, sincere English. Output: table by minute with stage, sound, screen, food, person in charge and cue; rehearsal list; sealed way to pass on winners' names; five backup plans; thanks and evaluation. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not put winners' names in a shared file, forget time for photos, or skip the rehearsal.",
+      "reference_files": [
+        {
+          "name": "evening-rundown_v1.0.xlsx",
+          "content": "Order, tasks and backup."
+        },
+        {
+          "name": "stage-script_v1.0.md",
+          "content": "Approved script."
+        }
+      ],
+      "first_prompt": "Read stage-script_v1.0.md and guests-tables_v1.0.xlsx. Write the rundown in English by minute with cues for stage, screen and kitchen, a rehearsal list and five backup plans.",
+      "optional_routine": {
+        "frequency": "Every week before the event",
+        "prompt": "Read the latest evening-rundown and guests-tables files. List in English tasks due this week, guests without a reply and the biggest risk. Do not mention winners."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix the criteria before opening nominations.",
+    "Keep winners' names outside this group.",
+    "Use the same script pattern for each category.",
+    "Send guest changes once a day.",
+    "Ask for the rundown in one table."
+  ],
+  "handoff_flow": [
+    "core: theme and purpose go to awards and stage.",
+    "awards: the confirmed nominee list is used in stage.",
+    "stage: the script and guest number are attached to rundown.",
+    "guests: the committee sends guests' food needs to the caterer.",
+    "rundown: the evaluation and better criteria are recorded in core."
+  ]
+}

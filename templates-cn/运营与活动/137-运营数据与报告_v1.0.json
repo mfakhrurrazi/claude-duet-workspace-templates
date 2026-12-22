@@ -1,0 +1,110 @@
+{
+  "group_name": "运营数据：[机构名称] - [年份]",
+  "group_purpose": "整理[机构名称]的日常数据，并转化为可指导行动的报告。",
+  "target_user": "运营行政人员、主管或分析师",
+  "channels": [
+    {
+      "name": "opsdata-core",
+      "topic": "决策、指标和数据定义。",
+      "instructions": "Goal: collect only data that helps a decision. Audience: supervisors and leaders who act on [监测的流程]. Tone: factual, simple Simplified Chinese. Output: one page with decisions, at most seven measures, exact definition, source, owner, schedule, privacy rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add a measure without a decision, change a definition silently, or collect personal data without a need.",
+      "reference_files": [
+        {
+          "name": "data-definitions_v1.0.md",
+          "content": "指标、定义和来源。"
+        },
+        {
+          "name": "operations-report_v1.0.md",
+          "content": "目前使用的报告。"
+        }
+      ],
+      "first_prompt": "[机构名称] wants to follow [监测的流程]. Ask me up to seven questions, then write data-definitions_v1.0.md in Simplified Chinese with no more than seven measures and an example for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "opsdata-cleaning",
+      "topic": "重复、缺失和格式不一。",
+      "instructions": "Goal: make data reliable and keep a trace of every change. Audience: supervisors and leaders who act on [监测的流程]. Tone: factual, simple Simplified Chinese. Output: rules for dates, names, units and codes; cleaned table; list of changes; rows that need a person to decide; check of totals before and after. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill gaps with guesses, delete rows silently, or keep names and phone numbers that are not needed.",
+      "reference_files": [
+        {
+          "name": "clean-data_v1.0.xlsx",
+          "content": "已整理的数据。"
+        },
+        {
+          "name": "data-definitions_v1.0.md",
+          "content": "约定的格式。"
+        }
+      ],
+      "first_prompt": "Read data-definitions_v1.0.md. I will paste a sample of the raw data. Suggest cleaning rules in Simplified Chinese, apply them, and show every change and doubtful row.",
+      "optional_routine": null
+    },
+    {
+      "name": "opsdata-measures",
+      "topic": "计算、目标和预警界限。",
+      "instructions": "Goal: calculate the same way every time. Audience: supervisors and leaders who act on [监测的流程]. Tone: factual, simple Simplified Chinese. Output: table with measure, formula, result, last period, target set by [机构名称], warning limit and quality of data; unusual values to check. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a target, compare periods with different definitions, or hide missing data.",
+      "reference_files": [
+        {
+          "name": "performance-measures_v1.0.xlsx",
+          "content": "公式和结果。"
+        },
+        {
+          "name": "clean-data_v1.0.xlsx",
+          "content": "本期数据。"
+        }
+      ],
+      "first_prompt": "Read clean-data_v1.0.xlsx and data-definitions_v1.0.md. Calculate the measures in Simplified Chinese, show the formulas, compare with last period, and mark results based on weak data.",
+      "optional_routine": null
+    },
+    {
+      "name": "opsdata-report",
+      "topic": "摘要、原因和决定。",
+      "instructions": "Goal: say in one page what happened and what to do. Audience: supervisors and leaders who act on [监测的流程]. Tone: factual, simple Simplified Chinese. Output: conclusion, three changes with evidence, chart suggestion, possible causes marked as checked or not, decision needed; chat version of eight lines. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not explain without evidence, name individuals for bad results, or fill the page with every number.",
+      "reference_files": [
+        {
+          "name": "operations-report_v1.0.md",
+          "content": "本期报告。"
+        },
+        {
+          "name": "performance-measures_v1.0.xlsx",
+          "content": "指标结果。"
+        }
+      ],
+      "first_prompt": "Read performance-measures_v1.0.xlsx. Write a one-page report in Simplified Chinese for the leaders of [监测的流程], starting with the conclusion, then a chat version of eight lines.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest performance-measures and process-improvements files. Draft a one-page report in Simplified Chinese: main change, measures beyond the limit, late improvements and one decision needed."
+      }
+    },
+    {
+      "name": "opsdata-improvement",
+      "topic": "根本原因、试验和结果。",
+      "instructions": "Goal: change the process and check whether it helped. Audience: supervisors and leaders who act on [监测的流程]. Tone: factual, simple Simplified Chinese. Output: table with problem, evidence, cause, trial, owner, date, measure before and after; decision to keep, adjust or stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not stop at human error as the cause, run many trials at once, or claim success from a few days.",
+      "reference_files": [
+        {
+          "name": "process-improvements_v1.0.xlsx",
+          "content": "试验和结果。"
+        },
+        {
+          "name": "operations-report_v1.0.md",
+          "content": "主要问题。"
+        }
+      ],
+      "first_prompt": "Read operations-report_v1.0.md. Take the largest problem, ask me \"why\" up to five times, then propose one trial of two weeks in Simplified Chinese with a clear measure.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定定义，再计算。",
+    "发送 30 行样本制定清理规则。",
+    "指标不超过七个。",
+    "每期使用已保存的公式。",
+    "一次只做一项试验。"
+  ],
+  "handoff_flow": [
+    "core：定义转到 cleaning 和 measures。",
+    "cleaning：整理后的数据附到 measures。",
+    "measures：超出界限的结果在 report 中讨论。",
+    "report：主要问题转到 improvement。",
+    "improvement：新方法和定义变更记录到 core。"
+  ]
+}

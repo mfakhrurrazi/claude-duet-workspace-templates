@@ -1,0 +1,110 @@
+{
+  "group_name": "Wedding: [couple's first names] - [event date]",
+  "group_purpose": "Prepare the wedding of [couple's first names] on [event date] within budget and in line with customs and both families' wishes.",
+  "target_user": "Couples, families or wedding planners",
+  "channels": [
+    {
+      "name": "wedding-core",
+      "topic": "Couple's wishes, customs and division of tasks.",
+      "instructions": "Goal: agree on what matters most before anything is booked. Audience: [couple's first names], both families and the people who help on the day. Tone: warm, calm English that respects both families. Output: one-page plan with three priorities, type and number of events, customs explained by the families, number of guests, [budget limit], who decides what, timeline to [event date] and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide a customary or religious matter, take sides between families, or state official marriage requirements from memory. Ask for the official office's list.",
+      "reference_files": [
+        {
+          "name": "wedding-plan_v1.0.md",
+          "content": "Priorities, customs and main timeline."
+        },
+        {
+          "name": "wedding-budget_v1.0.xlsx",
+          "content": "First cost estimate."
+        }
+      ],
+      "first_prompt": "We are planning a wedding on [event date] with a limit of [budget limit]. Ask us up to eight questions, then write wedding-plan_v1.0.md in English with a monthly timeline.",
+      "optional_routine": null
+    },
+    {
+      "name": "wedding-budget",
+      "topic": "Costs, payments and ways to save.",
+      "instructions": "Goal: keep the wedding within [budget limit] without surprises. Audience: [couple's first names], both families and the people who help on the day. Tone: warm, calm English that respects both families. Output: table with item, estimate, quote, paid, due date and who pays; reserve; cost per guest; three savings that guests will hardly notice. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, suggest a loan, or hide an amount that goes over the limit.",
+      "reference_files": [
+        {
+          "name": "wedding-budget_v1.0.xlsx",
+          "content": "Estimates, payments and balance."
+        },
+        {
+          "name": "wedding-plan_v1.0.md",
+          "content": "Couple's priorities."
+        }
+      ],
+      "first_prompt": "Read wedding-plan_v1.0.md. Divide [budget limit] over the main items in English, show a reserve, and mark every price that must be confirmed with a vendor.",
+      "optional_routine": {
+        "frequency": "Every Sunday afternoon",
+        "prompt": "Read the latest wedding-budget and wedding-vendors files. List in English payments due in the next 14 days, items over budget and vendors waiting for an answer."
+      }
+    },
+    {
+      "name": "wedding-vendors",
+      "topic": "Venue, food, clothing and photography.",
+      "instructions": "Goal: choose vendors by the same criteria and with written terms. Audience: [couple's first names], both families and the people who help on the day. Tone: warm, calm English that respects both families. Output: comparison table with content, price, terms, reviews checked by the couple and impression; questions per vendor; points to put in writing, such as cancellation and overtime. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent vendors or reviews, sign or pay, or give final legal advice on a contract.",
+      "reference_files": [
+        {
+          "name": "wedding-vendors_v1.0.xlsx",
+          "content": "Vendors, prices and terms."
+        },
+        {
+          "name": "wedding-budget_v1.0.xlsx",
+          "content": "Limit per item."
+        }
+      ],
+      "first_prompt": "Read wedding-budget_v1.0.xlsx. Write ten questions in English for venues and caterers. I will paste two offers; compare them and list the terms we should get in writing.",
+      "optional_routine": null
+    },
+    {
+      "name": "wedding-guests",
+      "topic": "Guest list, invitations and replies.",
+      "instructions": "Goal: invite people properly and know how many will come. Audience: [couple's first names], both families and the people who help on the day. Tone: warm, calm English that respects both families. Output: table with code or first name, family side, number of people, invitation sent, reply and special needs; invitation text; reminder; seating idea. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store addresses or phone numbers, rank guests by gifts, or send invitations.",
+      "reference_files": [
+        {
+          "name": "guest-list_v1.0.xlsx",
+          "content": "Guests, replies and needs."
+        },
+        {
+          "name": "wedding-plan_v1.0.md",
+          "content": "Agreed number of guests."
+        }
+      ],
+      "first_prompt": "Read wedding-plan_v1.0.md. Write a formal and a relaxed invitation in English, a kind reminder for people who have not replied, and set up guest-list_v1.0.xlsx.",
+      "optional_routine": null
+    },
+    {
+      "name": "wedding-wedding-day",
+      "topic": "Schedule, helpers and backup plan.",
+      "instructions": "Goal: let the couple enjoy the day while others handle the details. Audience: [couple's first names], both families and the people who help on the day. Tone: warm, calm English that respects both families. Output: schedule by minute with place, person in charge and items; contact card to fill in; list for the evening before; backup for rain, late vendor and power cut; short text for the host. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not overload the schedule, give tasks to the couple during the ceremony, or change a customary order without the family.",
+      "reference_files": [
+        {
+          "name": "wedding-day-schedule_v1.0.md",
+          "content": "Schedule, tasks and backup."
+        },
+        {
+          "name": "wedding-vendors_v1.0.xlsx",
+          "content": "Vendor arrival times."
+        }
+      ],
+      "first_prompt": "Read wedding-plan_v1.0.md and wedding-vendors_v1.0.xlsx. Write the wedding day schedule in English with who does what, a list for the evening before, and three backup plans.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Agree on three priorities before looking for vendors.",
+    "Compare at most three vendors per need.",
+    "Send only guest list changes.",
+    "Collect the families' questions and discuss them together.",
+    "Use one schedule for all helpers."
+  ],
+  "handoff_flow": [
+    "core: priorities and guest number go to budget and guests.",
+    "budget: limits per item are used in vendors.",
+    "vendors: chosen vendors and arrival times go to wedding-day.",
+    "guests: the final guest number goes to the caterer and wedding-day.",
+    "wedding-day: family decisions are recorded in core."
+  ]
+}

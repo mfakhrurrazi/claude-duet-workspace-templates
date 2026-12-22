@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md) | **简体中文**
 
-AiCI 制作的一百二十六个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
+AiCI 制作的一百四十四个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。各文件夹内的模板按工作类型分组。三个版本的编号和结构相同。
 
@@ -181,6 +181,24 @@ AiCI 制作的一百二十六个 Claude Duet 频道组模板，提供印尼语�
 |---:|---|---|---|
 | 6 | [活动 / 研讨会 / 线上讲座](templates-cn/运营与活动/6-活动与线上讲座_v1.0.json) | 活动筹委会 | core、speakers、promotion、registration、on-the-day |
 | 9 | [企业运营与 SOP](templates-cn/运营与活动/9-企业运营与SOP_v1.0.json) | 企业主或运营经理 | core、sop、team-tasks、vendors、reports |
+| 126 | [婚礼筹备](templates-cn/运营与活动/126-婚礼筹备_v1.0.json) | 新人、家人或婚礼策划师 | core、budget、vendors、guests、wedding-day |
+| 127 | [大型会议](templates-cn/运营与活动/127-大型会议_v1.0.json) | 会议组委会、协会、高校或活动主办方 | core、programme、speakers、participants、running |
+| 128 | [展会与展位](templates-cn/运营与活动/128-展会与展位_v1.0.json) | 参展的企业主、市场团队或小微企业 | core、booth、team、contacts、results |
+| 129 | [社群与交流活动](templates-cn/运营与活动/129-社群活动_v1.0.json) | 社群负责人、志愿者、校友会或社区筹备组 | core、activities、volunteers、invitation、notes |
+| 130 | [颁奖典礼与晚会](templates-cn/运营与活动/130-颁奖晚会_v1.0.json) | 企业、协会、学校或评奖委员会 | core、awards、stage、guests、rundown |
+| 131 | [企业工作会议与团建](templates-cn/运营与活动/131-企业年会与团建_v1.0.json) | 人力资源人员、秘书、团队负责人或公司筹备组 | core、agenda、travel、activities、decisions |
+| 132 | [活动赞助与筹资](templates-cn/运营与活动/132-活动赞助_v1.0.json) | 活动筹备组、社群、学校或主办方 | core、packages、prospects、delivery、report |
+| 133 | [活动物流与供应商](templates-cn/运营与活动/133-活动物流与供应商_v1.0.json) | 活动协调员、制作团队或主办方 | core、vendors、equipment、rundown、risks |
+| 134 | [项目管理](templates-cn/运营与活动/134-项目管理_v1.0.json) | 项目经理、协调员或企业主 | core、schedule、risks、status、closure |
+| 135 | [会议与纪要](templates-cn/运营与活动/135-会议与纪要_v1.0.json) | 秘书、助理、团队负责人或组织管理者 | core、agenda、minutes、tasks、review |
+| 136 | [商品与服务采购](templates-cn/运营与活动/136-采购管理_v1.0.json) | 采购人员、办公室行政或机构管理者 | core、request、comparison、contract、tracking |
+| 137 | [运营数据与报告](templates-cn/运营与活动/137-运营数据与报告_v1.0.json) | 运营行政人员、主管或分析师 | core、cleaning、measures、report、improvement |
+| 138 | [职业安全与健康](templates-cn/运营与活动/138-职业安全与健康_v1.0.json) | 安全员、主管、人力资源人员或企业主 | core、hazards、procedures、incidents、training |
+| 139 | [民宿与住宿运营](templates-cn/运营与活动/139-住宿运营_v1.0.json) | 民宿、别墅、短租房或小型酒店经营者 | core、guests、rooms、pricing、reviews |
+| 140 | [办公文书与档案](templates-cn/运营与活动/140-办公文书与档案_v1.0.json) | 秘书、行政人员或组织管理者 | core、mail-log、drafting、filing、review |
+| 141 | [餐厅与咖啡馆运营](templates-cn/运营与活动/141-餐厅与咖啡馆运营_v1.0.json) | 餐厅、咖啡馆或小吃店的经营者或经理 | core、open-close、ingredients、service、report |
+| 142 | [工作排班](templates-cn/运营与活动/142-排班管理_v1.0.json) | 商店、餐厅、诊所、仓库或服务业主管 | core、needs、schedule、swaps、review |
+| 143 | [资产与车辆维护](templates-cn/运营与活动/143-资产与车辆维护_v1.0.json) | 总务人员、技术员、物业管理者或企业主 | core、register、schedule、repairs、costs |
 
 ### [个人生活与健康](templates-cn/个人与健康)
 

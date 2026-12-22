@@ -1171,6 +1171,168 @@
       "version": "1.0",
       "prefix": "storesafety",
       "category": "线上商业"
+    },
+    {
+      "number": 126,
+      "slug": "wedding",
+      "title": "婚礼筹备",
+      "file": "运营与活动/126-婚礼筹备_v1.0.json",
+      "version": "1.0",
+      "prefix": "wedding",
+      "category": "运营与活动"
+    },
+    {
+      "number": 127,
+      "slug": "conference",
+      "title": "大型会议",
+      "file": "运营与活动/127-大型会议_v1.0.json",
+      "version": "1.0",
+      "prefix": "conference",
+      "category": "运营与活动"
+    },
+    {
+      "number": 128,
+      "slug": "exhibition-booth",
+      "title": "展会与展位",
+      "file": "运营与活动/128-展会与展位_v1.0.json",
+      "version": "1.0",
+      "prefix": "exhibition",
+      "category": "运营与活动"
+    },
+    {
+      "number": 129,
+      "slug": "community-event",
+      "title": "社群与交流活动",
+      "file": "运营与活动/129-社群活动_v1.0.json",
+      "version": "1.0",
+      "prefix": "community",
+      "category": "运营与活动"
+    },
+    {
+      "number": 130,
+      "slug": "awards-gala",
+      "title": "颁奖典礼与晚会",
+      "file": "运营与活动/130-颁奖晚会_v1.0.json",
+      "version": "1.0",
+      "prefix": "gala",
+      "category": "运营与活动"
+    },
+    {
+      "number": 131,
+      "slug": "company-retreat",
+      "title": "企业工作会议与团建",
+      "file": "运营与活动/131-企业年会与团建_v1.0.json",
+      "version": "1.0",
+      "prefix": "retreat",
+      "category": "运营与活动"
+    },
+    {
+      "number": 132,
+      "slug": "event-sponsorship",
+      "title": "活动赞助与筹资",
+      "file": "运营与活动/132-活动赞助_v1.0.json",
+      "version": "1.0",
+      "prefix": "sponsor",
+      "category": "运营与活动"
+    },
+    {
+      "number": 133,
+      "slug": "event-logistics",
+      "title": "活动物流与供应商",
+      "file": "运营与活动/133-活动物流与供应商_v1.0.json",
+      "version": "1.0",
+      "prefix": "logistics",
+      "category": "运营与活动"
+    },
+    {
+      "number": 134,
+      "slug": "project-management",
+      "title": "项目管理",
+      "file": "运营与活动/134-项目管理_v1.0.json",
+      "version": "1.0",
+      "prefix": "project",
+      "category": "运营与活动"
+    },
+    {
+      "number": 135,
+      "slug": "meetings-minutes",
+      "title": "会议与纪要",
+      "file": "运营与活动/135-会议与纪要_v1.0.json",
+      "version": "1.0",
+      "prefix": "meetings",
+      "category": "运营与活动"
+    },
+    {
+      "number": 136,
+      "slug": "procurement",
+      "title": "商品与服务采购",
+      "file": "运营与活动/136-采购管理_v1.0.json",
+      "version": "1.0",
+      "prefix": "procurement",
+      "category": "运营与活动"
+    },
+    {
+      "number": 137,
+      "slug": "operations-data-reporting",
+      "title": "运营数据与报告",
+      "file": "运营与活动/137-运营数据与报告_v1.0.json",
+      "version": "1.0",
+      "prefix": "opsdata",
+      "category": "运营与活动"
+    },
+    {
+      "number": 138,
+      "slug": "workplace-safety",
+      "title": "职业安全与健康",
+      "file": "运营与活动/138-职业安全与健康_v1.0.json",
+      "version": "1.0",
+      "prefix": "safety",
+      "category": "运营与活动"
+    },
+    {
+      "number": 139,
+      "slug": "lodging-operations",
+      "title": "民宿与住宿运营",
+      "file": "运营与活动/139-住宿运营_v1.0.json",
+      "version": "1.0",
+      "prefix": "lodging",
+      "category": "运营与活动"
+    },
+    {
+      "number": 140,
+      "slug": "office-correspondence-files",
+      "title": "办公文书与档案",
+      "file": "运营与活动/140-办公文书与档案_v1.0.json",
+      "version": "1.0",
+      "prefix": "office",
+      "category": "运营与活动"
+    },
+    {
+      "number": 141,
+      "slug": "restaurant-cafe-operations",
+      "title": "餐厅与咖啡馆运营",
+      "file": "运营与活动/141-餐厅与咖啡馆运营_v1.0.json",
+      "version": "1.0",
+      "prefix": "restaurant",
+      "category": "运营与活动"
+    },
+    {
+      "number": 142,
+      "slug": "shift-scheduling",
+      "title": "工作排班",
+      "file": "运营与活动/142-排班管理_v1.0.json",
+      "version": "1.0",
+      "prefix": "shift",
+      "category": "运营与活动"
+    },
+    {
+      "number": 143,
+      "slug": "asset-maintenance",
+      "title": "资产与车辆维护",
+      "file": "运营与活动/143-资产与车辆维护_v1.0.json",
+      "version": "1.0",
+      "prefix": "assets",
+      "category": "运营与活动"
     }
   ]
 }

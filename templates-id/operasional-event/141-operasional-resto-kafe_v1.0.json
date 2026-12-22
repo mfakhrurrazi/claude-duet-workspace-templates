@@ -1,0 +1,110 @@
+{
+  "group_name": "Resto: [nama usaha] - [tahun]",
+  "group_purpose": "Menjalankan [nama usaha] setiap hari dengan dapur siap, pelayanan ramah, dan bahan tidak terbuang.",
+  "target_user": "Pemilik atau manajer restoran, kafe, dan warung",
+  "channels": [
+    {
+      "name": "resto-inti",
+      "topic": "Standar, peran, dan aturan kebersihan resmi.",
+      "instructions": "Goal: set a standard the team can keep on the busiest day. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly Indonesian. Output: one-page standards with roles, [jam buka], service times set by the owner, hygiene rules with official source, allergy procedure, who decides on complaints and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state food safety limits from memory, call food free from allergens without proof, or copy another restaurant's rules.",
+      "reference_files": [
+        {
+          "name": "standar-resto_v1.0.md",
+          "content": "Peran, standar, dan sumber resmi."
+        },
+        {
+          "name": "laporan-harian_v1.0.xlsx",
+          "content": "Masalah harian yang sering."
+        }
+      ],
+      "first_prompt": "[nama usaha] opens [jam buka]. Ask me up to seven questions, then write standar-resto_v1.0.md in Indonesian and list the official hygiene rules I must look up.",
+      "optional_routine": null
+    },
+    {
+      "name": "resto-buka-tutup",
+      "topic": "Persiapan, pergantian tim, dan penutupan.",
+      "instructions": "Goal: open ready and close clean every time. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly Indonesian. Output: checklist for opening, change of shift and closing per area with time and role; safety check for gas, power, water and doors; notes for the next team. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not skip a safety or cleaning step, give one person every task, or make lists longer than one page.",
+      "reference_files": [
+        {
+          "name": "buka-tutup_v1.0.md",
+          "content": "Daftar buka dan tutup."
+        },
+        {
+          "name": "standar-resto_v1.0.md",
+          "content": "Peran dan standar."
+        }
+      ],
+      "first_prompt": "Read standar-resto_v1.0.md. Write opening, handover and closing checklists in Indonesian for kitchen, service and cashier, each at most ten points.",
+      "optional_routine": null
+    },
+    {
+      "name": "resto-bahan",
+      "topic": "Belanja, stok, tanggal, dan bahan terbuang.",
+      "instructions": "Goal: have enough fresh ingredients and throw away less. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly Indonesian. Output: table with ingredient, stock, minimum, date, daily use, order and waste with reason; shopping list for tomorrow; three largest losses. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest using food past its safe date, guess prices, or place an order.",
+      "reference_files": [
+        {
+          "name": "bahan-terbuang_v1.0.xlsx",
+          "content": "Stok, belanja, dan sisa."
+        },
+        {
+          "name": "laporan-harian_v1.0.xlsx",
+          "content": "Penjualan menu."
+        }
+      ],
+      "first_prompt": "Use the columns of bahan-terbuang_v1.0.xlsx. I will paste stock, sales and waste. Write the shopping list for tomorrow in Indonesian and show the three most expensive losses.",
+      "optional_routine": {
+        "frequency": "Setiap sore sebelum belanja",
+        "prompt": "Read the latest bahan-terbuang file. List in Indonesian ingredients below the minimum, those to use first by date and the draft shopping list. Do not order anything."
+      }
+    },
+    {
+      "name": "resto-layanan",
+      "topic": "Menyapa, pesanan, alergi, dan keluhan.",
+      "instructions": "Goal: make guests feel seen and solve problems at the table. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly Indonesian. Output: service steps, sentences for greeting, waiting, allergy question, mistake and farewell; what staff may offer; practice situations; answers to online reviews. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise that food is safe for an allergy, argue with a guest, or pressure guests to order more.",
+      "reference_files": [
+        {
+          "name": "panduan-layanan_v1.0.md",
+          "content": "Langkah dan kalimat layanan."
+        },
+        {
+          "name": "standar-resto_v1.0.md",
+          "content": "Wewenang tim."
+        }
+      ],
+      "first_prompt": "Read standar-resto_v1.0.md. Write a service guide in Indonesian on one page, with sentences for five difficult situations, then practise one with me.",
+      "optional_routine": null
+    },
+    {
+      "name": "resto-laporan",
+      "topic": "Penjualan, jam ramai, dan perbaikan.",
+      "instructions": "Goal: learn each week what to prepare, promote or drop. Audience: kitchen, service and cashier teams who read between tasks. Tone: short, friendly Indonesian. Output: table with day, sales, guests, busy hours, best and weakest items, waste and complaints; one improvement for next week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, judge staff by one day, or change the menu without the owner.",
+      "reference_files": [
+        {
+          "name": "laporan-harian_v1.0.xlsx",
+          "content": "Angka harian."
+        },
+        {
+          "name": "bahan-terbuang_v1.0.xlsx",
+          "content": "Bahan terbuang."
+        }
+      ],
+      "first_prompt": "I will paste this week's figures. Fill in laporan-harian_v1.0.xlsx in Indonesian, show busy hours and weak items, and suggest one improvement with a way to check it.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tempel catatan harian sekali setelah tutup.",
+    "Batasi daftar periksa sampai sepuluh poin.",
+    "Pantau sepuluh bahan termahal dulu.",
+    "Latih satu situasi layanan setiap hari.",
+    "Ubah satu hal setiap minggu."
+  ],
+  "handoff_flow": [
+    "inti: standar dan peran diteruskan ke buka-tutup dan layanan.",
+    "buka-tutup: catatan saat tutup mengisi bahan dan laporan.",
+    "bahan: penjualan menu dilampirkan ke bahan.",
+    "layanan: keluhan tamu dibahas di laporan mingguan.",
+    "laporan: perbaikan yang berhasil masuk ke standar di inti."
+  ]
+}
