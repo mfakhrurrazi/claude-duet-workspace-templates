@@ -1,0 +1,1267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Template Grup Channel Claude Duet</title>
+<style>
+:root {
+  --latar: #e9edf2; --lembar: #ffffff; --tinta: #17202c; --redup: #566273; --garis: #cbd3dd;
+  --pulpen: #1d40b8; --pulpen-muda: #e6ebfb; --stabilo: #ffe96b; --di-stabilo: #2b2600; --beres: #17693f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --latar: #10151c; --lembar: #1a212b; --tinta: #e8ecf2; --redup: #a0abba; --garis: #354050;
+    --pulpen: #a3b8ff; --pulpen-muda: #263250; --stabilo: #5e5410; --di-stabilo: #fff3a8; --beres: #7fd6a5;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--latar); color: var(--tinta);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1, h2, h3, p, ul, ol, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pulpen); outline-offset: 2px; }
+
+.halaman { max-width: 1160px; margin: 0 auto; padding: 20px 16px 96px; }
+.kepala { margin-bottom: 20px; }
+.kepala h1 { font-size: 1.125rem; }
+.kepala p { color: var(--redup); max-width: 62ch; }
+.panel { min-width: 0; }
+.panel h2, legend { font-size: 1rem; font-weight: 700; padding: 0; }
+
+.pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 24px; }
+.pilihan label { position: relative; display: block; cursor: pointer; }
+.pilihan input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pilihan span {
+  display: flex; align-items: center; min-height: 48px; height: 100%; padding: 6px 12px; line-height: 1.3;
+  background: var(--lembar); border: 1px solid var(--garis); border-radius: 6px;
+}
+.pilihan input:checked + span { border-color: var(--pulpen); box-shadow: inset 0 0 0 1px var(--pulpen); color: var(--pulpen); font-weight: 650; }
+.pilihan input:focus-visible + span { outline: 3px solid var(--pulpen); outline-offset: 2px; }
+
+.isian { margin: 4px 0 28px; }
+.isian label { display: block; margin-top: 14px; }
+.isian .petunjuk { color: var(--redup); font-size: .875rem; }
+.isian input {
+  display: block; width: 100%; min-height: 44px; padding: 6px 2px; border: 0; border-bottom: 2px solid var(--garis);
+  background: transparent; color: var(--pulpen); border-radius: 0;
+}
+.isian input:focus { outline: 0; border-bottom-color: var(--pulpen); background: var(--pulpen-muda); }
+.catatan { color: var(--redup); font-size: .875rem; }
+.polos { min-height: 44px; padding: 0; border: 0; background: none; color: var(--pulpen); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.lembar { background: var(--lembar); border: 1px solid var(--garis); border-radius: 8px; margin-bottom: 12px; }
+.lembar > .isi { padding: 0 16px 8px; }
+.judul-grup .bidang:first-child .teks { font-size: clamp(1.375rem, 1.1rem + 1.6vw, 2rem); line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.untuk { padding: 12px 0; border-top: 1px solid var(--garis); color: var(--redup); font-size: .9375rem; }
+
+summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 16px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--redup); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+details[open] > summary::before { transform: rotate(45deg); }
+summary h3 { flex: 1; min-width: 0; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.hitung { flex: none; color: var(--redup); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.hitung.penuh { color: var(--beres); font-weight: 650; }
+
+.bidang { padding: 12px 0; border-top: 1px solid var(--garis); }
+.judul-grup .bidang:first-child { border-top: 0; }
+.bidang-atas { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bidang h4 { margin: 0; font-size: .875rem; font-weight: 600; color: var(--redup); }
+.teks { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 72ch; }
+.salin {
+  flex: none; min-width: 92px; min-height: 44px; padding: 6px 14px; cursor: pointer;
+  border: 1px solid var(--pulpen); border-radius: 6px; background: transparent; color: var(--pulpen); font-weight: 600;
+}
+@media (hover: hover) { .salin:hover { background: var(--pulpen-muda); } }
+.salin.sudah { border-color: transparent; color: var(--beres); }
+.kosong { background: var(--stabilo); color: var(--di-stabilo); border-radius: 3px; padding: 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.terisi { color: var(--pulpen); }
+
+.kabar {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px);
+  padding: 10px 16px; border-radius: 6px; background: var(--tinta); color: var(--lembar);
+}
+.kabar:empty { display: none; }
+
+@media (min-width: 900px) {
+  .halaman { padding: 32px 24px 96px; }
+  .kerja { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .samping { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 4px; }
+  .pilihan { grid-template-columns: 1fr; gap: 4px; }
+  .pilihan span { min-height: 40px; }
+}
+</style>
+</head>
+<body>
+<div class="halaman">
+  <header class="kepala">
+    <h1>Template Grup Channel Claude Duet</h1>
+    <p>Pilih template, isi bagian yang kosong, lalu salin tiap bagian ke Claude Duet.</p>
+  </header>
+  <div class="kerja">
+    <div class="samping">
+      <fieldset>
+        <legend>Pilih template</legend>
+        <div class="pilihan" id="pilihan"></div>
+      </fieldset>
+      <section class="panel isian" aria-labelledby="judul-isian">
+        <h2 id="judul-isian">Isi bagian kosong</h2>
+        <div id="isian"></div>
+        <button class="polos" id="kosongkan" type="button">Kosongkan isian template ini</button>
+        <p class="catatan">Isian hanya tersimpan di browser ini dan tidak dikirim ke mana pun.</p>
+      </section>
+    </div>
+    <main class="panel" id="hasil"></main>
+  </div>
+</div>
+<div class="kabar" id="kabar" role="status"></div>
+
+<!-- Diisi oleh gabung-template.mjs. Jangan diubah dengan tangan. -->
+<script type="application/json" id="data-template">[
+ {
+  "id": "produk-pengetahuan",
+  "judul": "Produk Pengetahuan",
+  "data": {
+   "group_name": "Produk Pengetahuan: [judul produk]",
+   "group_purpose": "Membuat, mengajarkan, menjual, dan mempromosikan satu produk pengetahuan berjudul [judul produk], dari gagasan sampai konten setahun.",
+   "target_user": "Trainer atau penulis yang menjual buku dan pelatihan",
+   "channels": [
+    {
+     "name": "produk-inti",
+     "topic": "Diskusi awal, keputusan, dan dokumen inti [judul produk] sebagai acuan semua channel.",
+     "instructions": "Goal: settle the promise, reader, scope and chapter outline of [judul produk], and keep the decision log that the other channels follow. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: one core document in Markdown, at most two pages, plus a dated decision list. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not draft chapters, slides or sales copy here, invent facts about the author or market, or change a recorded decision without asking.",
+     "reference_files": [
+      {
+       "name": "dokumen-inti_v1.0.md",
+       "content": "Janji produk, profil pembaca, ruang lingkup, dan garis besar bab."
+      },
+      {
+       "name": "keputusan_v1.0.md",
+       "content": "Daftar keputusan bertanggal beserta alasannya."
+      }
+     ],
+     "first_prompt": "Help me define the core document for [judul produk]. Ask me up to five questions about the reader, the promise and the scope, then draft dokumen-inti_v1.0.md in Indonesian with its note, catatan 1.0.",
+     "optional_routine": null
+    },
+    {
+     "name": "produk-buku",
+     "topic": "Naskah buku panduan dan buku praktik (workbook) [judul produk], terbitan AiCI.",
+     "instructions": "Goal: write the guidebook and the matching workbook for [judul produk], published by AiCI, one chapter at a time from the approved outline. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: Markdown manuscript per chapter, with an example and a workbook exercise for each main idea; A4 PDF and Word only on request. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rebuild the PDF, Word file or cover unless the user asks, skip ahead of the outline, or invent quotes, data or testimonials.",
+     "reference_files": [
+      {
+       "name": "dokumen-inti_v1.0.md",
+       "content": "Garis besar bab dan profil pembaca yang sudah disetujui."
+      },
+      {
+       "name": "gaya-penulisan_v1.0.md",
+       "content": "Aturan bahasa, istilah baku, dan contoh paragraf."
+      }
+     ],
+     "first_prompt": "Read dokumen-inti_v1.0.md. Propose the structure of chapter 1 of [judul produk] and its workbook exercise in Indonesian, then wait for my approval before you write the full chapter.",
+     "optional_routine": null
+    },
+    {
+     "name": "produk-pelatihan",
+     "topic": "Silabus, slide deck, dan latihan untuk mengajarkan [judul produk].",
+     "instructions": "Goal: turn the approved chapters of [judul produk] into a training: syllabus, slide deck and exercises that a trainer can run. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: syllabus table with objective, duration, activity and material; slide outline with one idea per slide; exercise sheets with answer keys. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add material that contradicts the book, build the final slide file before the outline is approved, or invent participant data or results.",
+     "reference_files": [
+      {
+       "name": "silabus_v1.0.md",
+       "content": "Tujuan belajar, durasi, dan urutan sesi."
+      },
+      {
+       "name": "naskah-buku_v1.0.md",
+       "content": "Bab yang sudah disetujui sebagai sumber materi."
+      }
+     ],
+     "first_prompt": "Using naskah-buku_v1.0.md, draft a syllabus for a [durasi pelatihan] training on [judul produk] in Indonesian. Show it as a table and mark anything you had to assume.",
+     "optional_routine": null
+    },
+    {
+     "name": "produk-jualan",
+     "topic": "Harga, halaman Lynk.id, dan strategi penjualan [judul produk].",
+     "instructions": "Goal: prepare the pricing, the Lynk.id product page text and the sales plan for the book and training of [judul produk]. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: price table with the reason for each price, ready-to-paste product page copy, and a short launch plan with dates. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise results that cannot be proven, invent testimonials, sales numbers or scarcity, or change a price or publish a page without approval.",
+     "reference_files": [
+      {
+       "name": "harga-dan-paket_v1.0.md",
+       "content": "Daftar paket, harga, dan isi tiap paket."
+      },
+      {
+       "name": "halaman-lynk_v1.0.md",
+       "content": "Teks halaman produk Lynk.id yang siap ditempel."
+      }
+     ],
+     "first_prompt": "Read dokumen-inti_v1.0.md. Propose three package options for [judul produk] in Indonesian, each with contents and pricing logic. Ask me for my costs and price range first.",
+     "optional_routine": null
+    },
+    {
+     "name": "produk-konten",
+     "topic": "Artikel SEO pilar-cluster, carousel, dan video short 2027 untuk [judul produk].",
+     "instructions": "Goal: plan and write a year of 144 content pieces that lead readers to [judul produk]: pillar and cluster SEO articles, carousels and 2027 short videos. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: monthly calendar table; articles with title, keyword, outline and meta description; carousel text per slide; video script per scene. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish to WordPress or YouTube without approval, repeat a topic already in the calendar, or invent statistics or sources.",
+     "reference_files": [
+      {
+       "name": "kalender-konten_v1.0.md",
+       "content": "Rencana 144 konten: tanggal, jenis, kata kunci, status."
+      },
+      {
+       "name": "peta-pilar-cluster_v1.0.md",
+       "content": "Artikel pilar dan artikel cluster yang menautkannya."
+      }
+     ],
+     "first_prompt": "Propose one pillar topic and its cluster articles for [judul produk] in Indonesian, then fill the first month of kalender-konten_v1.0.md with 12 pieces. Do not write the articles yet.",
+     "optional_routine": {
+      "frequency": "Setiap Senin pukul 08.00",
+      "prompt": "Read the latest kalender-konten file. List this week's pieces in Indonesian with their status and the single next step for each. Do not write or publish anything."
+     }
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Selesaikan garis besar buku di channel inti dulu, supaya bab tidak ditulis ulang.",
+    "Minta revisi per bab, bukan seluruh buku sekaligus.",
+    "Buat PDF, Word, dan sampul hanya satu kali, setelah naskah final.",
+    "Turunkan carousel dan video short dari artikel yang sudah jadi, bukan dari riset baru.",
+    "Rancang kalender di chat biasa, lalu pakai Duet untuk mengerjakan konten yang sudah disetujui."
+   ],
+   "handoff_flow": [
+    "inti: dokumen inti dan garis besar bab disetujui, lalu dilampirkan ke buku.",
+    "buku: naskah bab yang disetujui dilampirkan ke pelatihan.",
+    "pelatihan: silabus dan isi paket dilampirkan ke jualan.",
+    "jualan: harga dan tautan halaman produk dikirim ke konten.",
+    "konten: pertanyaan dan tanggapan pembaca dicatat kembali di inti untuk versi berikutnya."
+   ]
+  }
+ },
+ {
+  "id": "proyek-klien",
+  "judul": "Proyek Klien (Training Perusahaan)",
+  "data": {
+   "group_name": "Proyek Klien: [nama klien] - [judul training]",
+   "group_purpose": "Mengelola training [judul training] untuk [nama klien], dari brief sampai laporan akhir.",
+   "target_user": "Penyelenggara training korporat",
+   "channels": [
+    {
+     "name": "klien-inti",
+     "topic": "Brief, kontak, dan keputusan proyek [nama klien] sebagai acuan semua channel.",
+     "instructions": "Goal: keep the client brief, contact list and decisions for [judul training] complete and current. Audience: the client's decision makers and training participants. Tone: formal corporate Indonesian. Output: one-page brief in Markdown, a contact table, and a dated decision log with the owner of each action. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not share client data outside this group, send any email to the client (save it as a Gmail draft instead), or fill gaps in the brief with guesses.",
+     "reference_files": [
+      {
+       "name": "brief-klien_v1.0.md",
+       "content": "Kebutuhan, sasaran, jumlah peserta, dan batasan dari klien."
+      },
+      {
+       "name": "keputusan_v1.0.md",
+       "content": "Keputusan bertanggal dan penanggung jawabnya."
+      }
+     ],
+     "first_prompt": "I am starting a training project, [judul training], for [nama klien]. Ask me what you need for a complete brief, then write brief-klien_v1.0.md in Indonesian and list the open questions for the client.",
+     "optional_routine": null
+    },
+    {
+     "name": "klien-proposal",
+     "topic": "TOR, RAB, dan surat penawaran [judul training] untuk [nama klien].",
+     "instructions": "Goal: prepare the terms of reference, the budget and the offer letter for [judul training], based only on the approved brief. Audience: the client's decision makers and training participants. Tone: formal corporate Indonesian. Output: TOR with background, objectives, method and schedule; budget table with quantity, unit price and total; one-page offer; PDF when the text is approved. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices, credentials or past clients, share client data, or send the proposal yourself; always leave client email as a draft.",
+     "reference_files": [
+      {
+       "name": "brief-klien_v1.0.md",
+       "content": "Brief yang sudah disetujui sebagai dasar penawaran."
+      },
+      {
+       "name": "daftar-harga_v1.0.md",
+       "content": "Harga satuan dan ketentuan pembayaran milik penyelenggara."
+      }
+     ],
+     "first_prompt": "Read brief-klien_v1.0.md and daftar-harga_v1.0.md. Draft the TOR and the RAB table for [judul training] in formal Indonesian, and flag every price that is missing.",
+     "optional_routine": null
+    },
+    {
+     "name": "klien-materi",
+     "topic": "Silabus, slide, modul, dan studi kasus [judul training].",
+     "instructions": "Goal: develop the syllabus, slides, participant module and case studies that meet the objectives agreed with [nama klien]. Audience: the client's decision makers and training participants. Tone: formal corporate Indonesian. Output: syllabus table, slide outline with speaker notes, module in Markdown, and case studies with discussion questions and suggested answers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use confidential client data in a case study without written permission, present an invented case as real, or build final slides before the syllabus is approved.",
+     "reference_files": [
+      {
+       "name": "silabus_v1.0.md",
+       "content": "Tujuan, durasi, metode, dan materi tiap sesi."
+      },
+      {
+       "name": "bahan-studi-kasus_v1.0.md",
+       "content": "Situasi kerja klien yang boleh dipakai di kelas."
+      }
+     ],
+     "first_prompt": "Read brief-klien_v1.0.md. Draft silabus_v1.0.md for [judul training] in Indonesian as a table, with a measurable objective for each session. Wait for my approval before you outline the slides.",
+     "optional_routine": null
+    },
+    {
+     "name": "klien-jadwal",
+     "topic": "Rundown, logistik, dan daftar peserta [judul training].",
+     "instructions": "Goal: plan the run-down, logistics and participant list so that [judul training] runs on time. Audience: the client's decision makers and training participants. Tone: formal corporate Indonesian. Output: run-down table with time, activity, person in charge and equipment; logistics checklist with deadlines; Google Calendar entries after approval. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invite the client or participants without approval, email them directly instead of leaving a draft, or share participant data outside this group.",
+     "reference_files": [
+      {
+       "name": "rundown_v1.0.md",
+       "content": "Urutan acara, jam, dan penanggung jawab."
+      },
+      {
+       "name": "daftar-peserta_v1.0.md",
+       "content": "Nama, unit kerja, dan kebutuhan khusus peserta."
+      }
+     ],
+     "first_prompt": "Read silabus_v1.0.md. Build a run-down for [tanggal training] at [lokasi training] in Indonesian, then a logistics checklist counting back from that date.",
+     "optional_routine": {
+      "frequency": "Setiap hari kerja pukul 08.00, mulai dua minggu sebelum training",
+      "prompt": "Read the latest logistics checklist and Google Calendar. Report in Indonesian only the items due within three days or already late. If there are none, reply with one line. Do not send any email."
+     }
+    },
+    {
+     "name": "klien-laporan",
+     "topic": "Evaluasi, absensi, laporan akhir, dan sertifikat [judul training].",
+     "instructions": "Goal: turn attendance and evaluation data into the final report and certificate list for [nama klien]. Audience: the client's decision makers and training participants. Tone: formal corporate Indonesian. Output: attendance recap table, evaluation summary with averages and main comments, final report in Markdown then PDF, and a checked list of certificate names. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent or adjust scores, name participants beside critical comments, share client data, or send the report yourself; leave the email as a draft.",
+     "reference_files": [
+      {
+       "name": "rekap-absensi_v1.0.md",
+       "content": "Kehadiran peserta per sesi."
+      },
+      {
+       "name": "hasil-evaluasi_v1.0.md",
+       "content": "Jawaban formulir evaluasi peserta."
+      }
+     ],
+     "first_prompt": "Read rekap-absensi_v1.0.md and hasil-evaluasi_v1.0.md. Summarise the results of [judul training] in formal Indonesian and propose the outline of the final report. Point out any missing data.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Lengkapi brief klien sebelum membuka channel proposal, supaya TOR dan RAB tidak diulang.",
+    "Simpan satu daftar harga dan pakai lagi untuk klien berikutnya.",
+    "Setujui silabus dalam bentuk tabel dulu, baru minta slide dan modul.",
+    "Aktifkan pengingat logistik hanya dua minggu menjelang training, lalu matikan setelah acara.",
+    "Tempel rekap evaluasi, bukan semua formulir mentah, saat meminta laporan akhir."
+   ],
+   "handoff_flow": [
+    "inti: brief klien disetujui, lalu dilampirkan ke proposal.",
+    "proposal: TOR dan RAB yang disepakati klien dilampirkan ke materi dan jadwal.",
+    "materi: silabus final dilampirkan ke jadwal untuk menyusun rundown.",
+    "jadwal: daftar peserta dan absensi dilampirkan ke laporan.",
+    "laporan: laporan akhir dan pelajaran penting dicatat kembali di inti."
+   ]
+  }
+ },
+ {
+  "id": "umkm-jualan-online",
+  "judul": "UMKM Jualan Online",
+  "data": {
+   "group_name": "UMKM: [nama usaha] - [nama produk]",
+   "group_purpose": "Menyiapkan katalog, konten, iklan, dan layanan pelanggan [nama usaha] untuk marketplace dan Instagram.",
+   "target_user": "Pemilik UMKM yang jualan di marketplace dan Instagram",
+   "channels": [
+    {
+     "name": "umkm-inti",
+     "topic": "Profil usaha, persona pembeli, dan harga [nama usaha].",
+     "instructions": "Goal: record the business profile, buyer persona and price list of [nama usaha] so that every channel uses the same facts. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: one-page profile, one persona table, and a price table with cost, selling price and margin. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess costs, stock or customer data, change a price without the owner's approval, or write captions and ads in this channel.",
+     "reference_files": [
+      {
+       "name": "profil-usaha_v1.0.md",
+       "content": "Cerita usaha, keunggulan, dan persona pembeli."
+      },
+      {
+       "name": "daftar-harga_v1.0.md",
+       "content": "Modal, harga jual, dan margin tiap produk."
+      }
+     ],
+     "first_prompt": "I sell [nama produk] under the name [nama usaha]. Interview me with up to seven short questions, then write profil-usaha_v1.0.md in Indonesian with one buyer persona.",
+     "optional_routine": null
+    },
+    {
+     "name": "umkm-produk",
+     "topic": "Katalog, deskripsi, dan prompt foto untuk [nama produk].",
+     "instructions": "Goal: write the catalogue entries, marketplace descriptions and photo prompts for [nama produk]. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: per product: title, short selling points, full description, size and material, and one English prompt for a product photo background or layout. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not claim benefits, certificates or materials the owner has not confirmed, or write photo prompts that make the product look different from the real item.",
+     "reference_files": [
+      {
+       "name": "katalog_v1.0.md",
+       "content": "Nama, varian, ukuran, bahan, dan stok produk."
+      },
+      {
+       "name": "daftar-harga_v1.0.md",
+       "content": "Harga jual yang berlaku."
+      }
+     ],
+     "first_prompt": "Read profil-usaha_v1.0.md and katalog_v1.0.md. Write a marketplace title and description for [nama produk] in Indonesian, plus one photo prompt. List any product detail that is missing.",
+     "optional_routine": null
+    },
+    {
+     "name": "umkm-konten",
+     "topic": "Kalender posting, caption, dan Reels [nama usaha] selama 30 hari.",
+     "instructions": "Goal: plan 30 days of Instagram content for [nama usaha] and write 10 captions and the Reels ideas from it. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: calendar table with date, format, topic and goal; captions with a hook, a call to action and hashtags; Reels as short scene lists. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not post anything yourself, invent testimonials or discounts, copy another shop's caption, or use music or images without rights.",
+     "reference_files": [
+      {
+       "name": "kalender-konten_v1.0.md",
+       "content": "Rencana posting 30 hari beserta statusnya."
+      },
+      {
+       "name": "profil-usaha_v1.0.md",
+       "content": "Persona dan gaya bicara merek."
+      }
+     ],
+     "first_prompt": "Read profil-usaha_v1.0.md. Make a 30-day content calendar for [nama usaha] in Indonesian as a table. After I approve it, write the first 10 captions.",
+     "optional_routine": {
+      "frequency": "Setiap Senin pukul 08.00",
+      "prompt": "Read the latest kalender-konten file. List this week's posts in Indonesian and what the owner must prepare, such as photos or stock. Do not write new captions and do not post."
+     }
+    },
+    {
+     "name": "umkm-iklan",
+     "topic": "Rancangan Meta Ads, Google Ads, dan anggaran iklan [nama usaha].",
+     "instructions": "Goal: prepare three ad sets for [nama usaha] on Meta Ads or Google Ads, within the owner's budget. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: table per ad set with objective, audience, text, visual idea, daily budget and stop rule; a short guide to enter it by hand. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not launch, change or pay for any ad, because only the owner does that; promise sales figures; or use claims the product page does not support.",
+     "reference_files": [
+      {
+       "name": "rancangan-iklan_v1.0.md",
+       "content": "Tiga set iklan: sasaran, teks, dan anggaran."
+      },
+      {
+       "name": "hasil-iklan_v1.0.md",
+       "content": "Angka biaya, klik, dan pesanan yang diisi pemilik."
+      }
+     ],
+     "first_prompt": "My ad budget is [anggaran iklan per bulan]. Read profil-usaha_v1.0.md and katalog_v1.0.md, then prepare three ad sets for [nama produk] in Indonesian. I will publish and pay for them myself.",
+     "optional_routine": null
+    },
+    {
+     "name": "umkm-layanan-pelanggan",
+     "topic": "Template balasan, FAQ, dan penanganan komplain pembeli [nama usaha].",
+     "instructions": "Goal: write reply templates, an FAQ and complaint handling steps that [nama usaha] can paste into chat. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: FAQ table with question and answer; replies of at most four sentences; complaint steps from apology to solution. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise refunds, replacements or delivery dates the owner has not approved, send replies to buyers yourself, or store buyers' phone numbers and addresses here.",
+     "reference_files": [
+      {
+       "name": "faq_v1.0.md",
+       "content": "Pertanyaan yang sering diajukan dan jawabannya."
+      },
+      {
+       "name": "kebijakan-toko_v1.0.md",
+       "content": "Aturan pengiriman, retur, dan garansi dari pemilik."
+      }
+     ],
+     "first_prompt": "Read katalog_v1.0.md and kebijakan-toko_v1.0.md. Draft an FAQ of 10 questions for [nama usaha] in Indonesian and three replies for late delivery, wrong item and damaged item.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Isi profil usaha dan daftar harga sekali di channel inti, lalu lampirkan, jangan diketik ulang.",
+    "Minta 10 caption dalam satu perintah, bukan satu per satu.",
+    "Pakai ulang deskripsi produk sebagai bahan caption dan teks iklan.",
+    "Tempel ringkasan angka iklan mingguan, bukan tangkapan layar semua laporan.",
+    "Balas pembeli dengan template FAQ dulu, tanya Claude hanya untuk kasus baru."
+   ],
+   "handoff_flow": [
+    "inti: profil usaha dan harga disetujui, lalu dilampirkan ke produk.",
+    "produk: katalog dan deskripsi dilampirkan ke konten, iklan, dan layanan-pelanggan.",
+    "konten: posting yang paling diminati diteruskan ke iklan sebagai bahan.",
+    "iklan: pemilik menayangkan dan membayar iklan, lalu mencatat hasilnya.",
+    "layanan-pelanggan: pertanyaan dan komplain yang berulang dicatat kembali di inti dan produk."
+   ]
+  }
+ },
+ {
+  "id": "riset-skripsi",
+  "judul": "Riset / Skripsi Mahasiswa",
+  "data": {
+   "group_name": "Riset: [judul penelitian]",
+   "group_purpose": "Membimbing mahasiswa menyelesaikan penelitian [judul penelitian], dari rumusan masalah sampai sidang.",
+   "target_user": "Mahasiswa S1, S2, atau S3",
+   "channels": [
+    {
+     "name": "riset-inti",
+     "topic": "Judul, rumusan masalah, dan jadwal bimbingan [judul penelitian].",
+     "instructions": "Goal: guide the student to a clear title, problem statement, objectives and supervision schedule for [judul penelitian]. Audience: the student, supervisors and examiners. Tone: academic Indonesian. Output: one-page research summary, a table linking each problem to its objective, and a schedule with supervision dates. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not decide the topic for the student, invent research gaps, citations or campus rules, or write chapters here; ask guiding questions first.",
+     "reference_files": [
+      {
+       "name": "ringkasan-penelitian_v1.0.md",
+       "content": "Judul, rumusan masalah, tujuan, dan batasan."
+      },
+      {
+       "name": "jadwal-bimbingan_v1.0.md",
+       "content": "Tanggal bimbingan, target, dan hasilnya."
+      }
+     ],
+     "first_prompt": "I am a [jenjang studi] student in [program studi] working on [judul penelitian]. Ask me questions, one at a time, that help me sharpen my problem statement. Reply in Indonesian and let me write the final wording.",
+     "optional_routine": null
+    },
+    {
+     "name": "riset-sumber",
+     "topic": "Pencarian jurnal, ringkasan, dan daftar pustaka APA [judul penelitian].",
+     "instructions": "Goal: help the student find, check and summarise sources for [judul penelitian]. Audience: the student, supervisors and examiners. Tone: academic Indonesian. Output: table with author, year, finding, method, relevance and a link or DOI for every source; reference list in APA style. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent or complete a citation from memory, list a source without a working link or DOI, or summarise a paper you could not open; say so instead.",
+     "reference_files": [
+      {
+       "name": "matriks-sumber_v1.0.md",
+       "content": "Tabel sumber dengan tautan atau DOI."
+      },
+      {
+       "name": "daftar-pustaka_v1.0.md",
+       "content": "Daftar pustaka gaya APA."
+      }
+     ],
+     "first_prompt": "Read ringkasan-penelitian_v1.0.md. Find 10 journal articles relevant to [judul penelitian], open each one, and list them in Indonesian with a link or DOI. Mark any article you could only read as an abstract.",
+     "optional_routine": null
+    },
+    {
+     "name": "riset-metode",
+     "topic": "Desain penelitian, instrumen, dan analisis data [judul penelitian].",
+     "instructions": "Goal: help the student choose and justify the design, instruments and data analysis for [judul penelitian]. Audience: the student, supervisors and examiners. Tone: academic Indonesian. Output: comparison table of suitable methods, draft instrument grid, and analysis steps the student can repeat, each with its reason. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not fabricate or alter data, run an analysis without explaining it, cite a method source without a link or DOI, or make the final choice for the student.",
+     "reference_files": [
+      {
+       "name": "rancangan-metode_v1.0.md",
+       "content": "Desain, populasi, sampel, dan teknik analisis."
+      },
+      {
+       "name": "kisi-kisi-instrumen_v1.0.md",
+       "content": "Variabel, indikator, dan butir pertanyaan."
+      }
+     ],
+     "first_prompt": "Read ringkasan-penelitian_v1.0.md. Compare two or three research designs that fit my problem statement, in Indonesian, with the strengths and limits of each. Then ask me which one I choose and why.",
+     "optional_routine": null
+    },
+    {
+     "name": "riset-naskah",
+     "topic": "Bab 1-5 tulisan mahasiswa, ditinjau per versi.",
+     "instructions": "Goal: review the chapters the student writes for [judul penelitian] and coach them to improve argument, structure and language. Audience: the student, supervisors and examiners. Tone: academic Indonesian. Output: comments per paragraph with the problem, the reason and a guiding question, then the three most important fixes; slide outline for the defence when asked. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write or rewrite whole paragraphs for the student, add a citation without a link or DOI, or approve a claim that has no source.",
+     "reference_files": [
+      {
+       "name": "naskah-bab_v1.0.md",
+       "content": "Bab yang ditulis mahasiswa, satu file per bab."
+      },
+      {
+       "name": "pedoman-kampus_v1.0.md",
+       "content": "Aturan format dan sistematika dari kampus."
+      }
+     ],
+     "first_prompt": "Here is my own draft of chapter [nomor bab]. Review it in Indonesian against pedoman-kampus_v1.0.md. Give comments and questions only, do not rewrite it for me.",
+     "optional_routine": null
+    },
+    {
+     "name": "riset-revisi",
+     "topic": "Catatan dosen dan perubahan naskah per versi.",
+     "instructions": "Goal: track every supervisor comment on [judul penelitian] until the student has answered it. Audience: the student, supervisors and examiners. Tone: academic Indonesian. Output: table with date, comment, chapter, planned change, status and version; a short list of changes to bring to the next supervision meeting. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not mark a comment as done before the student confirms it, reinterpret a supervisor's comment without saying so, invent a citation to satisfy one, or write the revision for the student.",
+     "reference_files": [
+      {
+       "name": "catatan-dosen_v1.0.md",
+       "content": "Komentar pembimbing dan penguji beserta tanggalnya."
+      },
+      {
+       "name": "log-perubahan_v1.0.md",
+       "content": "Perubahan naskah pada tiap versi."
+      }
+     ],
+     "first_prompt": "Here are my supervisor's comments: [catatan dosen]. Put them in a table in Indonesian, sort them by chapter and importance, and ask me about any comment that is unclear.",
+     "optional_routine": {
+      "frequency": "Setiap Jumat pukul 16.00",
+      "prompt": "Read the latest catatan-dosen and log-perubahan files. List in Indonesian the comments that are still open, the most important first, and suggest one task for next week. Do not write any thesis text."
+     }
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Kunci rumusan masalah di channel inti sebelum mencari jurnal.",
+    "Cari sumber per subtopik, maksimal 10 artikel sekali minta.",
+    "Kirim satu bab atau satu subbab, bukan seluruh naskah.",
+    "Rujuk matriks sumber, jangan mengunggah ulang PDF yang sama.",
+    "Kumpulkan catatan dosen dari satu bimbingan, lalu bahas dalam satu pesan."
+   ],
+   "handoff_flow": [
+    "inti: rumusan masalah yang disetujui pembimbing dilampirkan ke sumber dan metode.",
+    "sumber: matriks sumber dan daftar pustaka dilampirkan ke metode dan naskah.",
+    "metode: rancangan dan hasil analisis dilampirkan ke naskah.",
+    "naskah: bab yang ditulis mahasiswa dibawa ke bimbingan, lalu komentarnya masuk ke revisi.",
+    "revisi: perubahan yang disepakati kembali ke naskah sebagai versi baru sampai siap sidang."
+   ]
+  }
+ },
+ {
+  "id": "rumah-tangga",
+  "judul": "Rumah Tangga (Pindahan / Renovasi)",
+  "data": {
+   "group_name": "Rumah: [nama proyek rumah]",
+   "group_purpose": "Mengatur keputusan, anggaran, tukang, belanja, dan jadwal untuk [nama proyek rumah].",
+   "target_user": "Keluarga yang sedang renovasi atau pindahan rumah",
+   "channels": [
+    {
+     "name": "rumah-inti",
+     "topic": "Tujuan, tanggal penting, dan keputusan keluarga untuk [nama proyek rumah].",
+     "instructions": "Goal: keep the goal, key dates and family decisions for [nama proyek rumah] in one place that the other channels follow. Audience: family members. Tone: everyday Indonesian, short and clear. Output: one-page summary with goal, limits and dates, plus a decision list with date and reason. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not decide for the family, guess sizes, dates or costs, pay for anything, or share the home address outside this group.",
+     "reference_files": [
+      {
+       "name": "ringkasan-proyek_v1.0.md",
+       "content": "Tujuan, batasan, dan tanggal penting."
+      },
+      {
+       "name": "keputusan_v1.0.md",
+       "content": "Keputusan keluarga beserta tanggal dan alasannya."
+      }
+     ],
+     "first_prompt": "We are planning [nama proyek rumah] and want to finish by [tanggal target]. Ask us up to six simple questions, then write ringkasan-proyek_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "rumah-anggaran",
+     "topic": "RAB, catatan pembayaran, dan sisa dana [nama proyek rumah].",
+     "instructions": "Goal: plan the budget for [nama proyek rumah] and track what has been paid and what is left. Audience: family members. Tone: everyday Indonesian, short and clear. Output: Google Sheets table with item, estimate, actual cost, payment date and remaining funds, plus a three-line summary in chat. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not make or schedule payments, because only the homeowner pays, store bank details, share the home address, or present an estimated price as a confirmed one.",
+     "reference_files": [
+      {
+       "name": "rab_v1.0.xlsx",
+       "content": "Rincian biaya, perkiraan, dan realisasi."
+      },
+      {
+       "name": "catatan-pembayaran_v1.0.md",
+       "content": "Tanggal, penerima, dan jumlah yang sudah dibayar."
+      }
+     ],
+     "first_prompt": "Our total budget is [total anggaran]. Read ringkasan-proyek_v1.0.md and build a first budget table for [nama proyek rumah] in Indonesian. Mark every number that is only an estimate.",
+     "optional_routine": null
+    },
+    {
+     "name": "rumah-tukang",
+     "topic": "Kontak, penawaran, dan progres kerja tukang.",
+     "instructions": "Goal: compare offers from workers or movers for [nama proyek rumah] and track the progress of the work. Audience: family members. Tone: everyday Indonesian, short and clear. Output: comparison table with scope, price, duration and guarantee; weekly progress list; ready-to-paste questions for the worker. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not agree to a price or hire anyone, pay a deposit, share the home address before the family approves it, or invent reviews of a worker.",
+     "reference_files": [
+      {
+       "name": "penawaran-tukang_v1.0.md",
+       "content": "Lingkup kerja, harga, dan garansi tiap penawaran."
+      },
+      {
+       "name": "progres-kerja_v1.0.md",
+       "content": "Pekerjaan selesai, berjalan, dan tertunda."
+      }
+     ],
+     "first_prompt": "Here are the offers we received: [isi penawaran]. Compare them in an Indonesian table, point out what is missing from each, and list the questions we should ask before choosing.",
+     "optional_routine": null
+    },
+    {
+     "name": "rumah-belanja",
+     "topic": "Daftar bahan, perbandingan harga, dan toko untuk [nama proyek rumah].",
+     "instructions": "Goal: prepare the shopping list for [nama proyek rumah] and compare prices before the family buys. Audience: family members. Tone: everyday Indonesian, short and clear. Output: table with item, amount, specification, price per shop, link, date checked and best choice; total compared with the budget. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not buy or order anything, because the homeowner pays; give a price without its source and date; or enter the home address in any shop.",
+     "reference_files": [
+      {
+       "name": "daftar-belanja_v1.0.md",
+       "content": "Bahan, jumlah, dan spesifikasi."
+      },
+      {
+       "name": "perbandingan-harga_v1.0.md",
+       "content": "Harga tiap toko beserta tanggal cek."
+      }
+     ],
+     "first_prompt": "Read ringkasan-proyek_v1.0.md. Draft the shopping list for [nama proyek rumah] in Indonesian, grouped by work stage. Ask me about sizes before you calculate amounts.",
+     "optional_routine": null
+    },
+    {
+     "name": "rumah-jadwal",
+     "topic": "Timeline mingguan dan pengingat [nama proyek rumah].",
+     "instructions": "Goal: build a realistic weekly timeline for [nama proyek rumah] and remind the family of what comes next. Audience: family members. Tone: everyday Indonesian, short and clear. Output: weekly table with task, person in charge, deadline and dependency; Google Calendar entries after the family approves. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not move an agreed date without asking, write the home address in shared calendar entries, or promise that a worker will be on time.",
+     "reference_files": [
+      {
+       "name": "timeline_v1.0.md",
+       "content": "Tugas mingguan, penanggung jawab, dan tenggat."
+      },
+      {
+       "name": "progres-kerja_v1.0.md",
+       "content": "Kemajuan terbaru dari channel tukang."
+      }
+     ],
+     "first_prompt": "Read ringkasan-proyek_v1.0.md and progres-kerja_v1.0.md. Make a weekly timeline that ends on [tanggal target], in Indonesian, and show which tasks must wait for others.",
+     "optional_routine": {
+      "frequency": "Setiap Minggu pukul 19.00",
+      "prompt": "Read the latest timeline file and Google Calendar. List in Indonesian next week's tasks, who does each one, and anything that is late. Do not change dates."
+     }
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Tetapkan ukuran ruangan dan batas dana dulu, supaya RAB dan daftar belanja tidak dihitung ulang.",
+    "Catat pembayaran seminggu sekali dalam satu pesan.",
+    "Bandingkan paling banyak tiga penawaran tukang sekaligus.",
+    "Cek harga hanya untuk barang mahal, sisanya pakai perkiraan.",
+    "Kirim progres sebagai teks singkat, foto hanya bila ada masalah."
+   ],
+   "handoff_flow": [
+    "inti: tujuan, tanggal, dan batas dana disepakati, lalu dilampirkan ke anggaran.",
+    "anggaran: RAB awal dilampirkan ke tukang dan belanja.",
+    "tukang: penawaran yang dipilih keluarga dikirim ke anggaran, belanja, dan jadwal.",
+    "belanja: harga yang dibayar pemilik rumah dicatat kembali di anggaran.",
+    "jadwal: keterlambatan dan keputusan baru dilaporkan ke inti."
+   ]
+  }
+ },
+ {
+  "id": "rekrutmen-hrd",
+  "judul": "Rekrutmen HRD",
+  "data": {
+   "group_name": "Rekrutmen: [posisi] - [perusahaan]",
+   "group_purpose": "Menjalankan rekrutmen [posisi] di [perusahaan] secara rapi dan adil, dari kebutuhan posisi sampai hari pertama kerja.",
+   "target_user": "Tim HRD",
+   "channels": [
+    {
+     "name": "rekrutmen-inti",
+     "topic": "Kebutuhan posisi, timeline, dan pemangku kepentingan rekrutmen [posisi].",
+     "instructions": "Goal: agree on the need, must-have skills, timeline and stakeholders for hiring [posisi] at [perusahaan]. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: one-page hiring brief, timeline table, and a list of who decides what at each stage. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess salary, headcount or company policy, accept criteria based on age, gender, religion, ethnicity, marital status or disability, or place applicant data here.",
+     "reference_files": [
+      {
+       "name": "brief-posisi_v1.0.md",
+       "content": "Tugas utama, kompetensi wajib, dan alasan rekrutmen."
+      },
+      {
+       "name": "timeline-rekrutmen_v1.0.md",
+       "content": "Tahap, tanggal, dan penanggung jawab."
+      }
+     ],
+     "first_prompt": "We need to hire a [posisi] at [perusahaan]. Ask me what you need about duties, required skills and timeline, then write brief-posisi_v1.0.md in Indonesian. Flag any requirement that is not related to the job.",
+     "optional_routine": null
+    },
+    {
+     "name": "rekrutmen-lowongan",
+     "topic": "Job description dan iklan lowongan [posisi].",
+     "instructions": "Goal: write the job description and job advertisement for [posisi] from the approved hiring brief. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: job description with duties, required and preferred skills; one long advertisement and one short version for social media. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add requirements that are not in the brief, use discriminatory wording, invent benefits or salary, or publish the advertisement yourself.",
+     "reference_files": [
+      {
+       "name": "brief-posisi_v1.0.md",
+       "content": "Kebutuhan posisi yang sudah disetujui."
+      },
+      {
+       "name": "profil-perusahaan_v1.0.md",
+       "content": "Gambaran perusahaan dan manfaat kerja yang boleh dicantumkan."
+      }
+     ],
+     "first_prompt": "Read brief-posisi_v1.0.md. Write the job description for [posisi] in Indonesian, then a short advertisement. Separate required skills from preferred ones.",
+     "optional_routine": null
+    },
+    {
+     "name": "rekrutmen-seleksi",
+     "topic": "Kriteria, rubrik penilaian CV, dan shortlist pelamar [posisi].",
+     "instructions": "Goal: help HR score CVs for [posisi] consistently with one job-related rubric. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: rubric with criteria, weight and score descriptions; table with applicant code, score per criterion and evidence from the CV; notes for human review. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not reject or shortlist anyone on your own, because people decide; score age, gender, religion, photo or marital status; or share applicant data outside this group.",
+     "reference_files": [
+      {
+       "name": "rubrik-cv_v1.0.md",
+       "content": "Kriteria, bobot, dan arti tiap skor."
+      },
+      {
+       "name": "rekap-pelamar_v1.0.xlsx",
+       "content": "Kode pelamar dan skor, tanpa data pribadi yang tidak perlu."
+      }
+     ],
+     "first_prompt": "Read the job description for [posisi]. Draft a CV scoring rubric in Indonesian with at most six job-related criteria, and explain the evidence each score needs. Do not score any CV yet.",
+     "optional_routine": null
+    },
+    {
+     "name": "rekrutmen-wawancara",
+     "topic": "Bank pertanyaan, jadwal, dan scorecard wawancara [posisi].",
+     "instructions": "Goal: prepare a fair, structured interview for [posisi], with the same core questions for every candidate. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: question bank per competency with signs of a strong and weak answer; interview schedule; one-page scorecard. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest questions about family plans, religion, health or age, send invitations without approval (leave a Gmail draft), choose the winner, or share candidate data.",
+     "reference_files": [
+      {
+       "name": "bank-pertanyaan_v1.0.md",
+       "content": "Pertanyaan per kompetensi dan panduan menilai jawaban."
+      },
+      {
+       "name": "scorecard_v1.0.md",
+       "content": "Lembar nilai yang sama untuk semua kandidat."
+      }
+     ],
+     "first_prompt": "Read brief-posisi_v1.0.md and rubrik-cv_v1.0.md. Write 10 structured interview questions for [posisi] in Indonesian and a scorecard to match them.",
+     "optional_routine": {
+      "frequency": "Setiap hari kerja pukul 08.00 selama masa wawancara",
+      "prompt": "Check Google Calendar for today's and tomorrow's interviews. List in Indonesian the time, the candidate code and the interviewer, and any missing scorecard. Do not contact candidates."
+     }
+    },
+    {
+     "name": "rekrutmen-onboarding",
+     "topic": "Checklist dan materi hari pertama untuk [posisi].",
+     "instructions": "Goal: prepare the new [posisi] and the team for a smooth first day and first month. Audience: the HR team, hiring managers and applicants. Tone: professional Indonesian. Output: checklist with task, owner and deadline before the first day; first-day agenda; short welcome guide. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent company policy or benefits, send email to the new employee without approval, or copy selection notes and personal data into onboarding files.",
+     "reference_files": [
+      {
+       "name": "checklist-onboarding_v1.0.md",
+       "content": "Tugas, penanggung jawab, dan tenggat."
+      },
+      {
+       "name": "panduan-hari-pertama_v1.0.md",
+       "content": "Agenda, kontak, dan informasi dasar karyawan baru."
+      }
+     ],
+     "first_prompt": "The new [posisi] starts on [tanggal mulai kerja]. Read brief-posisi_v1.0.md and draft an onboarding checklist and a first-day agenda in Indonesian. Mark each policy detail I must confirm.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Setujui brief posisi dulu, supaya iklan, rubrik, dan pertanyaan cukup dibuat sekali.",
+    "Uji rubrik pada dua CV sebelum menilai semuanya.",
+    "Kirim CV dalam kelompok kecil dengan rubrik yang sama, tanpa mengulang instruksi.",
+    "Pakai kode pelamar dan tabel ringkas, bukan CV lengkap, saat membahas shortlist.",
+    "Simpan bank pertanyaan dan checklist onboarding untuk rekrutmen berikutnya."
+   ],
+   "handoff_flow": [
+    "inti: brief posisi disetujui, lalu dilampirkan ke lowongan.",
+    "lowongan: job description final dilampirkan ke seleksi sebagai dasar rubrik.",
+    "seleksi: shortlist yang diputuskan tim HRD diteruskan ke wawancara.",
+    "wawancara: scorecard dibahas tim HRD, lalu keputusan akhir dicatat di inti.",
+    "onboarding: mulai setelah kandidat menerima tawaran, dan masukannya kembali ke inti."
+   ]
+  }
+ },
+ {
+  "id": "event-webinar",
+  "judul": "Event / Seminar / Webinar",
+  "data": {
+   "group_name": "Event: [nama event] - [tanggal event]",
+   "group_purpose": "Menyiapkan dan menjalankan [nama event] pada [tanggal event], dari konsep sampai laporan pasca-event.",
+   "target_user": "Panitia event",
+   "channels": [
+    {
+     "name": "event-inti",
+     "topic": "Konsep, target peserta, dan anggaran [nama event].",
+     "instructions": "Goal: define the concept, target participants and budget of [nama event], and record the committee's decisions. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: one-page concept, budget table with income and cost, and a dated decision log with the person in charge. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent sponsors, participant numbers or prices, approve spending, or email anyone outside the committee without leaving a draft first.",
+     "reference_files": [
+      {
+       "name": "konsep-event_v1.0.md",
+       "content": "Tujuan, format, target peserta, dan pesan utama."
+      },
+      {
+       "name": "anggaran_v1.0.xlsx",
+       "content": "Pemasukan, biaya, dan sisa dana."
+      }
+     ],
+     "first_prompt": "We are organising [nama event] on [tanggal event]. Ask me up to six questions about the goal, format, participants and budget, then write konsep-event_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "event-pembicara",
+     "topic": "Undangan, profil, dan materi pembicara [nama event].",
+     "instructions": "Goal: manage speaker invitations, profiles and materials for [nama event]. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: invitation email as a Gmail draft; status table with topic, confirmation and material deadline; speaker profile of at most 80 words. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send any email to a speaker, since every message stays a draft until approved; invent a speaker's title or achievements; or promise a fee.",
+     "reference_files": [
+      {
+       "name": "daftar-pembicara_v1.0.md",
+       "content": "Nama, topik, status, dan kebutuhan pembicara."
+      },
+      {
+       "name": "konsep-event_v1.0.md",
+       "content": "Tema dan tujuan acara untuk isi undangan."
+      }
+     ],
+     "first_prompt": "Read konsep-event_v1.0.md. Draft an invitation email in Indonesian to [nama pembicara] about the topic [topik pembicara]. Keep it as a draft and show me the text first.",
+     "optional_routine": null
+    },
+    {
+     "name": "event-promosi",
+     "topic": "Prompt poster, caption, dan email blast [nama event].",
+     "instructions": "Goal: create five promotion pieces that bring the right participants to [nama event]. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: one English poster prompt, three captions and one email text, each with date, registration link and call to action; posting schedule table. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not post or send anything yourself, send the email blast before its draft is approved, invent a speaker, quota or discount, or use logos without permission.",
+     "reference_files": [
+      {
+       "name": "materi-promosi_v1.0.md",
+       "content": "Lima materi promosi beserta jadwal tayangnya."
+      },
+      {
+       "name": "daftar-pembicara_v1.0.md",
+       "content": "Pembicara yang sudah pasti hadir."
+      }
+     ],
+     "first_prompt": "Read konsep-event_v1.0.md and daftar-pembicara_v1.0.md. Write the five promotion pieces for [nama event] in Indonesian, using [tautan pendaftaran] as the link. Mention confirmed speakers only.",
+     "optional_routine": null
+    },
+    {
+     "name": "event-pendaftaran",
+     "topic": "Formulir, konfirmasi, dan pengingat peserta [nama event].",
+     "instructions": "Goal: prepare the registration form, confirmation and reminder messages, and participant recap for [nama event]. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: question list for Google Forms; confirmation and reminder emails as drafts; recap table in Google Sheets with totals per category. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not email participants without approval, ask for personal data the event does not need, or share the participant list outside the committee.",
+     "reference_files": [
+      {
+       "name": "isi-formulir_v1.0.md",
+       "content": "Pertanyaan pendaftaran dan pilihan jawabannya."
+      },
+      {
+       "name": "template-email-peserta_v1.0.md",
+       "content": "Teks konfirmasi, pengingat, dan ucapan terima kasih."
+      }
+     ],
+     "first_prompt": "Draft the registration form questions for [nama event] in Indonesian, with as little personal data as possible, then the confirmation email and two reminder emails as drafts.",
+     "optional_routine": {
+      "frequency": "Setiap hari pukul 08.00, mulai dua minggu sebelum event",
+      "prompt": "Read the registration sheet in Google Sheets. Report in Indonesian the total, the new registrations since yesterday, and any incomplete entry. Do not list personal data and do not send email."
+     }
+    },
+    {
+     "name": "event-hari-h",
+     "topic": "Rundown, naskah MC, dan evaluasi [nama event].",
+     "instructions": "Goal: prepare everything the committee needs to run [nama event] on the day and evaluate it afterwards. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: run-down table with time, activity, person in charge and backup plan; MC script per segment; evaluation questions; post-event report. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change the run-down on the day without the committee's approval, invent evaluation results, or send thank-you emails without leaving a draft first.",
+     "reference_files": [
+      {
+       "name": "rundown_v1.0.md",
+       "content": "Jam, kegiatan, penanggung jawab, dan rencana cadangan."
+      },
+      {
+       "name": "naskah-mc_v1.0.md",
+       "content": "Kalimat MC untuk tiap bagian acara."
+      }
+     ],
+     "first_prompt": "Read konsep-event_v1.0.md and daftar-pembicara_v1.0.md. Build a minute-by-minute run-down for [nama event] in Indonesian, with a backup plan for a late speaker and a technical problem.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Pastikan konsep dan nama pembicara dulu, supaya materi promosi tidak dibuat ulang.",
+    "Minta lima materi promosi sekaligus dari satu pesan utama.",
+    "Buat satu template email, lalu ganti tanggal dan nama saja.",
+    "Aktifkan rekap pendaftar hanya dua minggu terakhir, lalu matikan setelah event.",
+    "Buat naskah MC setelah rundown final, bukan bersamaan."
+   ],
+   "handoff_flow": [
+    "inti: konsep dan anggaran disetujui, lalu dilampirkan ke pembicara.",
+    "pembicara: pembicara yang sudah pasti dilampirkan ke promosi dan hari-h.",
+    "promosi: materi tayang dan mengarahkan peserta ke pendaftaran.",
+    "pendaftaran: rekap jumlah peserta dilampirkan ke hari-h.",
+    "hari-h: evaluasi dan laporan pasca-event dicatat kembali di inti."
+   ]
+  }
+ },
+ {
+  "id": "konten-kreator",
+  "judul": "Konten Kreator",
+  "data": {
+   "group_name": "Kreator: [nama kanal] - [niche]",
+   "group_purpose": "Mengelola kanal [nama kanal] di bidang [niche], dari positioning sampai kalender posting dan evaluasi mingguan.",
+   "target_user": "Kreator YouTube, TikTok, atau Instagram",
+   "channels": [
+    {
+     "name": "kreator-inti",
+     "topic": "Positioning, persona penonton, dan pilar konten [nama kanal].",
+     "instructions": "Goal: define the positioning, viewer persona and content pillars of [nama kanal] in [niche]. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: one-page channel guide with a one-sentence promise, one persona, three to five pillars, and a list of topics to avoid. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent viewer data or achievements, copy another creator's identity, or write scripts here; ask for the creator's own numbers.",
+     "reference_files": [
+      {
+       "name": "panduan-kanal_v1.0.md",
+       "content": "Positioning, persona, pilar, dan gaya bicara."
+      },
+      {
+       "name": "keputusan_v1.0.md",
+       "content": "Keputusan kanal beserta tanggal dan alasannya."
+      }
+     ],
+     "first_prompt": "My channel is [nama kanal] and my niche is [niche]. Ask me up to six questions about my viewers and strengths, then write panduan-kanal_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "kreator-ide",
+     "topic": "Riset tren, bank ide, dan judul untuk [nama kanal].",
+     "instructions": "Goal: research trends in [niche] and build a bank of 30 ideas that fit the content pillars. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: table with idea, pillar, hook angle, title options, trend source link and priority; no duplicates. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present a guess as a trend, copy another creator's title, suggest a claim that cannot be proven, or write full scripts here.",
+     "reference_files": [
+      {
+       "name": "bank-ide_v1.0.md",
+       "content": "30 ide beserta pilar, judul, dan prioritas."
+      },
+      {
+       "name": "panduan-kanal_v1.0.md",
+       "content": "Pilar konten dan topik yang dihindari."
+      }
+     ],
+     "first_prompt": "Read panduan-kanal_v1.0.md. Give me 30 video ideas for [niche] in an Indonesian table, sorted by priority. Add a source link to every idea that is based on a trend.",
+     "optional_routine": null
+    },
+    {
+     "name": "kreator-naskah",
+     "topic": "Hook, naskah short, dan prompt JSON adegan [nama kanal].",
+     "instructions": "Goal: write 10 short video scripts for [nama kanal] from ideas the creator has chosen. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: per script: three hook options, spoken text in Indonesian, on-screen text, call to action, and one valid JSON scene prompt in English. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not include claims that cannot be proven, invent personal stories for the creator, write scripts for ideas that were not chosen, or post anything.",
+     "reference_files": [
+      {
+       "name": "naskah-short_v1.0.md",
+       "content": "Hook, isi, dan ajakan tiap video."
+      },
+      {
+       "name": "format-json-adegan_v1.0.md",
+       "content": "Kunci dan contoh prompt JSON adegan."
+      }
+     ],
+     "first_prompt": "Read bank-ide_v1.0.md. Write a short script in Indonesian for the idea [judul ide], with three hook options and an English JSON scene prompt. Mark every claim that needs proof.",
+     "optional_routine": null
+    },
+    {
+     "name": "kreator-produksi",
+     "topic": "Shot list, langkah CapCut atau Google Flow, dan prompt thumbnail.",
+     "instructions": "Goal: turn an approved script for [nama kanal] into a production plan the creator can follow. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: shot list table with scene, shot, duration, sound and on-screen text; editing steps for CapCut or Google Flow; two English thumbnail prompts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not render or post videos, assume paid features are available, use music or images without rights, or design a thumbnail that promises something the video does not show.",
+     "reference_files": [
+      {
+       "name": "shot-list_v1.0.md",
+       "content": "Adegan, durasi, suara, dan teks layar."
+      },
+      {
+       "name": "naskah-short_v1.0.md",
+       "content": "Naskah yang sudah disetujui."
+      }
+     ],
+     "first_prompt": "Read naskah-short_v1.0.md. Make a shot list in Indonesian for the script [judul ide] and two thumbnail prompts. My equipment is [alat rekam].",
+     "optional_routine": null
+    },
+    {
+     "name": "kreator-jadwal",
+     "topic": "Kalender posting dan analitik mingguan [nama kanal].",
+     "instructions": "Goal: plan one month of posts for [nama kanal] and learn from the weekly numbers. Audience: viewers of [nama kanal]. Tone: relaxed, energetic Indonesian. Output: calendar table with date, platform, title, status and goal; weekly review with three findings and one experiment for next week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not post or schedule videos, because the creator does that; invent analytics; or explain a rise or fall as certain when it is only a guess.",
+     "reference_files": [
+      {
+       "name": "kalender-posting_v1.0.md",
+       "content": "Tanggal, platform, judul, dan status."
+      },
+      {
+       "name": "analitik-mingguan_v1.0.md",
+       "content": "Angka tayangan, retensi, dan interaksi dari kreator."
+      }
+     ],
+     "first_prompt": "Read bank-ide_v1.0.md and naskah-short_v1.0.md. Make a one-month posting calendar for [nama kanal] in Indonesian. I can post [jumlah posting per minggu] times a week.",
+     "optional_routine": {
+      "frequency": "Setiap Senin pukul 08.00",
+      "prompt": "Read the latest kalender-posting and analitik-mingguan files. Summarise last week in Indonesian with three findings and one experiment, then list this week's posts. If numbers are missing, ask for them. Do not post."
+     }
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Kunci pilar konten dulu, supaya 30 ide cukup dicari sekali.",
+    "Pilih ide sebelum meminta naskah, jangan minta naskah untuk semua ide.",
+    "Pakai satu format JSON adegan yang tetap dan rujuk filenya.",
+    "Tulis naskah dalam kelompok lima video dengan gaya yang sama.",
+    "Tempel angka analitik seminggu sekali dalam satu tabel kecil."
+   ],
+   "handoff_flow": [
+    "inti: panduan kanal disetujui, lalu dilampirkan ke ide.",
+    "ide: ide yang dipilih kreator diteruskan ke naskah.",
+    "naskah: naskah yang disetujui dilampirkan ke produksi.",
+    "produksi: video yang selesai dicatat di jadwal, lalu diposting oleh kreator.",
+    "jadwal: temuan mingguan kembali ke ide dan inti."
+   ]
+  }
+ }
+]</script>
+
+<script>
+"use strict";
+const TEMPLATE = JSON.parse(document.getElementById("data-template").textContent);
+const KUNCI = "template-duet";
+const $ = (id) => document.getElementById(id);
+
+// --- Simpanan di browser ---
+let simpanan = { aktif: null, isian: {}, salinan: {} };
+try { simpanan = Object.assign(simpanan, JSON.parse(localStorage.getItem(KUNCI))); } catch {}
+function simpan() {
+  try { localStorage.setItem(KUNCI, JSON.stringify(simpanan)); } catch {}
+}
+
+// --- Bagian kosong, misalnya [nama klien] ---
+const POLA = /\[(\p{L}[^\[\]\n]{1,98})\](?!\()/gu;
+const idIsian = (nama) => nama.toLowerCase().replace(/[-_\s]+/g, " ").trim();
+const jadiSlug = (nilai) => nilai.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+
+function kumpulkanIsian(template) {
+  const hasil = new Map();
+  (function telusuri(nilai) {
+    if (typeof nilai === "string") {
+      for (const [, nama] of nilai.matchAll(POLA)) {
+        // Bentuk berspasi lebih enak dibaca daripada bentuk nama channel, jadi dipakai sebagai label.
+        const id = idIsian(nama);
+        if (!hasil.has(id) || /\s/.test(nama) && !/\s/.test(hasil.get(id))) hasil.set(id, nama);
+      }
+    } else if (nilai && typeof nilai === "object") Object.values(nilai).forEach(telusuri);
+  })(template);
+  return hasil;
+}
+
+// Memecah teks menjadi potongan { teks, jenis }. Isian yang menempel pada tanda hubung,
+// seperti [nama klien]-inti, ditulis dalam bentuk nama channel: pt-maju-inti.
+function potong(teks, nilaiIsian) {
+  const potongan = [];
+  let akhir = 0;
+  for (const cocok of teks.matchAll(POLA)) {
+    const sebelum = teks[cocok.index - 1] || "", sesudah = teks[cocok.index + cocok[0].length] || "";
+    let nilai = (nilaiIsian[idIsian(cocok[1])] || "").trim();
+    if (nilai && (/[-_#]/.test(sebelum) || /[-_]/.test(sesudah))) nilai = jadiSlug(nilai);
+    potongan.push({ teks: teks.slice(akhir, cocok.index) });
+    potongan.push(nilai ? { teks: nilai, jenis: "terisi" } : { teks: cocok[0], jenis: "kosong" });
+    akhir = cocok.index + cocok[0].length;
+  }
+  potongan.push({ teks: teks.slice(akhir) });
+  return potongan;
+}
+
+// --- Pembuat elemen; semua teks lewat textContent ---
+function el(tag, kelas, teks) {
+  const e = document.createElement(tag);
+  if (kelas) e.className = kelas;
+  if (teks !== undefined) e.textContent = teks;
+  return e;
+}
+
+let aktif, bidang = [], kelompok = [];
+
+function buatBidang(id, label, teks, milik) {
+  const kotak = el("div", "bidang"), atas = el("div", "bidang-atas");
+  const tombol = el("button", "salin"), isi = el("div", "teks");
+  tombol.type = "button";
+  atas.append(el("h4", "", label), tombol);
+  kotak.append(atas, isi);
+  const b = { id, label, sumber: teks, isi, tombol, milik };
+  tombol.addEventListener("click", () => salin(b));
+  bidang.push(b);
+  return kotak;
+}
+
+function buatLembar(judul, terbuka) {
+  const lembar = el("details", "lembar"), ringkas = el("summary");
+  const nama = el("h3"), hitung = el("span", "hitung"), isi = el("div", "isi");
+  lembar.open = terbuka;
+  ringkas.append(nama, hitung);
+  lembar.append(ringkas, isi);
+  const k = { nama, hitung, judul };
+  kelompok.push(k);
+  return { lembar, isi, k };
+}
+
+const daftar = (nilai) => (Array.isArray(nilai) ? nilai : [nilai]).filter(Boolean);
+
+function tampilkan(template) {
+  aktif = template;
+  simpanan.aktif = template.id;
+  simpan();
+  bidang = [];
+  kelompok = [];
+  const t = template.data, hasil = $("hasil");
+  hasil.replaceChildren();
+
+  const grup = el("section", "lembar judul-grup"), isiGrup = el("div", "isi");
+  isiGrup.append(buatBidang("grup", "Nama grup", t.group_name), buatBidang("tujuan", "Tujuan grup", t.group_purpose));
+  isiGrup.append(el("p", "untuk", "Untuk: " + t.target_user));
+  grup.append(isiGrup);
+  hasil.append(grup);
+
+  t.channels.forEach((c, i) => {
+    const { lembar, isi, k } = buatLembar(c.name, i === 0);
+    const tambah = (kunci, label, teks) => teks && isi.append(buatBidang(`${i}.${kunci}`, label, teks, k));
+    tambah("nama", "Nama channel", c.name);
+    tambah("topik", "Topik", c.topic);
+    tambah("instruksi", "Instruksi", c.instructions);
+    tambah("file", "File rujukan", daftar(c.reference_files).map((f) => `- ${f.name}: ${f.content}`).join("\n"));
+    tambah("prompt", "Prompt pertama", c.first_prompt);
+    const r = c.optional_routine;
+    if (r) tambah("rutin", `Rutinitas opsional (${r.frequency})`, r.prompt);
+    hasil.append(lembar);
+  });
+
+  const { lembar, isi, k } = buatLembar("Aturan dan alur grup", false);
+  isi.append(
+    buatBidang("versi", "Aturan versi", t.version_rule, k),
+    buatBidang("alur", "Alur kerja antar-channel", daftar(t.handoff_flow).map((a, i) => `${i + 1}. ${a}`).join("\n"), k),
+    buatBidang("hemat", "Tips hemat token", daftar(t.token_saving_tips).map((a) => `- ${a}`).join("\n"), k),
+  );
+  hasil.append(lembar);
+
+  tampilkanIsian();
+  segarkan();
+}
+
+function tampilkanIsian() {
+  const nilai = simpanan.isian[aktif.id] ||= {};
+  const wadah = $("isian");
+  wadah.replaceChildren();
+  const semua = kumpulkanIsian(aktif.data);
+  for (const [id, nama] of semua) {
+    // "judul produk, mis. X" menjadi label "Judul produk" dan petunjuk "mis. X".
+    const [, pokok, petunjuk] = nama.match(/^(.*?)(?:,\s*(mis\..*|misalnya.*|contoh.*))?$/i);
+    const label = el("label"), masukan = el("input");
+    label.append(el("span", "", pokok[0].toUpperCase() + pokok.slice(1)));
+    if (petunjuk) label.append(el("span", "petunjuk", ` (${petunjuk})`));
+    masukan.type = "text";
+    masukan.autocomplete = "off";
+    masukan.value = nilai[id] || "";
+    masukan.addEventListener("input", () => { nilai[id] = masukan.value; simpan(); segarkan(); });
+    label.append(masukan);
+    wadah.append(label);
+  }
+  if (!semua.size) wadah.append(el("p", "catatan", "Template ini tidak punya bagian kosong. Langsung salin."));
+  $("kosongkan").hidden = !semua.size;
+}
+
+function segarkan() {
+  const nilai = simpanan.isian[aktif.id], salinan = simpanan.salinan[aktif.id] ||= {};
+  const pasang = (wadah, potongan) => wadah.replaceChildren(...potongan.map((p) => p.jenis ? el("span", p.jenis, p.teks) : p.teks));
+  for (const k of kelompok) { k.jumlah = k.sudah = 0; pasang(k.nama, potong(k.judul, nilai)); }
+  for (const b of bidang) {
+    const potongan = potong(b.sumber, nilai);
+    b.hasil = potongan.map((p) => p.teks).join("");
+    b.kosong = [...new Set(potongan.filter((p) => p.jenis === "kosong").map((p) => p.teks))];
+    pasang(b.isi, potongan);
+    // Tanda "Tersalin" gugur sendiri bila isian berubah setelah disalin.
+    const sudah = salinan[b.id] === b.hasil;
+    b.tombol.textContent = sudah ? "Tersalin" : "Salin";
+    b.tombol.classList.toggle("sudah", sudah);
+    b.tombol.setAttribute("aria-label", `${sudah ? "Tersalin, salin lagi" : "Salin"}: ${b.label}`);
+    if (b.milik) { b.milik.jumlah++; b.milik.sudah += sudah; }
+  }
+  for (const k of kelompok) {
+    k.hitung.textContent = `${k.sudah} dari ${k.jumlah} tersalin`;
+    k.hitung.classList.toggle("penuh", k.sudah === k.jumlah);
+  }
+}
+
+// --- Salin ---
+async function keClipboard(teks) {
+  try { await navigator.clipboard.writeText(teks); return true; } catch {}
+  // Cadangan untuk browser lama dan halaman yang dibuka tanpa https.
+  const kotak = el("textarea");
+  kotak.value = teks;
+  kotak.readOnly = true;
+  kotak.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+  document.body.append(kotak);
+  kotak.select();
+  let berhasil = false;
+  try { berhasil = document.execCommand("copy"); } catch {}
+  kotak.remove();
+  return berhasil;
+}
+
+async function salin(b) {
+  const untuk = aktif.id, teks = b.hasil;
+  if (!await keClipboard(teks)) {
+    getSelection().selectAllChildren(b.isi);
+    return beriKabar("Browser menolak menyalin. Teksnya sudah dipilih, salin lewat menu browser.");
+  }
+  b.tombol.focus();
+  simpanan.salinan[untuk][b.id] = teks;
+  simpan();
+  segarkan();
+  beriKabar(b.kosong.length ? `${b.label} tersalin, tetapi ${b.kosong.join(", ")} belum diisi.` : `${b.label} tersalin.`);
+}
+
+let jeda;
+function beriKabar(teks) {
+  $("kabar").textContent = teks;
+  clearTimeout(jeda);
+  jeda = setTimeout(() => { $("kabar").textContent = ""; }, 5000);
+}
+
+$("kosongkan").addEventListener("click", () => {
+  simpanan.isian[aktif.id] = {};
+  simpanan.salinan[aktif.id] = {};
+  simpan();
+  tampilkanIsian();
+  segarkan();
+  beriKabar("Isian template ini sudah dikosongkan.");
+});
+
+for (const t of TEMPLATE) {
+  const label = el("label"), pilih = el("input");
+  pilih.type = "radio";
+  pilih.name = "template";
+  pilih.addEventListener("change", () => tampilkan(t));
+  t.pilih = pilih;
+  label.append(pilih, el("span", "", t.judul));
+  $("pilihan").append(label);
+}
+const awal = TEMPLATE.find((t) => t.id === simpanan.aktif) || TEMPLATE[0];
+if (awal) { awal.pilih.checked = true; tampilkan(awal); }
+</script>
+</body>
+</html>
