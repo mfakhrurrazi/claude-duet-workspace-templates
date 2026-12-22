@@ -1,0 +1,110 @@
+{
+  "group_name": "电商平台：[店铺名称] - [电商平台名称]",
+  "group_purpose": "让[店铺名称]的商品在[电商平台名称]上更容易被找到和购买。",
+  "target_user": "已在 Shopee 或 Tokopedia 等电商平台开店的卖家",
+  "channels": [
+    {
+      "name": "marketplace-core",
+      "topic": "店铺诊断、重点商品和利润底线。",
+      "instructions": "Goal: find the products of [店铺名称] that deserve attention first and set the margin limit. Audience: shoppers who compare products on [电商平台名称]. Tone: clear, friendly Simplified Chinese that answers a shopper's questions quickly. Output: store audit table with product, visits, orders, rating, stock, margin and problem; five priority products with reasons; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess costs, margins or stock, ask for the store password, or state the rules or fees of [电商平台名称] from memory. Ask the owner to check the official seller help pages.",
+      "reference_files": [
+        {
+          "name": "store-audit_v1.0.md",
+          "content": "店铺现状、重点商品和利润底线。"
+        },
+        {
+          "name": "store-data_v1.0.xlsx",
+          "content": "各商品的访问量、订单和库存。"
+        }
+      ],
+      "first_prompt": "My store [店铺名称] sells on [电商平台名称]. Read store-data_v1.0.xlsx, ask me up to six questions, then write store-audit_v1.0.md in Simplified Chinese with five priority products.",
+      "optional_routine": null
+    },
+    {
+      "name": "marketplace-search",
+      "topic": "买家关键词、标题和商品类目。",
+      "instructions": "Goal: match product titles and attributes to the words shoppers really use. Audience: shoppers who compare products on [电商平台名称]. Tone: clear, friendly Simplified Chinese that answers a shopper's questions quickly. Output: table with product, main keyword, other keywords, new title, category and attributes to complete, and the source of each keyword. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent search figures, stuff a title with repeated or unrelated words, use another brand's name, or change listings yourself.",
+      "reference_files": [
+        {
+          "name": "store-keywords_v1.0.xlsx",
+          "content": "关键词、来源和新标题。"
+        },
+        {
+          "name": "store-audit_v1.0.md",
+          "content": "五款重点商品。"
+        }
+      ],
+      "first_prompt": "Read store-audit_v1.0.md. I will paste search suggestions from [电商平台名称]. Choose keywords for the five priority products and write a new title for each in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "marketplace-product-page",
+      "topic": "商品描述、图片顺序、规格和问答。",
+      "instructions": "Goal: rewrite product pages so that shoppers understand the product without asking in chat. Audience: shoppers who compare products on [电商平台名称]. Tone: clear, friendly Simplified Chinese that answers a shopper's questions quickly. Output: per product: five short benefits, full description, size or variant table, photo order with a goal for each photo, and FAQ from real buyer questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim materials, benefits, permits or certificates that are not confirmed, make photos that differ from the real item, or copy a competitor's description.",
+      "reference_files": [
+        {
+          "name": "product-pages_v1.0.md",
+          "content": "描述、图片顺序和问答。"
+        },
+        {
+          "name": "store-keywords_v1.0.xlsx",
+          "content": "已确认的标题和关键词。"
+        }
+      ],
+      "first_prompt": "Read store-keywords_v1.0.xlsx. Rewrite the page for [产品名称] in Simplified Chinese, with a photo order and FAQ. List every product detail that I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "marketplace-promotions",
+      "topic": "套装、优惠券、店铺广告和利润计算。",
+      "instructions": "Goal: choose promotions that bring orders without selling at a loss. Audience: shoppers who compare products on [电商平台名称]. Tone: clear, friendly Simplified Chinese that answers a shopper's questions quickly. Output: table with promotion, product, normal price, promotion price, all costs entered by the owner, remaining margin, stock needed and stop rule; calendar of planned promotions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not raise a price first to make a false discount, set prices without approval, join a promotion or pay for ads yourself, or assume fees. Ask for current figures.",
+      "reference_files": [
+        {
+          "name": "promotion-plan_v1.0.xlsx",
+          "content": "价格、成本、剩余利润和促销时间表。"
+        },
+        {
+          "name": "store-audit_v1.0.md",
+          "content": "各商品的利润底线。"
+        }
+      ],
+      "first_prompt": "Read store-audit_v1.0.md. I want to join [促销活动名称]. Ask me for the costs, then calculate three promotion options for [产品名称] in Simplified Chinese and recommend the safest one.",
+      "optional_routine": null
+    },
+    {
+      "name": "marketplace-report",
+      "topic": "访问量、订单和每周改进。",
+      "instructions": "Goal: see whether the changes bring more orders and choose the next product to improve. Audience: shoppers who compare products on [电商平台名称]. Tone: clear, friendly Simplified Chinese that answers a shopper's questions quickly. Output: weekly table with product, visits, orders, rate, revenue and change made; three findings; one product to work on next. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, credit one change when a promotion ran at the same time, or paste buyers' names and addresses here.",
+      "reference_files": [
+        {
+          "name": "store-data_v1.0.xlsx",
+          "content": "从卖家后台导出的每周数据。"
+        },
+        {
+          "name": "promotion-plan_v1.0.xlsx",
+          "content": "当周进行的促销。"
+        }
+      ],
+      "first_prompt": "Read store-data_v1.0.xlsx and promotion-plan_v1.0.xlsx. Compare this week with last week in Simplified Chinese, explain what may have caused the change, and pick the next product to improve.",
+      "optional_routine": {
+        "frequency": "每周一 08:00",
+        "prompt": "Read the latest store-data file. List in Simplified Chinese the products with falling visits, low stock or missing figures, in at most eight lines. Do not change any listing or price."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先处理五款重点商品，而不是整个店铺。",
+    "一次性要求所有重点商品的标题。",
+    "同类商品使用同一套描述结构。",
+    "只粘贴导出数据中需要的列。",
+    "记录每次修改的日期，避免猜测效果。"
+  ],
+  "handoff_flow": [
+    "core：重点商品确认后，附到 search。",
+    "search：标题和关键词转到 product-page。",
+    "product-page：店主发布新页面，然后把准备好的商品转到 promotions。",
+    "promotions：店主执行促销，然后为 report 导出数据。",
+    "report：发现和下一款商品记录到 core。"
+  ]
+}

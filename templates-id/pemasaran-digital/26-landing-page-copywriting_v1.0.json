@@ -1,0 +1,110 @@
+{
+  "group_name": "Landing page: [nama produk] - [nama merek]",
+  "group_purpose": "Menulis dan memperbaiki satu halaman penjualan untuk [nama produk] supaya pengunjung mau [tindakan yang diharapkan].",
+  "target_user": "Pemilik produk, penulis naskah iklan, atau tim pemasaran",
+  "channels": [
+    {
+      "name": "landing-inti",
+      "topic": "Penawaran, satu tindakan utama, dan batas klaim.",
+      "instructions": "Goal: agree on one page, one audience, one offer and one action. Audience: visitors who are considering [nama produk]. Tone: clear, convincing Indonesian without exaggeration. Output: one-page brief with audience, offer, price, main action, traffic source, proof available, claims not allowed, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent product features, prices, guarantees or proof, or add a second goal to the page.",
+      "reference_files": [
+        {
+          "name": "brief-halaman_v1.0.md",
+          "content": "Penawaran, sasaran, tindakan, dan bukti."
+        },
+        {
+          "name": "data-halaman_v1.0.xlsx",
+          "content": "Kunjungan dan hasil halaman lama, bila ada."
+        }
+      ],
+      "first_prompt": "I need a landing page for [nama produk] by [nama merek]. Visitors should [tindakan yang diharapkan]. Ask me up to seven questions about the offer and proof, then write brief-halaman_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-riset",
+      "topic": "Kata-kata pelanggan, keberatan, dan halaman pembanding.",
+      "instructions": "Goal: collect the words customers use for their problem, their hopes and their doubts. Audience: visitors who are considering [nama produk]. Tone: clear, convincing Indonesian without exaggeration. Output: table with exact quote, theme, source and how to use it; ranked list of five objections with an honest answer; notes on comparison pages with links. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent quotes, show customers' names, or copy sentences from a competitor's page.",
+      "reference_files": [
+        {
+          "name": "suara-pelanggan_v1.0.md",
+          "content": "Kutipan pelanggan, tema, dan keberatan."
+        },
+        {
+          "name": "brief-halaman_v1.0.md",
+          "content": "Sasaran dan penawaran yang disetujui."
+        }
+      ],
+      "first_prompt": "Read brief-halaman_v1.0.md. I will paste reviews and customer questions without names. Group them in Indonesian by problem, hope and doubt, and list the five objections the page must answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-naskah",
+      "topic": "Judul, isi, bukti, dan tombol ajakan.",
+      "instructions": "Goal: write the full page so that a visitor understands the offer within the first screen. Audience: visitors who are considering [nama produk]. Tone: clear, convincing Indonesian without exaggeration. Output: five headline options; then section by section: purpose, copy, proof and button text; FAQ; a list of claims with their evidence. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use fake countdowns, invented testimonials or limited stock, hide costs or conditions, or make claims missing from the brief.",
+      "reference_files": [
+        {
+          "name": "naskah-halaman_v1.0.md",
+          "content": "Naskah tiap bagian halaman beserta buktinya."
+        },
+        {
+          "name": "suara-pelanggan_v1.0.md",
+          "content": "Kata-kata dan keberatan pelanggan."
+        }
+      ],
+      "first_prompt": "Read brief-halaman_v1.0.md and suara-pelanggan_v1.0.md. Give me five headline options and the page outline in Indonesian. After I choose, write the full page copy.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-tata-letak",
+      "topic": "Susunan bagian, tampilan ponsel, dan formulir.",
+      "instructions": "Goal: turn the approved copy into a layout that is easy to build in [alat pembuat halaman] and easy to use on a phone. Audience: visitors who are considering [nama produk]. Tone: clear, convincing Indonesian without exaggeration. Output: section list with text, image idea and alt text, button position and mobile notes; form fields reduced to what is needed; pre-publish checklist. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish the page, assume features of [alat pembuat halaman] without asking, collect unnecessary personal data, or use images without permission.",
+      "reference_files": [
+        {
+          "name": "susunan-halaman_v1.0.md",
+          "content": "Urutan bagian, gambar, tombol, dan formulir."
+        },
+        {
+          "name": "naskah-halaman_v1.0.md",
+          "content": "Naskah yang sudah disetujui."
+        }
+      ],
+      "first_prompt": "Read naskah-halaman_v1.0.md. Make a mobile-first layout plan in Indonesian that I can build in [alat pembuat halaman], with a checklist to test the page before it goes live.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-uji",
+      "topic": "Data kunjungan, uji A/B, dan perbaikan halaman.",
+      "instructions": "Goal: find where visitors stop and test one improvement at a time. Audience: visitors who are considering [nama produk]. Tone: clear, convincing Indonesian without exaggeration. Output: table with step, visitors, drop-off and possible reason; one test with question, change, measure and stop rule; dated result log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, quote an average conversion rate as a target, call a winner from too few visitors, or change the live page.",
+      "reference_files": [
+        {
+          "name": "data-halaman_v1.0.xlsx",
+          "content": "Kunjungan, klik tombol, dan formulir terkirim."
+        },
+        {
+          "name": "susunan-halaman_v1.0.md",
+          "content": "Susunan halaman yang sedang tayang."
+        }
+      ],
+      "first_prompt": "Read data-halaman_v1.0.xlsx and susunan-halaman_v1.0.md. Show me in Indonesian where visitors drop off, say what is still a guess, and design one test.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 09.00, selama uji berjalan",
+        "prompt": "Read the latest data-halaman file. Report the running test in Indonesian in at most six lines and say whether there is enough data to decide. If the figures are missing, ask for them. Do not change the page."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci satu tindakan utama dulu, supaya naskah tidak melebar.",
+    "Pilih judul dan kerangka sebelum meminta naskah lengkap.",
+    "Perbaiki satu bagian saja, jangan minta seluruh halaman ditulis ulang.",
+    "Tempel kutipan pelanggan yang paling mewakili, cukup 15 buah.",
+    "Pakai ulang jawaban keberatan untuk iklan dan balasan chat."
+  ],
+  "handoff_flow": [
+    "inti: brief disetujui, lalu dilampirkan ke riset.",
+    "riset: kutipan dan keberatan dilampirkan ke naskah.",
+    "naskah: naskah yang disetujui diteruskan ke tata-letak.",
+    "tata-letak: tim menerbitkan halaman, lalu mengisi datanya untuk uji.",
+    "uji: hasil uji kembali ke naskah dan inti."
+  ]
+}

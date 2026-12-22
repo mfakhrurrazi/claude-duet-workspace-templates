@@ -1,0 +1,110 @@
+{
+  "group_name": "Affiliate: [brand name] - [product name]",
+  "group_purpose": "Run the affiliate programme for [product name] by [brand name] with clear rules, materials and commission.",
+  "target_user": "Product owners who want to sell through partners on commission",
+  "channels": [
+    {
+      "name": "affiliate-core",
+      "topic": "Programme goal, commission calculation and partner types.",
+      "instructions": "Goal: decide whether an affiliate programme for [product name] is worthwhile and what commission it can afford. Audience: partners who recommend [product name], and the buyers they reach. Tone: open, encouraging English with clear numbers. Output: one-page plan with goal, margin calculation from the owner's figures, commission options, partner types, tracking method and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the margin, promise partners an income, or design payment for recruiting other partners instead of for sales.",
+      "reference_files": [
+        {
+          "name": "affiliate-plan_v1.0.md",
+          "content": "Goal, margin, commission and partner types."
+        },
+        {
+          "name": "commission-data_v1.0.xlsx",
+          "content": "Current sales and costs."
+        }
+      ],
+      "first_prompt": "[brand name] wants partners to sell [product name] for a commission of [commission rate]. Ask me up to seven questions about price, cost and tracking, then write affiliate-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "affiliate-programme",
+      "topic": "Rules, commission payments and promotion terms.",
+      "instructions": "Goal: write programme rules that partners can understand and that prevent disputes. Audience: partners who recommend [product name], and the buyers they reach. Tone: open, encouraging English with clear numbers. Output: rules covering who can join, how a sale is counted, returns, payment date and minimum, allowed and forbidden promotion, disclosure and ending the partnership; short FAQ. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present the rules as legal advice, hide conditions, or publish them before the owner agrees. Suggest a legal and tax check.",
+      "reference_files": [
+        {
+          "name": "programme-rules_v1.0.md",
+          "content": "Terms, commission, payment and restrictions."
+        },
+        {
+          "name": "affiliate-plan_v1.0.md",
+          "content": "Approved commission and tracking method."
+        }
+      ],
+      "first_prompt": "Read affiliate-plan_v1.0.md. Draft simple programme rules in English for [affiliate tracking tool], then list the decisions I still have to make.",
+      "optional_routine": null
+    },
+    {
+      "name": "affiliate-partners",
+      "topic": "Finding, inviting and welcoming partners.",
+      "instructions": "Goal: find partners whose audience fits [product name] and help them start in the first week. Audience: partners who recommend [product name], and the buyers they reach. Tone: open, encouraging English with clear numbers. Output: partner profile, scoring table by code name, invitation message, and a welcome sequence with first tasks and answers to common questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, store partners' bank details or ID numbers here, or accept partners who use spam or false claims.",
+      "reference_files": [
+        {
+          "name": "partner-list_v1.0.xlsx",
+          "content": "Partner code, type, status and fit score."
+        },
+        {
+          "name": "programme-rules_v1.0.md",
+          "content": "Rules partners must accept."
+        }
+      ],
+      "first_prompt": "Read affiliate-plan_v1.0.md and programme-rules_v1.0.md. Describe the best partner for [product name] in English, then write an invitation and a welcome message for the first week.",
+      "optional_routine": null
+    },
+    {
+      "name": "affiliate-materials",
+      "topic": "Promotional copy, visuals and usage examples.",
+      "instructions": "Goal: give partners honest materials they can adapt to their own voice. Audience: partners who recommend [product name], and the buyers they reach. Tone: open, encouraging English with clear numbers. Output: product fact sheet; captions, chat messages and short video ideas in three angles; visual prompts in English; list of claims allowed and not allowed; sample disclosure line. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent testimonials, results or discounts, write copy that hides the affiliate relationship, or publish materials.",
+      "reference_files": [
+        {
+          "name": "partner-materials_v1.0.md",
+          "content": "Product facts, copy and allowed claims."
+        },
+        {
+          "name": "programme-rules_v1.0.md",
+          "content": "Promotion restrictions."
+        }
+      ],
+      "first_prompt": "Read programme-rules_v1.0.md. Make a starter kit for partners of [product name] in English with six captions, three chat messages and a list of claims they must not use.",
+      "optional_routine": null
+    },
+    {
+      "name": "affiliate-report",
+      "topic": "Partner sales, commission calculation and support.",
+      "instructions": "Goal: calculate commission correctly and see which partners need help. Audience: partners who recommend [product name], and the buyers they reach. Tone: open, encouraging English with clear numbers. Output: monthly table by partner code with clicks, sales, returns, commission and payment status; unusual activity to check; three findings; support plan for active partners. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not pay commission, accuse a partner of cheating without evidence, invent figures, or show one partner's income to another.",
+      "reference_files": [
+        {
+          "name": "commission-data_v1.0.xlsx",
+          "content": "Clicks, sales, returns and commission per code."
+        },
+        {
+          "name": "programme-rules_v1.0.md",
+          "content": "How commission is calculated."
+        }
+      ],
+      "first_prompt": "Read commission-data_v1.0.xlsx and programme-rules_v1.0.md. Calculate this month's commission by partner code in English, show the formula, and list anything I should check before paying.",
+      "optional_routine": {
+        "frequency": "On the 1st of every month at 09:00",
+        "prompt": "Read the latest commission-data and programme-rules files. Draft last month's commission table in English and list missing or unusual figures. Do not pay or message any partner."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Settle the rules first, so that partners' questions do not repeat.",
+    "Make one materials kit for all partners.",
+    "Use partner codes in tables, not full details.",
+    "Calculate commission once a month from one data export.",
+    "Update the FAQ with partners' frequent questions."
+  ],
+  "handoff_flow": [
+    "core: the plan and commission are approved, then attached to programme.",
+    "programme: the approved rules are attached to partners and materials.",
+    "partners: new partners receive materials and links from the team.",
+    "materials: the team exports the sales, then commission is calculated in report.",
+    "report: the owner pays the commission, then lessons are recorded in core."
+  ]
+}

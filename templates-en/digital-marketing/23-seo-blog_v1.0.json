@@ -1,0 +1,110 @@
+{
+  "group_name": "SEO: [website name] - [main topic]",
+  "group_purpose": "Make the [website name] blog easier to find in search for the topic [main topic].",
+  "target_user": "Website owners, bloggers or content teams",
+  "channels": [
+    {
+      "name": "seo-core",
+      "topic": "Goals, readers and topic focus of [website name].",
+      "instructions": "Goal: decide what [website name] should be known for in search and how that helps the business. Audience: people who search for help with [main topic]. Tone: helpful, plain English that explains before it sells. Output: one-page strategy with goal, readers, three topic clusters, pages that matter most, author's real experience to use, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a ranking or a date for results, invent traffic figures, or suggest buying links.",
+      "reference_files": [
+        {
+          "name": "seo-strategy_v1.0.md",
+          "content": "Goals, readers and topic clusters."
+        },
+        {
+          "name": "search-data_v1.0.xlsx",
+          "content": "Starting figures from Google Search Console."
+        }
+      ],
+      "first_prompt": "My website [website name] covers [main topic]. Ask me up to seven questions about my readers, business and existing pages, then write seo-strategy_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-keywords",
+      "topic": "Keyword map, search intent and article plan.",
+      "instructions": "Goal: map keywords to one page each and plan the articles in a sensible order. Audience: people who search for help with [main topic]. Tone: helpful, plain English that explains before it sells. Output: table with cluster, keyword, intent, target page, new or existing, and priority; a list of pages that compete for the same keyword. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent search volume or difficulty scores, plan two pages for one keyword, or choose keywords unrelated to the business.",
+      "reference_files": [
+        {
+          "name": "keyword-map_v1.0.xlsx",
+          "content": "Keywords, intent, pages and priority."
+        },
+        {
+          "name": "seo-strategy_v1.0.md",
+          "content": "Approved topic clusters."
+        }
+      ],
+      "first_prompt": "Read seo-strategy_v1.0.md. Make a keyword map for [main topic] in English with 20 keywords in the language our readers use, and suggest the first five articles. Mark figures we must check in a keyword tool.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-articles",
+      "topic": "Outlines, article drafts and internal links.",
+      "instructions": "Goal: write articles that answer the search fully and add something the reader cannot find elsewhere. Audience: people who search for help with [main topic]. Tone: helpful, plain English that explains before it sells. Output: outline for approval first; then the article with title options, meta description, headings, internal links, sources with links, and questions only the author can answer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish articles, invent facts, sources or experience, repeat keywords unnaturally, or copy other sites.",
+      "reference_files": [
+        {
+          "name": "article_v1.0.md",
+          "content": "Outline, body, meta description and sources."
+        },
+        {
+          "name": "keyword-map_v1.0.xlsx",
+          "content": "Keyword and intent for each article."
+        }
+      ],
+      "first_prompt": "Read seo-strategy_v1.0.md and keyword-map_v1.0.xlsx. Write an outline in English for [article title], and ask me three questions about my own experience to include. Wait for my approval before you write the article.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-technical",
+      "topic": "Page checks and the website fix list.",
+      "instructions": "Goal: find page problems that make [website name] harder to find or use, and explain the fixes in plain words. Audience: people who search for help with [main topic]. Tone: helpful, plain English that explains before it sells. Output: table with page, problem, evidence, fix, effort, person in charge and status, sorted by importance. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the website, ask for passwords, report a problem you have not seen evidence for, or bury the owner in minor issues.",
+      "reference_files": [
+        {
+          "name": "fix-list_v1.0.md",
+          "content": "Page problems, evidence, fixes and status."
+        },
+        {
+          "name": "search-data_v1.0.xlsx",
+          "content": "Pages and errors exported by the team."
+        }
+      ],
+      "first_prompt": "Read search-data_v1.0.xlsx. I will paste the text and title of our five main pages. Check each one and list the fixes in English in order of importance.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-report",
+      "topic": "Clicks, positions and articles to update.",
+      "instructions": "Goal: see which pages gain or lose search visits and decide what to update next. Audience: people who search for help with [main topic]. Tone: helpful, plain English that explains before it sells. Output: monthly table with page, clicks, impressions, average position and change; three findings; three pages to update with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, explain a change with certainty when the cause is unknown, or judge a new article too early.",
+      "reference_files": [
+        {
+          "name": "search-data_v1.0.xlsx",
+          "content": "Clicks, impressions and position for each page."
+        },
+        {
+          "name": "keyword-map_v1.0.xlsx",
+          "content": "Target page for each keyword."
+        }
+      ],
+      "first_prompt": "Read search-data_v1.0.xlsx and keyword-map_v1.0.xlsx. Report this month's search results in English, then choose three articles to update and say what to change.",
+      "optional_routine": {
+        "frequency": "On the 1st of every month at 09:00",
+        "prompt": "Read the latest search-data file. Summarise last month in English in at most ten lines and name three pages to update. If the figures are missing, ask for them. Do not edit any page."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the outline first, so that the article is not rewritten.",
+    "Update old articles that already get visits before writing new ones.",
+    "Paste only the top 20 pages from the search data.",
+    "Finish one topic cluster before moving to another.",
+    "Start a new chat for each article."
+  ],
+  "handoff_flow": [
+    "core: the topic clusters are approved, then attached to keywords.",
+    "keywords: the article plan goes to articles.",
+    "articles: published articles are listed for checking in technical.",
+    "technical: finished fixes are dated, so that report can show their effect.",
+    "report: pages that need an update go back to articles."
+  ]
+}

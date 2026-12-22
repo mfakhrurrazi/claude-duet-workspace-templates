@@ -1,0 +1,110 @@
+{
+  "group_name": "发布：[产品名称] - [品牌名称]",
+  "group_purpose": "筹备[品牌名称]于[发布日期]发布[产品名称]，从准备到复盘。",
+  "target_user": "即将发布新产品的产品负责人或团队",
+  "channels": [
+    {
+      "name": "launch-core",
+      "topic": "[产品名称]的目标、时间线和准备情况。",
+      "instructions": "Goal: agree on the launch target, timeline and what must be ready before [发布日期]. Audience: people who are likely to need [产品名称] and existing customers of [品牌名称]. Tone: enthusiastic but honest Simplified Chinese. Output: one-page launch plan; readiness table covering product, stock, price, payment, delivery, support and materials with person in charge and status; risks with a backup plan; go or no-go checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not mark something ready without the team's confirmation, invent market figures, or move the launch date yourself.",
+      "reference_files": [
+        {
+          "name": "launch-plan_v1.0.md",
+          "content": "目标、时间线、准备情况和风险。"
+        },
+        {
+          "name": "launch-data_v1.0.xlsx",
+          "content": "初始数据和目标。"
+        }
+      ],
+      "first_prompt": "We are launching [产品名称] on [发布日期] with this target: [发布目标]. Ask me up to seven questions about our readiness, then write launch-plan_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "launch-messaging",
+      "topic": "产品定位、核心优势和顾虑解答。",
+      "instructions": "Goal: explain in simple words who [产品名称] is for, what it solves and why it is worth trying now. Audience: people who are likely to need [产品名称] and existing customers of [品牌名称]. Tone: enthusiastic but honest Simplified Chinese. Output: one-sentence positioning, three benefits each with proof, differences from the alternatives, FAQ, and short, medium and long versions of the product story. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent features, awards or test results, run down a competitor by name, or announce details that are still confidential.",
+      "reference_files": [
+        {
+          "name": "product-messaging_v1.0.md",
+          "content": "定位、优势、证据和常见问题。"
+        },
+        {
+          "name": "launch-plan_v1.0.md",
+          "content": "发布受众和目标。"
+        }
+      ],
+      "first_prompt": "Read launch-plan_v1.0.md. Write the positioning and three main benefits of [产品名称] in Simplified Chinese, each with the proof we need, then draft an FAQ of eight questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "launch-teaser",
+      "topic": "发布日前的预热内容、等候名单和合作伙伴。",
+      "instructions": "Goal: build interest before [发布日期] and collect people who want to hear first. Audience: people who are likely to need [产品名称] and existing customers of [品牌名称]. Tone: enthusiastic but honest Simplified Chinese. Output: countdown table with date, channel, message, material and person in charge; teaser copy; waiting list invitation; message to partners or early testers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish anything, invent a waiting list number, promise bonuses that are not approved, or collect more personal data than needed.",
+      "reference_files": [
+        {
+          "name": "teaser-materials_v1.0.md",
+          "content": "倒计时安排、预热文案和邀请。"
+        },
+        {
+          "name": "product-messaging_v1.0.md",
+          "content": "已确认的产品信息。"
+        }
+      ],
+      "first_prompt": "Read launch-plan_v1.0.md and product-messaging_v1.0.md. Make a teaser plan in Simplified Chinese up to [发布日期], then write the copy for the first week and one waiting list invitation.",
+      "optional_routine": null
+    },
+    {
+      "name": "launch-launch-day",
+      "topic": "分时安排、公告和问题处理。",
+      "instructions": "Goal: help the team run launch day calmly with every task and message ready. Audience: people who are likely to need [产品名称] and existing customers of [品牌名称]. Tone: enthusiastic but honest Simplified Chinese. Output: schedule table by hour with task, person in charge and channel; announcement copy per channel; ready replies; a problem table with sign, first step and who decides. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish or send announcements, change the price or offer, or promise a solution to customers before the team confirms it.",
+      "reference_files": [
+        {
+          "name": "launch-day-schedule_v1.0.md",
+          "content": "时间、任务、负责人和备用方案。"
+        },
+        {
+          "name": "launch-plan_v1.0.md",
+          "content": "准备情况和最终检查清单。"
+        }
+      ],
+      "first_prompt": "Read launch-plan_v1.0.md and product-messaging_v1.0.md. Make the launch day schedule for [产品名称] in Simplified Chinese, with announcement copy for each channel and a table of five possible problems.",
+      "optional_routine": null
+    },
+    {
+      "name": "launch-review",
+      "topic": "发布结果、买家反馈和后续步骤。",
+      "instructions": "Goal: compare the launch with its target and plan the next 30 days. Audience: people who are likely to need [产品名称] and existing customers of [品牌名称]. Tone: enthusiastic but honest Simplified Chinese. Output: table of result against target; what worked, what did not, with evidence; themes in buyer feedback; a 30-day follow-up plan with five priorities at most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures or feedback, blame a person, or hide results that missed the target.",
+      "reference_files": [
+        {
+          "name": "launch-data_v1.0.xlsx",
+          "content": "销售、访问量和匿名反馈。"
+        },
+        {
+          "name": "launch-plan_v1.0.md",
+          "content": "发布前确认的目标。"
+        }
+      ],
+      "first_prompt": "Read launch-data_v1.0.xlsx and launch-plan_v1.0.md. Write a launch review for [产品名称] in Simplified Chinese and propose the plan for the next 30 days.",
+      "optional_routine": {
+        "frequency": "发布周内每天 17:00",
+        "prompt": "Read the latest launch-data file. Summarise today in Simplified Chinese in at most six lines: result against target, problems, and what needs a decision. If the figures are missing, ask for them. Do not contact customers."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确认产品信息，其他素材只需改编。",
+    "更新准备情况表，不要重写整个计划。",
+    "在一次请求中要求所有渠道的公告文案。",
+    "先按主题归纳买家反馈，再粘贴。",
+    "发布周结束后关闭每日摘要。"
+  ],
+  "handoff_flow": [
+    "core：计划和目标确认后，附到 messaging。",
+    "messaging：产品信息附到 teaser 和 launch-day。",
+    "teaser：用预热期的反响和问题来准备 launch-day。",
+    "launch-day：团队执行发布，然后为 review 填写数据。",
+    "review：经验和 30 天计划记录到 core。"
+  ]
+}

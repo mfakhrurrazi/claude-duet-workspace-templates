@@ -1,0 +1,110 @@
+{
+  "group_name": "Peluncuran: [nama produk] - [nama merek]",
+  "group_purpose": "Menyiapkan peluncuran [nama produk] dari [nama merek] pada [tanggal peluncuran], dari kesiapan sampai evaluasi.",
+  "target_user": "Pemilik produk atau tim yang akan meluncurkan produk baru",
+  "channels": [
+    {
+      "name": "luncur-inti",
+      "topic": "Target, linimasa, dan kesiapan peluncuran [nama produk].",
+      "instructions": "Goal: agree on the launch target, timeline and what must be ready before [tanggal peluncuran]. Audience: people who are likely to need [nama produk] and existing customers of [nama merek]. Tone: enthusiastic but honest Indonesian. Output: one-page launch plan; readiness table covering product, stock, price, payment, delivery, support and materials with person in charge and status; risks with a backup plan; go or no-go checklist. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not mark something ready without the team's confirmation, invent market figures, or move the launch date yourself.",
+      "reference_files": [
+        {
+          "name": "rencana-peluncuran_v1.0.md",
+          "content": "Target, linimasa, kesiapan, dan risiko."
+        },
+        {
+          "name": "data-peluncuran_v1.0.xlsx",
+          "content": "Angka awal dan target."
+        }
+      ],
+      "first_prompt": "We are launching [nama produk] on [tanggal peluncuran] with this target: [target peluncuran]. Ask me up to seven questions about our readiness, then write rencana-peluncuran_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "luncur-pesan",
+      "topic": "Posisi produk, manfaat utama, dan jawaban keberatan.",
+      "instructions": "Goal: explain in simple words who [nama produk] is for, what it solves and why it is worth trying now. Audience: people who are likely to need [nama produk] and existing customers of [nama merek]. Tone: enthusiastic but honest Indonesian. Output: one-sentence positioning, three benefits each with proof, differences from the alternatives, FAQ, and short, medium and long versions of the product story. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent features, awards or test results, run down a competitor by name, or announce details that are still confidential.",
+      "reference_files": [
+        {
+          "name": "pesan-produk_v1.0.md",
+          "content": "Posisi, manfaat, bukti, dan tanya jawab."
+        },
+        {
+          "name": "rencana-peluncuran_v1.0.md",
+          "content": "Sasaran dan target peluncuran."
+        }
+      ],
+      "first_prompt": "Read rencana-peluncuran_v1.0.md. Write the positioning and three main benefits of [nama produk] in Indonesian, each with the proof we need, then draft an FAQ of eight questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "luncur-pemanasan",
+      "topic": "Teaser, daftar tunggu, dan mitra sebelum hari peluncuran.",
+      "instructions": "Goal: build interest before [tanggal peluncuran] and collect people who want to hear first. Audience: people who are likely to need [nama produk] and existing customers of [nama merek]. Tone: enthusiastic but honest Indonesian. Output: countdown table with date, channel, message, material and person in charge; teaser copy; waiting list invitation; message to partners or early testers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish anything, invent a waiting list number, promise bonuses that are not approved, or collect more personal data than needed.",
+      "reference_files": [
+        {
+          "name": "materi-pemanasan_v1.0.md",
+          "content": "Jadwal hitung mundur, teks teaser, dan ajakan."
+        },
+        {
+          "name": "pesan-produk_v1.0.md",
+          "content": "Pesan produk yang sudah disetujui."
+        }
+      ],
+      "first_prompt": "Read rencana-peluncuran_v1.0.md and pesan-produk_v1.0.md. Make a teaser plan in Indonesian up to [tanggal peluncuran], then write the copy for the first week and one waiting list invitation.",
+      "optional_routine": null
+    },
+    {
+      "name": "luncur-hari-h",
+      "topic": "Susunan jam, pengumuman, dan penanganan masalah.",
+      "instructions": "Goal: help the team run launch day calmly with every task and message ready. Audience: people who are likely to need [nama produk] and existing customers of [nama merek]. Tone: enthusiastic but honest Indonesian. Output: schedule table by hour with task, person in charge and channel; announcement copy per channel; ready replies; a problem table with sign, first step and who decides. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish or send announcements, change the price or offer, or promise a solution to customers before the team confirms it.",
+      "reference_files": [
+        {
+          "name": "jadwal-hari-peluncuran_v1.0.md",
+          "content": "Jam, tugas, penanggung jawab, dan rencana cadangan."
+        },
+        {
+          "name": "rencana-peluncuran_v1.0.md",
+          "content": "Kesiapan dan daftar periksa akhir."
+        }
+      ],
+      "first_prompt": "Read rencana-peluncuran_v1.0.md and pesan-produk_v1.0.md. Make the launch day schedule for [nama produk] in Indonesian, with announcement copy for each channel and a table of five possible problems.",
+      "optional_routine": null
+    },
+    {
+      "name": "luncur-evaluasi",
+      "topic": "Hasil peluncuran, masukan pembeli, dan langkah lanjutan.",
+      "instructions": "Goal: compare the launch with its target and plan the next 30 days. Audience: people who are likely to need [nama produk] and existing customers of [nama merek]. Tone: enthusiastic but honest Indonesian. Output: table of result against target; what worked, what did not, with evidence; themes in buyer feedback; a 30-day follow-up plan with five priorities at most. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures or feedback, blame a person, or hide results that missed the target.",
+      "reference_files": [
+        {
+          "name": "data-peluncuran_v1.0.xlsx",
+          "content": "Penjualan, kunjungan, dan masukan tanpa nama."
+        },
+        {
+          "name": "rencana-peluncuran_v1.0.md",
+          "content": "Target yang disetujui sebelum peluncuran."
+        }
+      ],
+      "first_prompt": "Read data-peluncuran_v1.0.xlsx and rencana-peluncuran_v1.0.md. Write a launch review for [nama produk] in Indonesian and propose the plan for the next 30 days.",
+      "optional_routine": {
+        "frequency": "Setiap hari pukul 17.00, selama minggu peluncuran",
+        "prompt": "Read the latest data-peluncuran file. Summarise today in Indonesian in at most six lines: result against target, problems, and what needs a decision. If the figures are missing, ask for them. Do not contact customers."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui pesan produk dulu, supaya semua materi tinggal disesuaikan.",
+    "Perbarui tabel kesiapan, jangan minta rencana ditulis ulang.",
+    "Minta teks pengumuman untuk semua saluran dalam satu permintaan.",
+    "Rangkum masukan pembeli per tema sebelum ditempel.",
+    "Matikan rangkuman harian setelah minggu peluncuran."
+  ],
+  "handoff_flow": [
+    "inti: rencana dan target disetujui, lalu dilampirkan ke pesan.",
+    "pesan: pesan produk dilampirkan ke pemanasan dan hari-h.",
+    "pemanasan: minat dan pertanyaan dari teaser dipakai untuk menyiapkan hari-h.",
+    "hari-h: tim menjalankan peluncuran, lalu mengisi data untuk evaluasi.",
+    "evaluasi: pelajaran dan rencana 30 hari dicatat di inti."
+  ]
+}

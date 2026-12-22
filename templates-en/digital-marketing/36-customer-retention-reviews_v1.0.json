@@ -1,0 +1,110 @@
+{
+  "group_name": "Retention: [business name] - [product name]",
+  "group_purpose": "Keep [business name]'s customers satisfied, buying [product name] again and willing to leave honest reviews.",
+  "target_user": "Business owners or teams who already have customers and want them to return",
+  "channels": [
+    {
+      "name": "retention-core",
+      "topic": "Goals, reasons customers return and main measure.",
+      "instructions": "Goal: understand why customers come back or stay away and choose one main measure. Audience: people who have already bought from [business name]. Tone: grateful, sincere English that does not push. Output: one-page plan with goal, main measure, usual time between purchases from the owner's data, moments after purchase that matter, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a repeat purchase rate, assume customers' reasons without asking, or start with discounts before checking product and service problems.",
+      "reference_files": [
+        {
+          "name": "retention-plan_v1.0.md",
+          "content": "Goals, measure and moments after purchase."
+        },
+        {
+          "name": "repeat-purchase-data_v1.0.xlsx",
+          "content": "Repeat purchases without customer names."
+        }
+      ],
+      "first_prompt": "[business name] wants more customers to buy [product name] again. Ask me up to seven questions about our customers and service, then write retention-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "retention-groups",
+      "topic": "New, loyal and inactive customers.",
+      "instructions": "Goal: group customers by when, how often and how much they buy so that each group gets suitable attention. Audience: people who have already bought from [business name]. Tone: grateful, sincere English that does not push. Output: table with group, rule, number of customers, need, suitable action and priority; customers written as codes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store names, phone numbers or addresses here, invent limits without looking at the data, or treat customers unfairly because of personal traits.",
+      "reference_files": [
+        {
+          "name": "customer-groups_v1.0.xlsx",
+          "content": "Codes, group rules and number of customers."
+        },
+        {
+          "name": "repeat-purchase-data_v1.0.xlsx",
+          "content": "Purchase dates and values per code."
+        }
+      ],
+      "first_prompt": "Read repeat-purchase-data_v1.0.xlsx. Suggest four simple customer groups in English with the rule and number of customers in each, and say which group to work on first.",
+      "optional_routine": null
+    },
+    {
+      "name": "retention-programme",
+      "topic": "After-purchase messages, loyalty programme and win-back.",
+      "instructions": "Goal: design small, affordable reasons for customers to return. Audience: people who have already bought from [business name]. Tone: grateful, sincere English that does not push. Output: after-purchase message sequence for [customer contact channel]; simple loyalty idea with cost calculation; win-back message; rule for stopping contact. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, promise a reward that is not approved, contact people without permission, or design rewards that lose money.",
+      "reference_files": [
+        {
+          "name": "customer-programme_v1.0.md",
+          "content": "Message sequence, reward, cost and stop rule."
+        },
+        {
+          "name": "customer-groups_v1.0.xlsx",
+          "content": "Target groups."
+        }
+      ],
+      "first_prompt": "Read retention-plan_v1.0.md and customer-groups_v1.0.xlsx. Design an after-purchase sequence and one loyalty idea for [product name] in English, using this reward: [approved reward]. Show the cost for each customer.",
+      "optional_routine": null
+    },
+    {
+      "name": "retention-reviews",
+      "topic": "Review requests, replies and complaint patterns.",
+      "instructions": "Goal: ask for honest reviews, reply to them well and learn from complaints. Audience: people who have already bought from [business name]. Tone: grateful, sincere English that does not push. Output: polite review request that is the same for every customer; reply templates for good, average and bad reviews; table of complaint themes with cause and fix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write fake reviews, offer a reward only for good reviews, ask unhappy customers to delete a review, reply yourself, or reveal customer data in a reply.",
+      "reference_files": [
+        {
+          "name": "reviews-and-replies_v1.0.md",
+          "content": "Review requests, replies and complaint themes."
+        },
+        {
+          "name": "retention-plan_v1.0.md",
+          "content": "The business's service promise."
+        }
+      ],
+      "first_prompt": "I will paste recent reviews without names. Group them by theme in English, draft a reply to each, and list the three problems we should fix first.",
+      "optional_routine": null
+    },
+    {
+      "name": "retention-review",
+      "topic": "Repeat purchases, reviews and service improvements.",
+      "instructions": "Goal: check whether customers return more often and which action helped. Audience: people who have already bought from [business name]. Tone: grateful, sincere English that does not push. Output: monthly table by group with customers, repeat purchases, reviews and complaints; three findings with evidence; one improvement with owner and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, claim that a programme caused a rise without comparison, or hide bad reviews.",
+      "reference_files": [
+        {
+          "name": "repeat-purchase-data_v1.0.xlsx",
+          "content": "Repeat purchases this month and last month."
+        },
+        {
+          "name": "customer-programme_v1.0.md",
+          "content": "Programmes now running."
+        }
+      ],
+      "first_prompt": "Read repeat-purchase-data_v1.0.xlsx, customer-programme_v1.0.md and reviews-and-replies_v1.0.md. Review this month in English: which group returned more, what customers complained about, and one improvement to make.",
+      "optional_routine": {
+        "frequency": "On the 1st of every month at 09:00",
+        "prompt": "Read the latest repeat-purchase-data and reviews-and-replies files. Summarise repeat purchases and complaints in English in at most eight lines. If the figures are missing, ask for them. Do not contact customers."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix the biggest complaint before starting a new programme.",
+    "Use customer codes to keep the table short and safe.",
+    "Paste this month's reviews together, not one at a time.",
+    "Reuse reply templates for similar reviews.",
+    "Start with one customer group."
+  ],
+  "handoff_flow": [
+    "core: the plan is approved, then attached to groups.",
+    "groups: the priority group goes to programme.",
+    "programme: the team runs the programme, then asks all buyers for a review.",
+    "reviews: complaint themes and programme results are attached to review.",
+    "review: service improvements are recorded in core."
+  ]
+}

@@ -217,6 +217,177 @@
       "version": "1.0",
       "prefix": "health",
       "category": "personal-health"
+    },
+    {
+      "number": 20,
+      "slug": "social-media-content-strategy",
+      "title": "Social Media Content Strategy",
+      "file": "digital-marketing/20-social-media-content-strategy_v1.0.json",
+      "version": "1.0",
+      "prefix": "social",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 21,
+      "slug": "meta-ads",
+      "title": "Meta Ads",
+      "file": "digital-marketing/21-meta-ads_v1.0.json",
+      "version": "1.0",
+      "prefix": "metaads",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 22,
+      "slug": "google-ads",
+      "title": "Google Ads",
+      "file": "digital-marketing/22-google-ads_v1.0.json",
+      "version": "1.0",
+      "prefix": "gads",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 23,
+      "slug": "seo-blog",
+      "title": "SEO and Blog",
+      "file": "digital-marketing/23-seo-blog_v1.0.json",
+      "version": "1.0",
+      "prefix": "seo",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 24,
+      "slug": "email-marketing",
+      "title": "Email Marketing",
+      "file": "digital-marketing/24-email-marketing_v1.0.json",
+      "version": "1.0",
+      "prefix": "email",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 25,
+      "slug": "whatsapp-marketing",
+      "title": "WhatsApp Marketing",
+      "file": "digital-marketing/25-whatsapp-marketing_v1.0.json",
+      "version": "1.0",
+      "prefix": "wa",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 26,
+      "slug": "landing-page-copywriting",
+      "title": "Landing Page and Copywriting",
+      "file": "digital-marketing/26-landing-page-copywriting_v1.0.json",
+      "version": "1.0",
+      "prefix": "landing",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 27,
+      "slug": "influencer-collaboration",
+      "title": "Influencer Collaboration",
+      "file": "digital-marketing/27-influencer-collaboration_v1.0.json",
+      "version": "1.0",
+      "prefix": "influencer",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 28,
+      "slug": "product-launch",
+      "title": "Product Launch",
+      "file": "digital-marketing/28-product-launch_v1.0.json",
+      "version": "1.0",
+      "prefix": "launch",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 29,
+      "slug": "sales-funnel",
+      "title": "Sales Funnel",
+      "file": "digital-marketing/29-sales-funnel_v1.0.json",
+      "version": "1.0",
+      "prefix": "funnel",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 30,
+      "slug": "campaign-analytics-reporting",
+      "title": "Campaign Analytics and Reporting",
+      "file": "digital-marketing/30-campaign-analytics-reporting_v1.0.json",
+      "version": "1.0",
+      "prefix": "analytics",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 31,
+      "slug": "personal-branding",
+      "title": "Personal Branding",
+      "file": "digital-marketing/31-personal-branding_v1.0.json",
+      "version": "1.0",
+      "prefix": "branding",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 32,
+      "slug": "marketplace-store-optimisation",
+      "title": "Marketplace Store Optimisation",
+      "file": "digital-marketing/32-marketplace-store-optimisation_v1.0.json",
+      "version": "1.0",
+      "prefix": "marketplace",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 33,
+      "slug": "live-selling-tiktok-shop",
+      "title": "Live Selling and TikTok Shop",
+      "file": "digital-marketing/33-live-selling-tiktok-shop_v1.0.json",
+      "version": "1.0",
+      "prefix": "live",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 34,
+      "slug": "affiliate-marketing",
+      "title": "Affiliate Marketing",
+      "file": "digital-marketing/34-affiliate-marketing_v1.0.json",
+      "version": "1.0",
+      "prefix": "affiliate",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 35,
+      "slug": "youtube-long-video",
+      "title": "YouTube and Long Video",
+      "file": "digital-marketing/35-youtube-long-video_v1.0.json",
+      "version": "1.0",
+      "prefix": "youtube",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 36,
+      "slug": "customer-retention-reviews",
+      "title": "Customer Retention and Reviews",
+      "file": "digital-marketing/36-customer-retention-reviews_v1.0.json",
+      "version": "1.0",
+      "prefix": "retention",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 37,
+      "slug": "local-marketing-google-business",
+      "title": "Local Marketing and Google Business",
+      "file": "digital-marketing/37-local-marketing-google-business_v1.0.json",
+      "version": "1.0",
+      "prefix": "local",
+      "category": "digital-marketing"
+    },
+    {
+      "number": 38,
+      "slug": "brand-identity-guidelines",
+      "title": "Brand Identity and Guidelines",
+      "file": "digital-marketing/38-brand-identity-guidelines_v1.0.json",
+      "version": "1.0",
+      "prefix": "brand",
+      "category": "digital-marketing"
     }
   ]
 }

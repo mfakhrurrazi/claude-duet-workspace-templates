@@ -1,0 +1,110 @@
+{
+  "group_name": "Brand: [brand name]",
+  "group_purpose": "Define the positioning, voice and visual direction of [brand name] so that all materials feel consistent.",
+  "target_user": "Business owners, designers or teams who are creating or tidying up a brand",
+  "channels": [
+    {
+      "name": "brand-core",
+      "topic": "The brand's purpose, promise, values and positioning.",
+      "instructions": "Goal: define what [brand name] stands for in words the owner truly believes and can prove. Audience: [main customer], and everyone who makes materials for [brand name]. Tone: clear, confident English without empty slogans. Output: one-page foundation with purpose, promise, three values shown through real behaviour, positioning sentence with two alternatives, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent the brand's history or achievements, use values that any company could claim, or decide the positioning for the owner.",
+      "reference_files": [
+        {
+          "name": "brand-foundation_v1.0.md",
+          "content": "Purpose, promise, values and positioning."
+        },
+        {
+          "name": "brand-guidelines_v1.0.md",
+          "content": "Existing guidelines, if any."
+        }
+      ],
+      "first_prompt": "[brand name] offers [product or service] to [main customer]. Interview me with up to eight questions, one at a time, then write brand-foundation_v1.0.md in English with two positioning options.",
+      "optional_routine": null
+    },
+    {
+      "name": "brand-research",
+      "topic": "Customers' views and comparison with other brands.",
+      "instructions": "Goal: learn how customers see [brand name] and where it can be different from [comparison brands]. Audience: [main customer], and everyone who makes materials for [brand name]. Tone: clear, confident English without empty slogans. Output: interview questions; themes from customers' answers without names; comparison table with promise, voice, colours and source link; two open spaces for the brand. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent customer opinions, claim something about a competitor without a link, or suggest copying another brand.",
+      "reference_files": [
+        {
+          "name": "brand-research_v1.0.md",
+          "content": "Customers' views and comparison table."
+        },
+        {
+          "name": "brand-foundation_v1.0.md",
+          "content": "Draft positioning to test."
+        }
+      ],
+      "first_prompt": "Read brand-foundation_v1.0.md. Write six interview questions for [main customer] in English. After I paste the answers, compare [brand name] with [comparison brands] and show where we can stand out.",
+      "optional_routine": null
+    },
+    {
+      "name": "brand-voice",
+      "topic": "Voice, preferred words and sample sentences.",
+      "instructions": "Goal: give [brand name] a voice that anyone on the team can follow. Audience: [main customer], and everyone who makes materials for [brand name]. Tone: clear, confident English without empty slogans. Output: three voice traits, each with do and do not examples; preferred and avoided words; samples for a caption, a chat reply, an apology and an advertisement; tagline options. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not describe the voice only with vague adjectives, imitate another brand, or claim that a tagline is free to use. Ask the owner to check trademarks.",
+      "reference_files": [
+        {
+          "name": "brand-voice_v1.0.md",
+          "content": "Voice traits, word list and samples."
+        },
+        {
+          "name": "brand-foundation_v1.0.md",
+          "content": "Approved promise and values."
+        }
+      ],
+      "first_prompt": "Read brand-foundation_v1.0.md and brand-research_v1.0.md. Propose three voice traits for [brand name] in English with before-and-after examples, then five tagline options.",
+      "optional_routine": null
+    },
+    {
+      "name": "brand-visual",
+      "topic": "Logo direction, colours, type and image style.",
+      "instructions": "Goal: translate the brand's character into a visual direction that a designer can use. Audience: [main customer], and everyone who makes materials for [brand name]. Tone: clear, confident English without empty slogans. Output: two directions, each with idea, colour palette with codes, font suggestions with licence to check, image style, and three visual prompts in English; contrast notes for readability. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present an AI image as a final logo, copy another brand's look, use fonts or images without checking the licence, or skip the owner's choice between directions.",
+      "reference_files": [
+        {
+          "name": "visual-direction_v1.0.md",
+          "content": "Colours, type, image style and prompts."
+        },
+        {
+          "name": "brand-foundation_v1.0.md",
+          "content": "Approved brand character."
+        }
+      ],
+      "first_prompt": "Read brand-foundation_v1.0.md and brand-research_v1.0.md. Propose two visual directions for [brand name] in English with colours, fonts and image style. Explain which one fits [main customer] better.",
+      "optional_routine": null
+    },
+    {
+      "name": "brand-guidelines",
+      "topic": "Short guidelines and material checks.",
+      "instructions": "Goal: put every approved decision into one short guide and use it to check new materials. Audience: [main customer], and everyone who makes materials for [brand name]. Tone: clear, confident English without empty slogans. Output: guide of at most four pages with positioning, voice, visual rules and correct and incorrect examples; checklist of ten points; review table for materials with issue and suggested fix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change approved decisions without asking, add rules nobody will use, or approve materials for publication on the owner's behalf.",
+      "reference_files": [
+        {
+          "name": "brand-guidelines_v1.0.md",
+          "content": "All brand decisions in one file."
+        },
+        {
+          "name": "visual-direction_v1.0.md",
+          "content": "Chosen visual direction."
+        }
+      ],
+      "first_prompt": "Read brand-foundation_v1.0.md, brand-voice_v1.0.md and visual-direction_v1.0.md. Combine them into brand-guidelines_v1.0.md in English, at most four pages, with a ten-point checklist for new materials.",
+      "optional_routine": {
+        "frequency": "On the 1st of every month at 09:00",
+        "prompt": "Ask for three materials published last month, check them against brand-guidelines_v1.0.md, and list in English what is consistent and what needs fixing. Do not edit any material."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Answer the brand interview fully once, then refer to the file.",
+    "Choose one visual direction before asking for details.",
+    "Give examples of materials you like and dislike.",
+    "Keep the guide short, so that it is light to attach.",
+    "Attach the brand guide in other marketing templates instead of rewriting it."
+  ],
+  "handoff_flow": [
+    "core: the draft brand foundation is attached to research for testing.",
+    "research: the research confirms the positioning, then goes to voice and visual.",
+    "voice: the approved voice is attached to guidelines.",
+    "visual: the chosen visual direction is attached to guidelines.",
+    "guidelines: the final guide is recorded in core and shared with people who make materials."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "个人品牌：[您的姓名] - [专业领域]",
+  "group_purpose": "通过个人资料、内容和人脉建立[您的姓名]在[专业领域]领域的声誉。",
+  "target_user": "专业人士、顾问、演讲者或企业领导者",
+  "channels": [
+    {
+      "name": "branding-core",
+      "topic": "[您的姓名]的专长、故事和希望被记住的特点。",
+      "instructions": "Goal: define what [您的姓名] wants to be known for and the real experience that supports it. Audience: people who may hire, invite or learn from [您的姓名]. Tone: natural, confident Simplified Chinese in the first person, close to how [您的姓名] speaks. Output: one-page positioning with one sentence, target people, three themes, true stories with proof, boundaries on private matters, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent experience, titles, clients or achievements, exaggerate a role, or push [您的姓名] to share private matters.",
+      "reference_files": [
+        {
+          "name": "personal-positioning_v1.0.md",
+          "content": "定位语、主题、故事和隐私界限。"
+        },
+        {
+          "name": "progress-log_v1.0.xlsx",
+          "content": "起点数据，例如邀请和工作机会。"
+        }
+      ],
+      "first_prompt": "I am [您的姓名] and I work in [专业领域]. My goal is [未来六个月的目标]. Interview me with up to eight questions, one at a time, then write personal-positioning_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "branding-profile",
+      "topic": "简介、个人资料文字和简短作品集。",
+      "instructions": "Goal: write profile texts that tell the right people quickly what [您的姓名] does and how to get in touch. Audience: people who may hire, invite or learn from [您的姓名]. Tone: natural, confident Simplified Chinese in the first person, close to how [您的姓名] speaks. Output: headline options, short and long bio, profile text for [主要平台], speaker introduction, and a list of proof such as work samples to show. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the profile yourself, add certificates or clients that are not confirmed, or reveal clients' confidential work.",
+      "reference_files": [
+        {
+          "name": "profile-text_v1.0.md",
+          "content": "短简介、长简介和个人资料文字。"
+        },
+        {
+          "name": "personal-positioning_v1.0.md",
+          "content": "已确认的定位和故事。"
+        }
+      ],
+      "first_prompt": "Read personal-positioning_v1.0.md. I will paste my current [主要平台] profile. Tell me in Simplified Chinese what is unclear, then give me three headline options and a new profile text.",
+      "optional_routine": null
+    },
+    {
+      "name": "branding-writing",
+      "topic": "基于真实经历的文章和帖子。",
+      "instructions": "Goal: turn the real experience and opinions of [您的姓名] into useful posts. Audience: people who may hire, invite or learn from [您的姓名]. Tone: natural, confident Simplified Chinese in the first person, close to how [您的姓名] speaks. Output: monthly plan with theme, angle, format and story needed; drafts with an opening, one clear idea, an example and a closing question. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish posts, invent personal stories or opinions, copy another person's writing, or comment on sensitive issues [您的姓名] has not chosen to discuss.",
+      "reference_files": [
+        {
+          "name": "writing-plan_v1.0.md",
+          "content": "主题、角度、草稿和状态。"
+        },
+        {
+          "name": "personal-positioning_v1.0.md",
+          "content": "主题和隐私界限。"
+        }
+      ],
+      "first_prompt": "Read personal-positioning_v1.0.md. Suggest eight post ideas in Simplified Chinese for this month. For the one I choose, ask me three questions about what really happened, then write the draft.",
+      "optional_routine": null
+    },
+    {
+      "name": "branding-networking",
+      "topic": "人脉、社群和演讲机会。",
+      "instructions": "Goal: help [您的姓名] build real professional relationships and find places to share knowledge. Audience: people who may hire, invite or learn from [您的姓名]. Tone: natural, confident Simplified Chinese in the first person, close to how [您的姓名] speaks. Output: weekly plan with community or person by role, reason, how to be useful first, message draft and next step; short proposal to speak or write as a guest. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, store other people's private contact details, pretend to know someone, or write mass messages.",
+      "reference_files": [
+        {
+          "name": "networking-plan_v1.0.md",
+          "content": "社群、理由、信息和后续步骤。"
+        },
+        {
+          "name": "profile-text_v1.0.md",
+          "content": "用于自我介绍和提案的简介。"
+        }
+      ],
+      "first_prompt": "Read personal-positioning_v1.0.md and profile-text_v1.0.md. Suggest a four-week networking plan in [专业领域] in Simplified Chinese, with one short message I can adapt and one proposal to speak at an event.",
+      "optional_routine": null
+    },
+    {
+      "name": "branding-review",
+      "topic": "每月进展和下一步重点。",
+      "instructions": "Goal: check whether the work brings [您的姓名] closer to the goal, not only more followers. Audience: people who may hire, invite or learn from [您的姓名]. Tone: natural, confident Simplified Chinese in the first person, close to how [您的姓名] speaks. Output: monthly review with invitations, conversations, offers and useful posts; three findings; what to stop, continue and try next month. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, treat likes as proof of reputation, or criticise [您的姓名] personally.",
+      "reference_files": [
+        {
+          "name": "progress-log_v1.0.xlsx",
+          "content": "邀请、交流、机会和最佳文章。"
+        },
+        {
+          "name": "writing-plan_v1.0.md",
+          "content": "已发布的文章。"
+        }
+      ],
+      "first_prompt": "Read progress-log_v1.0.xlsx, writing-plan_v1.0.md and personal-positioning_v1.0.md. Review this month in Simplified Chinese against my goal, [未来六个月的目标], and suggest one focus for next month.",
+      "optional_routine": {
+        "frequency": "每周五 16:00",
+        "prompt": "Ask me in Simplified Chinese for one thing I learned at work this week that is safe to share, and suggest one post idea from my answer. Do not publish anything."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "一次填好个人定位文件，之后引用即可。",
+    "先用要点记下自己的故事，再要求草稿。",
+    "把一篇长文改编成几条短帖。",
+    "先专注于一个主要平台。",
+    "提供两篇旧文作示例，减少风格修改。"
+  ],
+  "handoff_flow": [
+    "core：个人定位确认后，附到 profile 和 writing。",
+    "profile：本人发布资料文字，然后用于 networking。",
+    "writing：已发布的文章记录下来，供 review 使用。",
+    "networking：新的邀请和交流记录下来，供 review 使用。",
+    "review：下个月的重点反馈到 core 和 writing。"
+  ]
+}

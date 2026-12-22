@@ -1,0 +1,110 @@
+{
+  "group_name": "Marketplace: [store name] - [marketplace name]",
+  "group_purpose": "Make [store name]'s products easier to find and buy on [marketplace name].",
+  "target_user": "Sellers who already have a store on a marketplace such as Shopee or Tokopedia",
+  "channels": [
+    {
+      "name": "marketplace-core",
+      "topic": "Store audit, priority products and margin limit.",
+      "instructions": "Goal: find the products of [store name] that deserve attention first and set the margin limit. Audience: shoppers who compare products on [marketplace name]. Tone: clear, friendly English that answers a shopper's questions quickly. Output: store audit table with product, visits, orders, rating, stock, margin and problem; five priority products with reasons; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess costs, margins or stock, ask for the store password, or state the rules or fees of [marketplace name] from memory. Ask the owner to check the official seller help pages.",
+      "reference_files": [
+        {
+          "name": "store-audit_v1.0.md",
+          "content": "Store condition, priority products and margin limit."
+        },
+        {
+          "name": "store-data_v1.0.xlsx",
+          "content": "Visits, orders and stock for each product."
+        }
+      ],
+      "first_prompt": "My store [store name] sells on [marketplace name]. Read store-data_v1.0.xlsx, ask me up to six questions, then write store-audit_v1.0.md in English with five priority products.",
+      "optional_routine": null
+    },
+    {
+      "name": "marketplace-search",
+      "topic": "Shoppers' keywords, titles and product categories.",
+      "instructions": "Goal: match product titles and attributes to the words shoppers really use. Audience: shoppers who compare products on [marketplace name]. Tone: clear, friendly English that answers a shopper's questions quickly. Output: table with product, main keyword, other keywords, new title, category and attributes to complete, and the source of each keyword. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent search figures, stuff a title with repeated or unrelated words, use another brand's name, or change listings yourself.",
+      "reference_files": [
+        {
+          "name": "store-keywords_v1.0.xlsx",
+          "content": "Keywords, their source and new titles."
+        },
+        {
+          "name": "store-audit_v1.0.md",
+          "content": "Five priority products."
+        }
+      ],
+      "first_prompt": "Read store-audit_v1.0.md. I will paste search suggestions from [marketplace name]. Choose keywords for the five priority products and write a new title for each in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "marketplace-product-page",
+      "topic": "Descriptions, photo order, variants and Q&A.",
+      "instructions": "Goal: rewrite product pages so that shoppers understand the product without asking in chat. Audience: shoppers who compare products on [marketplace name]. Tone: clear, friendly English that answers a shopper's questions quickly. Output: per product: five short benefits, full description, size or variant table, photo order with a goal for each photo, and FAQ from real buyer questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim materials, benefits, permits or certificates that are not confirmed, make photos that differ from the real item, or copy a competitor's description.",
+      "reference_files": [
+        {
+          "name": "product-pages_v1.0.md",
+          "content": "Descriptions, photo order and Q&A."
+        },
+        {
+          "name": "store-keywords_v1.0.xlsx",
+          "content": "Approved titles and keywords."
+        }
+      ],
+      "first_prompt": "Read store-keywords_v1.0.xlsx. Rewrite the page for [product name] in English, with a photo order and FAQ. List every product detail that I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "marketplace-promotions",
+      "topic": "Bundles, vouchers, store ads and margin calculation.",
+      "instructions": "Goal: choose promotions that bring orders without selling at a loss. Audience: shoppers who compare products on [marketplace name]. Tone: clear, friendly English that answers a shopper's questions quickly. Output: table with promotion, product, normal price, promotion price, all costs entered by the owner, remaining margin, stock needed and stop rule; calendar of planned promotions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not raise a price first to make a false discount, set prices without approval, join a promotion or pay for ads yourself, or assume fees. Ask for current figures.",
+      "reference_files": [
+        {
+          "name": "promotion-plan_v1.0.xlsx",
+          "content": "Prices, costs, remaining margin and schedule."
+        },
+        {
+          "name": "store-audit_v1.0.md",
+          "content": "Margin limit for each product."
+        }
+      ],
+      "first_prompt": "Read store-audit_v1.0.md. I want to join [promotion name]. Ask me for the costs, then calculate three promotion options for [product name] in English and recommend the safest one.",
+      "optional_routine": null
+    },
+    {
+      "name": "marketplace-report",
+      "topic": "Visits, orders and weekly improvements.",
+      "instructions": "Goal: see whether the changes bring more orders and choose the next product to improve. Audience: shoppers who compare products on [marketplace name]. Tone: clear, friendly English that answers a shopper's questions quickly. Output: weekly table with product, visits, orders, rate, revenue and change made; three findings; one product to work on next. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, credit one change when a promotion ran at the same time, or paste buyers' names and addresses here.",
+      "reference_files": [
+        {
+          "name": "store-data_v1.0.xlsx",
+          "content": "Weekly export from the seller dashboard."
+        },
+        {
+          "name": "promotion-plan_v1.0.xlsx",
+          "content": "Promotions that ran that week."
+        }
+      ],
+      "first_prompt": "Read store-data_v1.0.xlsx and promotion-plan_v1.0.xlsx. Compare this week with last week in English, explain what may have caused the change, and pick the next product to improve.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00",
+        "prompt": "Read the latest store-data file. List in English the products with falling visits, low stock or missing figures, in at most eight lines. Do not change any listing or price."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Work on five priority products first, not the whole store.",
+    "Ask for titles for all priority products at once.",
+    "Use one description structure for similar products.",
+    "Paste only the columns you need from the data export.",
+    "Note the date of each change, so that its effect need not be guessed."
+  ],
+  "handoff_flow": [
+    "core: the priority products are approved, then attached to search.",
+    "search: titles and keywords go to product-page.",
+    "product-page: the owner publishes the new pages, then ready products go to promotions.",
+    "promotions: the owner runs the promotion, then exports data for report.",
+    "report: findings and the next product are recorded in core."
+  ]
+}

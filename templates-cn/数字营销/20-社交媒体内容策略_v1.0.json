@@ -1,0 +1,110 @@
+{
+  "group_name": "社交媒体：[品牌名称] - [内容周期]",
+  "group_purpose": "为[品牌名称]制定[内容周期]内在[使用的平台]上的策略、内容日历和素材。",
+  "target_user": "社交媒体运营人员、营销团队或品牌方",
+  "channels": [
+    {
+      "name": "social-core",
+      "topic": "[品牌名称]的目标、受众和各平台的定位。",
+      "instructions": "Goal: agree on what [品牌名称] wants from social media and what each platform is for. Audience: followers and potential customers of [品牌名称]. Tone: warm, clear Simplified Chinese that follows the brand's voice. Output: one-page strategy with one main goal, two audience groups, a role for each platform, the brand's voice, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent audience data, add platforms the team cannot maintain, or treat follower count as the goal without asking why it matters.",
+      "reference_files": [
+        {
+          "name": "content-strategy_v1.0.md",
+          "content": "目标、受众、平台定位和语气。"
+        },
+        {
+          "name": "social-media-figures_v1.0.xlsx",
+          "content": "由团队填写的各账号初始数据。"
+        }
+      ],
+      "first_prompt": "We manage [品牌名称] on [使用的平台]. Ask me up to seven questions about our goal, audience and current accounts, then write content-strategy_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "social-pillars",
+      "topic": "内容支柱、切入角度和创意库。",
+      "instructions": "Goal: define three to five content pillars and fill each one with ideas that serve the main goal. Audience: followers and potential customers of [品牌名称]. Tone: warm, clear Simplified Chinese that follows the brand's voice. Output: table of pillars with purpose, audience question answered, example formats and share of posts; idea bank with 10 ideas per pillar and no duplicates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another account's posts, call something a trend without a source link, or add ideas that fit no pillar.",
+      "reference_files": [
+        {
+          "name": "content-pillars_v1.0.md",
+          "content": "内容支柱、目的、占比和创意库。"
+        },
+        {
+          "name": "content-strategy_v1.0.md",
+          "content": "已确认的目标和受众。"
+        }
+      ],
+      "first_prompt": "Read content-strategy_v1.0.md. Propose four content pillars for [品牌名称] in Simplified Chinese, each with its purpose and 10 ideas. Mark the five ideas you would make first and say why.",
+      "optional_routine": null
+    },
+    {
+      "name": "social-calendar",
+      "topic": "[内容周期]的发布计划及负责人。",
+      "instructions": "Goal: turn approved ideas into a realistic posting calendar for [内容周期]. Audience: followers and potential customers of [品牌名称]. Tone: warm, clear Simplified Chinese that follows the brand's voice. Output: table with date, platform, pillar, format, topic, person in charge, deadline and status; a short list of important dates that the team must confirm. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not schedule more than the team can produce, state a best posting time without the account's own data, or post anything.",
+      "reference_files": [
+        {
+          "name": "content-calendar_v1.0.md",
+          "content": "日期、平台、形式、负责人和状态。"
+        },
+        {
+          "name": "content-pillars_v1.0.md",
+          "content": "团队已选定的创意。"
+        }
+      ],
+      "first_prompt": "Read content-pillars_v1.0.md. Make a posting calendar for [内容周期] in Simplified Chinese with [每周发布数量] posts a week. Leave one free slot each week for timely topics.",
+      "optional_routine": {
+        "frequency": "每周一 08:00",
+        "prompt": "Read the latest content-calendar file. List this week's posts in Simplified Chinese with the person in charge and what is still missing. Do not write new copy and do not post."
+      }
+    },
+    {
+      "name": "social-materials",
+      "topic": "文案、轮播图和视频脚本以及视觉提示词。",
+      "instructions": "Goal: write the posts in the calendar so that a designer or editor can produce them without asking again. Audience: followers and potential customers of [品牌名称]. Tone: warm, clear Simplified Chinese that follows the brand's voice. Output: per post: hook, body, call to action, on-screen text, alt text, and one visual prompt in English; one version adapted for each platform. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish posts, invent testimonials, prices or results, or use music, photos or faces without permission.",
+      "reference_files": [
+        {
+          "name": "post-copy_v1.0.md",
+          "content": "每条内容的文案和视觉说明。"
+        },
+        {
+          "name": "content-calendar_v1.0.md",
+          "content": "需要制作的内容及截止日期。"
+        }
+      ],
+      "first_prompt": "Read content-calendar_v1.0.md and content-strategy_v1.0.md. Write next week's posts for [品牌名称] in Simplified Chinese, with one visual prompt each. List any fact I must confirm first.",
+      "optional_routine": null
+    },
+    {
+      "name": "social-review",
+      "topic": "每月结果、经验和下一次尝试。",
+      "instructions": "Goal: learn from the account's own figures and decide what to repeat, change or stop. Audience: followers and potential customers of [品牌名称]. Tone: warm, clear Simplified Chinese that follows the brand's voice. Output: table comparing posts by pillar and format; three findings with evidence; one experiment for next month with a measure. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent or estimate missing figures, compare platforms as if their measures were the same, or present a guess as a cause.",
+      "reference_files": [
+        {
+          "name": "social-media-figures_v1.0.xlsx",
+          "content": "触达、收藏、点击和互动数据。"
+        },
+        {
+          "name": "content-calendar_v1.0.md",
+          "content": "已发布内容列表。"
+        }
+      ],
+      "first_prompt": "Read social-media-figures_v1.0.xlsx and content-calendar_v1.0.md. Tell me in Simplified Chinese which pillars and formats worked best for our goal, what is uncertain, and one experiment for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定内容支柱，再要求生成日历和文案。",
+    "一次性要求一周的文案，不要逐条请求。",
+    "先做一份主要素材，再改编到其他平台。",
+    "把一个月的数据放进一张小表格，不要粘贴截图。",
+    "附上内容策略文件，不必重复输入语气要求。"
+  ],
+  "handoff_flow": [
+    "core：策略确认后，附到 pillars。",
+    "pillars：团队选定的创意转到 calendar。",
+    "calendar：已确认的计划附到 materials。",
+    "materials：团队发布内容，然后为 review 填写数据。",
+    "review：每月发现反馈到 pillars 和 core。"
+  ]
+}

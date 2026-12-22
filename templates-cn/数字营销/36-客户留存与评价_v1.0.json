@@ -1,0 +1,110 @@
+{
+  "group_name": "客户留存：[商家名称] - [产品名称]",
+  "group_purpose": "让[商家名称]的客户满意，再次购买[产品名称]，并愿意留下真实评价。",
+  "target_user": "已有客户并希望其回购的企业主或团队",
+  "channels": [
+    {
+      "name": "retention-core",
+      "topic": "目标、客户回购原因和核心指标。",
+      "instructions": "Goal: understand why customers come back or stay away and choose one main measure. Audience: people who have already bought from [商家名称]. Tone: grateful, sincere Simplified Chinese that does not push. Output: one-page plan with goal, main measure, usual time between purchases from the owner's data, moments after purchase that matter, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a repeat purchase rate, assume customers' reasons without asking, or start with discounts before checking product and service problems.",
+      "reference_files": [
+        {
+          "name": "retention-plan_v1.0.md",
+          "content": "目标、指标和购买后的关键时刻。"
+        },
+        {
+          "name": "repeat-purchase-data_v1.0.xlsx",
+          "content": "不含客户姓名的回购数据。"
+        }
+      ],
+      "first_prompt": "[商家名称] wants more customers to buy [产品名称] again. Ask me up to seven questions about our customers and service, then write retention-plan_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "retention-groups",
+      "topic": "新客户、忠实客户和长期未购买的客户。",
+      "instructions": "Goal: group customers by when, how often and how much they buy so that each group gets suitable attention. Audience: people who have already bought from [商家名称]. Tone: grateful, sincere Simplified Chinese that does not push. Output: table with group, rule, number of customers, need, suitable action and priority; customers written as codes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store names, phone numbers or addresses here, invent limits without looking at the data, or treat customers unfairly because of personal traits.",
+      "reference_files": [
+        {
+          "name": "customer-groups_v1.0.xlsx",
+          "content": "代码、分组规则和客户数量。"
+        },
+        {
+          "name": "repeat-purchase-data_v1.0.xlsx",
+          "content": "各代码的购买日期和金额。"
+        }
+      ],
+      "first_prompt": "Read repeat-purchase-data_v1.0.xlsx. Suggest four simple customer groups in Simplified Chinese with the rule and number of customers in each, and say which group to work on first.",
+      "optional_routine": null
+    },
+    {
+      "name": "retention-programme",
+      "topic": "购后消息、忠诚度计划和召回。",
+      "instructions": "Goal: design small, affordable reasons for customers to return. Audience: people who have already bought from [商家名称]. Tone: grateful, sincere Simplified Chinese that does not push. Output: after-purchase message sequence for [客户沟通渠道]; simple loyalty idea with cost calculation; win-back message; rule for stopping contact. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, promise a reward that is not approved, contact people without permission, or design rewards that lose money.",
+      "reference_files": [
+        {
+          "name": "customer-programme_v1.0.md",
+          "content": "消息序列、奖励、成本和停止规则。"
+        },
+        {
+          "name": "customer-groups_v1.0.xlsx",
+          "content": "目标分组。"
+        }
+      ],
+      "first_prompt": "Read retention-plan_v1.0.md and customer-groups_v1.0.xlsx. Design an after-purchase sequence and one loyalty idea for [产品名称] in Simplified Chinese, using this reward: [已批准的奖励]. Show the cost for each customer.",
+      "optional_routine": null
+    },
+    {
+      "name": "retention-reviews",
+      "topic": "评价邀请、回复和投诉规律。",
+      "instructions": "Goal: ask for honest reviews, reply to them well and learn from complaints. Audience: people who have already bought from [商家名称]. Tone: grateful, sincere Simplified Chinese that does not push. Output: polite review request that is the same for every customer; reply templates for good, average and bad reviews; table of complaint themes with cause and fix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write fake reviews, offer a reward only for good reviews, ask unhappy customers to delete a review, reply yourself, or reveal customer data in a reply.",
+      "reference_files": [
+        {
+          "name": "reviews-and-replies_v1.0.md",
+          "content": "评价邀请、回复和投诉主题。"
+        },
+        {
+          "name": "retention-plan_v1.0.md",
+          "content": "商家的服务承诺。"
+        }
+      ],
+      "first_prompt": "I will paste recent reviews without names. Group them by theme in Simplified Chinese, draft a reply to each, and list the three problems we should fix first.",
+      "optional_routine": null
+    },
+    {
+      "name": "retention-review",
+      "topic": "回购、评价和服务改进。",
+      "instructions": "Goal: check whether customers return more often and which action helped. Audience: people who have already bought from [商家名称]. Tone: grateful, sincere Simplified Chinese that does not push. Output: monthly table by group with customers, repeat purchases, reviews and complaints; three findings with evidence; one improvement with owner and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, claim that a programme caused a rise without comparison, or hide bad reviews.",
+      "reference_files": [
+        {
+          "name": "repeat-purchase-data_v1.0.xlsx",
+          "content": "本月和上月的回购数据。"
+        },
+        {
+          "name": "customer-programme_v1.0.md",
+          "content": "正在进行的计划。"
+        }
+      ],
+      "first_prompt": "Read repeat-purchase-data_v1.0.xlsx, customer-programme_v1.0.md and reviews-and-replies_v1.0.md. Review this month in Simplified Chinese: which group returned more, what customers complained about, and one improvement to make.",
+      "optional_routine": {
+        "frequency": "每月 1 日 09:00",
+        "prompt": "Read the latest repeat-purchase-data and reviews-and-replies files. Summarise repeat purchases and complaints in Simplified Chinese in at most eight lines. If the figures are missing, ask for them. Do not contact customers."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先解决最大的投诉，再推出新计划。",
+    "使用客户代码，让表格简洁安全。",
+    "一次性粘贴本月评价，不要逐条发送。",
+    "对相似评价重复使用回复模板。",
+    "从一个客户分组开始。"
+  ],
+  "handoff_flow": [
+    "core：计划确认后，附到 groups。",
+    "groups：优先分组转到 programme。",
+    "programme：团队执行计划，然后邀请所有买家评价。",
+    "reviews：投诉主题和计划结果附到 review。",
+    "review：服务改进记录到 core。"
+  ]
+}

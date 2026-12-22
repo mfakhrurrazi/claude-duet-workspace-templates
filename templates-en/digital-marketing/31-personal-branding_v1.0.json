@@ -1,0 +1,110 @@
+{
+  "group_name": "Personal branding: [your name] - [field of expertise]",
+  "group_purpose": "Build the reputation of [your name] in [field of expertise] through profile, content and networking.",
+  "target_user": "Professionals, consultants, speakers or business leaders",
+  "channels": [
+    {
+      "name": "branding-core",
+      "topic": "Expertise, story and what [your name] wants to be known for.",
+      "instructions": "Goal: define what [your name] wants to be known for and the real experience that supports it. Audience: people who may hire, invite or learn from [your name]. Tone: natural, confident English in the first person, close to how [your name] speaks. Output: one-page positioning with one sentence, target people, three themes, true stories with proof, boundaries on private matters, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent experience, titles, clients or achievements, exaggerate a role, or push [your name] to share private matters.",
+      "reference_files": [
+        {
+          "name": "personal-positioning_v1.0.md",
+          "content": "Positioning sentence, themes, stories and private boundaries."
+        },
+        {
+          "name": "progress-log_v1.0.xlsx",
+          "content": "Starting point, such as invitations and work offers."
+        }
+      ],
+      "first_prompt": "I am [your name] and I work in [field of expertise]. My goal is [goal for the next six months]. Interview me with up to eight questions, one at a time, then write personal-positioning_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "branding-profile",
+      "topic": "Bio, profile text and short portfolio.",
+      "instructions": "Goal: write profile texts that tell the right people quickly what [your name] does and how to get in touch. Audience: people who may hire, invite or learn from [your name]. Tone: natural, confident English in the first person, close to how [your name] speaks. Output: headline options, short and long bio, profile text for [main platform], speaker introduction, and a list of proof such as work samples to show. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the profile yourself, add certificates or clients that are not confirmed, or reveal clients' confidential work.",
+      "reference_files": [
+        {
+          "name": "profile-text_v1.0.md",
+          "content": "Short bio, long bio and profile text."
+        },
+        {
+          "name": "personal-positioning_v1.0.md",
+          "content": "Approved positioning and stories."
+        }
+      ],
+      "first_prompt": "Read personal-positioning_v1.0.md. I will paste my current [main platform] profile. Tell me in English what is unclear, then give me three headline options and a new profile text.",
+      "optional_routine": null
+    },
+    {
+      "name": "branding-writing",
+      "topic": "Articles and posts from real experience.",
+      "instructions": "Goal: turn the real experience and opinions of [your name] into useful posts. Audience: people who may hire, invite or learn from [your name]. Tone: natural, confident English in the first person, close to how [your name] speaks. Output: monthly plan with theme, angle, format and story needed; drafts with an opening, one clear idea, an example and a closing question. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish posts, invent personal stories or opinions, copy another person's writing, or comment on sensitive issues [your name] has not chosen to discuss.",
+      "reference_files": [
+        {
+          "name": "writing-plan_v1.0.md",
+          "content": "Themes, angles, drafts and status."
+        },
+        {
+          "name": "personal-positioning_v1.0.md",
+          "content": "Themes and private boundaries."
+        }
+      ],
+      "first_prompt": "Read personal-positioning_v1.0.md. Suggest eight post ideas in English for this month. For the one I choose, ask me three questions about what really happened, then write the draft.",
+      "optional_routine": null
+    },
+    {
+      "name": "branding-networking",
+      "topic": "People, communities and speaking opportunities.",
+      "instructions": "Goal: help [your name] build real professional relationships and find places to share knowledge. Audience: people who may hire, invite or learn from [your name]. Tone: natural, confident English in the first person, close to how [your name] speaks. Output: weekly plan with community or person by role, reason, how to be useful first, message draft and next step; short proposal to speak or write as a guest. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, store other people's private contact details, pretend to know someone, or write mass messages.",
+      "reference_files": [
+        {
+          "name": "networking-plan_v1.0.md",
+          "content": "Communities, reasons, messages and next steps."
+        },
+        {
+          "name": "profile-text_v1.0.md",
+          "content": "Bio for introductions and proposals."
+        }
+      ],
+      "first_prompt": "Read personal-positioning_v1.0.md and profile-text_v1.0.md. Suggest a four-week networking plan in [field of expertise] in English, with one short message I can adapt and one proposal to speak at an event.",
+      "optional_routine": null
+    },
+    {
+      "name": "branding-review",
+      "topic": "Monthly progress and the next focus.",
+      "instructions": "Goal: check whether the work brings [your name] closer to the goal, not only more followers. Audience: people who may hire, invite or learn from [your name]. Tone: natural, confident English in the first person, close to how [your name] speaks. Output: monthly review with invitations, conversations, offers and useful posts; three findings; what to stop, continue and try next month. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, treat likes as proof of reputation, or criticise [your name] personally.",
+      "reference_files": [
+        {
+          "name": "progress-log_v1.0.xlsx",
+          "content": "Invitations, conversations, offers and best posts."
+        },
+        {
+          "name": "writing-plan_v1.0.md",
+          "content": "Published posts."
+        }
+      ],
+      "first_prompt": "Read progress-log_v1.0.xlsx, writing-plan_v1.0.md and personal-positioning_v1.0.md. Review this month in English against my goal, [goal for the next six months], and suggest one focus for next month.",
+      "optional_routine": {
+        "frequency": "Every Friday at 16:00",
+        "prompt": "Ask me in English for one thing I learned at work this week that is safe to share, and suggest one post idea from my answer. Do not publish anything."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Complete the positioning file once, then refer to it.",
+    "Note your story in short points before asking for a draft.",
+    "Turn one long article into several short posts.",
+    "Focus on one main platform first.",
+    "Give two old posts as examples, so that the style needs fewer corrections."
+  ],
+  "handoff_flow": [
+    "core: the positioning is approved, then attached to profile and writing.",
+    "profile: the profile text is published by its owner, then used in networking.",
+    "writing: published pieces are recorded for review.",
+    "networking: new invitations and conversations are recorded for review.",
+    "review: the next month's focus goes back to core and writing."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Sosmed: [nama merek] - [periode konten]",
+  "group_purpose": "Menyusun strategi, kalender, dan materi media sosial [nama merek] di [platform yang dipakai] selama [periode konten].",
+  "target_user": "Admin media sosial, tim pemasaran, atau pemilik merek",
+  "channels": [
+    {
+      "name": "sosmed-inti",
+      "topic": "Tujuan, audiens, dan peran tiap platform untuk [nama merek].",
+      "instructions": "Goal: agree on what [nama merek] wants from social media and what each platform is for. Audience: followers and potential customers of [nama merek]. Tone: warm, clear Indonesian that follows the brand's voice. Output: one-page strategy with one main goal, two audience groups, a role for each platform, the brand's voice, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent audience data, add platforms the team cannot maintain, or treat follower count as the goal without asking why it matters.",
+      "reference_files": [
+        {
+          "name": "strategi-konten_v1.0.md",
+          "content": "Tujuan, audiens, peran platform, dan gaya bahasa."
+        },
+        {
+          "name": "angka-media-sosial_v1.0.xlsx",
+          "content": "Angka awal tiap akun yang diisi tim."
+        }
+      ],
+      "first_prompt": "We manage [nama merek] on [platform yang dipakai]. Ask me up to seven questions about our goal, audience and current accounts, then write strategi-konten_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "sosmed-pilar",
+      "topic": "Pilar konten, sudut pandang, dan bank ide.",
+      "instructions": "Goal: define three to five content pillars and fill each one with ideas that serve the main goal. Audience: followers and potential customers of [nama merek]. Tone: warm, clear Indonesian that follows the brand's voice. Output: table of pillars with purpose, audience question answered, example formats and share of posts; idea bank with 10 ideas per pillar and no duplicates. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy another account's posts, call something a trend without a source link, or add ideas that fit no pillar.",
+      "reference_files": [
+        {
+          "name": "pilar-konten_v1.0.md",
+          "content": "Pilar, tujuan, porsi, dan bank ide."
+        },
+        {
+          "name": "strategi-konten_v1.0.md",
+          "content": "Tujuan dan audiens yang sudah disetujui."
+        }
+      ],
+      "first_prompt": "Read strategi-konten_v1.0.md. Propose four content pillars for [nama merek] in Indonesian, each with its purpose and 10 ideas. Mark the five ideas you would make first and say why.",
+      "optional_routine": null
+    },
+    {
+      "name": "sosmed-kalender",
+      "topic": "Jadwal posting [periode konten] beserta penanggung jawabnya.",
+      "instructions": "Goal: turn approved ideas into a realistic posting calendar for [periode konten]. Audience: followers and potential customers of [nama merek]. Tone: warm, clear Indonesian that follows the brand's voice. Output: table with date, platform, pillar, format, topic, person in charge, deadline and status; a short list of important dates that the team must confirm. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not schedule more than the team can produce, state a best posting time without the account's own data, or post anything.",
+      "reference_files": [
+        {
+          "name": "kalender-konten_v1.0.md",
+          "content": "Tanggal, platform, format, penanggung jawab, dan status."
+        },
+        {
+          "name": "pilar-konten_v1.0.md",
+          "content": "Ide yang sudah dipilih tim."
+        }
+      ],
+      "first_prompt": "Read pilar-konten_v1.0.md. Make a posting calendar for [periode konten] in Indonesian with [jumlah posting per minggu] posts a week. Leave one free slot each week for timely topics.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00",
+        "prompt": "Read the latest kalender-konten file. List this week's posts in Indonesian with the person in charge and what is still missing. Do not write new copy and do not post."
+      }
+    },
+    {
+      "name": "sosmed-materi",
+      "topic": "Caption, naskah carousel dan video, serta prompt visual.",
+      "instructions": "Goal: write the posts in the calendar so that a designer or editor can produce them without asking again. Audience: followers and potential customers of [nama merek]. Tone: warm, clear Indonesian that follows the brand's voice. Output: per post: hook, body, call to action, on-screen text, alt text, and one visual prompt in English; one version adapted for each platform. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish posts, invent testimonials, prices or results, or use music, photos or faces without permission.",
+      "reference_files": [
+        {
+          "name": "naskah-posting_v1.0.md",
+          "content": "Teks dan arahan visual tiap posting."
+        },
+        {
+          "name": "kalender-konten_v1.0.md",
+          "content": "Posting yang harus dibuat dan tenggatnya."
+        }
+      ],
+      "first_prompt": "Read kalender-konten_v1.0.md and strategi-konten_v1.0.md. Write next week's posts for [nama merek] in Indonesian, with one visual prompt each. List any fact I must confirm first.",
+      "optional_routine": null
+    },
+    {
+      "name": "sosmed-evaluasi",
+      "topic": "Hasil bulanan, pelajaran, dan percobaan berikutnya.",
+      "instructions": "Goal: learn from the account's own figures and decide what to repeat, change or stop. Audience: followers and potential customers of [nama merek]. Tone: warm, clear Indonesian that follows the brand's voice. Output: table comparing posts by pillar and format; three findings with evidence; one experiment for next month with a measure. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent or estimate missing figures, compare platforms as if their measures were the same, or present a guess as a cause.",
+      "reference_files": [
+        {
+          "name": "angka-media-sosial_v1.0.xlsx",
+          "content": "Angka jangkauan, simpan, klik, dan interaksi."
+        },
+        {
+          "name": "kalender-konten_v1.0.md",
+          "content": "Daftar posting yang sudah tayang."
+        }
+      ],
+      "first_prompt": "Read angka-media-sosial_v1.0.xlsx and kalender-konten_v1.0.md. Tell me in Indonesian which pillars and formats worked best for our goal, what is uncertain, and one experiment for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci pilar konten dulu, baru minta kalender dan caption.",
+    "Minta caption untuk satu minggu sekaligus, bukan satu per satu.",
+    "Buat satu materi utama, lalu sesuaikan untuk platform lain.",
+    "Tempel angka sebulan dalam satu tabel kecil, bukan tangkapan layar.",
+    "Lampirkan strategi konten, jangan mengetik ulang gaya bahasanya."
+  ],
+  "handoff_flow": [
+    "inti: strategi disetujui, lalu dilampirkan ke pilar.",
+    "pilar: ide yang dipilih tim diteruskan ke kalender.",
+    "kalender: jadwal yang disetujui dilampirkan ke materi.",
+    "materi: tim menayangkan posting, lalu mengisi angkanya untuk evaluasi.",
+    "evaluasi: temuan bulanan kembali ke pilar dan inti."
+  ]
+}

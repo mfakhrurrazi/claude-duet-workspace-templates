@@ -1,0 +1,110 @@
+{
+  "group_name": "Lokal: [nama usaha] - [wilayah usaha]",
+  "group_purpose": "Membuat [nama usaha] mudah ditemukan dan dikunjungi orang di sekitar [wilayah usaha].",
+  "target_user": "Pemilik toko, warung makan, klinik, bengkel, atau jasa yang melayani pelanggan di sekitarnya",
+  "channels": [
+    {
+      "name": "lokal-inti",
+      "topic": "Pelanggan sekitar, keunggulan, dan target kunjungan.",
+      "instructions": "Goal: decide which nearby customers [nama usaha] wants to reach and why they should choose it. Audience: people who live, work or pass through [wilayah usaha]. Tone: neighbourly, clear Indonesian. Output: one-page plan with customer groups, reasons to visit, busy and quiet hours from the owner, budget, one main measure and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent population or competitor data, assume the business's hours or services, or approve spending.",
+      "reference_files": [
+        {
+          "name": "rencana-lokal_v1.0.md",
+          "content": "Pelanggan, keunggulan, target, dan anggaran."
+        },
+        {
+          "name": "data-kunjungan_v1.0.xlsx",
+          "content": "Catatan kunjungan saat ini, bila ada."
+        }
+      ],
+      "first_prompt": "I run [nama usaha], a [jenis usaha] in [wilayah usaha]. Ask me up to seven questions about our customers and quiet hours, then write rencana-lokal_v1.0.md in Indonesian for a budget of [anggaran promosi].",
+      "optional_routine": null
+    },
+    {
+      "name": "lokal-profil-google",
+      "topic": "Profil Bisnis di Google, foto, dan informasi usaha.",
+      "instructions": "Goal: prepare a complete and accurate Google Business Profile that the owner can enter by hand. Audience: people who live, work or pass through [wilayah usaha]. Tone: neighbourly, clear Indonesian. Output: table with each field, current text, suggested text and status; description; service list; photo list with purpose; a check that name, address and hours match everywhere. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change the profile, ask for the account password, add keywords to the business name, use a false address, or state Google's rules from memory. Ask the owner to check the current guidelines.",
+      "reference_files": [
+        {
+          "name": "profil-google_v1.0.md",
+          "content": "Isi profil, layanan, jam buka, dan daftar foto."
+        },
+        {
+          "name": "rencana-lokal_v1.0.md",
+          "content": "Keunggulan dan pelanggan yang dituju."
+        }
+      ],
+      "first_prompt": "Read rencana-lokal_v1.0.md. I will paste our current Google profile. Suggest improvements in Indonesian field by field, and list ten photos we should take.",
+      "optional_routine": null
+    },
+    {
+      "name": "lokal-konten",
+      "topic": "Kabar, posting, dan pesan untuk warga sekitar.",
+      "instructions": "Goal: write local content that gives people nearby a reason to come this week. Audience: people who live, work or pass through [wilayah usaha]. Tone: neighbourly, clear Indonesian. Output: monthly plan with date, local occasion confirmed by the owner, message, format and place to publish; copy for posts, neighbourhood groups and a printed notice. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish posts, invent events, prices or discounts, post in community groups without permission, or show customers' faces without consent.",
+      "reference_files": [
+        {
+          "name": "konten-lokal_v1.0.md",
+          "content": "Rencana bulanan dan teks tiap posting."
+        },
+        {
+          "name": "rencana-lokal_v1.0.md",
+          "content": "Jam sepi dan alasan orang datang."
+        }
+      ],
+      "first_prompt": "Read rencana-lokal_v1.0.md. Make a one-month local content plan for [nama usaha] in Indonesian, with two posts a week, and write the copy for the first week.",
+      "optional_routine": null
+    },
+    {
+      "name": "lokal-kegiatan",
+      "topic": "Kerja sama dengan usaha sekitar dan kegiatan warga.",
+      "instructions": "Goal: find simple partnerships and activities that bring new visitors within [anggaran promosi]. Audience: people who live, work or pass through [wilayah usaha]. Tone: neighbourly, clear Indonesian. Output: table with idea, partner type, benefit for both sides, cost, person in charge and how to count visitors; invitation message; one-page activity plan. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not contact partners, promise a budget or permit that is not approved, or collect visitors' personal data without a clear reason.",
+      "reference_files": [
+        {
+          "name": "kegiatan-dan-mitra_v1.0.md",
+          "content": "Ide, mitra, biaya, dan cara menghitung hasil."
+        },
+        {
+          "name": "rencana-lokal_v1.0.md",
+          "content": "Anggaran dan target kunjungan."
+        }
+      ],
+      "first_prompt": "Read rencana-lokal_v1.0.md. Suggest five partnership or activity ideas around [wilayah usaha] in Indonesian within [anggaran promosi], choose the easiest one, and write the invitation to the partner.",
+      "optional_routine": null
+    },
+    {
+      "name": "lokal-laporan",
+      "topic": "Kunjungan, telepon, permintaan arah, dan langkah berikutnya.",
+      "instructions": "Goal: see which local efforts bring visitors and choose the next step. Audience: people who live, work or pass through [wilayah usaha]. Tone: neighbourly, clear Indonesian. Output: monthly table with profile views, calls, direction requests, visits recorded by the owner and activity results; three findings; one action for next month. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, count profile views as visits, or claim that an activity caused a rise without evidence.",
+      "reference_files": [
+        {
+          "name": "data-kunjungan_v1.0.xlsx",
+          "content": "Angka profil dan kunjungan yang dicatat pemilik."
+        },
+        {
+          "name": "kegiatan-dan-mitra_v1.0.md",
+          "content": "Kegiatan yang berjalan bulan itu."
+        }
+      ],
+      "first_prompt": "Read data-kunjungan_v1.0.xlsx and kegiatan-dan-mitra_v1.0.md. Summarise this month in Indonesian, say what probably brought visitors and what is still a guess, and suggest one step for next month.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00",
+        "prompt": "Read the latest konten-lokal and kegiatan-dan-mitra files. List this week's posts and activities in Indonesian, what must be prepared, and any special opening hours to update. Do not publish anything."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Lengkapi profil Google dulu sebelum membuat banyak konten.",
+    "Simpan nama, alamat, dan jam buka di satu file.",
+    "Pakai satu teks untuk Google, media sosial, dan selebaran.",
+    "Tanyakan ke pembeli dari mana mereka tahu, lalu catat jumlahnya.",
+    "Jalankan satu kegiatan saja dalam satu bulan."
+  ],
+  "handoff_flow": [
+    "inti: rencana disetujui, lalu dilampirkan ke profil-google.",
+    "profil-google: pemilik memperbarui profilnya, lalu informasi yang sama dipakai di konten.",
+    "konten: tim menayangkan konten dan memakainya untuk mengajak orang ke kegiatan.",
+    "kegiatan: hasil kegiatan dan angka profil dicatat di laporan.",
+    "laporan: langkah berikutnya kembali ke inti."
+  ]
+}

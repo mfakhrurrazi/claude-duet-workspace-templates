@@ -1,0 +1,110 @@
+{
+  "group_name": "Analitik: [nama merek] - [periode laporan]",
+  "group_purpose": "Merapikan data pemasaran [nama merek] dari [sumber data] dan mengubahnya menjadi keputusan selama [periode laporan].",
+  "target_user": "Analis pemasaran, agensi, atau pemilik usaha yang melapor dari beberapa saluran",
+  "channels": [
+    {
+      "name": "analitik-inti",
+      "topic": "Pertanyaan bisnis, ukuran utama, dan jadwal laporan.",
+      "instructions": "Goal: decide which business questions the data must answer and which measures matter. Audience: [pembaca laporan] and the marketing team of [nama merek]. Tone: calm, precise Indonesian without jargon. Output: measurement plan with up to five questions, one main measure, supporting measures with a plain definition and formula, data source, owner, reporting schedule and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add measures nobody will act on, invent targets, or define a measure differently from the source without saying so.",
+      "reference_files": [
+        {
+          "name": "rencana-pengukuran_v1.0.md",
+          "content": "Pertanyaan, ukuran, rumus, dan sumber data."
+        },
+        {
+          "name": "laporan-pemasaran_v1.0.md",
+          "content": "Laporan sebelumnya, bila ada."
+        }
+      ],
+      "first_prompt": "I report on marketing for [nama merek] to [pembaca laporan]. Our data comes from [sumber data]. Ask me up to seven questions, then write rencana-pengukuran_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "analitik-pelacakan",
+      "topic": "Penamaan kampanye, tautan UTM, dan daftar pelacakan.",
+      "instructions": "Goal: make every link and campaign name consistent so that data can be combined. Audience: [pembaca laporan] and the marketing team of [nama merek]. Tone: calm, precise Indonesian without jargon. Output: naming rules with examples; UTM link table; list of tracked actions with who installs them, test date and status. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not install or change tracking code, put personal data in a link, or say tracking works before someone has tested it.",
+      "reference_files": [
+        {
+          "name": "daftar-pelacakan_v1.0.xlsx",
+          "content": "Tautan UTM, tindakan yang dilacak, dan status uji."
+        },
+        {
+          "name": "rencana-pengukuran_v1.0.md",
+          "content": "Ukuran yang perlu dilacak."
+        }
+      ],
+      "first_prompt": "Read rencana-pengukuran_v1.0.md. Propose simple naming rules for our campaigns in Indonesian, then make a UTM table for these links: [tautan yang akan dipakai].",
+      "optional_routine": null
+    },
+    {
+      "name": "analitik-data",
+      "topic": "Penggabungan, pemeriksaan, dan pembersihan data.",
+      "instructions": "Goal: combine exports from [sumber data] into one clean table and show every problem found. Audience: [pembaca laporan] and the marketing team of [nama merek]. Tone: calm, precise Indonesian without jargon. Output: table with one row per day, channel and campaign; list of missing, duplicate or odd values with the row; a log of every change made to the data. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not fill gaps with estimates, delete rows without listing them, overwrite the original export, or accept files that contain customers' personal data.",
+      "reference_files": [
+        {
+          "name": "data-gabungan_v1.0.xlsx",
+          "content": "Satu baris per hari, saluran, dan kampanye."
+        },
+        {
+          "name": "daftar-pelacakan_v1.0.xlsx",
+          "content": "Aturan nama untuk menyatukan data."
+        }
+      ],
+      "first_prompt": "Read daftar-pelacakan_v1.0.xlsx. I will attach exports from [sumber data]. Combine them into data-gabungan_v1.0.xlsx and list in Indonesian every problem you find before changing anything.",
+      "optional_routine": null
+    },
+    {
+      "name": "analitik-analisis",
+      "topic": "Perbandingan saluran, tren, dan penyebab yang mungkin.",
+      "instructions": "Goal: answer the business questions with evidence and show how sure we can be. Audience: [pembaca laporan] and the marketing team of [nama merek]. Tone: calm, precise Indonesian without jargon. Output: per question: short answer, table or chart suggestion, calculation shown, other possible explanations, and confidence as high, medium or low. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not claim cause from a coincidence, hide data that contradicts the finding, or use industry averages without a source.",
+      "reference_files": [
+        {
+          "name": "catatan-analisis_v1.0.md",
+          "content": "Jawaban, perhitungan, dan tingkat keyakinan."
+        },
+        {
+          "name": "data-gabungan_v1.0.xlsx",
+          "content": "Data yang sudah diperiksa."
+        }
+      ],
+      "first_prompt": "Read rencana-pengukuran_v1.0.md and data-gabungan_v1.0.xlsx. Answer our main questions for [periode laporan] in Indonesian. Show the calculation and say what the data cannot tell us.",
+      "optional_routine": null
+    },
+    {
+      "name": "analitik-laporan",
+      "topic": "Laporan ringkas dan keputusan untuk [pembaca laporan].",
+      "instructions": "Goal: write a report that [pembaca laporan] can understand in five minutes and use to decide. Audience: [pembaca laporan] and the marketing team of [nama merek]. Tone: calm, precise Indonesian without jargon. Output: one-page report with main message first, result against target, three findings, one risk, recommended decisions with owner and date; details in an appendix. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send the report, round figures to look better, bury bad news, or add charts that do not support a decision.",
+      "reference_files": [
+        {
+          "name": "laporan-pemasaran_v1.0.md",
+          "content": "Ringkasan, temuan, dan keputusan yang disarankan."
+        },
+        {
+          "name": "catatan-analisis_v1.0.md",
+          "content": "Temuan beserta buktinya."
+        }
+      ],
+      "first_prompt": "Read catatan-analisis_v1.0.md and rencana-pengukuran_v1.0.md. Write the report for [periode laporan] in Indonesian on one page for [pembaca laporan], starting with the most important decision.",
+      "optional_routine": {
+        "frequency": "Setiap tanggal 2 pukul 09.00",
+        "prompt": "Check whether data-gabungan_v1.0.xlsx contains last month. If it does, draft a one-page report in Indonesian. If not, list the exports that are missing. Do not send the report."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Batasi ukuran pada yang benar-benar dipakai untuk memutuskan.",
+    "Pakai format tabel yang sama setiap bulan.",
+    "Ringkas data per hari atau minggu sebelum dilampirkan.",
+    "Selesaikan pemeriksaan data dulu, baru minta analisis.",
+    "Minta laporan satu halaman, rinciannya hanya bila ditanya."
+  ],
+  "handoff_flow": [
+    "inti: rencana pengukuran disetujui, lalu dilampirkan ke pelacakan.",
+    "pelacakan: tim memasang pelacakan, lalu ekspornya dikumpulkan di data.",
+    "data: data yang sudah diperiksa dilampirkan ke analisis.",
+    "analisis: temuan yang disetujui diteruskan ke laporan.",
+    "laporan: keputusan dari laporan dicatat kembali di inti."
+  ]
+}

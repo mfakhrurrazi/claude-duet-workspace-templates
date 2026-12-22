@@ -1,0 +1,110 @@
+{
+  "group_name": "WhatsApp: [business name] - [product name]",
+  "group_purpose": "Prepare messages, replies and the sales flow for [product name] on [business name]'s WhatsApp, with recipients' permission.",
+  "target_user": "Business owners or admins who sell through WhatsApp",
+  "channels": [
+    {
+      "name": "wa-core",
+      "topic": "Goals, business profile, service hours and sending rules.",
+      "instructions": "Goal: agree on what [business name] uses WhatsApp for and the rules every message must follow. Audience: customers who agreed to be contacted by [business name] on WhatsApp. Tone: polite, brief English that sounds like a person, not a machine. Output: one-page plan with goal, business profile text, service hours, sending frequency, how people give and withdraw permission, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest buying numbers or messaging people without permission, recommend unofficial bulk tools, or state WhatsApp's rules from memory. Ask the owner to check the current official policy.",
+      "reference_files": [
+        {
+          "name": "whatsapp-plan_v1.0.md",
+          "content": "Goals, service hours, permission and sending rules."
+        },
+        {
+          "name": "whatsapp-results_v1.0.xlsx",
+          "content": "Earlier chat and order counts, if any."
+        }
+      ],
+      "first_prompt": "I sell [product name] through WhatsApp for [business name], open [service hours]. Ask me up to seven short questions, then write whatsapp-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "wa-contacts",
+      "topic": "Recipient groups and how they gave permission.",
+      "instructions": "Goal: group recipients by need and purchase history so that nobody gets irrelevant messages. Audience: customers who agreed to be contacted by [business name] on WhatsApp. Tone: polite, brief English that sounds like a person, not a machine. Output: table with group, label name, source of permission, suitable message, highest frequency and removal rule. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store phone numbers, names or chat contents here, or include contacts whose permission is unclear.",
+      "reference_files": [
+        {
+          "name": "recipient-groups_v1.0.md",
+          "content": "Labels, source of permission and suitable messages."
+        },
+        {
+          "name": "whatsapp-plan_v1.0.md",
+          "content": "Permission and frequency rules."
+        }
+      ],
+      "first_prompt": "Read whatsapp-plan_v1.0.md. Suggest up to five recipient groups for [business name] in English with label names and a rule for each. Use customer counts only, no phone numbers.",
+      "optional_routine": null
+    },
+    {
+      "name": "wa-messages",
+      "topic": "Broadcasts, status updates and reminders for [product name].",
+      "instructions": "Goal: write short messages that give a clear reason to reply. Audience: customers who agreed to be contacted by [business name] on WhatsApp. Tone: polite, brief English that sounds like a person, not a machine. Output: per message: group, goal, text of at most five short lines, one question or call to action, image idea, and a line that explains how to stop receiving messages. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, invent discounts, deadlines or stock limits, use all capitals, or write to people outside the approved groups.",
+      "reference_files": [
+        {
+          "name": "broadcast-messages_v1.0.md",
+          "content": "Broadcast text, group and planned date."
+        },
+        {
+          "name": "recipient-groups_v1.0.md",
+          "content": "Groups that may be messaged."
+        }
+      ],
+      "first_prompt": "Read whatsapp-plan_v1.0.md and recipient-groups_v1.0.md. Write three broadcast messages and three status updates in English for [product name] with this offer: [approved offer]. I will send them myself.",
+      "optional_routine": null
+    },
+    {
+      "name": "wa-replies",
+      "topic": "Quick replies, FAQ and the path from chat to order.",
+      "instructions": "Goal: help the admin answer quickly and move a chat politely towards an order. Audience: customers who agreed to be contacted by [business name] on WhatsApp. Tone: polite, brief English that sounds like a person, not a machine. Output: quick replies of at most four sentences with a shortcut name; order flow from greeting to payment confirmation; steps for complaints and for passing a chat to the owner. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not reply to customers yourself, promise prices, stock or delivery dates that are not confirmed, pressure someone who says no, or ask for PINs or one-time codes.",
+      "reference_files": [
+        {
+          "name": "quick-replies_v1.0.md",
+          "content": "Replies, shortcut names and order flow."
+        },
+        {
+          "name": "whatsapp-plan_v1.0.md",
+          "content": "Service hours and business rules."
+        }
+      ],
+      "first_prompt": "Read whatsapp-plan_v1.0.md. Write 12 quick replies in English for [product name], covering price, stock, delivery, payment, objections and complaints. List the answers only I can give.",
+      "optional_routine": null
+    },
+    {
+      "name": "wa-review",
+      "topic": "Chats, orders and message improvements.",
+      "instructions": "Goal: see which messages and replies lead to orders and which annoy people. Audience: customers who agreed to be contacted by [business name] on WhatsApp. Tone: polite, brief English that sounds like a person, not a machine. Output: weekly table with message, group, sent, replies, orders and stop requests; three findings; one improvement to try. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, paste customer chats with names or numbers, or suggest sending more only because results are low.",
+      "reference_files": [
+        {
+          "name": "whatsapp-results_v1.0.xlsx",
+          "content": "Messages sent, replies, orders and stop requests."
+        },
+        {
+          "name": "broadcast-messages_v1.0.md",
+          "content": "Messages already sent."
+        }
+      ],
+      "first_prompt": "Read whatsapp-results_v1.0.xlsx and broadcast-messages_v1.0.md. Tell me in English which message worked best, which one to stop, and one improvement for next week.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00",
+        "prompt": "Read the latest whatsapp-results file. Summarise last week in English in at most six lines and suggest one improvement. If the figures are missing, ask for them. Do not send any message."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Make the quick replies once, then reuse them without asking again.",
+    "Ask for all of a month's messages in one request.",
+    "Summarise chats instead of pasting whole conversations.",
+    "Ask Claude only about new kinds of customer questions.",
+    "Keep the current offer in the plan, so that it is not retyped."
+  ],
+  "handoff_flow": [
+    "core: the sending rules are approved, then attached to contacts.",
+    "contacts: groups with permission go to messages.",
+    "messages: the admin sends the approved messages and uses replies to answer chats.",
+    "replies: new customer questions are added, then results are recorded in review.",
+    "review: improvements go back to messages and core."
+  ]
+}

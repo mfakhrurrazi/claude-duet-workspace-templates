@@ -1,0 +1,110 @@
+{
+  "group_name": "Analytics: [brand name] - [reporting period]",
+  "group_purpose": "Organise [brand name]'s marketing data from [data sources] and turn it into decisions during [reporting period].",
+  "target_user": "Marketing analysts, agencies or business owners who report on several channels",
+  "channels": [
+    {
+      "name": "analytics-core",
+      "topic": "Business questions, main measures and reporting schedule.",
+      "instructions": "Goal: decide which business questions the data must answer and which measures matter. Audience: [report reader] and the marketing team of [brand name]. Tone: calm, precise English without jargon. Output: measurement plan with up to five questions, one main measure, supporting measures with a plain definition and formula, data source, owner, reporting schedule and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add measures nobody will act on, invent targets, or define a measure differently from the source without saying so.",
+      "reference_files": [
+        {
+          "name": "measurement-plan_v1.0.md",
+          "content": "Questions, measures, formulas and data sources."
+        },
+        {
+          "name": "marketing-report_v1.0.md",
+          "content": "Earlier reports, if any."
+        }
+      ],
+      "first_prompt": "I report on marketing for [brand name] to [report reader]. Our data comes from [data sources]. Ask me up to seven questions, then write measurement-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "analytics-tracking",
+      "topic": "Campaign naming, UTM links and the tracking list.",
+      "instructions": "Goal: make every link and campaign name consistent so that data can be combined. Audience: [report reader] and the marketing team of [brand name]. Tone: calm, precise English without jargon. Output: naming rules with examples; UTM link table; list of tracked actions with who installs them, test date and status. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not install or change tracking code, put personal data in a link, or say tracking works before someone has tested it.",
+      "reference_files": [
+        {
+          "name": "tracking-list_v1.0.xlsx",
+          "content": "UTM links, tracked actions and test status."
+        },
+        {
+          "name": "measurement-plan_v1.0.md",
+          "content": "Measures that need tracking."
+        }
+      ],
+      "first_prompt": "Read measurement-plan_v1.0.md. Propose simple naming rules for our campaigns in English, then make a UTM table for these links: [links to use].",
+      "optional_routine": null
+    },
+    {
+      "name": "analytics-data",
+      "topic": "Combining, checking and cleaning data.",
+      "instructions": "Goal: combine exports from [data sources] into one clean table and show every problem found. Audience: [report reader] and the marketing team of [brand name]. Tone: calm, precise English without jargon. Output: table with one row per day, channel and campaign; list of missing, duplicate or odd values with the row; a log of every change made to the data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill gaps with estimates, delete rows without listing them, overwrite the original export, or accept files that contain customers' personal data.",
+      "reference_files": [
+        {
+          "name": "combined-data_v1.0.xlsx",
+          "content": "One row per day, channel and campaign."
+        },
+        {
+          "name": "tracking-list_v1.0.xlsx",
+          "content": "Naming rules used to join the data."
+        }
+      ],
+      "first_prompt": "Read tracking-list_v1.0.xlsx. I will attach exports from [data sources]. Combine them into combined-data_v1.0.xlsx and list in English every problem you find before changing anything.",
+      "optional_routine": null
+    },
+    {
+      "name": "analytics-analysis",
+      "topic": "Channel comparison, trends and possible causes.",
+      "instructions": "Goal: answer the business questions with evidence and show how sure we can be. Audience: [report reader] and the marketing team of [brand name]. Tone: calm, precise English without jargon. Output: per question: short answer, table or chart suggestion, calculation shown, other possible explanations, and confidence as high, medium or low. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim cause from a coincidence, hide data that contradicts the finding, or use industry averages without a source.",
+      "reference_files": [
+        {
+          "name": "analysis-notes_v1.0.md",
+          "content": "Answers, calculations and confidence."
+        },
+        {
+          "name": "combined-data_v1.0.xlsx",
+          "content": "Checked data."
+        }
+      ],
+      "first_prompt": "Read measurement-plan_v1.0.md and combined-data_v1.0.xlsx. Answer our main questions for [reporting period] in English. Show the calculation and say what the data cannot tell us.",
+      "optional_routine": null
+    },
+    {
+      "name": "analytics-report",
+      "topic": "Short reports and decisions for [report reader].",
+      "instructions": "Goal: write a report that [report reader] can understand in five minutes and use to decide. Audience: [report reader] and the marketing team of [brand name]. Tone: calm, precise English without jargon. Output: one-page report with main message first, result against target, three findings, one risk, recommended decisions with owner and date; details in an appendix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send the report, round figures to look better, bury bad news, or add charts that do not support a decision.",
+      "reference_files": [
+        {
+          "name": "marketing-report_v1.0.md",
+          "content": "Summary, findings and recommended decisions."
+        },
+        {
+          "name": "analysis-notes_v1.0.md",
+          "content": "Findings with their evidence."
+        }
+      ],
+      "first_prompt": "Read analysis-notes_v1.0.md and measurement-plan_v1.0.md. Write the report for [reporting period] in English on one page for [report reader], starting with the most important decision.",
+      "optional_routine": {
+        "frequency": "On the 2nd of every month at 09:00",
+        "prompt": "Check whether combined-data_v1.0.xlsx contains last month. If it does, draft a one-page report in English. If not, list the exports that are missing. Do not send the report."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Keep only measures that are really used for decisions.",
+    "Use the same table format every month.",
+    "Summarise data by day or week before attaching it.",
+    "Finish checking the data before asking for analysis.",
+    "Ask for a one-page report and details only when needed."
+  ],
+  "handoff_flow": [
+    "core: the measurement plan is approved, then attached to tracking.",
+    "tracking: the team sets up tracking, then collects the exports in data.",
+    "data: checked data is attached to analysis.",
+    "analysis: approved findings go to report.",
+    "report: decisions from the report are recorded back in core."
+  ]
+}

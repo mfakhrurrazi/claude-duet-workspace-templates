@@ -1,0 +1,110 @@
+{
+  "group_name": "WhatsApp：[商家名称] - [产品名称]",
+  "group_purpose": "在取得收件人同意的前提下，为[商家名称]的 WhatsApp 准备[产品名称]的消息、回复和销售流程。",
+  "target_user": "通过 WhatsApp 销售的企业主或客服人员",
+  "channels": [
+    {
+      "name": "wa-core",
+      "topic": "目标、商家资料、服务时间和发送规则。",
+      "instructions": "Goal: agree on what [商家名称] uses WhatsApp for and the rules every message must follow. Audience: customers who agreed to be contacted by [商家名称] on WhatsApp. Tone: polite, brief Simplified Chinese that sounds like a person, not a machine. Output: one-page plan with goal, business profile text, service hours, sending frequency, how people give and withdraw permission, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest buying numbers or messaging people without permission, recommend unofficial bulk tools, or state WhatsApp's rules from memory. Ask the owner to check the current official policy.",
+      "reference_files": [
+        {
+          "name": "whatsapp-plan_v1.0.md",
+          "content": "目标、服务时间、授权和发送规则。"
+        },
+        {
+          "name": "whatsapp-results_v1.0.xlsx",
+          "content": "以往的聊天和订单数量（如有）。"
+        }
+      ],
+      "first_prompt": "I sell [产品名称] through WhatsApp for [商家名称], open [服务时间]. Ask me up to seven short questions, then write whatsapp-plan_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "wa-contacts",
+      "topic": "收件人分组及其授权方式。",
+      "instructions": "Goal: group recipients by need and purchase history so that nobody gets irrelevant messages. Audience: customers who agreed to be contacted by [商家名称] on WhatsApp. Tone: polite, brief Simplified Chinese that sounds like a person, not a machine. Output: table with group, label name, source of permission, suitable message, highest frequency and removal rule. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store phone numbers, names or chat contents here, or include contacts whose permission is unclear.",
+      "reference_files": [
+        {
+          "name": "recipient-groups_v1.0.md",
+          "content": "标签、授权来源和适合的消息。"
+        },
+        {
+          "name": "whatsapp-plan_v1.0.md",
+          "content": "授权和发送频率规则。"
+        }
+      ],
+      "first_prompt": "Read whatsapp-plan_v1.0.md. Suggest up to five recipient groups for [商家名称] in Simplified Chinese with label names and a rule for each. Use customer counts only, no phone numbers.",
+      "optional_routine": null
+    },
+    {
+      "name": "wa-messages",
+      "topic": "[产品名称]的群发消息、动态和提醒。",
+      "instructions": "Goal: write short messages that give a clear reason to reply. Audience: customers who agreed to be contacted by [商家名称] on WhatsApp. Tone: polite, brief Simplified Chinese that sounds like a person, not a machine. Output: per message: group, goal, text of at most five short lines, one question or call to action, image idea, and a line that explains how to stop receiving messages. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, invent discounts, deadlines or stock limits, use all capitals, or write to people outside the approved groups.",
+      "reference_files": [
+        {
+          "name": "broadcast-messages_v1.0.md",
+          "content": "群发文字、分组和计划日期。"
+        },
+        {
+          "name": "recipient-groups_v1.0.md",
+          "content": "可以发送的分组。"
+        }
+      ],
+      "first_prompt": "Read whatsapp-plan_v1.0.md and recipient-groups_v1.0.md. Write three broadcast messages and three status updates in Simplified Chinese for [产品名称] with this offer: [已批准的优惠]. I will send them myself.",
+      "optional_routine": null
+    },
+    {
+      "name": "wa-replies",
+      "topic": "快捷回复、常见问题和从聊天到下单的流程。",
+      "instructions": "Goal: help the admin answer quickly and move a chat politely towards an order. Audience: customers who agreed to be contacted by [商家名称] on WhatsApp. Tone: polite, brief Simplified Chinese that sounds like a person, not a machine. Output: quick replies of at most four sentences with a shortcut name; order flow from greeting to payment confirmation; steps for complaints and for passing a chat to the owner. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not reply to customers yourself, promise prices, stock or delivery dates that are not confirmed, pressure someone who says no, or ask for PINs or one-time codes.",
+      "reference_files": [
+        {
+          "name": "quick-replies_v1.0.md",
+          "content": "回复内容、快捷名称和下单流程。"
+        },
+        {
+          "name": "whatsapp-plan_v1.0.md",
+          "content": "服务时间和业务规则。"
+        }
+      ],
+      "first_prompt": "Read whatsapp-plan_v1.0.md. Write 12 quick replies in Simplified Chinese for [产品名称], covering price, stock, delivery, payment, objections and complaints. List the answers only I can give.",
+      "optional_routine": null
+    },
+    {
+      "name": "wa-review",
+      "topic": "聊天数、订单数和消息改进。",
+      "instructions": "Goal: see which messages and replies lead to orders and which annoy people. Audience: customers who agreed to be contacted by [商家名称] on WhatsApp. Tone: polite, brief Simplified Chinese that sounds like a person, not a machine. Output: weekly table with message, group, sent, replies, orders and stop requests; three findings; one improvement to try. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, paste customer chats with names or numbers, or suggest sending more only because results are low.",
+      "reference_files": [
+        {
+          "name": "whatsapp-results_v1.0.xlsx",
+          "content": "发送数、回复数、订单数和退订请求。"
+        },
+        {
+          "name": "broadcast-messages_v1.0.md",
+          "content": "已发送的消息。"
+        }
+      ],
+      "first_prompt": "Read whatsapp-results_v1.0.xlsx and broadcast-messages_v1.0.md. Tell me in Simplified Chinese which message worked best, which one to stop, and one improvement for next week.",
+      "optional_routine": {
+        "frequency": "每周一 08:00",
+        "prompt": "Read the latest whatsapp-results file. Summarise last week in Simplified Chinese in at most six lines and suggest one improvement. If the figures are missing, ask for them. Do not send any message."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "快捷回复一次写好，之后直接重复使用。",
+    "一次性要求一个月的全部消息。",
+    "写聊天摘要，不要粘贴整段对话。",
+    "只有遇到新类型的客户问题时才询问 Claude。",
+    "把当前优惠写进计划，避免重复输入。"
+  ],
+  "handoff_flow": [
+    "core：发送规则确认后，附到 contacts。",
+    "contacts：已授权的分组转到 messages。",
+    "messages：客服发送已批准的消息，并用 replies 回答聊天。",
+    "replies：补充客户的新问题，然后把结果记录到 review。",
+    "review：改进意见反馈到 messages 和 core。"
+  ]
+}

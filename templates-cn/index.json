@@ -217,6 +217,177 @@
       "version": "1.0",
       "prefix": "health",
       "category": "个人与健康"
+    },
+    {
+      "number": 20,
+      "slug": "social-media-content-strategy",
+      "title": "社交媒体内容策略",
+      "file": "数字营销/20-社交媒体内容策略_v1.0.json",
+      "version": "1.0",
+      "prefix": "social",
+      "category": "数字营销"
+    },
+    {
+      "number": 21,
+      "slug": "meta-ads",
+      "title": "Meta 广告",
+      "file": "数字营销/21-Meta广告_v1.0.json",
+      "version": "1.0",
+      "prefix": "metaads",
+      "category": "数字营销"
+    },
+    {
+      "number": 22,
+      "slug": "google-ads",
+      "title": "Google 广告",
+      "file": "数字营销/22-Google广告_v1.0.json",
+      "version": "1.0",
+      "prefix": "gads",
+      "category": "数字营销"
+    },
+    {
+      "number": 23,
+      "slug": "seo-blog",
+      "title": "SEO 与博客",
+      "file": "数字营销/23-SEO与博客_v1.0.json",
+      "version": "1.0",
+      "prefix": "seo",
+      "category": "数字营销"
+    },
+    {
+      "number": 24,
+      "slug": "email-marketing",
+      "title": "电子邮件营销",
+      "file": "数字营销/24-电子邮件营销_v1.0.json",
+      "version": "1.0",
+      "prefix": "email",
+      "category": "数字营销"
+    },
+    {
+      "number": 25,
+      "slug": "whatsapp-marketing",
+      "title": "WhatsApp 营销",
+      "file": "数字营销/25-WhatsApp营销_v1.0.json",
+      "version": "1.0",
+      "prefix": "wa",
+      "category": "数字营销"
+    },
+    {
+      "number": 26,
+      "slug": "landing-page-copywriting",
+      "title": "着陆页与文案",
+      "file": "数字营销/26-着陆页与文案_v1.0.json",
+      "version": "1.0",
+      "prefix": "landing",
+      "category": "数字营销"
+    },
+    {
+      "number": 27,
+      "slug": "influencer-collaboration",
+      "title": "网红合作",
+      "file": "数字营销/27-网红合作_v1.0.json",
+      "version": "1.0",
+      "prefix": "influencer",
+      "category": "数字营销"
+    },
+    {
+      "number": 28,
+      "slug": "product-launch",
+      "title": "产品发布",
+      "file": "数字营销/28-产品发布_v1.0.json",
+      "version": "1.0",
+      "prefix": "launch",
+      "category": "数字营销"
+    },
+    {
+      "number": 29,
+      "slug": "sales-funnel",
+      "title": "销售漏斗",
+      "file": "数字营销/29-销售漏斗_v1.0.json",
+      "version": "1.0",
+      "prefix": "funnel",
+      "category": "数字营销"
+    },
+    {
+      "number": 30,
+      "slug": "campaign-analytics-reporting",
+      "title": "营销分析与报告",
+      "file": "数字营销/30-营销分析与报告_v1.0.json",
+      "version": "1.0",
+      "prefix": "analytics",
+      "category": "数字营销"
+    },
+    {
+      "number": 31,
+      "slug": "personal-branding",
+      "title": "个人品牌",
+      "file": "数字营销/31-个人品牌_v1.0.json",
+      "version": "1.0",
+      "prefix": "branding",
+      "category": "数字营销"
+    },
+    {
+      "number": 32,
+      "slug": "marketplace-store-optimisation",
+      "title": "电商平台店铺优化",
+      "file": "数字营销/32-电商平台店铺优化_v1.0.json",
+      "version": "1.0",
+      "prefix": "marketplace",
+      "category": "数字营销"
+    },
+    {
+      "number": 33,
+      "slug": "live-selling-tiktok-shop",
+      "title": "直播带货与 TikTok Shop",
+      "file": "数字营销/33-直播带货与TikTokShop_v1.0.json",
+      "version": "1.0",
+      "prefix": "live",
+      "category": "数字营销"
+    },
+    {
+      "number": 34,
+      "slug": "affiliate-marketing",
+      "title": "联盟营销",
+      "file": "数字营销/34-联盟营销_v1.0.json",
+      "version": "1.0",
+      "prefix": "affiliate",
+      "category": "数字营销"
+    },
+    {
+      "number": 35,
+      "slug": "youtube-long-video",
+      "title": "YouTube 与长视频",
+      "file": "数字营销/35-YouTube与长视频_v1.0.json",
+      "version": "1.0",
+      "prefix": "youtube",
+      "category": "数字营销"
+    },
+    {
+      "number": 36,
+      "slug": "customer-retention-reviews",
+      "title": "客户留存与评价",
+      "file": "数字营销/36-客户留存与评价_v1.0.json",
+      "version": "1.0",
+      "prefix": "retention",
+      "category": "数字营销"
+    },
+    {
+      "number": 37,
+      "slug": "local-marketing-google-business",
+      "title": "本地营销与 Google 商家",
+      "file": "数字营销/37-本地营销与Google商家_v1.0.json",
+      "version": "1.0",
+      "prefix": "local",
+      "category": "数字营销"
+    },
+    {
+      "number": 38,
+      "slug": "brand-identity-guidelines",
+      "title": "品牌形象与规范",
+      "file": "数字营销/38-品牌形象与规范_v1.0.json",
+      "version": "1.0",
+      "prefix": "brand",
+      "category": "数字营销"
     }
   ]
 }

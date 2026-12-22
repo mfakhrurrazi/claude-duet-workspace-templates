@@ -1,0 +1,110 @@
+{
+  "group_name": "Local: [business name] - [business area]",
+  "group_purpose": "Make [business name] easy to find and visit for people around [business area].",
+  "target_user": "Owners of shops, eateries, clinics, workshops or services with nearby customers",
+  "channels": [
+    {
+      "name": "local-core",
+      "topic": "Nearby customers, strengths and visit target.",
+      "instructions": "Goal: decide which nearby customers [business name] wants to reach and why they should choose it. Audience: people who live, work or pass through [business area]. Tone: neighbourly, clear English. Output: one-page plan with customer groups, reasons to visit, busy and quiet hours from the owner, budget, one main measure and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent population or competitor data, assume the business's hours or services, or approve spending.",
+      "reference_files": [
+        {
+          "name": "local-plan_v1.0.md",
+          "content": "Customers, strengths, target and budget."
+        },
+        {
+          "name": "visit-data_v1.0.xlsx",
+          "content": "Current visit records, if any."
+        }
+      ],
+      "first_prompt": "I run [business name], a [type of business] in [business area]. Ask me up to seven questions about our customers and quiet hours, then write local-plan_v1.0.md in English for a budget of [promotion budget].",
+      "optional_routine": null
+    },
+    {
+      "name": "local-google-profile",
+      "topic": "Google Business Profile, photos and business information.",
+      "instructions": "Goal: prepare a complete and accurate Google Business Profile that the owner can enter by hand. Audience: people who live, work or pass through [business area]. Tone: neighbourly, clear English. Output: table with each field, current text, suggested text and status; description; service list; photo list with purpose; a check that name, address and hours match everywhere. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the profile, ask for the account password, add keywords to the business name, use a false address, or state Google's rules from memory. Ask the owner to check the current guidelines.",
+      "reference_files": [
+        {
+          "name": "google-profile_v1.0.md",
+          "content": "Profile text, services, hours and photo list."
+        },
+        {
+          "name": "local-plan_v1.0.md",
+          "content": "Strengths and target customers."
+        }
+      ],
+      "first_prompt": "Read local-plan_v1.0.md. I will paste our current Google profile. Suggest improvements in English field by field, and list ten photos we should take.",
+      "optional_routine": null
+    },
+    {
+      "name": "local-content",
+      "topic": "News, posts and messages for people nearby.",
+      "instructions": "Goal: write local content that gives people nearby a reason to come this week. Audience: people who live, work or pass through [business area]. Tone: neighbourly, clear English. Output: monthly plan with date, local occasion confirmed by the owner, message, format and place to publish; copy for posts, neighbourhood groups and a printed notice. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish posts, invent events, prices or discounts, post in community groups without permission, or show customers' faces without consent.",
+      "reference_files": [
+        {
+          "name": "local-content_v1.0.md",
+          "content": "Monthly plan and copy for each post."
+        },
+        {
+          "name": "local-plan_v1.0.md",
+          "content": "Quiet hours and reasons to visit."
+        }
+      ],
+      "first_prompt": "Read local-plan_v1.0.md. Make a one-month local content plan for [business name] in English, with two posts a week, and write the copy for the first week.",
+      "optional_routine": null
+    },
+    {
+      "name": "local-activities",
+      "topic": "Partnerships with nearby businesses and community activities.",
+      "instructions": "Goal: find simple partnerships and activities that bring new visitors within [promotion budget]. Audience: people who live, work or pass through [business area]. Tone: neighbourly, clear English. Output: table with idea, partner type, benefit for both sides, cost, person in charge and how to count visitors; invitation message; one-page activity plan. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not contact partners, promise a budget or permit that is not approved, or collect visitors' personal data without a clear reason.",
+      "reference_files": [
+        {
+          "name": "activities-and-partners_v1.0.md",
+          "content": "Ideas, partners, cost and how to count results."
+        },
+        {
+          "name": "local-plan_v1.0.md",
+          "content": "Budget and visit target."
+        }
+      ],
+      "first_prompt": "Read local-plan_v1.0.md. Suggest five partnership or activity ideas around [business area] in English within [promotion budget], choose the easiest one, and write the invitation to the partner.",
+      "optional_routine": null
+    },
+    {
+      "name": "local-report",
+      "topic": "Visits, calls, direction requests and next steps.",
+      "instructions": "Goal: see which local efforts bring visitors and choose the next step. Audience: people who live, work or pass through [business area]. Tone: neighbourly, clear English. Output: monthly table with profile views, calls, direction requests, visits recorded by the owner and activity results; three findings; one action for next month. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, count profile views as visits, or claim that an activity caused a rise without evidence.",
+      "reference_files": [
+        {
+          "name": "visit-data_v1.0.xlsx",
+          "content": "Profile figures and visits recorded by the owner."
+        },
+        {
+          "name": "activities-and-partners_v1.0.md",
+          "content": "Activities held that month."
+        }
+      ],
+      "first_prompt": "Read visit-data_v1.0.xlsx and activities-and-partners_v1.0.md. Summarise this month in English, say what probably brought visitors and what is still a guess, and suggest one step for next month.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00",
+        "prompt": "Read the latest local-content and activities-and-partners files. List this week's posts and activities in English, what must be prepared, and any special opening hours to update. Do not publish anything."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Complete the Google profile before making a lot of content.",
+    "Keep the name, address and hours in one file.",
+    "Use one text for Google, social media and leaflets.",
+    "Ask buyers how they heard about you and note the count.",
+    "Run only one activity a month."
+  ],
+  "handoff_flow": [
+    "core: the plan is approved, then attached to google-profile.",
+    "google-profile: the owner updates the profile, then the same information is used in content.",
+    "content: the team publishes the content and uses it to invite people to activities.",
+    "activities: activity results and profile figures are recorded in report.",
+    "report: the next step goes back to core."
+  ]
+}

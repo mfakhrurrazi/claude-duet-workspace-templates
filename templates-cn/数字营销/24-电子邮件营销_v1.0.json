@@ -1,0 +1,110 @@
+{
+  "group_name": "邮件：[品牌名称] - [收件人列表名称]",
+  "group_purpose": "撰写并管理[品牌名称]发给[收件人列表名称]的邮件，从欢迎邮件到报告。",
+  "target_user": "企业主、营销团队或简报作者",
+  "channels": [
+    {
+      "name": "email-core",
+      "topic": "邮件目标、对订阅者的承诺和发送频率。",
+      "instructions": "Goal: agree on why people should read emails from [品牌名称] and how often they will receive them. Audience: people who agreed to receive emails from [品牌名称]. Tone: personal, polite Simplified Chinese, like a letter to one reader. Output: one-page email plan with goal, reader promise, email types, frequency, sender name, approval steps and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest buying or scraping addresses, plan emails without an unsubscribe link, or invent past results.",
+      "reference_files": [
+        {
+          "name": "email-plan_v1.0.md",
+          "content": "目标、邮件类型、频率和审批流程。"
+        },
+        {
+          "name": "email-data_v1.0.xlsx",
+          "content": "以往邮件的结果（如有）。"
+        }
+      ],
+      "first_prompt": "We send emails for [品牌名称] with [使用的邮件工具]. Ask me up to seven questions about our goal, readers and list, then write email-plan_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-segments",
+      "topic": "收件人分组及其授权。",
+      "instructions": "Goal: group the recipients so that each email is relevant, and record how each group gave permission. Audience: people who agreed to receive emails from [品牌名称]. Tone: personal, polite Simplified Chinese, like a letter to one reader. Output: table with segment, how they joined, permission source, need, suitable emails and emails to avoid; rules for inactive recipients. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store names or email addresses here, use sensitive personal data for segments, or include people without permission.",
+      "reference_files": [
+        {
+          "name": "recipient-segments_v1.0.md",
+          "content": "分组、授权来源和适合的邮件。"
+        },
+        {
+          "name": "email-plan_v1.0.md",
+          "content": "目标和邮件类型。"
+        }
+      ],
+      "first_prompt": "Read email-plan_v1.0.md. Suggest three to five segments for [收件人列表名称] in Simplified Chinese and the rule for each one. Use numbers and descriptions only, no email addresses.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-sequences",
+      "topic": "欢迎、介绍和自动提醒邮件。",
+      "instructions": "Goal: write email sequences that move a reader one step at a time. Audience: people who agreed to receive emails from [品牌名称]. Tone: personal, polite Simplified Chinese, like a letter to one reader. Output: sequence map with trigger, delay, purpose and exit rule; per email: two subject lines, preview text, body and one call to action. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send or activate emails, use false urgency, write a subject line that does not match the content, or promise what the product cannot do.",
+      "reference_files": [
+        {
+          "name": "email-sequence_v1.0.md",
+          "content": "触发条件、间隔、内容和退出规则。"
+        },
+        {
+          "name": "recipient-segments_v1.0.md",
+          "content": "接收该序列的分组。"
+        }
+      ],
+      "first_prompt": "Read email-plan_v1.0.md and recipient-segments_v1.0.md. Draft a welcome sequence of four emails for [收件人列表名称] in Simplified Chinese. Show the map first, then write the emails after I approve it.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-newsletter",
+      "topic": "以[本月主题]为主题的简报和促销邮件。",
+      "instructions": "Goal: write newsletters and promotional emails that are useful even to readers who do not buy. Audience: people who agreed to receive emails from [品牌名称]. Tone: personal, polite Simplified Chinese, like a letter to one reader. Output: per email: goal, segment, three subject lines, preview text, body that is easy to scan on a phone, one call to action and a pre-send checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send emails, invent offers, deadlines or testimonials, or put more than one main request in an email.",
+      "reference_files": [
+        {
+          "name": "newsletter_v1.0.md",
+          "content": "简报正文和发送前检查清单。"
+        },
+        {
+          "name": "email-plan_v1.0.md",
+          "content": "对读者的承诺和语气。"
+        }
+      ],
+      "first_prompt": "Read email-plan_v1.0.md. Write this month's newsletter about [本月主题] in Simplified Chinese, with three subject lines. List the facts and links I must check before we send it.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-report",
+      "topic": "每封邮件的结果和下一次尝试。",
+      "instructions": "Goal: learn which emails bring clicks and replies and which make people leave. Audience: people who agreed to receive emails from [品牌名称]. Tone: personal, polite Simplified Chinese, like a letter to one reader. Output: table by email with sent, delivered, clicks, conversions and unsubscribes; three findings; one subject line or content test for next time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, rely on open rate alone because it can be inaccurate, or paste recipients' personal data here.",
+      "reference_files": [
+        {
+          "name": "email-data_v1.0.xlsx",
+          "content": "发送、点击和退订数据。"
+        },
+        {
+          "name": "email-sequence_v1.0.md",
+          "content": "正在运行的序列。"
+        }
+      ],
+      "first_prompt": "Read email-data_v1.0.xlsx. Compare our last emails in Simplified Chinese, tell me what readers responded to, and suggest one test for the next email.",
+      "optional_routine": {
+        "frequency": "每月 1 日 09:00",
+        "prompt": "Read the latest email-data file. Summarise last month's emails in Simplified Chinese in at most eight lines and suggest one test. If the figures are missing, ask for them. Do not send any email."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确认序列图，再要求撰写邮件正文。",
+    "把语气写进邮件计划，之后引用该文件。",
+    "在一次请求中同时要三个邮件标题。",
+    "不要粘贴地址列表，只需提供各分组人数。",
+    "把博客文章或帖子改编为简报素材。"
+  ],
+  "handoff_flow": [
+    "core：邮件计划确认后，附到 segments。",
+    "segments：收件人分组附到 sequences 和 newsletter。",
+    "sequences：团队在邮件工具中设置已批准的序列。",
+    "newsletter：团队发送简报，然后为 report 填写数据。",
+    "report：经验记回 core。"
+  ]
+}

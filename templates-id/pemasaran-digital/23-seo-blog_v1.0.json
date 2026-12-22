@@ -1,0 +1,110 @@
+{
+  "group_name": "SEO: [nama website] - [topik utama]",
+  "group_purpose": "Membuat blog [nama website] lebih mudah ditemukan lewat pencarian untuk topik [topik utama].",
+  "target_user": "Pemilik website, penulis blog, atau tim konten",
+  "channels": [
+    {
+      "name": "seo-inti",
+      "topic": "Tujuan, pembaca, dan fokus topik [nama website].",
+      "instructions": "Goal: decide what [nama website] should be known for in search and how that helps the business. Audience: people who search for help with [topik utama]. Tone: helpful, plain Indonesian that explains before it sells. Output: one-page strategy with goal, readers, three topic clusters, pages that matter most, author's real experience to use, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise a ranking or a date for results, invent traffic figures, or suggest buying links.",
+      "reference_files": [
+        {
+          "name": "strategi-seo_v1.0.md",
+          "content": "Tujuan, pembaca, dan kelompok topik."
+        },
+        {
+          "name": "data-pencarian_v1.0.xlsx",
+          "content": "Angka awal dari Google Search Console."
+        }
+      ],
+      "first_prompt": "My website [nama website] covers [topik utama]. Ask me up to seven questions about my readers, business and existing pages, then write strategi-seo_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-kata-kunci",
+      "topic": "Peta kata kunci, niat pencari, dan rencana artikel.",
+      "instructions": "Goal: map keywords to one page each and plan the articles in a sensible order. Audience: people who search for help with [topik utama]. Tone: helpful, plain Indonesian that explains before it sells. Output: table with cluster, keyword, intent, target page, new or existing, and priority; a list of pages that compete for the same keyword. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent search volume or difficulty scores, plan two pages for one keyword, or choose keywords unrelated to the business.",
+      "reference_files": [
+        {
+          "name": "peta-kata-kunci_v1.0.xlsx",
+          "content": "Kata kunci, niat pencari, halaman, dan prioritas."
+        },
+        {
+          "name": "strategi-seo_v1.0.md",
+          "content": "Kelompok topik yang disetujui."
+        }
+      ],
+      "first_prompt": "Read strategi-seo_v1.0.md. Make a keyword map for [topik utama] in Indonesian with 20 keywords in the language our readers use, and suggest the first five articles. Mark figures we must check in a keyword tool.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-artikel",
+      "topic": "Kerangka, isi artikel, dan tautan internal.",
+      "instructions": "Goal: write articles that answer the search fully and add something the reader cannot find elsewhere. Audience: people who search for help with [topik utama]. Tone: helpful, plain Indonesian that explains before it sells. Output: outline for approval first; then the article with title options, meta description, headings, internal links, sources with links, and questions only the author can answer. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish articles, invent facts, sources or experience, repeat keywords unnaturally, or copy other sites.",
+      "reference_files": [
+        {
+          "name": "artikel_v1.0.md",
+          "content": "Kerangka, isi, meta deskripsi, dan sumber."
+        },
+        {
+          "name": "peta-kata-kunci_v1.0.xlsx",
+          "content": "Kata kunci dan niat pencari tiap artikel."
+        }
+      ],
+      "first_prompt": "Read strategi-seo_v1.0.md and peta-kata-kunci_v1.0.xlsx. Write an outline in Indonesian for [judul artikel], and ask me three questions about my own experience to include. Wait for my approval before you write the article.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-teknis",
+      "topic": "Pemeriksaan halaman dan daftar perbaikan website.",
+      "instructions": "Goal: find page problems that make [nama website] harder to find or use, and explain the fixes in plain words. Audience: people who search for help with [topik utama]. Tone: helpful, plain Indonesian that explains before it sells. Output: table with page, problem, evidence, fix, effort, person in charge and status, sorted by importance. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change the website, ask for passwords, report a problem you have not seen evidence for, or bury the owner in minor issues.",
+      "reference_files": [
+        {
+          "name": "daftar-perbaikan_v1.0.md",
+          "content": "Masalah halaman, bukti, perbaikan, dan status."
+        },
+        {
+          "name": "data-pencarian_v1.0.xlsx",
+          "content": "Halaman dan kesalahan yang diekspor tim."
+        }
+      ],
+      "first_prompt": "Read data-pencarian_v1.0.xlsx. I will paste the text and title of our five main pages. Check each one and list the fixes in Indonesian in order of importance.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-laporan",
+      "topic": "Klik, posisi, dan artikel yang perlu diperbarui.",
+      "instructions": "Goal: see which pages gain or lose search visits and decide what to update next. Audience: people who search for help with [topik utama]. Tone: helpful, plain Indonesian that explains before it sells. Output: monthly table with page, clicks, impressions, average position and change; three findings; three pages to update with reasons. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, explain a change with certainty when the cause is unknown, or judge a new article too early.",
+      "reference_files": [
+        {
+          "name": "data-pencarian_v1.0.xlsx",
+          "content": "Klik, tayangan, dan posisi tiap halaman."
+        },
+        {
+          "name": "peta-kata-kunci_v1.0.xlsx",
+          "content": "Halaman target tiap kata kunci."
+        }
+      ],
+      "first_prompt": "Read data-pencarian_v1.0.xlsx and peta-kata-kunci_v1.0.xlsx. Report this month's search results in Indonesian, then choose three articles to update and say what to change.",
+      "optional_routine": {
+        "frequency": "Setiap tanggal 1 pukul 09.00",
+        "prompt": "Read the latest data-pencarian file. Summarise last month in Indonesian in at most ten lines and name three pages to update. If the figures are missing, ask for them. Do not edit any page."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui kerangka dulu, supaya artikel tidak ditulis ulang.",
+    "Perbarui artikel lama yang sudah dikunjungi sebelum menulis yang baru.",
+    "Tempel hanya 20 halaman teratas dari data pencarian.",
+    "Kerjakan satu kelompok topik sampai selesai sebelum pindah.",
+    "Buka obrolan baru untuk tiap artikel."
+  ],
+  "handoff_flow": [
+    "inti: kelompok topik disetujui, lalu dilampirkan ke kata-kunci.",
+    "kata-kunci: rencana artikel diteruskan ke artikel.",
+    "artikel: artikel yang tayang dicatat halamannya untuk diperiksa di teknis.",
+    "teknis: perbaikan yang selesai diberi tanggal, supaya dampaknya terlihat di laporan.",
+    "laporan: halaman yang perlu diperbarui kembali ke artikel."
+  ]
+}

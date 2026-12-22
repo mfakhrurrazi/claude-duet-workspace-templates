@@ -1,0 +1,110 @@
+{
+  "group_name": "Google Ads: [brand name] - [product or service name]",
+  "group_purpose": "Prepare Google search ads for [product or service name] by [brand name] and follow the results.",
+  "target_user": "Business owners, advertisers or agencies who advertise on Google",
+  "channels": [
+    {
+      "name": "gads-core",
+      "topic": "Goal, area, budget and the value of one customer.",
+      "instructions": "Goal: agree on the goal, service area, budget and the value of one new customer for [brand name]. Audience: people in [service area] who are searching for [product or service name]. Tone: clear, factual English that answers what people search for. Output: one-page brief with goal, area, opening hours, budget, highest acceptable cost per lead or sale, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the value of a customer, quote typical click prices as facts, or approve spending.",
+      "reference_files": [
+        {
+          "name": "google-ads-brief_v1.0.md",
+          "content": "Goal, area, budget and cost limit."
+        },
+        {
+          "name": "google-ads-data_v1.0.xlsx",
+          "content": "Earlier ad data, if any."
+        }
+      ],
+      "first_prompt": "We want to advertise [product or service name] on Google in [service area] with [daily ad budget] a day. Ask me up to seven questions, then write google-ads-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "gads-keywords",
+      "topic": "Keywords, search intent and negative keywords.",
+      "instructions": "Goal: group keywords by what the searcher wants and exclude searches that waste money. Audience: people in [service area] who are searching for [product or service name]. Tone: clear, factual English that answers what people search for. Output: table with ad group, keyword, match type, intent, landing page and priority; a separate list of negative keywords with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not mix different intents in one ad group, or invent search volume or bid prices. Ask the team to export those figures from Keyword Planner.",
+      "reference_files": [
+        {
+          "name": "ad-keywords_v1.0.xlsx",
+          "content": "Ad groups, keywords and negative keywords."
+        },
+        {
+          "name": "google-ads-brief_v1.0.md",
+          "content": "Service, area and ad goal."
+        }
+      ],
+      "first_prompt": "Read google-ads-brief_v1.0.md. Suggest up to five ad groups for [product or service name] with keywords in the language our customers use, plus negative keywords. Mark what we must check in Keyword Planner.",
+      "optional_routine": null
+    },
+    {
+      "name": "gads-ad-copy",
+      "topic": "Headlines, descriptions and search ad assets.",
+      "instructions": "Goal: write search ads that match each ad group's intent and the page it leads to. Audience: people in [service area] who are searching for [product or service name]. Tone: clear, factual English that answers what people search for. Output: per ad group: headline and description options with a character count, suggested sitelinks and callouts, and proof needed for each claim. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish ads, use a competitor's brand name, write superlatives without proof, or assume length limits. Ask the team to confirm the current limits in Google Ads.",
+      "reference_files": [
+        {
+          "name": "ad-copy_v1.0.md",
+          "content": "Headlines, descriptions and assets for each ad group."
+        },
+        {
+          "name": "ad-keywords_v1.0.xlsx",
+          "content": "Approved ad groups."
+        }
+      ],
+      "first_prompt": "Read ad-keywords_v1.0.xlsx and google-ads-brief_v1.0.md. Write headline and description options in English for the three most important ad groups. Show the character count beside each line.",
+      "optional_routine": null
+    },
+    {
+      "name": "gads-conversions",
+      "topic": "Actions to count and landing page readiness.",
+      "instructions": "Goal: decide which visitor actions count as results and check that the landing page supports them. Audience: people in [service area] who are searching for [product or service name]. Tone: clear, factual English that answers what people search for. Output: table with action, why it matters, where it happens, who sets up tracking and test status; landing page checklist with fixes in order of importance. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the website or tracking code, count page views as sales, ask for passwords, or store customers' personal data here.",
+      "reference_files": [
+        {
+          "name": "conversion-list_v1.0.md",
+          "content": "Counted actions, who sets them up and test status."
+        },
+        {
+          "name": "ad-copy_v1.0.md",
+          "content": "Promises in the ads that the page must keep."
+        }
+      ],
+      "first_prompt": "Read google-ads-brief_v1.0.md and ad-copy_v1.0.md. List the actions we should count for [product or service name] in English, then give me a checklist to review our page at [page address].",
+      "optional_routine": null
+    },
+    {
+      "name": "gads-report",
+      "topic": "Search terms, cost and weekly decisions.",
+      "instructions": "Goal: review search terms and costs each week and suggest clear changes. Audience: people in [service area] who are searching for [product or service name]. Tone: clear, factual English that answers what people search for. Output: table by ad group with cost, clicks, conversions and cost per conversion; new negative keywords; three findings and one decision for the team. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change bids, budgets or keywords, invent figures, or judge a keyword from only a few clicks.",
+      "reference_files": [
+        {
+          "name": "google-ads-data_v1.0.xlsx",
+          "content": "Search terms and results exported by the team."
+        },
+        {
+          "name": "ad-keywords_v1.0.xlsx",
+          "content": "Keywords in use."
+        }
+      ],
+      "first_prompt": "Read google-ads-data_v1.0.xlsx, ad-keywords_v1.0.xlsx and google-ads-brief_v1.0.md. Tell me in English which search terms waste money, which deserve their own ad group, and one change to make this week.",
+      "optional_routine": {
+        "frequency": "Every Monday at 09:00, while the ads are running",
+        "prompt": "Read the latest google-ads-data file. Summarise last week in English in at most eight lines, with new negative keywords to consider. If the figures are missing, ask for them. Do not change the account."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with the few ad groups closest to a purchase.",
+    "Keep keywords in one table and refer to the file.",
+    "Paste only the search terms that cost the most.",
+    "Ask for all headlines of one ad group at once.",
+    "Make sure conversion tracking works before asking for analysis."
+  ],
+  "handoff_flow": [
+    "core: the brief is approved, then attached to keywords.",
+    "keywords: the approved ad groups go to ad-copy.",
+    "ad-copy: the ad copy is attached to conversions to match the landing page.",
+    "conversions: once tracking is tested, the team launches the ads and exports data for report.",
+    "report: new keywords and lessons go back to keywords and core."
+  ]
+}

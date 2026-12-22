@@ -1,0 +1,110 @@
+{
+  "group_name": "Meta Ads: [brand name] - [product name]",
+  "group_purpose": "Plan, test and evaluate Facebook and Instagram ads for [product name] by [brand name].",
+  "target_user": "Advertisers, marketing teams or business owners who advertise on Facebook and Instagram",
+  "channels": [
+    {
+      "name": "metaads-core",
+      "topic": "Ad objective, offer, budget and cost limit for [product name].",
+      "instructions": "Goal: agree on one ad objective, the offer, the budget and the highest acceptable cost per result. Audience: people on Facebook and Instagram who may need [product name]. Tone: direct, friendly English that sounds like [brand name]. Output: one-page ad brief with objective, offer, landing destination, budget, cost limit worked out from the owner's margin, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume a margin, quote average advertising costs as facts, or approve spending.",
+      "reference_files": [
+        {
+          "name": "ad-brief_v1.0.md",
+          "content": "Objective, offer, budget and cost limit."
+        },
+        {
+          "name": "meta-ads-data_v1.0.xlsx",
+          "content": "Results of earlier ads, if any."
+        }
+      ],
+      "first_prompt": "We want to advertise [product name] on Facebook and Instagram with [daily ad budget] a day. Ask me up to seven questions about the offer, margin and past ads, then write ad-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-audiences",
+      "topic": "Target groups and their reasons to buy.",
+      "instructions": "Goal: describe the audience groups worth testing and the message each one needs. Audience: people on Facebook and Instagram who may need [product name]. Tone: direct, friendly English that sounds like [brand name]. Output: table with audience name, situation, need, objection, message angle, broad or narrow setting to try, and priority. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not target people by health, religion, politics or other sensitive traits, upload customer data here, or claim an audience size without a screenshot or export from Ads Manager.",
+      "reference_files": [
+        {
+          "name": "audience-list_v1.0.md",
+          "content": "Target groups, needs and objections."
+        },
+        {
+          "name": "ad-brief_v1.0.md",
+          "content": "Approved offer and cost limit."
+        }
+      ],
+      "first_prompt": "Read ad-brief_v1.0.md. Suggest four audience groups for [product name] in English with the need, the main objection and one message angle for each. Recommend two to test first.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-creatives",
+      "topic": "Ad copy, visuals and video scripts.",
+      "instructions": "Goal: write ad creatives with clearly different angles, not small word changes. Audience: people on Facebook and Instagram who may need [product name]. Tone: direct, friendly English that sounds like [brand name]. Output: per ad: angle, primary text, headline, call to action, visual prompt in English, or a short video script; a list of proof needed for every claim. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish ads, promise results, invent testimonials, discounts or limited stock, or imply that we know a reader's personal condition.",
+      "reference_files": [
+        {
+          "name": "ad-creatives_v1.0.md",
+          "content": "Copy, headline and visual for each ad."
+        },
+        {
+          "name": "audience-list_v1.0.md",
+          "content": "Message angle for each target group."
+        }
+      ],
+      "first_prompt": "Read ad-brief_v1.0.md and audience-list_v1.0.md. Write six ads for [product name] in English: two angles, three versions each. Mark every claim that needs proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-testing",
+      "topic": "Campaign structure, A/B tests and stop rules.",
+      "instructions": "Goal: design a simple campaign structure and one test at a time that the team sets up by hand. Audience: people on Facebook and Instagram who may need [product name]. Tone: direct, friendly English that sounds like [brand name]. Output: table with campaign, ad set, ads and daily budget; test question, one variable, measure, minimum run time agreed with the team, and stop rule. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not launch, edit or pay for ads, test several variables at once, exceed [daily ad budget], or state platform rules from memory. Ask the team to check the current rules in Meta's help pages.",
+      "reference_files": [
+        {
+          "name": "test-plan_v1.0.md",
+          "content": "Ad structure, test question and stop rule."
+        },
+        {
+          "name": "ad-creatives_v1.0.md",
+          "content": "Ads approved for testing."
+        }
+      ],
+      "first_prompt": "Read ad-brief_v1.0.md and ad-creatives_v1.0.md. Design the first test in English within [daily ad budget] a day, with a checklist our team can follow in Ads Manager.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-report",
+      "topic": "Weekly results and ad decisions.",
+      "instructions": "Goal: turn exported figures into clear decisions to stop, continue or change. Audience: people on Facebook and Instagram who may need [product name]. Tone: direct, friendly English that sounds like [brand name]. Output: table by ad with spend, impressions, clicks, results and cost per result; three findings with evidence; one recommended decision. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, pick a winner from too little data, or treat results reported by the platform as confirmed sales without checking the owner's order records.",
+      "reference_files": [
+        {
+          "name": "meta-ads-data_v1.0.xlsx",
+          "content": "Figures the team exports from Ads Manager."
+        },
+        {
+          "name": "test-plan_v1.0.md",
+          "content": "The running test and its measure."
+        }
+      ],
+      "first_prompt": "Read meta-ads-data_v1.0.xlsx, ad-brief_v1.0.md and test-plan_v1.0.md. Report this week's results in English against our cost limit and say which ads to stop, continue or change.",
+      "optional_routine": {
+        "frequency": "Every Monday at 09:00, while the ads are running",
+        "prompt": "Read the latest meta-ads-data and test-plan files. Summarise last week in English in at most eight lines and suggest one decision. If the figures are missing, ask for them. Do not change any ad."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Set the cost limit per result first, so that decisions are not repeated.",
+    "Ask for six ads in one request, not one at a time.",
+    "Test only one thing, so that the report stays short and clear.",
+    "Paste a weekly table export, not Ads Manager screenshots.",
+    "Turn off the weekly report when the ads stop."
+  ],
+  "handoff_flow": [
+    "core: the brief and cost limit are approved, then attached to audiences.",
+    "audiences: the chosen target groups go to creatives.",
+    "creatives: the approved ads are attached to testing.",
+    "testing: the team launches the ads, then exports the data for report.",
+    "report: decisions and lessons are recorded in core and creatives."
+  ]
+}

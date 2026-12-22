@@ -1,0 +1,110 @@
+{
+  "group_name": "Influencer: [brand name] - [campaign name]",
+  "group_purpose": "Choose, contact and work with influencers for [campaign name] by [brand name].",
+  "target_user": "Brand owners, marketing teams or agencies who work with influencers",
+  "channels": [
+    {
+      "name": "influencer-core",
+      "topic": "Goal, budget and collaboration terms for [campaign name].",
+      "instructions": "Goal: agree on the goal, budget, type of influencer and terms for [campaign name]. Audience: influencers who suit [brand name], and their followers. Tone: respectful, friendly English between equal partners. Output: one-page plan with goal, audience, content needed, budget split, selection criteria, approval steps, disclosure rule and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not quote influencer fees as facts, approve payments, or draft a final contract. Ask for a legal check when the value is large.",
+      "reference_files": [
+        {
+          "name": "collaboration-plan_v1.0.md",
+          "content": "Goal, budget, criteria and approval steps."
+        },
+        {
+          "name": "collaboration-results_v1.0.xlsx",
+          "content": "Results of earlier collaborations, if any."
+        }
+      ],
+      "first_prompt": "[brand name] wants to work with influencers for [campaign name] with a budget of [collaboration budget]. Ask me up to seven questions, then write collaboration-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "influencer-search",
+      "topic": "Candidate influencers and their scores.",
+      "instructions": "Goal: build a short list of influencers whose audience and values fit [brand name]. Audience: influencers who suit [brand name], and their followers. Tone: respectful, friendly English between equal partners. Output: scoring table with public account name, topic, audience fit, content quality, signs of real interaction, risks, source link and score; reasons for the top choices. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent follower counts or audience data, collect private contact details, or judge people by looks, religion or background.",
+      "reference_files": [
+        {
+          "name": "influencer-list_v1.0.xlsx",
+          "content": "Public accounts, scores and source links."
+        },
+        {
+          "name": "collaboration-plan_v1.0.md",
+          "content": "Approved selection criteria."
+        }
+      ],
+      "first_prompt": "Read collaboration-plan_v1.0.md. Make a scoring sheet in English for choosing influencers. I will paste candidate accounts with figures I collected, then you score them and explain the top five.",
+      "optional_routine": null
+    },
+    {
+      "name": "influencer-outreach",
+      "topic": "Invitations, negotiation and agreement notes.",
+      "instructions": "Goal: write invitations that show we know the influencer's work and make the terms clear. Audience: influencers who suit [brand name], and their followers. Tone: respectful, friendly English between equal partners. Output: first message, one follow-up, and answers to common questions about fee, timing and content rights; agreement checklist with deliverables, dates, payment, usage rights and cancellation. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, promise a fee that is not approved, pretend to be a fan, or pressure someone to work for free.",
+      "reference_files": [
+        {
+          "name": "outreach-messages_v1.0.md",
+          "content": "First message, follow-up and agreement checklist."
+        },
+        {
+          "name": "influencer-list_v1.0.xlsx",
+          "content": "Influencers chosen by the team."
+        }
+      ],
+      "first_prompt": "Read collaboration-plan_v1.0.md and influencer-list_v1.0.xlsx. Write an invitation in English for each of the top three influencers, mentioning one real piece of their work that I provide, and one polite follow-up.",
+      "optional_routine": null
+    },
+    {
+      "name": "influencer-brief",
+      "topic": "Content direction, key messages and content checks.",
+      "instructions": "Goal: give influencers a clear brief that leaves room for their own style. Audience: influencers who suit [brand name], and their followers. Tone: respectful, friendly English between equal partners. Output: one-page brief with product facts, one key message, must-include and must-avoid points, sponsorship disclosure, deadlines and links; a review checklist for drafts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not script every word, ask for a false personal opinion, hide that the content is sponsored, or approve health or income claims without proof.",
+      "reference_files": [
+        {
+          "name": "influencer-brief_v1.0.md",
+          "content": "Product facts, key message, limits and deadlines."
+        },
+        {
+          "name": "collaboration-plan_v1.0.md",
+          "content": "Goal and sponsorship disclosure rule."
+        }
+      ],
+      "first_prompt": "Read collaboration-plan_v1.0.md. Write a one-page influencer brief for [product name] in English, plus a checklist to review their drafts. Mark product facts I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "influencer-report",
+      "topic": "Content status, cost and results per influencer.",
+      "instructions": "Goal: track deliverables and judge each collaboration against the goal. Audience: influencers who suit [brand name], and their followers. Tone: respectful, friendly English between equal partners. Output: table with influencer, content, due date, status, cost, reach, clicks and sales by code or link; findings; recommendation to repeat, change or stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent or estimate missing figures, claim that sales came from an influencer without a code or link, or share the report outside the team.",
+      "reference_files": [
+        {
+          "name": "collaboration-results_v1.0.xlsx",
+          "content": "Content status, cost and results per influencer."
+        },
+        {
+          "name": "influencer-brief_v1.0.md",
+          "content": "Agreed deliverables."
+        }
+      ],
+      "first_prompt": "Read collaboration-results_v1.0.xlsx and collaboration-plan_v1.0.md. Report the results of [campaign name] in English, compare the influencers fairly, and recommend who to work with again.",
+      "optional_routine": {
+        "frequency": "Every Friday at 15:00, while the collaboration is running",
+        "prompt": "Read the latest collaboration-results file. List in English which content is late or due next week and which figures are missing. Do not contact any influencer."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Set the criteria first, so that candidates are not scored again.",
+    "Write one base message, then change two sentences per influencer.",
+    "Use one brief for every influencer in a campaign.",
+    "Paste figures in one table, not a screenshot of each post.",
+    "Score at most 10 candidates per request."
+  ],
+  "handoff_flow": [
+    "core: the plan and criteria are approved, then attached to search.",
+    "search: the chosen influencers go to outreach.",
+    "outreach: the team sends the invitations; those who agree receive the brief.",
+    "brief: the team checks the content, then records links and figures in report.",
+    "report: lessons and the list of best partners go back to core."
+  ]
+}

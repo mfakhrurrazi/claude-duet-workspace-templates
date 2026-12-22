@@ -1,0 +1,110 @@
+{
+  "group_name": "联盟营销：[品牌名称] - [产品名称]",
+  "group_purpose": "以清晰的规则、素材和佣金运营[品牌名称]的[产品名称]联盟计划。",
+  "target_user": "希望通过佣金合作伙伴销售的产品负责人",
+  "channels": [
+    {
+      "name": "affiliate-core",
+      "topic": "计划目标、佣金计算和合作伙伴类型。",
+      "instructions": "Goal: decide whether an affiliate programme for [产品名称] is worthwhile and what commission it can afford. Audience: partners who recommend [产品名称], and the buyers they reach. Tone: open, encouraging Simplified Chinese with clear numbers. Output: one-page plan with goal, margin calculation from the owner's figures, commission options, partner types, tracking method and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the margin, promise partners an income, or design payment for recruiting other partners instead of for sales.",
+      "reference_files": [
+        {
+          "name": "affiliate-plan_v1.0.md",
+          "content": "目标、利润、佣金和合作伙伴类型。"
+        },
+        {
+          "name": "commission-data_v1.0.xlsx",
+          "content": "当前销售额和成本。"
+        }
+      ],
+      "first_prompt": "[品牌名称] wants partners to sell [产品名称] for a commission of [佣金比例]. Ask me up to seven questions about price, cost and tracking, then write affiliate-plan_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "affiliate-programme",
+      "topic": "规则、佣金支付和推广条件。",
+      "instructions": "Goal: write programme rules that partners can understand and that prevent disputes. Audience: partners who recommend [产品名称], and the buyers they reach. Tone: open, encouraging Simplified Chinese with clear numbers. Output: rules covering who can join, how a sale is counted, returns, payment date and minimum, allowed and forbidden promotion, disclosure and ending the partnership; short FAQ. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present the rules as legal advice, hide conditions, or publish them before the owner agrees. Suggest a legal and tax check.",
+      "reference_files": [
+        {
+          "name": "programme-rules_v1.0.md",
+          "content": "条件、佣金、付款和禁止事项。"
+        },
+        {
+          "name": "affiliate-plan_v1.0.md",
+          "content": "已确认的佣金和跟踪方式。"
+        }
+      ],
+      "first_prompt": "Read affiliate-plan_v1.0.md. Draft simple programme rules in Simplified Chinese for [联盟跟踪工具], then list the decisions I still have to make.",
+      "optional_routine": null
+    },
+    {
+      "name": "affiliate-partners",
+      "topic": "寻找、邀请和欢迎合作伙伴。",
+      "instructions": "Goal: find partners whose audience fits [产品名称] and help them start in the first week. Audience: partners who recommend [产品名称], and the buyers they reach. Tone: open, encouraging Simplified Chinese with clear numbers. Output: partner profile, scoring table by code name, invitation message, and a welcome sequence with first tasks and answers to common questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, store partners' bank details or ID numbers here, or accept partners who use spam or false claims.",
+      "reference_files": [
+        {
+          "name": "partner-list_v1.0.xlsx",
+          "content": "合作伙伴代码、类型、状态和匹配度。"
+        },
+        {
+          "name": "programme-rules_v1.0.md",
+          "content": "合作伙伴须同意的规则。"
+        }
+      ],
+      "first_prompt": "Read affiliate-plan_v1.0.md and programme-rules_v1.0.md. Describe the best partner for [产品名称] in Simplified Chinese, then write an invitation and a welcome message for the first week.",
+      "optional_routine": null
+    },
+    {
+      "name": "affiliate-materials",
+      "topic": "推广文案、视觉素材和使用示例。",
+      "instructions": "Goal: give partners honest materials they can adapt to their own voice. Audience: partners who recommend [产品名称], and the buyers they reach. Tone: open, encouraging Simplified Chinese with clear numbers. Output: product fact sheet; captions, chat messages and short video ideas in three angles; visual prompts in English; list of claims allowed and not allowed; sample disclosure line. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent testimonials, results or discounts, write copy that hides the affiliate relationship, or publish materials.",
+      "reference_files": [
+        {
+          "name": "partner-materials_v1.0.md",
+          "content": "产品信息、文案和允许的宣传用语。"
+        },
+        {
+          "name": "programme-rules_v1.0.md",
+          "content": "推广禁止事项。"
+        }
+      ],
+      "first_prompt": "Read programme-rules_v1.0.md. Make a starter kit for partners of [产品名称] in Simplified Chinese with six captions, three chat messages and a list of claims they must not use.",
+      "optional_routine": null
+    },
+    {
+      "name": "affiliate-report",
+      "topic": "合作伙伴销售、佣金计算和支持。",
+      "instructions": "Goal: calculate commission correctly and see which partners need help. Audience: partners who recommend [产品名称], and the buyers they reach. Tone: open, encouraging Simplified Chinese with clear numbers. Output: monthly table by partner code with clicks, sales, returns, commission and payment status; unusual activity to check; three findings; support plan for active partners. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not pay commission, accuse a partner of cheating without evidence, invent figures, or show one partner's income to another.",
+      "reference_files": [
+        {
+          "name": "commission-data_v1.0.xlsx",
+          "content": "各代码的点击、销售、退货和佣金。"
+        },
+        {
+          "name": "programme-rules_v1.0.md",
+          "content": "佣金计算方式。"
+        }
+      ],
+      "first_prompt": "Read commission-data_v1.0.xlsx and programme-rules_v1.0.md. Calculate this month's commission by partner code in Simplified Chinese, show the formula, and list anything I should check before paying.",
+      "optional_routine": {
+        "frequency": "每月 1 日 09:00",
+        "prompt": "Read the latest commission-data and programme-rules files. Draft last month's commission table in Simplified Chinese and list missing or unusual figures. Do not pay or message any partner."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定规则，减少合作伙伴重复提问。",
+    "为所有合作伙伴制作一套素材。",
+    "表格中使用合作伙伴代码，而不是完整资料。",
+    "每月用一份导出数据计算一次佣金。",
+    "根据合作伙伴的常见问题更新问答。"
+  ],
+  "handoff_flow": [
+    "core：计划和佣金确认后，附到 programme。",
+    "programme：已确认的规则附到 partners 和 materials。",
+    "partners：新合作伙伴从团队获得素材和链接。",
+    "materials：团队导出销售数据，然后在 report 中计算佣金。",
+    "report：负责人支付佣金，然后把经验记录到 core。"
+  ]
+}

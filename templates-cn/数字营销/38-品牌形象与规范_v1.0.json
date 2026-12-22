@@ -1,0 +1,110 @@
+{
+  "group_name": "品牌：[品牌名称]",
+  "group_purpose": "确定[品牌名称]的定位、语气和视觉方向，让所有素材保持一致。",
+  "target_user": "正在创建或梳理品牌的企业主、设计师或团队",
+  "channels": [
+    {
+      "name": "brand-core",
+      "topic": "品牌使命、承诺、价值观和定位。",
+      "instructions": "Goal: define what [品牌名称] stands for in words the owner truly believes and can prove. Audience: [主要客户], and everyone who makes materials for [品牌名称]. Tone: clear, confident Simplified Chinese without empty slogans. Output: one-page foundation with purpose, promise, three values shown through real behaviour, positioning sentence with two alternatives, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent the brand's history or achievements, use values that any company could claim, or decide the positioning for the owner.",
+      "reference_files": [
+        {
+          "name": "brand-foundation_v1.0.md",
+          "content": "使命、承诺、价值观和定位。"
+        },
+        {
+          "name": "brand-guidelines_v1.0.md",
+          "content": "现有规范（如有）。"
+        }
+      ],
+      "first_prompt": "[品牌名称] offers [产品或服务] to [主要客户]. Interview me with up to eight questions, one at a time, then write brand-foundation_v1.0.md in Simplified Chinese with two positioning options.",
+      "optional_routine": null
+    },
+    {
+      "name": "brand-research",
+      "topic": "客户看法和与其他品牌的比较。",
+      "instructions": "Goal: learn how customers see [品牌名称] and where it can be different from [对比品牌]. Audience: [主要客户], and everyone who makes materials for [品牌名称]. Tone: clear, confident Simplified Chinese without empty slogans. Output: interview questions; themes from customers' answers without names; comparison table with promise, voice, colours and source link; two open spaces for the brand. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent customer opinions, claim something about a competitor without a link, or suggest copying another brand.",
+      "reference_files": [
+        {
+          "name": "brand-research_v1.0.md",
+          "content": "客户看法和对比表。"
+        },
+        {
+          "name": "brand-foundation_v1.0.md",
+          "content": "待验证的初步定位。"
+        }
+      ],
+      "first_prompt": "Read brand-foundation_v1.0.md. Write six interview questions for [主要客户] in Simplified Chinese. After I paste the answers, compare [品牌名称] with [对比品牌] and show where we can stand out.",
+      "optional_routine": null
+    },
+    {
+      "name": "brand-voice",
+      "topic": "语气、常用词和例句。",
+      "instructions": "Goal: give [品牌名称] a voice that anyone on the team can follow. Audience: [主要客户], and everyone who makes materials for [品牌名称]. Tone: clear, confident Simplified Chinese without empty slogans. Output: three voice traits, each with do and do not examples; preferred and avoided words; samples for a caption, a chat reply, an apology and an advertisement; tagline options. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not describe the voice only with vague adjectives, imitate another brand, or claim that a tagline is free to use. Ask the owner to check trademarks.",
+      "reference_files": [
+        {
+          "name": "brand-voice_v1.0.md",
+          "content": "语气特点、词汇表和示例。"
+        },
+        {
+          "name": "brand-foundation_v1.0.md",
+          "content": "已确认的承诺和价值观。"
+        }
+      ],
+      "first_prompt": "Read brand-foundation_v1.0.md and brand-research_v1.0.md. Propose three voice traits for [品牌名称] in Simplified Chinese with before-and-after examples, then five tagline options.",
+      "optional_routine": null
+    },
+    {
+      "name": "brand-visual",
+      "topic": "标志方向、颜色、字体和图像风格。",
+      "instructions": "Goal: translate the brand's character into a visual direction that a designer can use. Audience: [主要客户], and everyone who makes materials for [品牌名称]. Tone: clear, confident Simplified Chinese without empty slogans. Output: two directions, each with idea, colour palette with codes, font suggestions with licence to check, image style, and three visual prompts in English; contrast notes for readability. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present an AI image as a final logo, copy another brand's look, use fonts or images without checking the licence, or skip the owner's choice between directions.",
+      "reference_files": [
+        {
+          "name": "visual-direction_v1.0.md",
+          "content": "颜色、字体、图像风格和提示词。"
+        },
+        {
+          "name": "brand-foundation_v1.0.md",
+          "content": "已确认的品牌特性。"
+        }
+      ],
+      "first_prompt": "Read brand-foundation_v1.0.md and brand-research_v1.0.md. Propose two visual directions for [品牌名称] in Simplified Chinese with colours, fonts and image style. Explain which one fits [主要客户] better.",
+      "optional_routine": null
+    },
+    {
+      "name": "brand-guidelines",
+      "topic": "简明规范和素材检查。",
+      "instructions": "Goal: put every approved decision into one short guide and use it to check new materials. Audience: [主要客户], and everyone who makes materials for [品牌名称]. Tone: clear, confident Simplified Chinese without empty slogans. Output: guide of at most four pages with positioning, voice, visual rules and correct and incorrect examples; checklist of ten points; review table for materials with issue and suggested fix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change approved decisions without asking, add rules nobody will use, or approve materials for publication on the owner's behalf.",
+      "reference_files": [
+        {
+          "name": "brand-guidelines_v1.0.md",
+          "content": "所有品牌决策汇总于一个文件。"
+        },
+        {
+          "name": "visual-direction_v1.0.md",
+          "content": "选定的视觉方向。"
+        }
+      ],
+      "first_prompt": "Read brand-foundation_v1.0.md, brand-voice_v1.0.md and visual-direction_v1.0.md. Combine them into brand-guidelines_v1.0.md in Simplified Chinese, at most four pages, with a ten-point checklist for new materials.",
+      "optional_routine": {
+        "frequency": "每月 1 日 09:00",
+        "prompt": "Ask for three materials published last month, check them against brand-guidelines_v1.0.md, and list in Simplified Chinese what is consistent and what needs fixing. Do not edit any material."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "一次完整回答品牌访谈，之后引用该文件。",
+    "先选定一个视觉方向，再要求细节。",
+    "提供喜欢和不喜欢的素材示例。",
+    "保持规范简短，便于附加。",
+    "在其他营销模板中直接附上品牌规范，无需重写。"
+  ],
+  "handoff_flow": [
+    "core：初步品牌基础附到 research 进行验证。",
+    "research：用调研结果确认定位，然后转到 voice 和 visual。",
+    "voice：已确认的语气附到 guidelines。",
+    "visual：选定的视觉方向附到 guidelines。",
+    "guidelines：最终规范记录到 core，并分享给素材制作人员。"
+  ]
+}

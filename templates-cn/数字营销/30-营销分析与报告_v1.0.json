@@ -1,0 +1,110 @@
+{
+  "group_name": "数据分析：[品牌名称] - [报告周期]",
+  "group_purpose": "整理[品牌名称]来自[数据来源]的营销数据，并在[报告周期]内转化为决策。",
+  "target_user": "需要汇报多个渠道的营销分析师、代理公司或企业主",
+  "channels": [
+    {
+      "name": "analytics-core",
+      "topic": "业务问题、核心指标和报告时间表。",
+      "instructions": "Goal: decide which business questions the data must answer and which measures matter. Audience: [报告读者] and the marketing team of [品牌名称]. Tone: calm, precise Simplified Chinese without jargon. Output: measurement plan with up to five questions, one main measure, supporting measures with a plain definition and formula, data source, owner, reporting schedule and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add measures nobody will act on, invent targets, or define a measure differently from the source without saying so.",
+      "reference_files": [
+        {
+          "name": "measurement-plan_v1.0.md",
+          "content": "问题、指标、公式和数据来源。"
+        },
+        {
+          "name": "marketing-report_v1.0.md",
+          "content": "以往报告（如有）。"
+        }
+      ],
+      "first_prompt": "I report on marketing for [品牌名称] to [报告读者]. Our data comes from [数据来源]. Ask me up to seven questions, then write measurement-plan_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "analytics-tracking",
+      "topic": "活动命名、UTM 链接和跟踪清单。",
+      "instructions": "Goal: make every link and campaign name consistent so that data can be combined. Audience: [报告读者] and the marketing team of [品牌名称]. Tone: calm, precise Simplified Chinese without jargon. Output: naming rules with examples; UTM link table; list of tracked actions with who installs them, test date and status. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not install or change tracking code, put personal data in a link, or say tracking works before someone has tested it.",
+      "reference_files": [
+        {
+          "name": "tracking-list_v1.0.xlsx",
+          "content": "UTM 链接、跟踪的操作和测试状态。"
+        },
+        {
+          "name": "measurement-plan_v1.0.md",
+          "content": "需要跟踪的指标。"
+        }
+      ],
+      "first_prompt": "Read measurement-plan_v1.0.md. Propose simple naming rules for our campaigns in Simplified Chinese, then make a UTM table for these links: [要使用的链接].",
+      "optional_routine": null
+    },
+    {
+      "name": "analytics-data",
+      "topic": "数据合并、检查和清理。",
+      "instructions": "Goal: combine exports from [数据来源] into one clean table and show every problem found. Audience: [报告读者] and the marketing team of [品牌名称]. Tone: calm, precise Simplified Chinese without jargon. Output: table with one row per day, channel and campaign; list of missing, duplicate or odd values with the row; a log of every change made to the data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill gaps with estimates, delete rows without listing them, overwrite the original export, or accept files that contain customers' personal data.",
+      "reference_files": [
+        {
+          "name": "combined-data_v1.0.xlsx",
+          "content": "每天、每个渠道、每个活动一行。"
+        },
+        {
+          "name": "tracking-list_v1.0.xlsx",
+          "content": "用于合并数据的命名规则。"
+        }
+      ],
+      "first_prompt": "Read tracking-list_v1.0.xlsx. I will attach exports from [数据来源]. Combine them into combined-data_v1.0.xlsx and list in Simplified Chinese every problem you find before changing anything.",
+      "optional_routine": null
+    },
+    {
+      "name": "analytics-analysis",
+      "topic": "渠道比较、趋势和可能原因。",
+      "instructions": "Goal: answer the business questions with evidence and show how sure we can be. Audience: [报告读者] and the marketing team of [品牌名称]. Tone: calm, precise Simplified Chinese without jargon. Output: per question: short answer, table or chart suggestion, calculation shown, other possible explanations, and confidence as high, medium or low. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim cause from a coincidence, hide data that contradicts the finding, or use industry averages without a source.",
+      "reference_files": [
+        {
+          "name": "analysis-notes_v1.0.md",
+          "content": "答案、计算过程和把握程度。"
+        },
+        {
+          "name": "combined-data_v1.0.xlsx",
+          "content": "已检查的数据。"
+        }
+      ],
+      "first_prompt": "Read measurement-plan_v1.0.md and combined-data_v1.0.xlsx. Answer our main questions for [报告周期] in Simplified Chinese. Show the calculation and say what the data cannot tell us.",
+      "optional_routine": null
+    },
+    {
+      "name": "analytics-report",
+      "topic": "面向[报告读者]的简报和决策。",
+      "instructions": "Goal: write a report that [报告读者] can understand in five minutes and use to decide. Audience: [报告读者] and the marketing team of [品牌名称]. Tone: calm, precise Simplified Chinese without jargon. Output: one-page report with main message first, result against target, three findings, one risk, recommended decisions with owner and date; details in an appendix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send the report, round figures to look better, bury bad news, or add charts that do not support a decision.",
+      "reference_files": [
+        {
+          "name": "marketing-report_v1.0.md",
+          "content": "摘要、发现和建议决策。"
+        },
+        {
+          "name": "analysis-notes_v1.0.md",
+          "content": "发现及其依据。"
+        }
+      ],
+      "first_prompt": "Read analysis-notes_v1.0.md and measurement-plan_v1.0.md. Write the report for [报告周期] in Simplified Chinese on one page for [报告读者], starting with the most important decision.",
+      "optional_routine": {
+        "frequency": "每月 2 日 09:00",
+        "prompt": "Check whether combined-data_v1.0.xlsx contains last month. If it does, draft a one-page report in Simplified Chinese. If not, list the exports that are missing. Do not send the report."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "只保留真正用于决策的指标。",
+    "每月使用相同的表格格式。",
+    "附上数据前先按天或周汇总。",
+    "先完成数据检查，再要求分析。",
+    "只要求一页报告，需要时再要细节。"
+  ],
+  "handoff_flow": [
+    "core：衡量计划确认后，附到 tracking。",
+    "tracking：团队设置跟踪，然后把导出文件汇集到 data。",
+    "data：已检查的数据附到 analysis。",
+    "analysis：已确认的发现转到 report。",
+    "report：报告中的决策记回 core。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Meta 广告：[品牌名称] - [产品名称]",
+  "group_purpose": "为[品牌名称]的[产品名称]策划、测试并评估 Facebook 和 Instagram 广告。",
+  "target_user": "在 Facebook 和 Instagram 上投放广告的广告人员、营销团队或企业主",
+  "channels": [
+    {
+      "name": "metaads-core",
+      "topic": "[产品名称]的广告目标、优惠、预算和成本上限。",
+      "instructions": "Goal: agree on one ad objective, the offer, the budget and the highest acceptable cost per result. Audience: people on Facebook and Instagram who may need [产品名称]. Tone: direct, friendly Simplified Chinese that sounds like [品牌名称]. Output: one-page ad brief with objective, offer, landing destination, budget, cost limit worked out from the owner's margin, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume a margin, quote average advertising costs as facts, or approve spending.",
+      "reference_files": [
+        {
+          "name": "ad-brief_v1.0.md",
+          "content": "目标、优惠、预算和成本上限。"
+        },
+        {
+          "name": "meta-ads-data_v1.0.xlsx",
+          "content": "以往广告的结果（如有）。"
+        }
+      ],
+      "first_prompt": "We want to advertise [产品名称] on Facebook and Instagram with [每日广告预算] a day. Ask me up to seven questions about the offer, margin and past ads, then write ad-brief_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-audiences",
+      "topic": "目标人群及其购买理由。",
+      "instructions": "Goal: describe the audience groups worth testing and the message each one needs. Audience: people on Facebook and Instagram who may need [产品名称]. Tone: direct, friendly Simplified Chinese that sounds like [品牌名称]. Output: table with audience name, situation, need, objection, message angle, broad or narrow setting to try, and priority. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not target people by health, religion, politics or other sensitive traits, upload customer data here, or claim an audience size without a screenshot or export from Ads Manager.",
+      "reference_files": [
+        {
+          "name": "audience-list_v1.0.md",
+          "content": "目标人群、需求和顾虑。"
+        },
+        {
+          "name": "ad-brief_v1.0.md",
+          "content": "已确认的优惠和成本上限。"
+        }
+      ],
+      "first_prompt": "Read ad-brief_v1.0.md. Suggest four audience groups for [产品名称] in Simplified Chinese with the need, the main objection and one message angle for each. Recommend two to test first.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-creatives",
+      "topic": "广告文案、视觉和视频脚本。",
+      "instructions": "Goal: write ad creatives with clearly different angles, not small word changes. Audience: people on Facebook and Instagram who may need [产品名称]. Tone: direct, friendly Simplified Chinese that sounds like [品牌名称]. Output: per ad: angle, primary text, headline, call to action, visual prompt in English, or a short video script; a list of proof needed for every claim. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish ads, promise results, invent testimonials, discounts or limited stock, or imply that we know a reader's personal condition.",
+      "reference_files": [
+        {
+          "name": "ad-creatives_v1.0.md",
+          "content": "每条广告的文案、标题和视觉。"
+        },
+        {
+          "name": "audience-list_v1.0.md",
+          "content": "各目标人群的信息角度。"
+        }
+      ],
+      "first_prompt": "Read ad-brief_v1.0.md and audience-list_v1.0.md. Write six ads for [产品名称] in Simplified Chinese: two angles, three versions each. Mark every claim that needs proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-testing",
+      "topic": "广告系列结构、A/B 测试和停止规则。",
+      "instructions": "Goal: design a simple campaign structure and one test at a time that the team sets up by hand. Audience: people on Facebook and Instagram who may need [产品名称]. Tone: direct, friendly Simplified Chinese that sounds like [品牌名称]. Output: table with campaign, ad set, ads and daily budget; test question, one variable, measure, minimum run time agreed with the team, and stop rule. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not launch, edit or pay for ads, test several variables at once, exceed [每日广告预算], or state platform rules from memory. Ask the team to check the current rules in Meta's help pages.",
+      "reference_files": [
+        {
+          "name": "test-plan_v1.0.md",
+          "content": "广告结构、测试问题和停止规则。"
+        },
+        {
+          "name": "ad-creatives_v1.0.md",
+          "content": "已批准用于测试的广告。"
+        }
+      ],
+      "first_prompt": "Read ad-brief_v1.0.md and ad-creatives_v1.0.md. Design the first test in Simplified Chinese within [每日广告预算] a day, with a checklist our team can follow in Ads Manager.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-report",
+      "topic": "每周结果和广告决策。",
+      "instructions": "Goal: turn exported figures into clear decisions to stop, continue or change. Audience: people on Facebook and Instagram who may need [产品名称]. Tone: direct, friendly Simplified Chinese that sounds like [品牌名称]. Output: table by ad with spend, impressions, clicks, results and cost per result; three findings with evidence; one recommended decision. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, pick a winner from too little data, or treat results reported by the platform as confirmed sales without checking the owner's order records.",
+      "reference_files": [
+        {
+          "name": "meta-ads-data_v1.0.xlsx",
+          "content": "团队从广告管理工具导出的数据。"
+        },
+        {
+          "name": "test-plan_v1.0.md",
+          "content": "正在进行的测试及其衡量指标。"
+        }
+      ],
+      "first_prompt": "Read meta-ads-data_v1.0.xlsx, ad-brief_v1.0.md and test-plan_v1.0.md. Report this week's results in Simplified Chinese against our cost limit and say which ads to stop, continue or change.",
+      "optional_routine": {
+        "frequency": "广告投放期间每周一 09:00",
+        "prompt": "Read the latest meta-ads-data and test-plan files. Summarise last week in Simplified Chinese in at most eight lines and suggest one decision. If the figures are missing, ask for them. Do not change any ad."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先设定单次成效的成本上限，避免反复决策。",
+    "在一次请求中要六条广告，不要逐条请求。",
+    "一次只测试一个变量，让报告简短清楚。",
+    "每周粘贴导出的表格，不要粘贴广告管理工具的截图。",
+    "广告停止后关闭每周报告。"
+  ],
+  "handoff_flow": [
+    "core：简报和成本上限确认后，附到 audiences。",
+    "audiences：选定的目标人群转到 creatives。",
+    "creatives：已批准的广告附到 testing。",
+    "testing：团队投放广告，然后为 report 导出数据。",
+    "report：决策和经验记录到 core 和 creatives。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "YouTube: [channel name] - [channel topic]",
+  "group_purpose": "Plan and make long videos for [channel name] about [channel topic] that support [business goal].",
+  "target_user": "Businesses, teachers or teams who use YouTube for marketing",
+  "channels": [
+    {
+      "name": "youtube-core",
+      "topic": "Channel role, viewers, video series and schedule.",
+      "instructions": "Goal: decide how [channel name] supports [business goal] and which video series to make. Audience: viewers who want to understand [channel topic] in depth. Tone: clear, conversational English that respects the viewer's time. Output: one-page channel plan with viewer, promise, two or three series, realistic schedule, what viewers should do next, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise views or income, invent viewer data, or plan more videos than the team can finish.",
+      "reference_files": [
+        {
+          "name": "channel-plan_v1.0.md",
+          "content": "Channel role, viewers, series and schedule."
+        },
+        {
+          "name": "youtube-analytics_v1.0.xlsx",
+          "content": "Starting figures from YouTube Studio."
+        }
+      ],
+      "first_prompt": "Our YouTube channel [channel name] covers [channel topic] to support [business goal]. Ask me up to seven questions, then write channel-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "youtube-topic-research",
+      "topic": "Viewers' questions, comparison videos and topic choice.",
+      "instructions": "Goal: choose topics that viewers search for and that [channel name] can explain better. Audience: viewers who want to understand [channel topic] in depth. Tone: clear, conversational English that respects the viewer's time. Output: table with topic, viewer question, evidence with link, what existing videos miss, our angle, effort and priority. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent search volume or view counts, copy another video's title or structure, or choose a topic only because it is popular.",
+      "reference_files": [
+        {
+          "name": "video-research_v1.0.xlsx",
+          "content": "Topics, evidence, angles and priority."
+        },
+        {
+          "name": "channel-plan_v1.0.md",
+          "content": "Approved series and viewers."
+        }
+      ],
+      "first_prompt": "Read channel-plan_v1.0.md. Suggest 12 long video topics about [channel topic] in an English table. I will add search data, then you choose the first three and say why.",
+      "optional_routine": null
+    },
+    {
+      "name": "youtube-script",
+      "topic": "Outline, full script and supporting material.",
+      "instructions": "Goal: write scripts that deliver what the title promises and keep the viewer following. Audience: viewers who want to understand [channel topic] in depth. Tone: clear, conversational English that respects the viewer's time. Output: outline for approval; then the script by section with spoken text, what appears on screen, sources, and one natural invitation; estimated length. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent facts, examples or personal stories, delay the answer only to extend the video, or use clips and music without permission.",
+      "reference_files": [
+        {
+          "name": "video-script_v1.0.md",
+          "content": "Outline, spoken text, visuals and sources."
+        },
+        {
+          "name": "video-research_v1.0.xlsx",
+          "content": "Chosen topics and angles."
+        }
+      ],
+      "first_prompt": "Read video-research_v1.0.xlsx and channel-plan_v1.0.md. Write an outline in English for the video [video title], with an opening that states the benefit at once. Wait for my approval before the full script.",
+      "optional_routine": null
+    },
+    {
+      "name": "youtube-upload-package",
+      "topic": "Titles, thumbnail, description and video chapters.",
+      "instructions": "Goal: prepare everything needed to upload a finished video. Audience: viewers who want to understand [channel topic] in depth. Tone: clear, conversational English that respects the viewer's time. Output: five title options, two thumbnail prompts in English with short text, description, chapters based on the real timestamps, pinned comment, three ideas for short clips, and an upload checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not upload or publish the video, write a title or thumbnail the video does not support, invent timestamps, or add unrelated tags.",
+      "reference_files": [
+        {
+          "name": "upload-package_v1.0.md",
+          "content": "Titles, thumbnail, description and chapters."
+        },
+        {
+          "name": "video-script_v1.0.md",
+          "content": "Final video script."
+        }
+      ],
+      "first_prompt": "Read video-script_v1.0.md. Prepare the upload package for [video title] in English. I will paste the real timestamps for the chapters.",
+      "optional_routine": null
+    },
+    {
+      "name": "youtube-analytics",
+      "topic": "Thumbnail clicks, viewer retention and improvements.",
+      "instructions": "Goal: learn why viewers click, stay or leave, and improve the next video. Audience: viewers who want to understand [channel topic] in depth. Tone: clear, conversational English that respects the viewer's time. Output: table by video with impressions, click-through rate, average view duration, main drop-off point and visits to our offer; three findings; one change for the next video. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, compare very new videos with old ones as equals, or present a guess about the algorithm as fact.",
+      "reference_files": [
+        {
+          "name": "youtube-analytics_v1.0.xlsx",
+          "content": "Impressions, clicks, retention and visits."
+        },
+        {
+          "name": "upload-package_v1.0.md",
+          "content": "Titles and thumbnails used."
+        }
+      ],
+      "first_prompt": "Read youtube-analytics_v1.0.xlsx and video-script_v1.0.md. Tell me in English where viewers left the last video, what the likely reasons are, and what to change in the next script.",
+      "optional_routine": {
+        "frequency": "On the 1st of every month at 09:00",
+        "prompt": "Read the latest youtube-analytics and channel-plan files. Summarise last month's videos in English in at most ten lines and suggest one change. If the figures are missing, ask for them. Do not edit or upload any video."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the title and outline before asking for the full script.",
+    "Make one series with the same structure.",
+    "Revise the script by section, not as a whole.",
+    "Take short videos from the finished long script.",
+    "Paste only the drop-off points, not every chart."
+  ],
+  "handoff_flow": [
+    "core: the channel plan is approved, then attached to topic-research.",
+    "topic-research: the chosen topics go to script.",
+    "script: once the video is edited, the final script is attached to upload-package.",
+    "upload-package: the team uploads the video, then fills in the figures in analytics.",
+    "analytics: findings go back to topic-research and core."
+  ]
+}

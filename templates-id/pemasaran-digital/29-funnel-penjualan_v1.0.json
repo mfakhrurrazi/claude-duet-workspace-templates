@@ -1,0 +1,110 @@
+{
+  "group_name": "Funnel: [nama produk utama] - [nama merek]",
+  "group_purpose": "Merancang perjalanan calon pembeli [nama produk utama] dari pertama kenal [nama merek] sampai membeli lagi.",
+  "target_user": "Pemilik usaha, pemasar, atau penjual produk digital dan jasa",
+  "channels": [
+    {
+      "name": "funnel-inti",
+      "topic": "Tujuan, tahap funnel, dan ukuran tiap tahap.",
+      "instructions": "Goal: draw one simple funnel for [nama produk utama] with a clear measure at every stage. Audience: people who may buy [nama produk utama], from strangers to repeat buyers. Tone: helpful, honest Indonesian that respects the buyer's decision. Output: funnel map with stage, page or channel, visitor action, measure and person in charge; current figures or the word unknown; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent conversion rates, design several funnels at once, or add stages the team cannot maintain.",
+      "reference_files": [
+        {
+          "name": "peta-funnel_v1.0.md",
+          "content": "Tahap, tindakan, ukuran, dan penanggung jawab."
+        },
+        {
+          "name": "data-funnel_v1.0.xlsx",
+          "content": "Jumlah orang di tiap tahap saat ini."
+        }
+      ],
+      "first_prompt": "I sell [nama produk utama] under [nama merek], and most visitors come from [sumber pengunjung utama]. Ask me up to seven questions about how people buy now, then write peta-funnel_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "funnel-perjalanan",
+      "topic": "Pertanyaan, keraguan, dan kebutuhan pembeli tiap tahap.",
+      "instructions": "Goal: understand what a buyer needs to know before moving to the next stage. Audience: people who may buy [nama produk utama], from strangers to repeat buyers. Tone: helpful, honest Indonesian that respects the buyer's decision. Output: table by stage with buyer's question, doubt, helpful content, what already exists and what is missing; evidence for each point or the label assumption. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present assumptions as research, invent buyer quotes, or use customers' real names.",
+      "reference_files": [
+        {
+          "name": "perjalanan-pembeli_v1.0.md",
+          "content": "Pertanyaan, keraguan, dan konten tiap tahap."
+        },
+        {
+          "name": "peta-funnel_v1.0.md",
+          "content": "Tahap funnel yang disetujui."
+        }
+      ],
+      "first_prompt": "Read peta-funnel_v1.0.md. Describe the buyer's journey for [nama produk utama] in Indonesian, stage by stage. Label every assumption and tell me the three questions to ask real buyers.",
+      "optional_routine": null
+    },
+    {
+      "name": "funnel-penawaran",
+      "topic": "Materi gratis, produk awal, produk utama, dan lanjutan.",
+      "instructions": "Goal: arrange offers so that each one naturally prepares the buyer for the next. Audience: people who may buy [nama produk utama], from strangers to repeat buyers. Tone: helpful, honest Indonesian that respects the buyer's decision. Output: offer table with purpose, content, price set by the owner, promise, proof and next step; outline of one free material that solves a small, real problem. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not set prices without the owner, invent bonuses or normal prices, hide recurring charges, or offer something the owner cannot deliver.",
+      "reference_files": [
+        {
+          "name": "susunan-penawaran_v1.0.md",
+          "content": "Urutan penawaran, janji, harga, dan bukti."
+        },
+        {
+          "name": "perjalanan-pembeli_v1.0.md",
+          "content": "Kebutuhan pembeli tiap tahap."
+        }
+      ],
+      "first_prompt": "Read peta-funnel_v1.0.md and perjalanan-pembeli_v1.0.md. Suggest an offer ladder for [nama produk utama] in Indonesian, starting with one free material. Ask me for the price and proof of each offer.",
+      "optional_routine": null
+    },
+    {
+      "name": "funnel-tindak-lanjut",
+      "topic": "Pesan untuk peminat, pembeli baru, dan yang belum jadi membeli.",
+      "instructions": "Goal: write follow-up messages that help people decide and can stop at any time. Audience: people who may buy [nama produk utama], from strangers to repeat buyers. Tone: helpful, honest Indonesian that respects the buyer's decision. Output: sequence table with trigger, delay, channel, purpose and stop rule; message copy for leads, unfinished purchases and new buyers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send messages, contact people without permission, use guilt or false urgency, or continue after someone says no.",
+      "reference_files": [
+        {
+          "name": "pesan-lanjutan_v1.0.md",
+          "content": "Pemicu, jeda, isi, dan aturan berhenti."
+        },
+        {
+          "name": "susunan-penawaran_v1.0.md",
+          "content": "Penawaran yang sedang berlaku."
+        }
+      ],
+      "first_prompt": "Read susunan-penawaran_v1.0.md and perjalanan-pembeli_v1.0.md. Write a follow-up sequence in Indonesian for people who took the free material but have not bought [nama produk utama]. Our team will send it.",
+      "optional_routine": null
+    },
+    {
+      "name": "funnel-evaluasi",
+      "topic": "Tahap yang bocor dan satu perbaikan berikutnya.",
+      "instructions": "Goal: find the stage that loses the most potential buyers and fix that one first. Audience: people who may buy [nama produk utama], from strangers to repeat buyers. Tone: helpful, honest Indonesian that respects the buyer's decision. Output: table by stage with people in, people out and rate; the biggest leak with possible reasons; one fix with a measure and review date. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, compare with industry averages that have no source, or recommend more traffic before checking the leak.",
+      "reference_files": [
+        {
+          "name": "data-funnel_v1.0.xlsx",
+          "content": "Jumlah orang masuk dan keluar tiap tahap."
+        },
+        {
+          "name": "peta-funnel_v1.0.md",
+          "content": "Ukuran tiap tahap."
+        }
+      ],
+      "first_prompt": "Read data-funnel_v1.0.xlsx and peta-funnel_v1.0.md. Calculate the rate of each stage in Indonesian, show me the biggest leak, and suggest one fix for this month.",
+      "optional_routine": {
+        "frequency": "Setiap tanggal 1 pukul 09.00",
+        "prompt": "Read the latest data-funnel and peta-funnel files. Summarise last month in Indonesian in at most eight lines and name the biggest leak. If the figures are missing, ask for them. Do not change any page or message."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari satu produk dan satu funnel.",
+    "Pakai materi yang sudah ada sebelum membuat yang baru.",
+    "Perbaiki satu tahap yang paling bocor, bukan semuanya.",
+    "Tempel angka tiap tahap saja, tidak perlu laporan lengkap.",
+    "Lampirkan peta funnel di tiap channel, jangan dijelaskan ulang."
+  ],
+  "handoff_flow": [
+    "inti: peta funnel disetujui, lalu dilampirkan ke perjalanan.",
+    "perjalanan: kebutuhan pembeli diteruskan ke penawaran.",
+    "penawaran: penawaran yang disetujui dilampirkan ke tindak-lanjut.",
+    "tindak-lanjut: tim memasang halaman dan pesan, lalu mengisi angka untuk evaluasi.",
+    "evaluasi: perbaikan terpilih dicatat di inti dan dikerjakan di channel yang sesuai."
+  ]
+}

@@ -217,6 +217,177 @@
       "version": "1.0",
       "prefix": "sehat",
       "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 20,
+      "slug": "strategi-konten-media-sosial",
+      "title": "Strategi Konten Media Sosial",
+      "file": "pemasaran-digital/20-strategi-konten-media-sosial_v1.0.json",
+      "version": "1.0",
+      "prefix": "sosmed",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 21,
+      "slug": "iklan-meta-ads",
+      "title": "Iklan Meta Ads",
+      "file": "pemasaran-digital/21-iklan-meta-ads_v1.0.json",
+      "version": "1.0",
+      "prefix": "metaads",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 22,
+      "slug": "iklan-google-ads",
+      "title": "Iklan Google Ads",
+      "file": "pemasaran-digital/22-iklan-google-ads_v1.0.json",
+      "version": "1.0",
+      "prefix": "gads",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 23,
+      "slug": "seo-blog",
+      "title": "SEO dan Blog",
+      "file": "pemasaran-digital/23-seo-blog_v1.0.json",
+      "version": "1.0",
+      "prefix": "seo",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 24,
+      "slug": "email-marketing",
+      "title": "Email Marketing",
+      "file": "pemasaran-digital/24-email-marketing_v1.0.json",
+      "version": "1.0",
+      "prefix": "email",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 25,
+      "slug": "whatsapp-marketing",
+      "title": "WhatsApp Marketing",
+      "file": "pemasaran-digital/25-whatsapp-marketing_v1.0.json",
+      "version": "1.0",
+      "prefix": "wa",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 26,
+      "slug": "landing-page-copywriting",
+      "title": "Landing Page dan Copywriting",
+      "file": "pemasaran-digital/26-landing-page-copywriting_v1.0.json",
+      "version": "1.0",
+      "prefix": "landing",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 27,
+      "slug": "kolaborasi-influencer",
+      "title": "Kolaborasi Influencer",
+      "file": "pemasaran-digital/27-kolaborasi-influencer_v1.0.json",
+      "version": "1.0",
+      "prefix": "influencer",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 28,
+      "slug": "peluncuran-produk",
+      "title": "Peluncuran Produk",
+      "file": "pemasaran-digital/28-peluncuran-produk_v1.0.json",
+      "version": "1.0",
+      "prefix": "luncur",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 29,
+      "slug": "funnel-penjualan",
+      "title": "Funnel Penjualan",
+      "file": "pemasaran-digital/29-funnel-penjualan_v1.0.json",
+      "version": "1.0",
+      "prefix": "funnel",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 30,
+      "slug": "analitik-laporan-kampanye",
+      "title": "Analitik dan Laporan Kampanye",
+      "file": "pemasaran-digital/30-analitik-laporan-kampanye_v1.0.json",
+      "version": "1.0",
+      "prefix": "analitik",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 31,
+      "slug": "personal-branding",
+      "title": "Personal Branding",
+      "file": "pemasaran-digital/31-personal-branding_v1.0.json",
+      "version": "1.0",
+      "prefix": "branding",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 32,
+      "slug": "optimasi-toko-marketplace",
+      "title": "Optimasi Toko Marketplace",
+      "file": "pemasaran-digital/32-optimasi-toko-marketplace_v1.0.json",
+      "version": "1.0",
+      "prefix": "marketplace",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 33,
+      "slug": "live-selling-tiktok-shop",
+      "title": "Live Selling dan TikTok Shop",
+      "file": "pemasaran-digital/33-live-selling-tiktok-shop_v1.0.json",
+      "version": "1.0",
+      "prefix": "live",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 34,
+      "slug": "affiliate-marketing",
+      "title": "Affiliate Marketing",
+      "file": "pemasaran-digital/34-affiliate-marketing_v1.0.json",
+      "version": "1.0",
+      "prefix": "afiliasi",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 35,
+      "slug": "youtube-video-panjang",
+      "title": "YouTube dan Video Panjang",
+      "file": "pemasaran-digital/35-youtube-video-panjang_v1.0.json",
+      "version": "1.0",
+      "prefix": "youtube",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 36,
+      "slug": "retensi-pelanggan-ulasan",
+      "title": "Retensi Pelanggan dan Ulasan",
+      "file": "pemasaran-digital/36-retensi-pelanggan-ulasan_v1.0.json",
+      "version": "1.0",
+      "prefix": "retensi",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 37,
+      "slug": "pemasaran-lokal-google-bisnis",
+      "title": "Pemasaran Lokal dan Google Bisnis",
+      "file": "pemasaran-digital/37-pemasaran-lokal-google-bisnis_v1.0.json",
+      "version": "1.0",
+      "prefix": "lokal",
+      "category": "pemasaran-digital"
+    },
+    {
+      "number": 38,
+      "slug": "identitas-panduan-merek",
+      "title": "Identitas dan Panduan Merek",
+      "file": "pemasaran-digital/38-identitas-panduan-merek_v1.0.json",
+      "version": "1.0",
+      "prefix": "merek",
+      "category": "pemasaran-digital"
     }
   ]
 }

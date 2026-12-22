@@ -1,0 +1,110 @@
+{
+  "group_name": "网红合作：[品牌名称] - [营销活动名称]",
+  "group_purpose": "为[品牌名称]的[营销活动名称]挑选、联系并合作网红。",
+  "target_user": "与网红合作的品牌方、营销团队或代理公司",
+  "channels": [
+    {
+      "name": "influencer-core",
+      "topic": "[营销活动名称]的目标、预算和合作条件。",
+      "instructions": "Goal: agree on the goal, budget, type of influencer and terms for [营销活动名称]. Audience: influencers who suit [品牌名称], and their followers. Tone: respectful, friendly Simplified Chinese between equal partners. Output: one-page plan with goal, audience, content needed, budget split, selection criteria, approval steps, disclosure rule and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not quote influencer fees as facts, approve payments, or draft a final contract. Ask for a legal check when the value is large.",
+      "reference_files": [
+        {
+          "name": "collaboration-plan_v1.0.md",
+          "content": "目标、预算、筛选标准和审批流程。"
+        },
+        {
+          "name": "collaboration-results_v1.0.xlsx",
+          "content": "以往合作的结果（如有）。"
+        }
+      ],
+      "first_prompt": "[品牌名称] wants to work with influencers for [营销活动名称] with a budget of [合作预算]. Ask me up to seven questions, then write collaboration-plan_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "influencer-search",
+      "topic": "候选网红名单及评分。",
+      "instructions": "Goal: build a short list of influencers whose audience and values fit [品牌名称]. Audience: influencers who suit [品牌名称], and their followers. Tone: respectful, friendly Simplified Chinese between equal partners. Output: scoring table with public account name, topic, audience fit, content quality, signs of real interaction, risks, source link and score; reasons for the top choices. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent follower counts or audience data, collect private contact details, or judge people by looks, religion or background.",
+      "reference_files": [
+        {
+          "name": "influencer-list_v1.0.xlsx",
+          "content": "公开账号、评分和来源链接。"
+        },
+        {
+          "name": "collaboration-plan_v1.0.md",
+          "content": "已确认的筛选标准。"
+        }
+      ],
+      "first_prompt": "Read collaboration-plan_v1.0.md. Make a scoring sheet in Simplified Chinese for choosing influencers. I will paste candidate accounts with figures I collected, then you score them and explain the top five.",
+      "optional_routine": null
+    },
+    {
+      "name": "influencer-outreach",
+      "topic": "邀请信息、谈判和协议要点。",
+      "instructions": "Goal: write invitations that show we know the influencer's work and make the terms clear. Audience: influencers who suit [品牌名称], and their followers. Tone: respectful, friendly Simplified Chinese between equal partners. Output: first message, one follow-up, and answers to common questions about fee, timing and content rights; agreement checklist with deliverables, dates, payment, usage rights and cancellation. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, promise a fee that is not approved, pretend to be a fan, or pressure someone to work for free.",
+      "reference_files": [
+        {
+          "name": "outreach-messages_v1.0.md",
+          "content": "首条信息、跟进信息和协议清单。"
+        },
+        {
+          "name": "influencer-list_v1.0.xlsx",
+          "content": "团队选定的网红。"
+        }
+      ],
+      "first_prompt": "Read collaboration-plan_v1.0.md and influencer-list_v1.0.xlsx. Write an invitation in Simplified Chinese for each of the top three influencers, mentioning one real piece of their work that I provide, and one polite follow-up.",
+      "optional_routine": null
+    },
+    {
+      "name": "influencer-brief",
+      "topic": "内容要求、必备信息和素材审核。",
+      "instructions": "Goal: give influencers a clear brief that leaves room for their own style. Audience: influencers who suit [品牌名称], and their followers. Tone: respectful, friendly Simplified Chinese between equal partners. Output: one-page brief with product facts, one key message, must-include and must-avoid points, sponsorship disclosure, deadlines and links; a review checklist for drafts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not script every word, ask for a false personal opinion, hide that the content is sponsored, or approve health or income claims without proof.",
+      "reference_files": [
+        {
+          "name": "influencer-brief_v1.0.md",
+          "content": "产品事实、核心信息、禁忌和截止日期。"
+        },
+        {
+          "name": "collaboration-plan_v1.0.md",
+          "content": "目标和赞助披露规则。"
+        }
+      ],
+      "first_prompt": "Read collaboration-plan_v1.0.md. Write a one-page influencer brief for [产品名称] in Simplified Chinese, plus a checklist to review their drafts. Mark product facts I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "influencer-report",
+      "topic": "每位网红的内容状态、成本和结果。",
+      "instructions": "Goal: track deliverables and judge each collaboration against the goal. Audience: influencers who suit [品牌名称], and their followers. Tone: respectful, friendly Simplified Chinese between equal partners. Output: table with influencer, content, due date, status, cost, reach, clicks and sales by code or link; findings; recommendation to repeat, change or stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent or estimate missing figures, claim that sales came from an influencer without a code or link, or share the report outside the team.",
+      "reference_files": [
+        {
+          "name": "collaboration-results_v1.0.xlsx",
+          "content": "每位网红的内容状态、成本和结果。"
+        },
+        {
+          "name": "influencer-brief_v1.0.md",
+          "content": "约定交付的内容。"
+        }
+      ],
+      "first_prompt": "Read collaboration-results_v1.0.xlsx and collaboration-plan_v1.0.md. Report the results of [营销活动名称] in Simplified Chinese, compare the influencers fairly, and recommend who to work with again.",
+      "optional_routine": {
+        "frequency": "合作期间每周五 15:00",
+        "prompt": "Read the latest collaboration-results file. List in Simplified Chinese which content is late or due next week and which figures are missing. Do not contact any influencer."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先定筛选标准，避免重复评估候选人。",
+    "先写一份基础信息，再为每位网红修改两句话。",
+    "同一活动的所有网红使用同一份简报。",
+    "把数据放进一张表格，不要粘贴每条帖子的截图。",
+    "每次请求最多评估 10 位候选人。"
+  ],
+  "handoff_flow": [
+    "core：计划和标准确认后，附到 search。",
+    "search：选定的网红转到 outreach。",
+    "outreach：团队发送邀请，达成合作的网红收到简报。",
+    "brief：团队审核素材，然后把链接和数据记录到 report。",
+    "report：经验和最佳合作名单反馈到 core。"
+  ]
+}

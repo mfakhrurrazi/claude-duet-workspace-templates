@@ -1,0 +1,110 @@
+{
+  "group_name": "SEO：[网站名称] - [核心主题]",
+  "group_purpose": "让[网站名称]的博客在[核心主题]相关搜索中更容易被找到。",
+  "target_user": "网站所有者、博客作者或内容团队",
+  "channels": [
+    {
+      "name": "seo-core",
+      "topic": "[网站名称]的目标、读者和主题重点。",
+      "instructions": "Goal: decide what [网站名称] should be known for in search and how that helps the business. Audience: people who search for help with [核心主题]. Tone: helpful, plain Simplified Chinese that explains before it sells. Output: one-page strategy with goal, readers, three topic clusters, pages that matter most, author's real experience to use, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a ranking or a date for results, invent traffic figures, or suggest buying links.",
+      "reference_files": [
+        {
+          "name": "seo-strategy_v1.0.md",
+          "content": "目标、读者和主题集群。"
+        },
+        {
+          "name": "search-data_v1.0.xlsx",
+          "content": "来自 Google Search Console 的初始数据。"
+        }
+      ],
+      "first_prompt": "My website [网站名称] covers [核心主题]. Ask me up to seven questions about my readers, business and existing pages, then write seo-strategy_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-keywords",
+      "topic": "关键词地图、搜索意图和文章计划。",
+      "instructions": "Goal: map keywords to one page each and plan the articles in a sensible order. Audience: people who search for help with [核心主题]. Tone: helpful, plain Simplified Chinese that explains before it sells. Output: table with cluster, keyword, intent, target page, new or existing, and priority; a list of pages that compete for the same keyword. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent search volume or difficulty scores, plan two pages for one keyword, or choose keywords unrelated to the business.",
+      "reference_files": [
+        {
+          "name": "keyword-map_v1.0.xlsx",
+          "content": "关键词、意图、页面和优先级。"
+        },
+        {
+          "name": "seo-strategy_v1.0.md",
+          "content": "已确认的主题集群。"
+        }
+      ],
+      "first_prompt": "Read seo-strategy_v1.0.md. Make a keyword map for [核心主题] in Simplified Chinese with 20 keywords in the language our readers use, and suggest the first five articles. Mark figures we must check in a keyword tool.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-articles",
+      "topic": "文章大纲、正文和内部链接。",
+      "instructions": "Goal: write articles that answer the search fully and add something the reader cannot find elsewhere. Audience: people who search for help with [核心主题]. Tone: helpful, plain Simplified Chinese that explains before it sells. Output: outline for approval first; then the article with title options, meta description, headings, internal links, sources with links, and questions only the author can answer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish articles, invent facts, sources or experience, repeat keywords unnaturally, or copy other sites.",
+      "reference_files": [
+        {
+          "name": "article_v1.0.md",
+          "content": "大纲、正文、元描述和来源。"
+        },
+        {
+          "name": "keyword-map_v1.0.xlsx",
+          "content": "每篇文章的关键词和意图。"
+        }
+      ],
+      "first_prompt": "Read seo-strategy_v1.0.md and keyword-map_v1.0.xlsx. Write an outline in Simplified Chinese for [文章标题], and ask me three questions about my own experience to include. Wait for my approval before you write the article.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-technical",
+      "topic": "页面检查和网站修复清单。",
+      "instructions": "Goal: find page problems that make [网站名称] harder to find or use, and explain the fixes in plain words. Audience: people who search for help with [核心主题]. Tone: helpful, plain Simplified Chinese that explains before it sells. Output: table with page, problem, evidence, fix, effort, person in charge and status, sorted by importance. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the website, ask for passwords, report a problem you have not seen evidence for, or bury the owner in minor issues.",
+      "reference_files": [
+        {
+          "name": "fix-list_v1.0.md",
+          "content": "页面问题、依据、修复方法和状态。"
+        },
+        {
+          "name": "search-data_v1.0.xlsx",
+          "content": "团队导出的页面和错误。"
+        }
+      ],
+      "first_prompt": "Read search-data_v1.0.xlsx. I will paste the text and title of our five main pages. Check each one and list the fixes in Simplified Chinese in order of importance.",
+      "optional_routine": null
+    },
+    {
+      "name": "seo-report",
+      "topic": "点击、排名和需要更新的文章。",
+      "instructions": "Goal: see which pages gain or lose search visits and decide what to update next. Audience: people who search for help with [核心主题]. Tone: helpful, plain Simplified Chinese that explains before it sells. Output: monthly table with page, clicks, impressions, average position and change; three findings; three pages to update with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, explain a change with certainty when the cause is unknown, or judge a new article too early.",
+      "reference_files": [
+        {
+          "name": "search-data_v1.0.xlsx",
+          "content": "各页面的点击、展示和排名。"
+        },
+        {
+          "name": "keyword-map_v1.0.xlsx",
+          "content": "每个关键词的目标页面。"
+        }
+      ],
+      "first_prompt": "Read search-data_v1.0.xlsx and keyword-map_v1.0.xlsx. Report this month's search results in Simplified Chinese, then choose three articles to update and say what to change.",
+      "optional_routine": {
+        "frequency": "每月 1 日 09:00",
+        "prompt": "Read the latest search-data file. Summarise last month in Simplified Chinese in at most ten lines and name three pages to update. If the figures are missing, ask for them. Do not edit any page."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确认大纲，避免文章重写。",
+    "先更新已有访问量的旧文章，再写新文章。",
+    "只粘贴搜索数据中排名前 20 的页面。",
+    "完成一个主题集群后再开始下一个。",
+    "每篇文章开启一个新对话。"
+  ],
+  "handoff_flow": [
+    "core：主题集群确认后，附到 keywords。",
+    "keywords：文章计划转到 articles。",
+    "articles：已发布的文章列入清单，在 technical 中检查。",
+    "technical：完成的修复注明日期，以便在 report 中查看影响。",
+    "report：需要更新的页面返回 articles。"
+  ]
+}

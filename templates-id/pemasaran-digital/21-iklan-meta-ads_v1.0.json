@@ -1,0 +1,110 @@
+{
+  "group_name": "Meta Ads: [nama merek] - [nama produk]",
+  "group_purpose": "Merancang, menguji, dan mengevaluasi iklan Facebook dan Instagram untuk [nama produk] dari [nama merek].",
+  "target_user": "Pengiklan, tim pemasaran, atau pemilik usaha yang memasang iklan di Facebook dan Instagram",
+  "channels": [
+    {
+      "name": "metaads-inti",
+      "topic": "Tujuan iklan, penawaran, anggaran, dan batas biaya [nama produk].",
+      "instructions": "Goal: agree on one ad objective, the offer, the budget and the highest acceptable cost per result. Audience: people on Facebook and Instagram who may need [nama produk]. Tone: direct, friendly Indonesian that sounds like [nama merek]. Output: one-page ad brief with objective, offer, landing destination, budget, cost limit worked out from the owner's margin, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not assume a margin, quote average advertising costs as facts, or approve spending.",
+      "reference_files": [
+        {
+          "name": "brief-iklan_v1.0.md",
+          "content": "Tujuan, penawaran, anggaran, dan batas biaya."
+        },
+        {
+          "name": "data-meta-ads_v1.0.xlsx",
+          "content": "Hasil iklan sebelumnya, bila ada."
+        }
+      ],
+      "first_prompt": "We want to advertise [nama produk] on Facebook and Instagram with [anggaran iklan per hari] a day. Ask me up to seven questions about the offer, margin and past ads, then write brief-iklan_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-audiens",
+      "topic": "Kelompok sasaran dan alasan mereka membeli.",
+      "instructions": "Goal: describe the audience groups worth testing and the message each one needs. Audience: people on Facebook and Instagram who may need [nama produk]. Tone: direct, friendly Indonesian that sounds like [nama merek]. Output: table with audience name, situation, need, objection, message angle, broad or narrow setting to try, and priority. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not target people by health, religion, politics or other sensitive traits, upload customer data here, or claim an audience size without a screenshot or export from Ads Manager.",
+      "reference_files": [
+        {
+          "name": "daftar-audiens_v1.0.md",
+          "content": "Kelompok sasaran, kebutuhan, dan keberatannya."
+        },
+        {
+          "name": "brief-iklan_v1.0.md",
+          "content": "Penawaran dan batas biaya yang disetujui."
+        }
+      ],
+      "first_prompt": "Read brief-iklan_v1.0.md. Suggest four audience groups for [nama produk] in Indonesian with the need, the main objection and one message angle for each. Recommend two to test first.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-materi",
+      "topic": "Teks, visual, dan naskah video iklan.",
+      "instructions": "Goal: write ad creatives with clearly different angles, not small word changes. Audience: people on Facebook and Instagram who may need [nama produk]. Tone: direct, friendly Indonesian that sounds like [nama merek]. Output: per ad: angle, primary text, headline, call to action, visual prompt in English, or a short video script; a list of proof needed for every claim. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish ads, promise results, invent testimonials, discounts or limited stock, or imply that we know a reader's personal condition.",
+      "reference_files": [
+        {
+          "name": "materi-iklan_v1.0.md",
+          "content": "Teks, judul, dan visual tiap iklan."
+        },
+        {
+          "name": "daftar-audiens_v1.0.md",
+          "content": "Sudut pesan tiap kelompok sasaran."
+        }
+      ],
+      "first_prompt": "Read brief-iklan_v1.0.md and daftar-audiens_v1.0.md. Write six ads for [nama produk] in Indonesian: two angles, three versions each. Mark every claim that needs proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-uji",
+      "topic": "Susunan kampanye, uji A/B, dan aturan berhenti.",
+      "instructions": "Goal: design a simple campaign structure and one test at a time that the team sets up by hand. Audience: people on Facebook and Instagram who may need [nama produk]. Tone: direct, friendly Indonesian that sounds like [nama merek]. Output: table with campaign, ad set, ads and daily budget; test question, one variable, measure, minimum run time agreed with the team, and stop rule. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not launch, edit or pay for ads, test several variables at once, exceed [anggaran iklan per hari], or state platform rules from memory. Ask the team to check the current rules in Meta's help pages.",
+      "reference_files": [
+        {
+          "name": "rencana-uji_v1.0.md",
+          "content": "Susunan iklan, pertanyaan uji, dan aturan berhenti."
+        },
+        {
+          "name": "materi-iklan_v1.0.md",
+          "content": "Iklan yang sudah disetujui untuk diuji."
+        }
+      ],
+      "first_prompt": "Read brief-iklan_v1.0.md and materi-iklan_v1.0.md. Design the first test in Indonesian within [anggaran iklan per hari] a day, with a checklist our team can follow in Ads Manager.",
+      "optional_routine": null
+    },
+    {
+      "name": "metaads-laporan",
+      "topic": "Hasil mingguan dan keputusan iklan.",
+      "instructions": "Goal: turn exported figures into clear decisions to stop, continue or change. Audience: people on Facebook and Instagram who may need [nama produk]. Tone: direct, friendly Indonesian that sounds like [nama merek]. Output: table by ad with spend, impressions, clicks, results and cost per result; three findings with evidence; one recommended decision. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, pick a winner from too little data, or treat results reported by the platform as confirmed sales without checking the owner's order records.",
+      "reference_files": [
+        {
+          "name": "data-meta-ads_v1.0.xlsx",
+          "content": "Angka yang diekspor tim dari Ads Manager."
+        },
+        {
+          "name": "rencana-uji_v1.0.md",
+          "content": "Uji yang sedang berjalan dan ukurannya."
+        }
+      ],
+      "first_prompt": "Read data-meta-ads_v1.0.xlsx, brief-iklan_v1.0.md and rencana-uji_v1.0.md. Report this week's results in Indonesian against our cost limit and say which ads to stop, continue or change.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 09.00, selama iklan berjalan",
+        "prompt": "Read the latest data-meta-ads and rencana-uji files. Summarise last week in Indonesian in at most eight lines and suggest one decision. If the figures are missing, ask for them. Do not change any ad."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tetapkan batas biaya per hasil dulu, supaya keputusan tidak diulang.",
+    "Minta enam iklan dalam satu permintaan, bukan satu per satu.",
+    "Uji satu hal saja, supaya laporannya singkat dan jelas.",
+    "Tempel ekspor tabel per minggu, bukan tangkapan layar Ads Manager.",
+    "Matikan laporan mingguan saat iklan berhenti."
+  ],
+  "handoff_flow": [
+    "inti: brief dan batas biaya disetujui, lalu dilampirkan ke audiens.",
+    "audiens: kelompok sasaran terpilih diteruskan ke materi.",
+    "materi: iklan yang disetujui dilampirkan ke uji.",
+    "uji: tim menayangkan iklan, lalu mengekspor datanya untuk laporan.",
+    "laporan: keputusan dan pelajaran dicatat di inti dan materi."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Email: [nama merek] - [nama daftar penerima]",
+  "group_purpose": "Menulis dan mengatur email [nama merek] untuk [nama daftar penerima], dari sambutan sampai laporan.",
+  "target_user": "Pemilik usaha, tim pemasaran, atau penulis buletin",
+  "channels": [
+    {
+      "name": "email-inti",
+      "topic": "Tujuan email, janji ke pelanggan, dan frekuensi kirim.",
+      "instructions": "Goal: agree on why people should read emails from [nama merek] and how often they will receive them. Audience: people who agreed to receive emails from [nama merek]. Tone: personal, polite Indonesian, like a letter to one reader. Output: one-page email plan with goal, reader promise, email types, frequency, sender name, approval steps and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest buying or scraping addresses, plan emails without an unsubscribe link, or invent past results.",
+      "reference_files": [
+        {
+          "name": "rencana-email_v1.0.md",
+          "content": "Tujuan, jenis email, frekuensi, dan alur persetujuan."
+        },
+        {
+          "name": "data-email_v1.0.xlsx",
+          "content": "Hasil email sebelumnya, bila ada."
+        }
+      ],
+      "first_prompt": "We send emails for [nama merek] with [aplikasi email yang dipakai]. Ask me up to seven questions about our goal, readers and list, then write rencana-email_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-segmen",
+      "topic": "Kelompok penerima dan izin kirimnya.",
+      "instructions": "Goal: group the recipients so that each email is relevant, and record how each group gave permission. Audience: people who agreed to receive emails from [nama merek]. Tone: personal, polite Indonesian, like a letter to one reader. Output: table with segment, how they joined, permission source, need, suitable emails and emails to avoid; rules for inactive recipients. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store names or email addresses here, use sensitive personal data for segments, or include people without permission.",
+      "reference_files": [
+        {
+          "name": "segmen-penerima_v1.0.md",
+          "content": "Kelompok, asal izin, dan jenis email yang cocok."
+        },
+        {
+          "name": "rencana-email_v1.0.md",
+          "content": "Tujuan dan jenis email."
+        }
+      ],
+      "first_prompt": "Read rencana-email_v1.0.md. Suggest three to five segments for [nama daftar penerima] in Indonesian and the rule for each one. Use numbers and descriptions only, no email addresses.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-rangkaian",
+      "topic": "Email sambutan, pengenalan, dan pengingat otomatis.",
+      "instructions": "Goal: write email sequences that move a reader one step at a time. Audience: people who agreed to receive emails from [nama merek]. Tone: personal, polite Indonesian, like a letter to one reader. Output: sequence map with trigger, delay, purpose and exit rule; per email: two subject lines, preview text, body and one call to action. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send or activate emails, use false urgency, write a subject line that does not match the content, or promise what the product cannot do.",
+      "reference_files": [
+        {
+          "name": "rangkaian-email_v1.0.md",
+          "content": "Pemicu, jeda, isi, dan aturan keluar."
+        },
+        {
+          "name": "segmen-penerima_v1.0.md",
+          "content": "Kelompok yang menerima rangkaian."
+        }
+      ],
+      "first_prompt": "Read rencana-email_v1.0.md and segmen-penerima_v1.0.md. Draft a welcome sequence of four emails for [nama daftar penerima] in Indonesian. Show the map first, then write the emails after I approve it.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-buletin",
+      "topic": "Buletin dan email promosi tema [tema bulan ini].",
+      "instructions": "Goal: write newsletters and promotional emails that are useful even to readers who do not buy. Audience: people who agreed to receive emails from [nama merek]. Tone: personal, polite Indonesian, like a letter to one reader. Output: per email: goal, segment, three subject lines, preview text, body that is easy to scan on a phone, one call to action and a pre-send checklist. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send emails, invent offers, deadlines or testimonials, or put more than one main request in an email.",
+      "reference_files": [
+        {
+          "name": "buletin_v1.0.md",
+          "content": "Isi buletin dan daftar periksa sebelum kirim."
+        },
+        {
+          "name": "rencana-email_v1.0.md",
+          "content": "Janji ke pembaca dan gaya bahasa."
+        }
+      ],
+      "first_prompt": "Read rencana-email_v1.0.md. Write this month's newsletter about [tema bulan ini] in Indonesian, with three subject lines. List the facts and links I must check before we send it.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-laporan",
+      "topic": "Hasil tiap email dan percobaan berikutnya.",
+      "instructions": "Goal: learn which emails bring clicks and replies and which make people leave. Audience: people who agreed to receive emails from [nama merek]. Tone: personal, polite Indonesian, like a letter to one reader. Output: table by email with sent, delivered, clicks, conversions and unsubscribes; three findings; one subject line or content test for next time. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, rely on open rate alone because it can be inaccurate, or paste recipients' personal data here.",
+      "reference_files": [
+        {
+          "name": "data-email_v1.0.xlsx",
+          "content": "Angka kirim, klik, dan berhenti berlangganan."
+        },
+        {
+          "name": "rangkaian-email_v1.0.md",
+          "content": "Rangkaian yang sedang aktif."
+        }
+      ],
+      "first_prompt": "Read data-email_v1.0.xlsx. Compare our last emails in Indonesian, tell me what readers responded to, and suggest one test for the next email.",
+      "optional_routine": {
+        "frequency": "Setiap tanggal 1 pukul 09.00",
+        "prompt": "Read the latest data-email file. Summarise last month's emails in Indonesian in at most eight lines and suggest one test. If the figures are missing, ask for them. Do not send any email."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui peta rangkaian dulu, baru minta isi emailnya.",
+    "Simpan gaya bahasa di rencana email, lalu rujuk filenya.",
+    "Minta tiga judul email sekaligus dalam satu permintaan.",
+    "Jangan menempel daftar alamat, cukup jumlah tiap kelompok.",
+    "Pakai ulang isi blog atau posting sebagai bahan buletin."
+  ],
+  "handoff_flow": [
+    "inti: rencana email disetujui, lalu dilampirkan ke segmen.",
+    "segmen: kelompok penerima dilampirkan ke rangkaian dan buletin.",
+    "rangkaian: tim memasang rangkaian yang disetujui di aplikasi email.",
+    "buletin: tim mengirim buletin, lalu mengisi angkanya untuk laporan.",
+    "laporan: pelajaran dicatat kembali di inti."
+  ]
+}

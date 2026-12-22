@@ -1,0 +1,110 @@
+{
+  "group_name": "Funnel: [main product name] - [brand name]",
+  "group_purpose": "Design the buyer's journey for [main product name], from first hearing about [brand name] to buying again.",
+  "target_user": "Business owners, marketers or sellers of digital products and services",
+  "channels": [
+    {
+      "name": "funnel-core",
+      "topic": "Goal, funnel stages and the measure for each stage.",
+      "instructions": "Goal: draw one simple funnel for [main product name] with a clear measure at every stage. Audience: people who may buy [main product name], from strangers to repeat buyers. Tone: helpful, honest English that respects the buyer's decision. Output: funnel map with stage, page or channel, visitor action, measure and person in charge; current figures or the word unknown; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent conversion rates, design several funnels at once, or add stages the team cannot maintain.",
+      "reference_files": [
+        {
+          "name": "funnel-map_v1.0.md",
+          "content": "Stages, actions, measures and person in charge."
+        },
+        {
+          "name": "funnel-data_v1.0.xlsx",
+          "content": "Current number of people at each stage."
+        }
+      ],
+      "first_prompt": "I sell [main product name] under [brand name], and most visitors come from [main visitor source]. Ask me up to seven questions about how people buy now, then write funnel-map_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "funnel-journey",
+      "topic": "Buyers' questions, doubts and needs at each stage.",
+      "instructions": "Goal: understand what a buyer needs to know before moving to the next stage. Audience: people who may buy [main product name], from strangers to repeat buyers. Tone: helpful, honest English that respects the buyer's decision. Output: table by stage with buyer's question, doubt, helpful content, what already exists and what is missing; evidence for each point or the label assumption. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present assumptions as research, invent buyer quotes, or use customers' real names.",
+      "reference_files": [
+        {
+          "name": "buyer-journey_v1.0.md",
+          "content": "Questions, doubts and content per stage."
+        },
+        {
+          "name": "funnel-map_v1.0.md",
+          "content": "Approved funnel stages."
+        }
+      ],
+      "first_prompt": "Read funnel-map_v1.0.md. Describe the buyer's journey for [main product name] in English, stage by stage. Label every assumption and tell me the three questions to ask real buyers.",
+      "optional_routine": null
+    },
+    {
+      "name": "funnel-offers",
+      "topic": "Free material, starter product, main product and next offer.",
+      "instructions": "Goal: arrange offers so that each one naturally prepares the buyer for the next. Audience: people who may buy [main product name], from strangers to repeat buyers. Tone: helpful, honest English that respects the buyer's decision. Output: offer table with purpose, content, price set by the owner, promise, proof and next step; outline of one free material that solves a small, real problem. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set prices without the owner, invent bonuses or normal prices, hide recurring charges, or offer something the owner cannot deliver.",
+      "reference_files": [
+        {
+          "name": "offer-ladder_v1.0.md",
+          "content": "Order of offers, promise, price and proof."
+        },
+        {
+          "name": "buyer-journey_v1.0.md",
+          "content": "Buyers' needs at each stage."
+        }
+      ],
+      "first_prompt": "Read funnel-map_v1.0.md and buyer-journey_v1.0.md. Suggest an offer ladder for [main product name] in English, starting with one free material. Ask me for the price and proof of each offer.",
+      "optional_routine": null
+    },
+    {
+      "name": "funnel-follow-up",
+      "topic": "Messages for leads, new buyers and people who did not finish buying.",
+      "instructions": "Goal: write follow-up messages that help people decide and can stop at any time. Audience: people who may buy [main product name], from strangers to repeat buyers. Tone: helpful, honest English that respects the buyer's decision. Output: sequence table with trigger, delay, channel, purpose and stop rule; message copy for leads, unfinished purchases and new buyers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, contact people without permission, use guilt or false urgency, or continue after someone says no.",
+      "reference_files": [
+        {
+          "name": "follow-up-messages_v1.0.md",
+          "content": "Trigger, delay, content and stop rule."
+        },
+        {
+          "name": "offer-ladder_v1.0.md",
+          "content": "Current offers."
+        }
+      ],
+      "first_prompt": "Read offer-ladder_v1.0.md and buyer-journey_v1.0.md. Write a follow-up sequence in English for people who took the free material but have not bought [main product name]. Our team will send it.",
+      "optional_routine": null
+    },
+    {
+      "name": "funnel-review",
+      "topic": "Leaking stages and the next single fix.",
+      "instructions": "Goal: find the stage that loses the most potential buyers and fix that one first. Audience: people who may buy [main product name], from strangers to repeat buyers. Tone: helpful, honest English that respects the buyer's decision. Output: table by stage with people in, people out and rate; the biggest leak with possible reasons; one fix with a measure and review date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, compare with industry averages that have no source, or recommend more traffic before checking the leak.",
+      "reference_files": [
+        {
+          "name": "funnel-data_v1.0.xlsx",
+          "content": "People entering and leaving each stage."
+        },
+        {
+          "name": "funnel-map_v1.0.md",
+          "content": "Measure for each stage."
+        }
+      ],
+      "first_prompt": "Read funnel-data_v1.0.xlsx and funnel-map_v1.0.md. Calculate the rate of each stage in English, show me the biggest leak, and suggest one fix for this month.",
+      "optional_routine": {
+        "frequency": "On the 1st of every month at 09:00",
+        "prompt": "Read the latest funnel-data and funnel-map files. Summarise last month in English in at most eight lines and name the biggest leak. If the figures are missing, ask for them. Do not change any page or message."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with one product and one funnel.",
+    "Use existing materials before making new ones.",
+    "Fix the leakiest stage, not all of them.",
+    "Paste only the figures for each stage, not full reports.",
+    "Attach the funnel map in each channel instead of explaining it again."
+  ],
+  "handoff_flow": [
+    "core: the funnel map is approved, then attached to journey.",
+    "journey: the buyers' needs go to offers.",
+    "offers: the approved offers are attached to follow-up.",
+    "follow-up: the team sets up the pages and messages, then fills in the figures for review.",
+    "review: the chosen fix is recorded in core and carried out in the right channel."
+  ]
+}

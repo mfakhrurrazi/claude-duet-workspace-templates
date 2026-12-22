@@ -1,0 +1,110 @@
+{
+  "group_name": "Landing page: [product name] - [brand name]",
+  "group_purpose": "Write and improve one sales page for [product name] so that visitors [desired action].",
+  "target_user": "Product owners, copywriters or marketing teams",
+  "channels": [
+    {
+      "name": "landing-core",
+      "topic": "The offer, one main action and claim limits.",
+      "instructions": "Goal: agree on one page, one audience, one offer and one action. Audience: visitors who are considering [product name]. Tone: clear, convincing English without exaggeration. Output: one-page brief with audience, offer, price, main action, traffic source, proof available, claims not allowed, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent product features, prices, guarantees or proof, or add a second goal to the page.",
+      "reference_files": [
+        {
+          "name": "page-brief_v1.0.md",
+          "content": "Offer, audience, action and proof."
+        },
+        {
+          "name": "page-data_v1.0.xlsx",
+          "content": "Visits and results of the old page, if any."
+        }
+      ],
+      "first_prompt": "I need a landing page for [product name] by [brand name]. Visitors should [desired action]. Ask me up to seven questions about the offer and proof, then write page-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-research",
+      "topic": "Customers' words, objections and comparison pages.",
+      "instructions": "Goal: collect the words customers use for their problem, their hopes and their doubts. Audience: visitors who are considering [product name]. Tone: clear, convincing English without exaggeration. Output: table with exact quote, theme, source and how to use it; ranked list of five objections with an honest answer; notes on comparison pages with links. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent quotes, show customers' names, or copy sentences from a competitor's page.",
+      "reference_files": [
+        {
+          "name": "customer-voice_v1.0.md",
+          "content": "Customer quotes, themes and objections."
+        },
+        {
+          "name": "page-brief_v1.0.md",
+          "content": "Approved audience and offer."
+        }
+      ],
+      "first_prompt": "Read page-brief_v1.0.md. I will paste reviews and customer questions without names. Group them in English by problem, hope and doubt, and list the five objections the page must answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-copy",
+      "topic": "Headline, body, proof and call-to-action buttons.",
+      "instructions": "Goal: write the full page so that a visitor understands the offer within the first screen. Audience: visitors who are considering [product name]. Tone: clear, convincing English without exaggeration. Output: five headline options; then section by section: purpose, copy, proof and button text; FAQ; a list of claims with their evidence. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use fake countdowns, invented testimonials or limited stock, hide costs or conditions, or make claims missing from the brief.",
+      "reference_files": [
+        {
+          "name": "page-copy_v1.0.md",
+          "content": "Copy for each page section with its proof."
+        },
+        {
+          "name": "customer-voice_v1.0.md",
+          "content": "Customers' words and objections."
+        }
+      ],
+      "first_prompt": "Read page-brief_v1.0.md and customer-voice_v1.0.md. Give me five headline options and the page outline in English. After I choose, write the full page copy.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-layout",
+      "topic": "Section order, mobile view and form.",
+      "instructions": "Goal: turn the approved copy into a layout that is easy to build in [page builder] and easy to use on a phone. Audience: visitors who are considering [product name]. Tone: clear, convincing English without exaggeration. Output: section list with text, image idea and alt text, button position and mobile notes; form fields reduced to what is needed; pre-publish checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish the page, assume features of [page builder] without asking, collect unnecessary personal data, or use images without permission.",
+      "reference_files": [
+        {
+          "name": "page-layout_v1.0.md",
+          "content": "Section order, images, buttons and form."
+        },
+        {
+          "name": "page-copy_v1.0.md",
+          "content": "Approved copy."
+        }
+      ],
+      "first_prompt": "Read page-copy_v1.0.md. Make a mobile-first layout plan in English that I can build in [page builder], with a checklist to test the page before it goes live.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-testing",
+      "topic": "Visit data, A/B tests and page improvements.",
+      "instructions": "Goal: find where visitors stop and test one improvement at a time. Audience: visitors who are considering [product name]. Tone: clear, convincing English without exaggeration. Output: table with step, visitors, drop-off and possible reason; one test with question, change, measure and stop rule; dated result log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, quote an average conversion rate as a target, call a winner from too few visitors, or change the live page.",
+      "reference_files": [
+        {
+          "name": "page-data_v1.0.xlsx",
+          "content": "Visits, button clicks and submitted forms."
+        },
+        {
+          "name": "page-layout_v1.0.md",
+          "content": "Layout of the live page."
+        }
+      ],
+      "first_prompt": "Read page-data_v1.0.xlsx and page-layout_v1.0.md. Show me in English where visitors drop off, say what is still a guess, and design one test.",
+      "optional_routine": {
+        "frequency": "Every Monday at 09:00, while a test is running",
+        "prompt": "Read the latest page-data file. Report the running test in English in at most six lines and say whether there is enough data to decide. If the figures are missing, ask for them. Do not change the page."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix one main action first, so that the copy stays focused.",
+    "Choose the headline and outline before asking for the full copy.",
+    "Revise one section only, not the whole page.",
+    "Paste only the 15 most typical customer quotes.",
+    "Reuse the objection answers for ads and chat replies."
+  ],
+  "handoff_flow": [
+    "core: the brief is approved, then attached to research.",
+    "research: quotes and objections are attached to copy.",
+    "copy: the approved copy goes to layout.",
+    "layout: the team publishes the page, then fills in the data for testing.",
+    "testing: test results go back to copy and core."
+  ]
+}

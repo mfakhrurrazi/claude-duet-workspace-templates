@@ -1,0 +1,110 @@
+{
+  "group_name": "直播：[店铺名称] - [直播平台]",
+  "group_purpose": "筹备[店铺名称]在[直播平台]上的直播销售，从选品到复盘。",
+  "target_user": "通过直播销售的卖家、主播或团队",
+  "channels": [
+    {
+      "name": "live-core",
+      "topic": "直播目标、时间安排、团队分工和规则。",
+      "instructions": "Goal: agree on the goal, schedule, team roles and limits for every live stream. Audience: viewers of [店铺名称]'s live streams, many of whom join halfway. Tone: lively, conversational Simplified Chinese that is easy to say aloud. Output: one-page plan with goal, main measure, schedule, roles for host, admin and packer, equipment list, claims not allowed, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent past results, state the rules of [直播平台] from memory, or plan more streams than the team can handle. Ask the team to check the current official rules.",
+      "reference_files": [
+        {
+          "name": "live-plan_v1.0.md",
+          "content": "目标、时间、分工、设备和规则。"
+        },
+        {
+          "name": "live-results_v1.0.xlsx",
+          "content": "以往直播的结果（如有）。"
+        }
+      ],
+      "first_prompt": "[店铺名称] sells live on [直播平台], [每周直播安排]. Ask me up to seven questions about our products, team and past streams, then write live-plan_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-products",
+      "topic": "选品、出场顺序、价格和库存。",
+      "instructions": "Goal: choose products for each stream and put them in an order that keeps viewers watching. Audience: viewers of [店铺名称]'s live streams, many of whom join halfway. Tone: lively, conversational Simplified Chinese that is easy to say aloud. Output: table with order, product, role as opener, main or bundle, live price approved by the owner, stock, margin, and what to demonstrate. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set a price or bonus without approval, invent stock or a normal price, or include products that are not allowed or not ready to ship.",
+      "reference_files": [
+        {
+          "name": "product-order_v1.0.xlsx",
+          "content": "顺序、直播价、库存和演示内容。"
+        },
+        {
+          "name": "live-plan_v1.0.md",
+          "content": "直播目标和限制。"
+        }
+      ],
+      "first_prompt": "Read live-plan_v1.0.md. I will list our products with stock and cost. Arrange them for a stream of [直播时长] in Simplified Chinese, and mark prices I must approve.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-script",
+      "topic": "开场、产品演示和观众问答。",
+      "instructions": "Goal: give the host talking points that sound natural and can be repeated for new viewers. Audience: viewers of [店铺名称]'s live streams, many of whom join halfway. Tone: lively, conversational Simplified Chinese that is easy to say aloud. Output: opening options; per product: problem, demonstration, proof, price and call to buy; answers to common questions; three short video scripts to invite viewers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write false countdowns or stock numbers, exaggerate benefits, promise health results, or insult other sellers or viewers.",
+      "reference_files": [
+        {
+          "name": "host-script_v1.0.md",
+          "content": "开场、各产品要点和回答。"
+        },
+        {
+          "name": "product-order_v1.0.xlsx",
+          "content": "产品顺序和信息。"
+        }
+      ],
+      "first_prompt": "Read product-order_v1.0.xlsx. Write talking points in Simplified Chinese for the first three products, one minute each, and two openings. Mark claims that need proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-broadcast",
+      "topic": "准备清单、分钟流程和问题处理。",
+      "instructions": "Goal: help the host and admin run a stream of [直播时长] without confusion. Audience: viewers of [店铺名称]'s live streams, many of whom join halfway. Tone: lively, conversational Simplified Chinese that is easy to say aloud. Output: checklists for one day before, one hour before and after; table by minute with product, host task and admin task; pinned comments; steps for lost connection, sold-out items and rude comments. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not go live, reply to viewers or change prices yourself, or suggest fake viewers, orders or comments.",
+      "reference_files": [
+        {
+          "name": "live-guide_v1.0.md",
+          "content": "准备清单、分钟流程和置顶评论。"
+        },
+        {
+          "name": "host-script_v1.0.md",
+          "content": "已确认的话术要点。"
+        }
+      ],
+      "first_prompt": "Read product-order_v1.0.xlsx and host-script_v1.0.md. Make a one-page guide in Simplified Chinese for our next stream of [直播时长], for the host and the admin.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-review",
+      "topic": "直播结果、最佳片段和下一次尝试。",
+      "instructions": "Goal: learn which products and moments bring orders and improve one thing next time. Audience: viewers of [店铺名称]'s live streams, many of whom join halfway. Tone: lively, conversational Simplified Chinese that is easy to say aloud. Output: table per stream with duration, viewers, clicks, orders, revenue and cancelled orders; three findings; one experiment; clips worth reusing. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, judge the host personally, count unpaid orders as revenue, or paste buyers' personal data.",
+      "reference_files": [
+        {
+          "name": "live-results_v1.0.xlsx",
+          "content": "每场直播的观众、订单和销售额。"
+        },
+        {
+          "name": "live-guide_v1.0.md",
+          "content": "已完成直播的流程。"
+        }
+      ],
+      "first_prompt": "Read live-results_v1.0.xlsx and live-guide_v1.0.md. Review our last stream in Simplified Chinese: which products and minutes worked best, and what single change to try next.",
+      "optional_routine": {
+        "frequency": "每周一 09:00",
+        "prompt": "Read the latest live-plan and live-results files. List this week's streams in Simplified Chinese, what each still needs, and one lesson from last week. Do not start a stream or change any price."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "使用固定的直播流程，只更换产品。",
+    "要求话术要点，而不是逐字稿。",
+    "保存常见问题的回答，供每场直播使用。",
+    "直播结束后立即用一行表格记录结果。",
+    "用直播精彩片段制作短视频。"
+  ],
+  "handoff_flow": [
+    "core：计划确认后，附到 products。",
+    "products：已确认的顺序和价格转到 script。",
+    "script：话术要点附到 broadcast。",
+    "broadcast：团队进行直播，然后把结果记录到 review。",
+    "review：改进意见反馈到 products、script 和 core。"
+  ]
+}

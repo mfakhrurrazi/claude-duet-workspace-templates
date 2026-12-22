@@ -1,0 +1,110 @@
+{
+  "group_name": "Google 广告：[品牌名称] - [产品或服务名称]",
+  "group_purpose": "为[品牌名称]的[产品或服务名称]准备 Google 搜索广告并跟踪效果。",
+  "target_user": "在 Google 上投放广告的企业主、广告人员或代理公司",
+  "channels": [
+    {
+      "name": "gads-core",
+      "topic": "目标、区域、预算和单个客户的价值。",
+      "instructions": "Goal: agree on the goal, service area, budget and the value of one new customer for [品牌名称]. Audience: people in [服务区域] who are searching for [产品或服务名称]. Tone: clear, factual Simplified Chinese that answers what people search for. Output: one-page brief with goal, area, opening hours, budget, highest acceptable cost per lead or sale, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the value of a customer, quote typical click prices as facts, or approve spending.",
+      "reference_files": [
+        {
+          "name": "google-ads-brief_v1.0.md",
+          "content": "目标、区域、预算和成本上限。"
+        },
+        {
+          "name": "google-ads-data_v1.0.xlsx",
+          "content": "以往广告数据（如有）。"
+        }
+      ],
+      "first_prompt": "We want to advertise [产品或服务名称] on Google in [服务区域] with [每日广告预算] a day. Ask me up to seven questions, then write google-ads-brief_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "gads-keywords",
+      "topic": "关键词、搜索意图和否定关键词。",
+      "instructions": "Goal: group keywords by what the searcher wants and exclude searches that waste money. Audience: people in [服务区域] who are searching for [产品或服务名称]. Tone: clear, factual Simplified Chinese that answers what people search for. Output: table with ad group, keyword, match type, intent, landing page and priority; a separate list of negative keywords with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not mix different intents in one ad group, or invent search volume or bid prices. Ask the team to export those figures from Keyword Planner.",
+      "reference_files": [
+        {
+          "name": "ad-keywords_v1.0.xlsx",
+          "content": "广告组、关键词和否定关键词。"
+        },
+        {
+          "name": "google-ads-brief_v1.0.md",
+          "content": "服务、区域和广告目标。"
+        }
+      ],
+      "first_prompt": "Read google-ads-brief_v1.0.md. Suggest up to five ad groups for [产品或服务名称] with keywords in the language our customers use, plus negative keywords. Mark what we must check in Keyword Planner.",
+      "optional_routine": null
+    },
+    {
+      "name": "gads-ad-copy",
+      "topic": "搜索广告的标题、说明和素材资源。",
+      "instructions": "Goal: write search ads that match each ad group's intent and the page it leads to. Audience: people in [服务区域] who are searching for [产品或服务名称]. Tone: clear, factual Simplified Chinese that answers what people search for. Output: per ad group: headline and description options with a character count, suggested sitelinks and callouts, and proof needed for each claim. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish ads, use a competitor's brand name, write superlatives without proof, or assume length limits. Ask the team to confirm the current limits in Google Ads.",
+      "reference_files": [
+        {
+          "name": "ad-copy_v1.0.md",
+          "content": "各广告组的标题、说明和素材资源。"
+        },
+        {
+          "name": "ad-keywords_v1.0.xlsx",
+          "content": "已确认的广告组。"
+        }
+      ],
+      "first_prompt": "Read ad-keywords_v1.0.xlsx and google-ads-brief_v1.0.md. Write headline and description options in Simplified Chinese for the three most important ad groups. Show the character count beside each line.",
+      "optional_routine": null
+    },
+    {
+      "name": "gads-conversions",
+      "topic": "需要统计的操作和着陆页准备情况。",
+      "instructions": "Goal: decide which visitor actions count as results and check that the landing page supports them. Audience: people in [服务区域] who are searching for [产品或服务名称]. Tone: clear, factual Simplified Chinese that answers what people search for. Output: table with action, why it matters, where it happens, who sets up tracking and test status; landing page checklist with fixes in order of importance. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the website or tracking code, count page views as sales, ask for passwords, or store customers' personal data here.",
+      "reference_files": [
+        {
+          "name": "conversion-list_v1.0.md",
+          "content": "统计的操作、负责设置的人和测试状态。"
+        },
+        {
+          "name": "ad-copy_v1.0.md",
+          "content": "广告中的承诺，页面必须兑现。"
+        }
+      ],
+      "first_prompt": "Read google-ads-brief_v1.0.md and ad-copy_v1.0.md. List the actions we should count for [产品或服务名称] in Simplified Chinese, then give me a checklist to review our page at [页面地址].",
+      "optional_routine": null
+    },
+    {
+      "name": "gads-report",
+      "topic": "搜索字词、成本和每周决策。",
+      "instructions": "Goal: review search terms and costs each week and suggest clear changes. Audience: people in [服务区域] who are searching for [产品或服务名称]. Tone: clear, factual Simplified Chinese that answers what people search for. Output: table by ad group with cost, clicks, conversions and cost per conversion; new negative keywords; three findings and one decision for the team. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change bids, budgets or keywords, invent figures, or judge a keyword from only a few clicks.",
+      "reference_files": [
+        {
+          "name": "google-ads-data_v1.0.xlsx",
+          "content": "团队导出的搜索字词和结果。"
+        },
+        {
+          "name": "ad-keywords_v1.0.xlsx",
+          "content": "正在使用的关键词。"
+        }
+      ],
+      "first_prompt": "Read google-ads-data_v1.0.xlsx, ad-keywords_v1.0.xlsx and google-ads-brief_v1.0.md. Tell me in Simplified Chinese which search terms waste money, which deserve their own ad group, and one change to make this week.",
+      "optional_routine": {
+        "frequency": "广告投放期间每周一 09:00",
+        "prompt": "Read the latest google-ads-data file. Summarise last week in Simplified Chinese in at most eight lines, with new negative keywords to consider. If the figures are missing, ask for them. Do not change the account."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从最接近购买的少数广告组开始。",
+    "把关键词放在一张表格里，之后引用该文件。",
+    "只粘贴花费最高的搜索字词。",
+    "一次性要求一个广告组的全部标题。",
+    "先确认转化跟踪正常，再要求分析。"
+  ],
+  "handoff_flow": [
+    "core：简报确认后，附到 keywords。",
+    "keywords：已确认的广告组转到 ad-copy。",
+    "ad-copy：广告文案附到 conversions，用于核对着陆页。",
+    "conversions：跟踪测试通过后，团队投放广告并为 report 导出数据。",
+    "report：新关键词和经验反馈到 keywords 和 core。"
+  ]
+}

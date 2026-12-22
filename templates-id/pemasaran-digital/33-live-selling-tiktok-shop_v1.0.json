@@ -1,0 +1,110 @@
+{
+  "group_name": "Live: [nama toko] - [platform siaran]",
+  "group_purpose": "Menyiapkan siaran jualan [nama toko] di [platform siaran], dari pilihan produk sampai evaluasi.",
+  "target_user": "Penjual, host, atau tim yang berjualan lewat siaran langsung",
+  "channels": [
+    {
+      "name": "live-inti",
+      "topic": "Tujuan siaran, jadwal, peran tim, dan aturan.",
+      "instructions": "Goal: agree on the goal, schedule, team roles and limits for every live stream. Audience: viewers of [nama toko]'s live streams, many of whom join halfway. Tone: lively, conversational Indonesian that is easy to say aloud. Output: one-page plan with goal, main measure, schedule, roles for host, admin and packer, equipment list, claims not allowed, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent past results, state the rules of [platform siaran] from memory, or plan more streams than the team can handle. Ask the team to check the current official rules.",
+      "reference_files": [
+        {
+          "name": "rencana-live_v1.0.md",
+          "content": "Tujuan, jadwal, peran, alat, dan aturan."
+        },
+        {
+          "name": "hasil-live_v1.0.xlsx",
+          "content": "Hasil siaran sebelumnya, bila ada."
+        }
+      ],
+      "first_prompt": "[nama toko] sells live on [platform siaran], [jadwal siaran per minggu]. Ask me up to seven questions about our products, team and past streams, then write rencana-live_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-produk",
+      "topic": "Pilihan produk, urutan tampil, harga, dan stok.",
+      "instructions": "Goal: choose products for each stream and put them in an order that keeps viewers watching. Audience: viewers of [nama toko]'s live streams, many of whom join halfway. Tone: lively, conversational Indonesian that is easy to say aloud. Output: table with order, product, role as opener, main or bundle, live price approved by the owner, stock, margin, and what to demonstrate. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not set a price or bonus without approval, invent stock or a normal price, or include products that are not allowed or not ready to ship.",
+      "reference_files": [
+        {
+          "name": "urutan-produk_v1.0.xlsx",
+          "content": "Urutan, harga siaran, stok, dan bahan peragaan."
+        },
+        {
+          "name": "rencana-live_v1.0.md",
+          "content": "Tujuan dan batas siaran."
+        }
+      ],
+      "first_prompt": "Read rencana-live_v1.0.md. I will list our products with stock and cost. Arrange them for a stream of [lama siaran] in Indonesian, and mark prices I must approve.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-naskah",
+      "topic": "Pembuka, peragaan produk, dan jawaban untuk penonton.",
+      "instructions": "Goal: give the host talking points that sound natural and can be repeated for new viewers. Audience: viewers of [nama toko]'s live streams, many of whom join halfway. Tone: lively, conversational Indonesian that is easy to say aloud. Output: opening options; per product: problem, demonstration, proof, price and call to buy; answers to common questions; three short video scripts to invite viewers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write false countdowns or stock numbers, exaggerate benefits, promise health results, or insult other sellers or viewers.",
+      "reference_files": [
+        {
+          "name": "naskah-host_v1.0.md",
+          "content": "Pembuka, poin tiap produk, dan jawaban."
+        },
+        {
+          "name": "urutan-produk_v1.0.xlsx",
+          "content": "Urutan dan fakta produk."
+        }
+      ],
+      "first_prompt": "Read urutan-produk_v1.0.xlsx. Write talking points in Indonesian for the first three products, one minute each, and two openings. Mark claims that need proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-siaran",
+      "topic": "Daftar persiapan, susunan menit, dan penanganan masalah.",
+      "instructions": "Goal: help the host and admin run a stream of [lama siaran] without confusion. Audience: viewers of [nama toko]'s live streams, many of whom join halfway. Tone: lively, conversational Indonesian that is easy to say aloud. Output: checklists for one day before, one hour before and after; table by minute with product, host task and admin task; pinned comments; steps for lost connection, sold-out items and rude comments. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not go live, reply to viewers or change prices yourself, or suggest fake viewers, orders or comments.",
+      "reference_files": [
+        {
+          "name": "panduan-siaran_v1.0.md",
+          "content": "Daftar persiapan, susunan menit, dan komentar sematan."
+        },
+        {
+          "name": "naskah-host_v1.0.md",
+          "content": "Poin bicara yang disetujui."
+        }
+      ],
+      "first_prompt": "Read urutan-produk_v1.0.xlsx and naskah-host_v1.0.md. Make a one-page guide in Indonesian for our next stream of [lama siaran], for the host and the admin.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-evaluasi",
+      "topic": "Hasil siaran, momen terbaik, dan percobaan berikutnya.",
+      "instructions": "Goal: learn which products and moments bring orders and improve one thing next time. Audience: viewers of [nama toko]'s live streams, many of whom join halfway. Tone: lively, conversational Indonesian that is easy to say aloud. Output: table per stream with duration, viewers, clicks, orders, revenue and cancelled orders; three findings; one experiment; clips worth reusing. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, judge the host personally, count unpaid orders as revenue, or paste buyers' personal data.",
+      "reference_files": [
+        {
+          "name": "hasil-live_v1.0.xlsx",
+          "content": "Penonton, pesanan, dan omzet tiap siaran."
+        },
+        {
+          "name": "panduan-siaran_v1.0.md",
+          "content": "Susunan siaran yang sudah berjalan."
+        }
+      ],
+      "first_prompt": "Read hasil-live_v1.0.xlsx and panduan-siaran_v1.0.md. Review our last stream in Indonesian: which products and minutes worked best, and what single change to try next.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 09.00",
+        "prompt": "Read the latest rencana-live and hasil-live files. List this week's streams in Indonesian, what each still needs, and one lesson from last week. Do not start a stream or change any price."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai satu susunan siaran tetap, lalu ganti produknya saja.",
+    "Minta poin bicara, bukan naskah kata demi kata.",
+    "Simpan jawaban pertanyaan umum untuk dipakai di semua siaran.",
+    "Catat hasil segera setelah siaran dalam satu baris tabel.",
+    "Ambil potongan siaran terbaik sebagai bahan video pendek."
+  ],
+  "handoff_flow": [
+    "inti: rencana disetujui, lalu dilampirkan ke produk.",
+    "produk: urutan dan harga yang disetujui diteruskan ke naskah.",
+    "naskah: poin bicara dilampirkan ke siaran.",
+    "siaran: tim menjalankan siaran, lalu mencatat hasilnya di evaluasi.",
+    "evaluasi: perbaikan kembali ke produk, naskah, dan inti."
+  ]
+}

@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | **English** | [简体中文](README.cn.md)
 
-Twenty Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
+Thirty-nine Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). Inside each folder, the templates are grouped by type of work. The numbering and structure are the same in all three languages.
 
@@ -24,6 +24,25 @@ Your entries are stored only in the browser you use, separately for each languag
 | No | Template | Who it is for | Channels |
 |---:|---|---|---|
 | 13 | [Marketing Campaign](templates-en/digital-marketing/13-marketing-campaign_v1.0.json) | Marketing teams, agencies or brand owners | core, strategy, materials, ads, report |
+| 20 | [Social Media Content Strategy](templates-en/digital-marketing/20-social-media-content-strategy_v1.0.json) | Social media managers, marketing teams or brand owners | core, pillars, calendar, materials, review |
+| 21 | [Meta Ads](templates-en/digital-marketing/21-meta-ads_v1.0.json) | Advertisers, marketing teams or business owners who advertise on Facebook and Instagram | core, audiences, creatives, testing, report |
+| 22 | [Google Ads](templates-en/digital-marketing/22-google-ads_v1.0.json) | Business owners, advertisers or agencies who advertise on Google | core, keywords, ad-copy, conversions, report |
+| 23 | [SEO and Blog](templates-en/digital-marketing/23-seo-blog_v1.0.json) | Website owners, bloggers or content teams | core, keywords, articles, technical, report |
+| 24 | [Email Marketing](templates-en/digital-marketing/24-email-marketing_v1.0.json) | Business owners, marketing teams or newsletter writers | core, segments, sequences, newsletter, report |
+| 25 | [WhatsApp Marketing](templates-en/digital-marketing/25-whatsapp-marketing_v1.0.json) | Business owners or admins who sell through WhatsApp | core, contacts, messages, replies, review |
+| 26 | [Landing Page and Copywriting](templates-en/digital-marketing/26-landing-page-copywriting_v1.0.json) | Product owners, copywriters or marketing teams | core, research, copy, layout, testing |
+| 27 | [Influencer Collaboration](templates-en/digital-marketing/27-influencer-collaboration_v1.0.json) | Brand owners, marketing teams or agencies who work with influencers | core, search, outreach, brief, report |
+| 28 | [Product Launch](templates-en/digital-marketing/28-product-launch_v1.0.json) | Product owners or teams launching a new product | core, messaging, teaser, launch-day, review |
+| 29 | [Sales Funnel](templates-en/digital-marketing/29-sales-funnel_v1.0.json) | Business owners, marketers or sellers of digital products and services | core, journey, offers, follow-up, review |
+| 30 | [Campaign Analytics and Reporting](templates-en/digital-marketing/30-campaign-analytics-reporting_v1.0.json) | Marketing analysts, agencies or business owners who report on several channels | core, tracking, data, analysis, report |
+| 31 | [Personal Branding](templates-en/digital-marketing/31-personal-branding_v1.0.json) | Professionals, consultants, speakers or business leaders | core, profile, writing, networking, review |
+| 32 | [Marketplace Store Optimisation](templates-en/digital-marketing/32-marketplace-store-optimisation_v1.0.json) | Sellers who already have a store on a marketplace such as Shopee or Tokopedia | core, search, product-page, promotions, report |
+| 33 | [Live Selling and TikTok Shop](templates-en/digital-marketing/33-live-selling-tiktok-shop_v1.0.json) | Sellers, hosts or teams who sell through live streams | core, products, script, broadcast, review |
+| 34 | [Affiliate Marketing](templates-en/digital-marketing/34-affiliate-marketing_v1.0.json) | Product owners who want to sell through partners on commission | core, programme, partners, materials, report |
+| 35 | [YouTube and Long Video](templates-en/digital-marketing/35-youtube-long-video_v1.0.json) | Businesses, teachers or teams who use YouTube for marketing | core, topic-research, script, upload-package, analytics |
+| 36 | [Customer Retention and Reviews](templates-en/digital-marketing/36-customer-retention-reviews_v1.0.json) | Business owners or teams who already have customers and want them to return | core, groups, programme, reviews, review |
+| 37 | [Local Marketing and Google Business](templates-en/digital-marketing/37-local-marketing-google-business_v1.0.json) | Owners of shops, eateries, clinics, workshops or services with nearby customers | core, google-profile, content, activities, report |
+| 38 | [Brand Identity and Guidelines](templates-en/digital-marketing/38-brand-identity-guidelines_v1.0.json) | Business owners, designers or teams who are creating or tidying up a brand | core, research, voice, visual, guidelines |
 
 ### [Online Business and Sales](templates-en/online-business)
 

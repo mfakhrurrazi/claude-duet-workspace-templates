@@ -1,0 +1,110 @@
+{
+  "group_name": "着陆页：[产品名称] - [品牌名称]",
+  "group_purpose": "为[产品名称]撰写并改进一个销售页面，促使访客[期望的操作]。",
+  "target_user": "产品负责人、文案撰稿人或营销团队",
+  "channels": [
+    {
+      "name": "landing-core",
+      "topic": "优惠、一个主要操作和宣传界限。",
+      "instructions": "Goal: agree on one page, one audience, one offer and one action. Audience: visitors who are considering [产品名称]. Tone: clear, convincing Simplified Chinese without exaggeration. Output: one-page brief with audience, offer, price, main action, traffic source, proof available, claims not allowed, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent product features, prices, guarantees or proof, or add a second goal to the page.",
+      "reference_files": [
+        {
+          "name": "page-brief_v1.0.md",
+          "content": "优惠、受众、操作和证据。"
+        },
+        {
+          "name": "page-data_v1.0.xlsx",
+          "content": "旧页面的访问量和结果（如有）。"
+        }
+      ],
+      "first_prompt": "I need a landing page for [产品名称] by [品牌名称]. Visitors should [期望的操作]. Ask me up to seven questions about the offer and proof, then write page-brief_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-research",
+      "topic": "客户原话、顾虑和对比页面。",
+      "instructions": "Goal: collect the words customers use for their problem, their hopes and their doubts. Audience: visitors who are considering [产品名称]. Tone: clear, convincing Simplified Chinese without exaggeration. Output: table with exact quote, theme, source and how to use it; ranked list of five objections with an honest answer; notes on comparison pages with links. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent quotes, show customers' names, or copy sentences from a competitor's page.",
+      "reference_files": [
+        {
+          "name": "customer-voice_v1.0.md",
+          "content": "客户原话、主题和顾虑。"
+        },
+        {
+          "name": "page-brief_v1.0.md",
+          "content": "已确认的受众和优惠。"
+        }
+      ],
+      "first_prompt": "Read page-brief_v1.0.md. I will paste reviews and customer questions without names. Group them in Simplified Chinese by problem, hope and doubt, and list the five objections the page must answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-copy",
+      "topic": "标题、正文、证据和行动按钮。",
+      "instructions": "Goal: write the full page so that a visitor understands the offer within the first screen. Audience: visitors who are considering [产品名称]. Tone: clear, convincing Simplified Chinese without exaggeration. Output: five headline options; then section by section: purpose, copy, proof and button text; FAQ; a list of claims with their evidence. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use fake countdowns, invented testimonials or limited stock, hide costs or conditions, or make claims missing from the brief.",
+      "reference_files": [
+        {
+          "name": "page-copy_v1.0.md",
+          "content": "页面各部分的文案及证据。"
+        },
+        {
+          "name": "customer-voice_v1.0.md",
+          "content": "客户用语和顾虑。"
+        }
+      ],
+      "first_prompt": "Read page-brief_v1.0.md and customer-voice_v1.0.md. Give me five headline options and the page outline in Simplified Chinese. After I choose, write the full page copy.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-layout",
+      "topic": "版块顺序、手机显示和表单。",
+      "instructions": "Goal: turn the approved copy into a layout that is easy to build in [建站工具] and easy to use on a phone. Audience: visitors who are considering [产品名称]. Tone: clear, convincing Simplified Chinese without exaggeration. Output: section list with text, image idea and alt text, button position and mobile notes; form fields reduced to what is needed; pre-publish checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish the page, assume features of [建站工具] without asking, collect unnecessary personal data, or use images without permission.",
+      "reference_files": [
+        {
+          "name": "page-layout_v1.0.md",
+          "content": "版块顺序、图片、按钮和表单。"
+        },
+        {
+          "name": "page-copy_v1.0.md",
+          "content": "已确认的文案。"
+        }
+      ],
+      "first_prompt": "Read page-copy_v1.0.md. Make a mobile-first layout plan in Simplified Chinese that I can build in [建站工具], with a checklist to test the page before it goes live.",
+      "optional_routine": null
+    },
+    {
+      "name": "landing-testing",
+      "topic": "访问数据、A/B 测试和页面改进。",
+      "instructions": "Goal: find where visitors stop and test one improvement at a time. Audience: visitors who are considering [产品名称]. Tone: clear, convincing Simplified Chinese without exaggeration. Output: table with step, visitors, drop-off and possible reason; one test with question, change, measure and stop rule; dated result log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, quote an average conversion rate as a target, call a winner from too few visitors, or change the live page.",
+      "reference_files": [
+        {
+          "name": "page-data_v1.0.xlsx",
+          "content": "访问量、按钮点击和表单提交数。"
+        },
+        {
+          "name": "page-layout_v1.0.md",
+          "content": "当前线上页面的布局。"
+        }
+      ],
+      "first_prompt": "Read page-data_v1.0.xlsx and page-layout_v1.0.md. Show me in Simplified Chinese where visitors drop off, say what is still a guess, and design one test.",
+      "optional_routine": {
+        "frequency": "测试期间每周一 09:00",
+        "prompt": "Read the latest page-data file. Report the running test in Simplified Chinese in at most six lines and say whether there is enough data to decide. If the figures are missing, ask for them. Do not change the page."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定一个主要操作，让文案保持聚焦。",
+    "先选定标题和大纲，再要求完整文案。",
+    "只修改一个部分，不要重写整个页面。",
+    "只粘贴最有代表性的 15 条客户原话。",
+    "把顾虑的回答用于广告和聊天回复。"
+  ],
+  "handoff_flow": [
+    "core：简报确认后，附到 research。",
+    "research：客户原话和顾虑附到 copy。",
+    "copy：已确认的文案转到 layout。",
+    "layout：团队发布页面，然后为 testing 填写数据。",
+    "testing：测试结果反馈到 copy 和 core。"
+  ]
+}

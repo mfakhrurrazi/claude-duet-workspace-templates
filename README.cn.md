@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md) | **简体中文**
 
-AiCI 制作的二十个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
+AiCI 制作的三十九个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。各文件夹内的模板按工作类型分组。三个版本的编号和结构相同。
 
@@ -24,6 +24,25 @@ AiCI 制作的二十个 Claude Duet 频道组模板，提供印尼语、英语�
 | 编号 | 模板 | 适用对象 | 频道 |
 |---:|---|---|---|
 | 13 | [营销活动](templates-cn/数字营销/13-营销活动_v1.0.json) | 营销团队、代理公司或品牌方 | core、strategy、materials、ads、report |
+| 20 | [社交媒体内容策略](templates-cn/数字营销/20-社交媒体内容策略_v1.0.json) | 社交媒体运营人员、营销团队或品牌方 | core、pillars、calendar、materials、review |
+| 21 | [Meta 广告](templates-cn/数字营销/21-Meta广告_v1.0.json) | 在 Facebook 和 Instagram 上投放广告的广告人员、营销团队或企业主 | core、audiences、creatives、testing、report |
+| 22 | [Google 广告](templates-cn/数字营销/22-Google广告_v1.0.json) | 在 Google 上投放广告的企业主、广告人员或代理公司 | core、keywords、ad-copy、conversions、report |
+| 23 | [SEO 与博客](templates-cn/数字营销/23-SEO与博客_v1.0.json) | 网站所有者、博客作者或内容团队 | core、keywords、articles、technical、report |
+| 24 | [电子邮件营销](templates-cn/数字营销/24-电子邮件营销_v1.0.json) | 企业主、营销团队或简报作者 | core、segments、sequences、newsletter、report |
+| 25 | [WhatsApp 营销](templates-cn/数字营销/25-WhatsApp营销_v1.0.json) | 通过 WhatsApp 销售的企业主或客服人员 | core、contacts、messages、replies、review |
+| 26 | [着陆页与文案](templates-cn/数字营销/26-着陆页与文案_v1.0.json) | 产品负责人、文案撰稿人或营销团队 | core、research、copy、layout、testing |
+| 27 | [网红合作](templates-cn/数字营销/27-网红合作_v1.0.json) | 与网红合作的品牌方、营销团队或代理公司 | core、search、outreach、brief、report |
+| 28 | [产品发布](templates-cn/数字营销/28-产品发布_v1.0.json) | 即将发布新产品的产品负责人或团队 | core、messaging、teaser、launch-day、review |
+| 29 | [销售漏斗](templates-cn/数字营销/29-销售漏斗_v1.0.json) | 企业主、营销人员或数字产品与服务的销售者 | core、journey、offers、follow-up、review |
+| 30 | [营销分析与报告](templates-cn/数字营销/30-营销分析与报告_v1.0.json) | 需要汇报多个渠道的营销分析师、代理公司或企业主 | core、tracking、data、analysis、report |
+| 31 | [个人品牌](templates-cn/数字营销/31-个人品牌_v1.0.json) | 专业人士、顾问、演讲者或企业领导者 | core、profile、writing、networking、review |
+| 32 | [电商平台店铺优化](templates-cn/数字营销/32-电商平台店铺优化_v1.0.json) | 已在 Shopee 或 Tokopedia 等电商平台开店的卖家 | core、search、product-page、promotions、report |
+| 33 | [直播带货与 TikTok Shop](templates-cn/数字营销/33-直播带货与TikTokShop_v1.0.json) | 通过直播销售的卖家、主播或团队 | core、products、script、broadcast、review |
+| 34 | [联盟营销](templates-cn/数字营销/34-联盟营销_v1.0.json) | 希望通过佣金合作伙伴销售的产品负责人 | core、programme、partners、materials、report |
+| 35 | [YouTube 与长视频](templates-cn/数字营销/35-YouTube与长视频_v1.0.json) | 使用 YouTube 进行营销的企业、教师或团队 | core、topic-research、script、upload-package、analytics |
+| 36 | [客户留存与评价](templates-cn/数字营销/36-客户留存与评价_v1.0.json) | 已有客户并希望其回购的企业主或团队 | core、groups、programme、reviews、review |
+| 37 | [本地营销与 Google 商家](templates-cn/数字营销/37-本地营销与Google商家_v1.0.json) | 服务周边客户的商店、餐馆、诊所、维修店或服务业经营者 | core、google-profile、content、activities、report |
+| 38 | [品牌形象与规范](templates-cn/数字营销/38-品牌形象与规范_v1.0.json) | 正在创建或梳理品牌的企业主、设计师或团队 | core、research、voice、visual、guidelines |
 
 ### [线上商业与销售](templates-cn/线上商业)
 

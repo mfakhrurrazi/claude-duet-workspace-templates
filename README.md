@@ -2,7 +2,7 @@
 
 **Bahasa Indonesia** | [English](README.en.md) | [简体中文](README.cn.md)
 
-Dua puluh template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
+Tiga puluh sembilan template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
 
 Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](templates-en), dan Cina di [templates-cn](templates-cn). Di dalamnya, template dikelompokkan menurut jenis pekerjaan. Nomor dan susunannya sama di ketiga bahasa.
 
@@ -24,6 +24,25 @@ Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 | No | Template | Untuk siapa | Channel |
 |---:|---|---|---|
 | 13 | [Kampanye Pemasaran](templates-id/pemasaran-digital/13-kampanye-pemasaran_v1.0.json) | Tim pemasaran, agensi, atau pemilik merek | inti, strategi, materi, iklan, laporan |
+| 20 | [Strategi Konten Media Sosial](templates-id/pemasaran-digital/20-strategi-konten-media-sosial_v1.0.json) | Admin media sosial, tim pemasaran, atau pemilik merek | inti, pilar, kalender, materi, evaluasi |
+| 21 | [Iklan Meta Ads](templates-id/pemasaran-digital/21-iklan-meta-ads_v1.0.json) | Pengiklan, tim pemasaran, atau pemilik usaha yang memasang iklan di Facebook dan Instagram | inti, audiens, materi, uji, laporan |
+| 22 | [Iklan Google Ads](templates-id/pemasaran-digital/22-iklan-google-ads_v1.0.json) | Pemilik usaha, pengiklan, atau agensi yang memasang iklan di Google | inti, kata-kunci, teks-iklan, konversi, laporan |
+| 23 | [SEO dan Blog](templates-id/pemasaran-digital/23-seo-blog_v1.0.json) | Pemilik website, penulis blog, atau tim konten | inti, kata-kunci, artikel, teknis, laporan |
+| 24 | [Email Marketing](templates-id/pemasaran-digital/24-email-marketing_v1.0.json) | Pemilik usaha, tim pemasaran, atau penulis buletin | inti, segmen, rangkaian, buletin, laporan |
+| 25 | [WhatsApp Marketing](templates-id/pemasaran-digital/25-whatsapp-marketing_v1.0.json) | Pemilik usaha atau admin yang berjualan lewat WhatsApp | inti, kontak, pesan, balasan, evaluasi |
+| 26 | [Landing Page dan Copywriting](templates-id/pemasaran-digital/26-landing-page-copywriting_v1.0.json) | Pemilik produk, penulis naskah iklan, atau tim pemasaran | inti, riset, naskah, tata-letak, uji |
+| 27 | [Kolaborasi Influencer](templates-id/pemasaran-digital/27-kolaborasi-influencer_v1.0.json) | Pemilik merek, tim pemasaran, atau agensi yang bekerja dengan influencer | inti, pencarian, penawaran, brief, laporan |
+| 28 | [Peluncuran Produk](templates-id/pemasaran-digital/28-peluncuran-produk_v1.0.json) | Pemilik produk atau tim yang akan meluncurkan produk baru | inti, pesan, pemanasan, hari-h, evaluasi |
+| 29 | [Funnel Penjualan](templates-id/pemasaran-digital/29-funnel-penjualan_v1.0.json) | Pemilik usaha, pemasar, atau penjual produk digital dan jasa | inti, perjalanan, penawaran, tindak-lanjut, evaluasi |
+| 30 | [Analitik dan Laporan Kampanye](templates-id/pemasaran-digital/30-analitik-laporan-kampanye_v1.0.json) | Analis pemasaran, agensi, atau pemilik usaha yang melapor dari beberapa saluran | inti, pelacakan, data, analisis, laporan |
+| 31 | [Personal Branding](templates-id/pemasaran-digital/31-personal-branding_v1.0.json) | Profesional, konsultan, pembicara, atau pemimpin usaha | inti, profil, tulisan, jejaring, evaluasi |
+| 32 | [Optimasi Toko Marketplace](templates-id/pemasaran-digital/32-optimasi-toko-marketplace_v1.0.json) | Penjual yang sudah punya toko di marketplace seperti Shopee atau Tokopedia | inti, pencarian, halaman-produk, promo, laporan |
+| 33 | [Live Selling dan TikTok Shop](templates-id/pemasaran-digital/33-live-selling-tiktok-shop_v1.0.json) | Penjual, host, atau tim yang berjualan lewat siaran langsung | inti, produk, naskah, siaran, evaluasi |
+| 34 | [Affiliate Marketing](templates-id/pemasaran-digital/34-affiliate-marketing_v1.0.json) | Pemilik produk yang ingin menjual lewat mitra dengan komisi | inti, program, mitra, materi, laporan |
+| 35 | [YouTube dan Video Panjang](templates-id/pemasaran-digital/35-youtube-video-panjang_v1.0.json) | Usaha, pengajar, atau tim yang memakai YouTube untuk pemasaran | inti, riset-topik, naskah, paket-unggah, analitik |
+| 36 | [Retensi Pelanggan dan Ulasan](templates-id/pemasaran-digital/36-retensi-pelanggan-ulasan_v1.0.json) | Pemilik usaha atau tim yang sudah punya pelanggan dan ingin mereka kembali | inti, kelompok, program, ulasan, evaluasi |
+| 37 | [Pemasaran Lokal dan Google Bisnis](templates-id/pemasaran-digital/37-pemasaran-lokal-google-bisnis_v1.0.json) | Pemilik toko, warung makan, klinik, bengkel, atau jasa yang melayani pelanggan di sekitarnya | inti, profil-google, konten, kegiatan, laporan |
+| 38 | [Identitas dan Panduan Merek](templates-id/pemasaran-digital/38-identitas-panduan-merek_v1.0.json) | Pemilik usaha, desainer, atau tim yang membuat atau merapikan merek | inti, riset, suara, visual, panduan |
 
 ### [Bisnis dan Penjualan Online](templates-id/bisnis-online)
 

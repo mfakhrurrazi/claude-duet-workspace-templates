@@ -1,0 +1,110 @@
+{
+  "group_name": "本地营销：[商家名称] - [营业区域]",
+  "group_purpose": "让[营业区域]附近的人更容易找到并光顾[商家名称]。",
+  "target_user": "服务周边客户的商店、餐馆、诊所、维修店或服务业经营者",
+  "channels": [
+    {
+      "name": "local-core",
+      "topic": "周边客户、优势和到店目标。",
+      "instructions": "Goal: decide which nearby customers [商家名称] wants to reach and why they should choose it. Audience: people who live, work or pass through [营业区域]. Tone: neighbourly, clear Simplified Chinese. Output: one-page plan with customer groups, reasons to visit, busy and quiet hours from the owner, budget, one main measure and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent population or competitor data, assume the business's hours or services, or approve spending.",
+      "reference_files": [
+        {
+          "name": "local-plan_v1.0.md",
+          "content": "客户、优势、目标和预算。"
+        },
+        {
+          "name": "visit-data_v1.0.xlsx",
+          "content": "当前到店记录（如有）。"
+        }
+      ],
+      "first_prompt": "I run [商家名称], a [业务类型] in [营业区域]. Ask me up to seven questions about our customers and quiet hours, then write local-plan_v1.0.md in Simplified Chinese for a budget of [推广预算].",
+      "optional_routine": null
+    },
+    {
+      "name": "local-google-profile",
+      "topic": "Google 商家资料、照片和商家信息。",
+      "instructions": "Goal: prepare a complete and accurate Google Business Profile that the owner can enter by hand. Audience: people who live, work or pass through [营业区域]. Tone: neighbourly, clear Simplified Chinese. Output: table with each field, current text, suggested text and status; description; service list; photo list with purpose; a check that name, address and hours match everywhere. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the profile, ask for the account password, add keywords to the business name, use a false address, or state Google's rules from memory. Ask the owner to check the current guidelines.",
+      "reference_files": [
+        {
+          "name": "google-profile_v1.0.md",
+          "content": "资料内容、服务、营业时间和照片清单。"
+        },
+        {
+          "name": "local-plan_v1.0.md",
+          "content": "优势和目标客户。"
+        }
+      ],
+      "first_prompt": "Read local-plan_v1.0.md. I will paste our current Google profile. Suggest improvements in Simplified Chinese field by field, and list ten photos we should take.",
+      "optional_routine": null
+    },
+    {
+      "name": "local-content",
+      "topic": "面向周边居民的动态、帖子和消息。",
+      "instructions": "Goal: write local content that gives people nearby a reason to come this week. Audience: people who live, work or pass through [营业区域]. Tone: neighbourly, clear Simplified Chinese. Output: monthly plan with date, local occasion confirmed by the owner, message, format and place to publish; copy for posts, neighbourhood groups and a printed notice. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish posts, invent events, prices or discounts, post in community groups without permission, or show customers' faces without consent.",
+      "reference_files": [
+        {
+          "name": "local-content_v1.0.md",
+          "content": "每月计划和各帖子的文案。"
+        },
+        {
+          "name": "local-plan_v1.0.md",
+          "content": "空闲时段和到店理由。"
+        }
+      ],
+      "first_prompt": "Read local-plan_v1.0.md. Make a one-month local content plan for [商家名称] in Simplified Chinese, with two posts a week, and write the copy for the first week.",
+      "optional_routine": null
+    },
+    {
+      "name": "local-activities",
+      "topic": "与周边商家的合作和社区活动。",
+      "instructions": "Goal: find simple partnerships and activities that bring new visitors within [推广预算]. Audience: people who live, work or pass through [营业区域]. Tone: neighbourly, clear Simplified Chinese. Output: table with idea, partner type, benefit for both sides, cost, person in charge and how to count visitors; invitation message; one-page activity plan. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not contact partners, promise a budget or permit that is not approved, or collect visitors' personal data without a clear reason.",
+      "reference_files": [
+        {
+          "name": "activities-and-partners_v1.0.md",
+          "content": "创意、合作伙伴、成本和统计方法。"
+        },
+        {
+          "name": "local-plan_v1.0.md",
+          "content": "预算和到店目标。"
+        }
+      ],
+      "first_prompt": "Read local-plan_v1.0.md. Suggest five partnership or activity ideas around [营业区域] in Simplified Chinese within [推广预算], choose the easiest one, and write the invitation to the partner.",
+      "optional_routine": null
+    },
+    {
+      "name": "local-report",
+      "topic": "到店、来电、路线请求和后续步骤。",
+      "instructions": "Goal: see which local efforts bring visitors and choose the next step. Audience: people who live, work or pass through [营业区域]. Tone: neighbourly, clear Simplified Chinese. Output: monthly table with profile views, calls, direction requests, visits recorded by the owner and activity results; three findings; one action for next month. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, count profile views as visits, or claim that an activity caused a rise without evidence.",
+      "reference_files": [
+        {
+          "name": "visit-data_v1.0.xlsx",
+          "content": "店主记录的资料数据和到店人数。"
+        },
+        {
+          "name": "activities-and-partners_v1.0.md",
+          "content": "当月举办的活动。"
+        }
+      ],
+      "first_prompt": "Read visit-data_v1.0.xlsx and activities-and-partners_v1.0.md. Summarise this month in Simplified Chinese, say what probably brought visitors and what is still a guess, and suggest one step for next month.",
+      "optional_routine": {
+        "frequency": "每周一 08:00",
+        "prompt": "Read the latest local-content and activities-and-partners files. List this week's posts and activities in Simplified Chinese, what must be prepared, and any special opening hours to update. Do not publish anything."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先完善 Google 资料，再大量制作内容。",
+    "把名称、地址和营业时间保存在一个文件中。",
+    "同一段文字用于 Google、社交媒体和传单。",
+    "询问顾客从何处得知本店，并记录人数。",
+    "每月只举办一次活动。"
+  ],
+  "handoff_flow": [
+    "core：计划确认后，附到 google-profile。",
+    "google-profile：店主更新资料，然后在 content 中使用相同信息。",
+    "content：团队发布内容，并用它邀请人们参加 activities。",
+    "activities：活动结果和资料数据记录到 report。",
+    "report：后续步骤反馈到 core。"
+  ]
+}

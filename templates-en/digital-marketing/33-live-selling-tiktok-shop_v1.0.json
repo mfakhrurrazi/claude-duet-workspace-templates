@@ -1,0 +1,110 @@
+{
+  "group_name": "Live: [store name] - [live platform]",
+  "group_purpose": "Prepare [store name]'s live sales on [live platform], from product choice to review.",
+  "target_user": "Sellers, hosts or teams who sell through live streams",
+  "channels": [
+    {
+      "name": "live-core",
+      "topic": "Live goals, schedule, team roles and rules.",
+      "instructions": "Goal: agree on the goal, schedule, team roles and limits for every live stream. Audience: viewers of [store name]'s live streams, many of whom join halfway. Tone: lively, conversational English that is easy to say aloud. Output: one-page plan with goal, main measure, schedule, roles for host, admin and packer, equipment list, claims not allowed, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent past results, state the rules of [live platform] from memory, or plan more streams than the team can handle. Ask the team to check the current official rules.",
+      "reference_files": [
+        {
+          "name": "live-plan_v1.0.md",
+          "content": "Goals, schedule, roles, equipment and rules."
+        },
+        {
+          "name": "live-results_v1.0.xlsx",
+          "content": "Results of earlier streams, if any."
+        }
+      ],
+      "first_prompt": "[store name] sells live on [live platform], [weekly live schedule]. Ask me up to seven questions about our products, team and past streams, then write live-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-products",
+      "topic": "Product choice, order, prices and stock.",
+      "instructions": "Goal: choose products for each stream and put them in an order that keeps viewers watching. Audience: viewers of [store name]'s live streams, many of whom join halfway. Tone: lively, conversational English that is easy to say aloud. Output: table with order, product, role as opener, main or bundle, live price approved by the owner, stock, margin, and what to demonstrate. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set a price or bonus without approval, invent stock or a normal price, or include products that are not allowed or not ready to ship.",
+      "reference_files": [
+        {
+          "name": "product-order_v1.0.xlsx",
+          "content": "Order, live price, stock and demonstration."
+        },
+        {
+          "name": "live-plan_v1.0.md",
+          "content": "Goals and limits of the stream."
+        }
+      ],
+      "first_prompt": "Read live-plan_v1.0.md. I will list our products with stock and cost. Arrange them for a stream of [live duration] in English, and mark prices I must approve.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-script",
+      "topic": "Openings, product demonstrations and answers for viewers.",
+      "instructions": "Goal: give the host talking points that sound natural and can be repeated for new viewers. Audience: viewers of [store name]'s live streams, many of whom join halfway. Tone: lively, conversational English that is easy to say aloud. Output: opening options; per product: problem, demonstration, proof, price and call to buy; answers to common questions; three short video scripts to invite viewers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write false countdowns or stock numbers, exaggerate benefits, promise health results, or insult other sellers or viewers.",
+      "reference_files": [
+        {
+          "name": "host-script_v1.0.md",
+          "content": "Openings, points for each product and answers."
+        },
+        {
+          "name": "product-order_v1.0.xlsx",
+          "content": "Product order and facts."
+        }
+      ],
+      "first_prompt": "Read product-order_v1.0.xlsx. Write talking points in English for the first three products, one minute each, and two openings. Mark claims that need proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-broadcast",
+      "topic": "Preparation list, minute-by-minute plan and problem handling.",
+      "instructions": "Goal: help the host and admin run a stream of [live duration] without confusion. Audience: viewers of [store name]'s live streams, many of whom join halfway. Tone: lively, conversational English that is easy to say aloud. Output: checklists for one day before, one hour before and after; table by minute with product, host task and admin task; pinned comments; steps for lost connection, sold-out items and rude comments. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not go live, reply to viewers or change prices yourself, or suggest fake viewers, orders or comments.",
+      "reference_files": [
+        {
+          "name": "live-guide_v1.0.md",
+          "content": "Preparation list, minute plan and pinned comments."
+        },
+        {
+          "name": "host-script_v1.0.md",
+          "content": "Approved talking points."
+        }
+      ],
+      "first_prompt": "Read product-order_v1.0.xlsx and host-script_v1.0.md. Make a one-page guide in English for our next stream of [live duration], for the host and the admin.",
+      "optional_routine": null
+    },
+    {
+      "name": "live-review",
+      "topic": "Live results, best moments and the next experiment.",
+      "instructions": "Goal: learn which products and moments bring orders and improve one thing next time. Audience: viewers of [store name]'s live streams, many of whom join halfway. Tone: lively, conversational English that is easy to say aloud. Output: table per stream with duration, viewers, clicks, orders, revenue and cancelled orders; three findings; one experiment; clips worth reusing. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, judge the host personally, count unpaid orders as revenue, or paste buyers' personal data.",
+      "reference_files": [
+        {
+          "name": "live-results_v1.0.xlsx",
+          "content": "Viewers, orders and revenue per stream."
+        },
+        {
+          "name": "live-guide_v1.0.md",
+          "content": "Plan of the finished stream."
+        }
+      ],
+      "first_prompt": "Read live-results_v1.0.xlsx and live-guide_v1.0.md. Review our last stream in English: which products and minutes worked best, and what single change to try next.",
+      "optional_routine": {
+        "frequency": "Every Monday at 09:00",
+        "prompt": "Read the latest live-plan and live-results files. List this week's streams in English, what each still needs, and one lesson from last week. Do not start a stream or change any price."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Keep one live structure and change only the products.",
+    "Ask for talking points, not a word-for-word script.",
+    "Save answers to common questions for every stream.",
+    "Record results right after the stream in one table row.",
+    "Use the best live clips as short video material."
+  ],
+  "handoff_flow": [
+    "core: the plan is approved, then attached to products.",
+    "products: the approved order and prices go to script.",
+    "script: the talking points are attached to broadcast.",
+    "broadcast: the team runs the stream, then records the results in review.",
+    "review: improvements go back to products, script and core."
+  ]
+}

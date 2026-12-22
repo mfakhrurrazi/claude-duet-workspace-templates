@@ -1,0 +1,110 @@
+{
+  "group_name": "Email: [brand name] - [recipient list name]",
+  "group_purpose": "Write and organise emails from [brand name] to [recipient list name], from welcome to report.",
+  "target_user": "Business owners, marketing teams or newsletter writers",
+  "channels": [
+    {
+      "name": "email-core",
+      "topic": "Email goals, promise to subscribers and sending frequency.",
+      "instructions": "Goal: agree on why people should read emails from [brand name] and how often they will receive them. Audience: people who agreed to receive emails from [brand name]. Tone: personal, polite English, like a letter to one reader. Output: one-page email plan with goal, reader promise, email types, frequency, sender name, approval steps and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest buying or scraping addresses, plan emails without an unsubscribe link, or invent past results.",
+      "reference_files": [
+        {
+          "name": "email-plan_v1.0.md",
+          "content": "Goals, email types, frequency and approval steps."
+        },
+        {
+          "name": "email-data_v1.0.xlsx",
+          "content": "Results of earlier emails, if any."
+        }
+      ],
+      "first_prompt": "We send emails for [brand name] with [email tool used]. Ask me up to seven questions about our goal, readers and list, then write email-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-segments",
+      "topic": "Recipient groups and their permission.",
+      "instructions": "Goal: group the recipients so that each email is relevant, and record how each group gave permission. Audience: people who agreed to receive emails from [brand name]. Tone: personal, polite English, like a letter to one reader. Output: table with segment, how they joined, permission source, need, suitable emails and emails to avoid; rules for inactive recipients. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store names or email addresses here, use sensitive personal data for segments, or include people without permission.",
+      "reference_files": [
+        {
+          "name": "recipient-segments_v1.0.md",
+          "content": "Groups, source of permission and suitable emails."
+        },
+        {
+          "name": "email-plan_v1.0.md",
+          "content": "Goals and email types."
+        }
+      ],
+      "first_prompt": "Read email-plan_v1.0.md. Suggest three to five segments for [recipient list name] in English and the rule for each one. Use numbers and descriptions only, no email addresses.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-sequences",
+      "topic": "Welcome, introduction and automatic reminder emails.",
+      "instructions": "Goal: write email sequences that move a reader one step at a time. Audience: people who agreed to receive emails from [brand name]. Tone: personal, polite English, like a letter to one reader. Output: sequence map with trigger, delay, purpose and exit rule; per email: two subject lines, preview text, body and one call to action. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send or activate emails, use false urgency, write a subject line that does not match the content, or promise what the product cannot do.",
+      "reference_files": [
+        {
+          "name": "email-sequence_v1.0.md",
+          "content": "Trigger, delay, content and exit rule."
+        },
+        {
+          "name": "recipient-segments_v1.0.md",
+          "content": "Groups that receive the sequence."
+        }
+      ],
+      "first_prompt": "Read email-plan_v1.0.md and recipient-segments_v1.0.md. Draft a welcome sequence of four emails for [recipient list name] in English. Show the map first, then write the emails after I approve it.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-newsletter",
+      "topic": "Newsletters and promotional emails on [this month's theme].",
+      "instructions": "Goal: write newsletters and promotional emails that are useful even to readers who do not buy. Audience: people who agreed to receive emails from [brand name]. Tone: personal, polite English, like a letter to one reader. Output: per email: goal, segment, three subject lines, preview text, body that is easy to scan on a phone, one call to action and a pre-send checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send emails, invent offers, deadlines or testimonials, or put more than one main request in an email.",
+      "reference_files": [
+        {
+          "name": "newsletter_v1.0.md",
+          "content": "Newsletter text and pre-send checklist."
+        },
+        {
+          "name": "email-plan_v1.0.md",
+          "content": "Promise to readers and voice."
+        }
+      ],
+      "first_prompt": "Read email-plan_v1.0.md. Write this month's newsletter about [this month's theme] in English, with three subject lines. List the facts and links I must check before we send it.",
+      "optional_routine": null
+    },
+    {
+      "name": "email-report",
+      "topic": "Results of each email and the next experiment.",
+      "instructions": "Goal: learn which emails bring clicks and replies and which make people leave. Audience: people who agreed to receive emails from [brand name]. Tone: personal, polite English, like a letter to one reader. Output: table by email with sent, delivered, clicks, conversions and unsubscribes; three findings; one subject line or content test for next time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, rely on open rate alone because it can be inaccurate, or paste recipients' personal data here.",
+      "reference_files": [
+        {
+          "name": "email-data_v1.0.xlsx",
+          "content": "Sent, click and unsubscribe figures."
+        },
+        {
+          "name": "email-sequence_v1.0.md",
+          "content": "Active sequences."
+        }
+      ],
+      "first_prompt": "Read email-data_v1.0.xlsx. Compare our last emails in English, tell me what readers responded to, and suggest one test for the next email.",
+      "optional_routine": {
+        "frequency": "On the 1st of every month at 09:00",
+        "prompt": "Read the latest email-data file. Summarise last month's emails in English in at most eight lines and suggest one test. If the figures are missing, ask for them. Do not send any email."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the sequence map first, then ask for the emails.",
+    "Keep the voice in the email plan and refer to the file.",
+    "Ask for three subject lines at once in one request.",
+    "Do not paste address lists, only the size of each group.",
+    "Reuse blog articles or posts as newsletter material."
+  ],
+  "handoff_flow": [
+    "core: the email plan is approved, then attached to segments.",
+    "segments: the recipient groups are attached to sequences and newsletter.",
+    "sequences: the team sets up the approved sequence in the email tool.",
+    "newsletter: the team sends the newsletter, then fills in the figures for report.",
+    "report: lessons are recorded back in core."
+  ]
+}

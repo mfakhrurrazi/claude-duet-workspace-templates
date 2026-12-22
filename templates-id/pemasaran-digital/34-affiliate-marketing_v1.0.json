@@ -1,0 +1,110 @@
+{
+  "group_name": "Afiliasi: [nama merek] - [nama produk]",
+  "group_purpose": "Menjalankan program afiliasi [nama produk] dari [nama merek] dengan aturan, materi, dan komisi yang jelas.",
+  "target_user": "Pemilik produk yang ingin menjual lewat mitra dengan komisi",
+  "channels": [
+    {
+      "name": "afiliasi-inti",
+      "topic": "Tujuan program, hitungan komisi, dan jenis mitra.",
+      "instructions": "Goal: decide whether an affiliate programme for [nama produk] is worthwhile and what commission it can afford. Audience: partners who recommend [nama produk], and the buyers they reach. Tone: open, encouraging Indonesian with clear numbers. Output: one-page plan with goal, margin calculation from the owner's figures, commission options, partner types, tracking method and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess the margin, promise partners an income, or design payment for recruiting other partners instead of for sales.",
+      "reference_files": [
+        {
+          "name": "rencana-afiliasi_v1.0.md",
+          "content": "Tujuan, margin, komisi, dan jenis mitra."
+        },
+        {
+          "name": "data-komisi_v1.0.xlsx",
+          "content": "Penjualan dan biaya saat ini."
+        }
+      ],
+      "first_prompt": "[nama merek] wants partners to sell [nama produk] for a commission of [besar komisi]. Ask me up to seven questions about price, cost and tracking, then write rencana-afiliasi_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "afiliasi-program",
+      "topic": "Aturan, pembayaran komisi, dan syarat promosi.",
+      "instructions": "Goal: write programme rules that partners can understand and that prevent disputes. Audience: partners who recommend [nama produk], and the buyers they reach. Tone: open, encouraging Indonesian with clear numbers. Output: rules covering who can join, how a sale is counted, returns, payment date and minimum, allowed and forbidden promotion, disclosure and ending the partnership; short FAQ. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present the rules as legal advice, hide conditions, or publish them before the owner agrees. Suggest a legal and tax check.",
+      "reference_files": [
+        {
+          "name": "aturan-program_v1.0.md",
+          "content": "Syarat, hitungan komisi, pembayaran, dan larangan."
+        },
+        {
+          "name": "rencana-afiliasi_v1.0.md",
+          "content": "Komisi dan cara pencatatan yang disetujui."
+        }
+      ],
+      "first_prompt": "Read rencana-afiliasi_v1.0.md. Draft simple programme rules in Indonesian for [alat pencatat afiliasi], then list the decisions I still have to make.",
+      "optional_routine": null
+    },
+    {
+      "name": "afiliasi-mitra",
+      "topic": "Pencarian mitra, ajakan, dan sambutan mitra baru.",
+      "instructions": "Goal: find partners whose audience fits [nama produk] and help them start in the first week. Audience: partners who recommend [nama produk], and the buyers they reach. Tone: open, encouraging Indonesian with clear numbers. Output: partner profile, scoring table by code name, invitation message, and a welcome sequence with first tasks and answers to common questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send messages, store partners' bank details or ID numbers here, or accept partners who use spam or false claims.",
+      "reference_files": [
+        {
+          "name": "daftar-mitra_v1.0.xlsx",
+          "content": "Kode mitra, jenis, status, dan nilai kecocokan."
+        },
+        {
+          "name": "aturan-program_v1.0.md",
+          "content": "Aturan yang harus disetujui mitra."
+        }
+      ],
+      "first_prompt": "Read rencana-afiliasi_v1.0.md and aturan-program_v1.0.md. Describe the best partner for [nama produk] in Indonesian, then write an invitation and a welcome message for the first week.",
+      "optional_routine": null
+    },
+    {
+      "name": "afiliasi-materi",
+      "topic": "Teks promosi, bahan visual, dan contoh pemakaian.",
+      "instructions": "Goal: give partners honest materials they can adapt to their own voice. Audience: partners who recommend [nama produk], and the buyers they reach. Tone: open, encouraging Indonesian with clear numbers. Output: product fact sheet; captions, chat messages and short video ideas in three angles; visual prompts in English; list of claims allowed and not allowed; sample disclosure line. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent testimonials, results or discounts, write copy that hides the affiliate relationship, or publish materials.",
+      "reference_files": [
+        {
+          "name": "materi-mitra_v1.0.md",
+          "content": "Fakta produk, teks, dan klaim yang boleh dipakai."
+        },
+        {
+          "name": "aturan-program_v1.0.md",
+          "content": "Larangan promosi."
+        }
+      ],
+      "first_prompt": "Read aturan-program_v1.0.md. Make a starter kit for partners of [nama produk] in Indonesian with six captions, three chat messages and a list of claims they must not use.",
+      "optional_routine": null
+    },
+    {
+      "name": "afiliasi-laporan",
+      "topic": "Penjualan mitra, hitungan komisi, dan dukungan.",
+      "instructions": "Goal: calculate commission correctly and see which partners need help. Audience: partners who recommend [nama produk], and the buyers they reach. Tone: open, encouraging Indonesian with clear numbers. Output: monthly table by partner code with clicks, sales, returns, commission and payment status; unusual activity to check; three findings; support plan for active partners. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not pay commission, accuse a partner of cheating without evidence, invent figures, or show one partner's income to another.",
+      "reference_files": [
+        {
+          "name": "data-komisi_v1.0.xlsx",
+          "content": "Klik, penjualan, retur, dan komisi tiap kode."
+        },
+        {
+          "name": "aturan-program_v1.0.md",
+          "content": "Cara menghitung komisi."
+        }
+      ],
+      "first_prompt": "Read data-komisi_v1.0.xlsx and aturan-program_v1.0.md. Calculate this month's commission by partner code in Indonesian, show the formula, and list anything I should check before paying.",
+      "optional_routine": {
+        "frequency": "Setiap tanggal 1 pukul 09.00",
+        "prompt": "Read the latest data-komisi and aturan-program files. Draft last month's commission table in Indonesian and list missing or unusual figures. Do not pay or message any partner."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tetapkan aturan dulu, supaya pertanyaan mitra tidak berulang.",
+    "Buat satu paket materi untuk semua mitra.",
+    "Pakai kode mitra di tabel, bukan data lengkap.",
+    "Hitung komisi sebulan sekali dari satu ekspor data.",
+    "Perbarui tanya jawab dari pertanyaan mitra yang sering muncul."
+  ],
+  "handoff_flow": [
+    "inti: rencana dan komisi disetujui, lalu dilampirkan ke program.",
+    "program: aturan yang disetujui dilampirkan ke mitra dan materi.",
+    "mitra: mitra baru menerima materi dan tautannya dari tim.",
+    "materi: tim mengekspor penjualan, lalu komisi dihitung di laporan.",
+    "laporan: pemilik membayar komisi, lalu pelajaran dicatat di inti."
+  ]
+}

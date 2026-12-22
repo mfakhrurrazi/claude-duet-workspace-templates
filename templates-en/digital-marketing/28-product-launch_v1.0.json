@@ -1,0 +1,110 @@
+{
+  "group_name": "Launch: [product name] - [brand name]",
+  "group_purpose": "Prepare the launch of [product name] by [brand name] on [launch date], from readiness to review.",
+  "target_user": "Product owners or teams launching a new product",
+  "channels": [
+    {
+      "name": "launch-core",
+      "topic": "Targets, timeline and readiness for [product name].",
+      "instructions": "Goal: agree on the launch target, timeline and what must be ready before [launch date]. Audience: people who are likely to need [product name] and existing customers of [brand name]. Tone: enthusiastic but honest English. Output: one-page launch plan; readiness table covering product, stock, price, payment, delivery, support and materials with person in charge and status; risks with a backup plan; go or no-go checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not mark something ready without the team's confirmation, invent market figures, or move the launch date yourself.",
+      "reference_files": [
+        {
+          "name": "launch-plan_v1.0.md",
+          "content": "Targets, timeline, readiness and risks."
+        },
+        {
+          "name": "launch-data_v1.0.xlsx",
+          "content": "Starting figures and targets."
+        }
+      ],
+      "first_prompt": "We are launching [product name] on [launch date] with this target: [launch target]. Ask me up to seven questions about our readiness, then write launch-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "launch-messaging",
+      "topic": "Product positioning, main benefits and answers to objections.",
+      "instructions": "Goal: explain in simple words who [product name] is for, what it solves and why it is worth trying now. Audience: people who are likely to need [product name] and existing customers of [brand name]. Tone: enthusiastic but honest English. Output: one-sentence positioning, three benefits each with proof, differences from the alternatives, FAQ, and short, medium and long versions of the product story. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent features, awards or test results, run down a competitor by name, or announce details that are still confidential.",
+      "reference_files": [
+        {
+          "name": "product-messaging_v1.0.md",
+          "content": "Positioning, benefits, proof and FAQ."
+        },
+        {
+          "name": "launch-plan_v1.0.md",
+          "content": "Launch audience and target."
+        }
+      ],
+      "first_prompt": "Read launch-plan_v1.0.md. Write the positioning and three main benefits of [product name] in English, each with the proof we need, then draft an FAQ of eight questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "launch-teaser",
+      "topic": "Teasers, waiting list and partners before launch day.",
+      "instructions": "Goal: build interest before [launch date] and collect people who want to hear first. Audience: people who are likely to need [product name] and existing customers of [brand name]. Tone: enthusiastic but honest English. Output: countdown table with date, channel, message, material and person in charge; teaser copy; waiting list invitation; message to partners or early testers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish anything, invent a waiting list number, promise bonuses that are not approved, or collect more personal data than needed.",
+      "reference_files": [
+        {
+          "name": "teaser-materials_v1.0.md",
+          "content": "Countdown schedule, teaser copy and invitations."
+        },
+        {
+          "name": "product-messaging_v1.0.md",
+          "content": "Approved product messaging."
+        }
+      ],
+      "first_prompt": "Read launch-plan_v1.0.md and product-messaging_v1.0.md. Make a teaser plan in English up to [launch date], then write the copy for the first week and one waiting list invitation.",
+      "optional_routine": null
+    },
+    {
+      "name": "launch-launch-day",
+      "topic": "Hour-by-hour schedule, announcements and problem handling.",
+      "instructions": "Goal: help the team run launch day calmly with every task and message ready. Audience: people who are likely to need [product name] and existing customers of [brand name]. Tone: enthusiastic but honest English. Output: schedule table by hour with task, person in charge and channel; announcement copy per channel; ready replies; a problem table with sign, first step and who decides. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish or send announcements, change the price or offer, or promise a solution to customers before the team confirms it.",
+      "reference_files": [
+        {
+          "name": "launch-day-schedule_v1.0.md",
+          "content": "Times, tasks, person in charge and backup plan."
+        },
+        {
+          "name": "launch-plan_v1.0.md",
+          "content": "Readiness and final checklist."
+        }
+      ],
+      "first_prompt": "Read launch-plan_v1.0.md and product-messaging_v1.0.md. Make the launch day schedule for [product name] in English, with announcement copy for each channel and a table of five possible problems.",
+      "optional_routine": null
+    },
+    {
+      "name": "launch-review",
+      "topic": "Launch results, buyer feedback and next steps.",
+      "instructions": "Goal: compare the launch with its target and plan the next 30 days. Audience: people who are likely to need [product name] and existing customers of [brand name]. Tone: enthusiastic but honest English. Output: table of result against target; what worked, what did not, with evidence; themes in buyer feedback; a 30-day follow-up plan with five priorities at most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures or feedback, blame a person, or hide results that missed the target.",
+      "reference_files": [
+        {
+          "name": "launch-data_v1.0.xlsx",
+          "content": "Sales, visits and feedback without names."
+        },
+        {
+          "name": "launch-plan_v1.0.md",
+          "content": "Targets approved before the launch."
+        }
+      ],
+      "first_prompt": "Read launch-data_v1.0.xlsx and launch-plan_v1.0.md. Write a launch review for [product name] in English and propose the plan for the next 30 days.",
+      "optional_routine": {
+        "frequency": "Every day at 17:00, during launch week",
+        "prompt": "Read the latest launch-data file. Summarise today in English in at most six lines: result against target, problems, and what needs a decision. If the figures are missing, ask for them. Do not contact customers."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the product messaging first, so that all materials only need adapting.",
+    "Update the readiness table instead of asking for a new plan.",
+    "Ask for announcement copy for all channels in one request.",
+    "Group buyer feedback by theme before pasting it.",
+    "Turn off the daily summary after launch week."
+  ],
+  "handoff_flow": [
+    "core: the plan and target are approved, then attached to messaging.",
+    "messaging: the product messaging is attached to teaser and launch-day.",
+    "teaser: interest and questions from the teasers are used to prepare launch-day.",
+    "launch-day: the team runs the launch, then fills in the data for review.",
+    "review: lessons and the 30-day plan are recorded in core."
+  ]
+}

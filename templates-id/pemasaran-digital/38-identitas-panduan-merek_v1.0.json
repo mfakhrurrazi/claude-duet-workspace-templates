@@ -1,0 +1,110 @@
+{
+  "group_name": "Merek: [nama merek]",
+  "group_purpose": "Menyusun posisi, gaya bahasa, dan arahan visual [nama merek] supaya semua materi terasa satu suara.",
+  "target_user": "Pemilik usaha, desainer, atau tim yang membuat atau merapikan merek",
+  "channels": [
+    {
+      "name": "merek-inti",
+      "topic": "Alasan merek ada, janji, nilai, dan posisi.",
+      "instructions": "Goal: define what [nama merek] stands for in words the owner truly believes and can prove. Audience: [pelanggan utama], and everyone who makes materials for [nama merek]. Tone: clear, confident Indonesian without empty slogans. Output: one-page foundation with purpose, promise, three values shown through real behaviour, positioning sentence with two alternatives, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent the brand's history or achievements, use values that any company could claim, or decide the positioning for the owner.",
+      "reference_files": [
+        {
+          "name": "dasar-merek_v1.0.md",
+          "content": "Tujuan, janji, nilai, dan posisi merek."
+        },
+        {
+          "name": "panduan-merek_v1.0.md",
+          "content": "Panduan lama, bila ada."
+        }
+      ],
+      "first_prompt": "[nama merek] offers [produk atau layanan] to [pelanggan utama]. Interview me with up to eight questions, one at a time, then write dasar-merek_v1.0.md in Indonesian with two positioning options.",
+      "optional_routine": null
+    },
+    {
+      "name": "merek-riset",
+      "topic": "Pandangan pelanggan dan perbandingan dengan merek lain.",
+      "instructions": "Goal: learn how customers see [nama merek] and where it can be different from [merek pembanding]. Audience: [pelanggan utama], and everyone who makes materials for [nama merek]. Tone: clear, confident Indonesian without empty slogans. Output: interview questions; themes from customers' answers without names; comparison table with promise, voice, colours and source link; two open spaces for the brand. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent customer opinions, claim something about a competitor without a link, or suggest copying another brand.",
+      "reference_files": [
+        {
+          "name": "riset-merek_v1.0.md",
+          "content": "Pandangan pelanggan dan tabel perbandingan."
+        },
+        {
+          "name": "dasar-merek_v1.0.md",
+          "content": "Posisi sementara yang akan diuji."
+        }
+      ],
+      "first_prompt": "Read dasar-merek_v1.0.md. Write six interview questions for [pelanggan utama] in Indonesian. After I paste the answers, compare [nama merek] with [merek pembanding] and show where we can stand out.",
+      "optional_routine": null
+    },
+    {
+      "name": "merek-suara",
+      "topic": "Gaya bahasa, kata pilihan, dan contoh kalimat.",
+      "instructions": "Goal: give [nama merek] a voice that anyone on the team can follow. Audience: [pelanggan utama], and everyone who makes materials for [nama merek]. Tone: clear, confident Indonesian without empty slogans. Output: three voice traits, each with do and do not examples; preferred and avoided words; samples for a caption, a chat reply, an apology and an advertisement; tagline options. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not describe the voice only with vague adjectives, imitate another brand, or claim that a tagline is free to use. Ask the owner to check trademarks.",
+      "reference_files": [
+        {
+          "name": "gaya-bahasa_v1.0.md",
+          "content": "Sifat suara, daftar kata, dan contoh."
+        },
+        {
+          "name": "dasar-merek_v1.0.md",
+          "content": "Janji dan nilai yang disetujui."
+        }
+      ],
+      "first_prompt": "Read dasar-merek_v1.0.md and riset-merek_v1.0.md. Propose three voice traits for [nama merek] in Indonesian with before-and-after examples, then five tagline options.",
+      "optional_routine": null
+    },
+    {
+      "name": "merek-visual",
+      "topic": "Arahan logo, warna, huruf, dan gaya gambar.",
+      "instructions": "Goal: translate the brand's character into a visual direction that a designer can use. Audience: [pelanggan utama], and everyone who makes materials for [nama merek]. Tone: clear, confident Indonesian without empty slogans. Output: two directions, each with idea, colour palette with codes, font suggestions with licence to check, image style, and three visual prompts in English; contrast notes for readability. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present an AI image as a final logo, copy another brand's look, use fonts or images without checking the licence, or skip the owner's choice between directions.",
+      "reference_files": [
+        {
+          "name": "arahan-visual_v1.0.md",
+          "content": "Warna, huruf, gaya gambar, dan prompt."
+        },
+        {
+          "name": "dasar-merek_v1.0.md",
+          "content": "Sifat merek yang disetujui."
+        }
+      ],
+      "first_prompt": "Read dasar-merek_v1.0.md and riset-merek_v1.0.md. Propose two visual directions for [nama merek] in Indonesian with colours, fonts and image style. Explain which one fits [pelanggan utama] better.",
+      "optional_routine": null
+    },
+    {
+      "name": "merek-panduan",
+      "topic": "Panduan ringkas dan pemeriksaan materi.",
+      "instructions": "Goal: put every approved decision into one short guide and use it to check new materials. Audience: [pelanggan utama], and everyone who makes materials for [nama merek]. Tone: clear, confident Indonesian without empty slogans. Output: guide of at most four pages with positioning, voice, visual rules and correct and incorrect examples; checklist of ten points; review table for materials with issue and suggested fix. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change approved decisions without asking, add rules nobody will use, or approve materials for publication on the owner's behalf.",
+      "reference_files": [
+        {
+          "name": "panduan-merek_v1.0.md",
+          "content": "Semua keputusan merek dalam satu file."
+        },
+        {
+          "name": "arahan-visual_v1.0.md",
+          "content": "Arahan visual yang dipilih."
+        }
+      ],
+      "first_prompt": "Read dasar-merek_v1.0.md, gaya-bahasa_v1.0.md and arahan-visual_v1.0.md. Combine them into panduan-merek_v1.0.md in Indonesian, at most four pages, with a ten-point checklist for new materials.",
+      "optional_routine": {
+        "frequency": "Setiap tanggal 1 pukul 09.00",
+        "prompt": "Ask for three materials published last month, check them against panduan-merek_v1.0.md, and list in Indonesian what is consistent and what needs fixing. Do not edit any material."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Jawab wawancara merek dengan lengkap sekali, lalu rujuk filenya.",
+    "Pilih satu arah visual sebelum meminta rincian.",
+    "Beri contoh materi yang disukai dan tidak disukai.",
+    "Jaga panduan tetap pendek, supaya ringan dilampirkan.",
+    "Lampirkan panduan merek di template pemasaran lain, tidak perlu ditulis ulang."
+  ],
+  "handoff_flow": [
+    "inti: dasar merek sementara dilampirkan ke riset untuk diuji.",
+    "riset: hasil riset dipakai untuk memastikan posisi, lalu diteruskan ke suara dan visual.",
+    "suara: gaya bahasa yang disetujui dilampirkan ke panduan.",
+    "visual: arahan visual yang dipilih dilampirkan ke panduan.",
+    "panduan: panduan akhir dicatat di inti dan dibagikan ke pembuat materi."
+  ]
+}

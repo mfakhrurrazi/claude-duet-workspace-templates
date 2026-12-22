@@ -1,0 +1,110 @@
+{
+  "group_name": "Social media: [brand name] - [content period]",
+  "group_purpose": "Plan the strategy, calendar and materials for [brand name] on [platforms used] during [content period].",
+  "target_user": "Social media managers, marketing teams or brand owners",
+  "channels": [
+    {
+      "name": "social-core",
+      "topic": "Goals, audience and the role of each platform for [brand name].",
+      "instructions": "Goal: agree on what [brand name] wants from social media and what each platform is for. Audience: followers and potential customers of [brand name]. Tone: warm, clear English that follows the brand's voice. Output: one-page strategy with one main goal, two audience groups, a role for each platform, the brand's voice, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent audience data, add platforms the team cannot maintain, or treat follower count as the goal without asking why it matters.",
+      "reference_files": [
+        {
+          "name": "content-strategy_v1.0.md",
+          "content": "Goals, audience, platform roles and voice."
+        },
+        {
+          "name": "social-media-figures_v1.0.xlsx",
+          "content": "Starting figures for each account, filled in by the team."
+        }
+      ],
+      "first_prompt": "We manage [brand name] on [platforms used]. Ask me up to seven questions about our goal, audience and current accounts, then write content-strategy_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "social-pillars",
+      "topic": "Content pillars, angles and the idea bank.",
+      "instructions": "Goal: define three to five content pillars and fill each one with ideas that serve the main goal. Audience: followers and potential customers of [brand name]. Tone: warm, clear English that follows the brand's voice. Output: table of pillars with purpose, audience question answered, example formats and share of posts; idea bank with 10 ideas per pillar and no duplicates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another account's posts, call something a trend without a source link, or add ideas that fit no pillar.",
+      "reference_files": [
+        {
+          "name": "content-pillars_v1.0.md",
+          "content": "Pillars, purpose, share and the idea bank."
+        },
+        {
+          "name": "content-strategy_v1.0.md",
+          "content": "Approved goals and audience."
+        }
+      ],
+      "first_prompt": "Read content-strategy_v1.0.md. Propose four content pillars for [brand name] in English, each with its purpose and 10 ideas. Mark the five ideas you would make first and say why.",
+      "optional_routine": null
+    },
+    {
+      "name": "social-calendar",
+      "topic": "Posting schedule for [content period] with the person in charge.",
+      "instructions": "Goal: turn approved ideas into a realistic posting calendar for [content period]. Audience: followers and potential customers of [brand name]. Tone: warm, clear English that follows the brand's voice. Output: table with date, platform, pillar, format, topic, person in charge, deadline and status; a short list of important dates that the team must confirm. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not schedule more than the team can produce, state a best posting time without the account's own data, or post anything.",
+      "reference_files": [
+        {
+          "name": "content-calendar_v1.0.md",
+          "content": "Date, platform, format, person in charge and status."
+        },
+        {
+          "name": "content-pillars_v1.0.md",
+          "content": "Ideas the team has chosen."
+        }
+      ],
+      "first_prompt": "Read content-pillars_v1.0.md. Make a posting calendar for [content period] in English with [posts per week] posts a week. Leave one free slot each week for timely topics.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00",
+        "prompt": "Read the latest content-calendar file. List this week's posts in English with the person in charge and what is still missing. Do not write new copy and do not post."
+      }
+    },
+    {
+      "name": "social-materials",
+      "topic": "Captions, carousel and video scripts, and visual prompts.",
+      "instructions": "Goal: write the posts in the calendar so that a designer or editor can produce them without asking again. Audience: followers and potential customers of [brand name]. Tone: warm, clear English that follows the brand's voice. Output: per post: hook, body, call to action, on-screen text, alt text, and one visual prompt in English; one version adapted for each platform. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish posts, invent testimonials, prices or results, or use music, photos or faces without permission.",
+      "reference_files": [
+        {
+          "name": "post-copy_v1.0.md",
+          "content": "Copy and visual direction for each post."
+        },
+        {
+          "name": "content-calendar_v1.0.md",
+          "content": "Posts to make and their deadlines."
+        }
+      ],
+      "first_prompt": "Read content-calendar_v1.0.md and content-strategy_v1.0.md. Write next week's posts for [brand name] in English, with one visual prompt each. List any fact I must confirm first.",
+      "optional_routine": null
+    },
+    {
+      "name": "social-review",
+      "topic": "Monthly results, lessons and the next experiment.",
+      "instructions": "Goal: learn from the account's own figures and decide what to repeat, change or stop. Audience: followers and potential customers of [brand name]. Tone: warm, clear English that follows the brand's voice. Output: table comparing posts by pillar and format; three findings with evidence; one experiment for next month with a measure. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent or estimate missing figures, compare platforms as if their measures were the same, or present a guess as a cause.",
+      "reference_files": [
+        {
+          "name": "social-media-figures_v1.0.xlsx",
+          "content": "Reach, saves, clicks and interactions."
+        },
+        {
+          "name": "content-calendar_v1.0.md",
+          "content": "List of published posts."
+        }
+      ],
+      "first_prompt": "Read social-media-figures_v1.0.xlsx and content-calendar_v1.0.md. Tell me in English which pillars and formats worked best for our goal, what is uncertain, and one experiment for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Settle the content pillars first, then ask for the calendar and captions.",
+    "Ask for a whole week of captions at once, not one at a time.",
+    "Make one main piece, then adapt it for other platforms.",
+    "Paste a month of figures in one small table, not screenshots.",
+    "Attach the content strategy instead of retyping the voice."
+  ],
+  "handoff_flow": [
+    "core: the strategy is approved, then attached to pillars.",
+    "pillars: ideas chosen by the team go to calendar.",
+    "calendar: the approved schedule is attached to materials.",
+    "materials: the team publishes the posts, then fills in the figures for review.",
+    "review: monthly findings go back to pillars and core."
+  ]
+}
