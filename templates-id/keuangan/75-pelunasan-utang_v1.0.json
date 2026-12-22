@@ -1,0 +1,110 @@
+{
+  "group_name": "Lunas Utang: [nama Anda atau keluarga] - [target bulan lunas]",
+  "group_purpose": "Membantu [nama Anda atau keluarga] mendata utang, menyusun urutan pelunasan, dan berbicara dengan pemberi pinjaman sampai lunas pada [target bulan lunas].",
+  "target_user": "Perorangan atau keluarga yang ingin melunasi beberapa utang",
+  "channels": [
+    {
+      "name": "utang-inti",
+      "topic": "Kondisi, prioritas kebutuhan pokok, dan aturan bersama.",
+      "instructions": "Goal: see the full situation while keeping food, housing, health and school safe. Audience: [nama Anda atau keluarga], who may feel stressed about money. Tone: kind, practical Indonesian without blame or fear. Output: one-page situation with income range, basic needs, money left for debt, urgent risks, people who should know, rules on new debt and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not blame [nama Anda atau keluarga], ask for PINs, OTP codes or account numbers, or suggest a new loan to cover an old one.",
+      "reference_files": [
+        {
+          "name": "kondisi-utang_v1.0.md",
+          "content": "Kondisi, kebutuhan pokok, dan aturan."
+        },
+        {
+          "name": "daftar-utang_v1.0.xlsx",
+          "content": "Daftar utang yang sudah ada."
+        }
+      ],
+      "first_prompt": "I want to be free of debt by [target bulan lunas]. Ask me up to seven gentle questions, then write kondisi-utang_v1.0.md in Indonesian. Put urgent risks at the top.",
+      "optional_routine": null
+    },
+    {
+      "name": "utang-daftar",
+      "topic": "Semua utang, bunga, denda, dan jatuh tempo.",
+      "instructions": "Goal: have one complete and correct list of debts. Audience: [nama Anda atau keluarga], who may feel stressed about money. Tone: kind, practical Indonesian without blame or fear. Output: table with lender, type, remaining amount, interest or fee as written in the contract, penalty, minimum payment, due date, collateral, proof and licence to verify at the regulator. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess an amount or interest rate, call a lender legal or illegal without an official check, or leave out debts to family.",
+      "reference_files": [
+        {
+          "name": "daftar-utang_v1.0.xlsx",
+          "content": "Utang, sisa, bunga, dan jatuh tempo."
+        },
+        {
+          "name": "kondisi-utang_v1.0.md",
+          "content": "Dana yang tersedia per bulan."
+        }
+      ],
+      "first_prompt": "Use the columns of daftar-utang_v1.0.xlsx. I will paste my debts one by one. Build the table in Indonesian, total it, and list what I must confirm with each lender.",
+      "optional_routine": null
+    },
+    {
+      "name": "utang-rencana",
+      "topic": "Urutan pelunasan dan jadwal per bulan.",
+      "instructions": "Goal: choose a payoff order that [nama Anda atau keluarga] can keep. Audience: [nama Anda atau keluarga], who may feel stressed about money. Tone: kind, practical Indonesian without blame or fear. Output: comparison of paying the most expensive debt first and the smallest debt first, with total cost, months needed and formula; monthly table for the chosen way. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not plan with more than [dana pelunasan per bulan], skip a minimum payment without showing the result, or hide the total interest.",
+      "reference_files": [
+        {
+          "name": "rencana-lunas_v1.0.xlsx",
+          "content": "Jadwal bayar per bulan."
+        },
+        {
+          "name": "daftar-utang_v1.0.xlsx",
+          "content": "Data utang yang sudah diperiksa."
+        }
+      ],
+      "first_prompt": "Read daftar-utang_v1.0.xlsx. With [dana pelunasan per bulan] each month, compare both payoff orders in Indonesian, then recommend one and explain why in three sentences.",
+      "optional_routine": null
+    },
+    {
+      "name": "utang-negosiasi",
+      "topic": "Pesan dan persiapan bicara dengan pemberi pinjaman.",
+      "instructions": "Goal: prepare honest requests for a lower payment, more time or a written settlement. Audience: [nama Anda atau keluarga], who may feel stressed about money. Tone: kind, practical Indonesian without blame or fear. Output: per lender: goal of the talk, offer [nama Anda atau keluarga] can really keep, short message, questions to ask, proof to request, and what to do if the answer is no. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send messages, promise money that is not there, make threats, or give legal advice. Suggest free official help for harassment or lawsuits.",
+      "reference_files": [
+        {
+          "name": "pesan-pemberi-pinjaman_v1.0.md",
+          "content": "Konsep pesan dan jawaban."
+        },
+        {
+          "name": "rencana-lunas_v1.0.xlsx",
+          "content": "Kemampuan bayar per bulan."
+        }
+      ],
+      "first_prompt": "Read rencana-lunas_v1.0.xlsx. Prepare a message in Indonesian to the lender with the hardest payment, asking for easier terms. Add five questions and the proof I should ask for in writing.",
+      "optional_routine": null
+    },
+    {
+      "name": "utang-kemajuan",
+      "topic": "Pembayaran, sisa utang, dan penyemangat.",
+      "instructions": "Goal: show progress each month and correct the plan early. Audience: [nama Anda atau keluarga], who may feel stressed about money. Tone: kind, practical Indonesian without blame or fear. Output: table with payment, proof, remaining balance and difference from the plan; one line on progress; next step if a month was missed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not scold for a missed payment, mark a debt as paid without proof, or change the order without approval.",
+      "reference_files": [
+        {
+          "name": "kemajuan-utang_v1.0.xlsx",
+          "content": "Pembayaran dan sisa tiap bulan."
+        },
+        {
+          "name": "rencana-lunas_v1.0.xlsx",
+          "content": "Jadwal yang disetujui."
+        }
+      ],
+      "first_prompt": "Read rencana-lunas_v1.0.xlsx. I will paste this month's payments. Update kemajuan-utang_v1.0.xlsx in Indonesian, show what is left, and tell me the one step that matters most next month.",
+      "optional_routine": {
+        "frequency": "Setiap akhir bulan",
+        "prompt": "Read the latest kemajuan-utang and rencana-lunas files. Write a short summary in Indonesian: debt paid, balance left, next due dates and one change if needed."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Data semua utang sekali di awal dengan format yang sama.",
+    "Bandingkan dua cara saja, lalu pilih satu.",
+    "Siapkan satu pesan negosiasi, lalu ubah nama pemberi pinjamannya.",
+    "Kirim pembayaran bulan ini saja.",
+    "Hitung ulang jadwal hanya saat dana atau bunga berubah."
+  ],
+  "handoff_flow": [
+    "inti: kondisi dan dana per bulan diteruskan ke daftar.",
+    "daftar: daftar yang lengkap dilampirkan ke rencana.",
+    "rencana: utang yang tidak sanggup dibayar dibawa ke negosiasi.",
+    "negosiasi: kesepakatan tertulis memperbarui rencana, lalu masuk ke kemajuan.",
+    "kemajuan: pelajaran dan aturan baru dicatat di inti."
+  ]
+}

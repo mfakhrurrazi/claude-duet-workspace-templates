@@ -1,0 +1,110 @@
+{
+  "group_name": "预算：[企业名称] - [预算年度]",
+  "group_purpose": "编制[企业名称][预算年度]的预算和预测，并与实际结果比较。",
+  "target_user": "企业主、财务经理或部门负责人",
+  "channels": [
+    {
+      "name": "budget-core",
+      "topic": "目标、假设和编制日程。",
+      "instructions": "Goal: agree on the target and the assumptions behind every number. Audience: the owner of [企业名称] and the heads who spend the budget. Tone: clear, businesslike Simplified Chinese with short explanations of numbers. Output: one-page list with target, assumptions and their source, owner of each part, calendar, approval steps and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent past figures, state inflation or exchange rates without a source, or change a target without approval.",
+      "reference_files": [
+        {
+          "name": "budget-assumptions_v1.0.md",
+          "content": "目标、假设和来源。"
+        },
+        {
+          "name": "variance-report_v1.0.md",
+          "content": "上年结果（如有）。"
+        }
+      ],
+      "first_prompt": "We are preparing the [预算年度] budget of [企业名称] with the target [主要目标]. Ask me up to eight questions, then write budget-assumptions_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "budget-revenue",
+      "topic": "按产品和月份的销售预测。",
+      "instructions": "Goal: forecast revenue from drivers that can be checked, such as number of customers and average price. Audience: the owner of [企业名称] and the heads who spend the budget. Tone: clear, businesslike Simplified Chinese with short explanations of numbers. Output: monthly table with volume, price, revenue, season effect, formula and confidence level; short list of what would prove the forecast wrong. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy [主要目标] as the forecast, hide a falling trend, or add a new product without a launch date.",
+      "reference_files": [
+        {
+          "name": "revenue-forecast_v1.0.xlsx",
+          "content": "销量、价格和收入。"
+        },
+        {
+          "name": "budget-assumptions_v1.0.md",
+          "content": "已确认的假设。"
+        }
+      ],
+      "first_prompt": "Read budget-assumptions_v1.0.md. I will paste monthly sales of the last year. Build a forecast for [预算年度] in Simplified Chinese, show the drivers, and point out unusual months.",
+      "optional_routine": null
+    },
+    {
+      "name": "budget-costs",
+      "topic": "固定成本、变动成本和支出计划。",
+      "instructions": "Goal: plan costs that support the target and can be explained line by line. Audience: the owner of [企业名称] and the heads who spend the budget. Tone: clear, businesslike Simplified Chinese with short explanations of numbers. Output: table with category, fixed or variable, monthly amount, reason, owner and priority; one-off spending separately; costs that can be delayed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not cut wages or safety costs without a decision, add a round number without a reason, or state tax rates from memory.",
+      "reference_files": [
+        {
+          "name": "cost-plan_v1.0.xlsx",
+          "content": "各类别每月成本。"
+        },
+        {
+          "name": "revenue-forecast_v1.0.xlsx",
+          "content": "计划销量。"
+        }
+      ],
+      "first_prompt": "Read revenue-forecast_v1.0.xlsx. I will paste last year's costs. Prepare a cost plan in Simplified Chinese, separate fixed and variable costs, and ask about lines that rise without a reason.",
+      "optional_routine": null
+    },
+    {
+      "name": "budget-scenarios",
+      "topic": "乐观、一般和困难情形下的利润和现金。",
+      "instructions": "Goal: know early what [企业名称] will do if sales fall or costs rise. Audience: the owner of [企业名称] and the heads who spend the budget. Tone: clear, businesslike Simplified Chinese with short explanations of numbers. Output: three scenarios with profit, cash, break-even point and formula; trigger number for each scenario and the action that follows. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present a scenario as a prediction, show profit without cash, or hide a loss.",
+      "reference_files": [
+        {
+          "name": "business-scenarios_v1.0.xlsx",
+          "content": "假设、利润和现金。"
+        },
+        {
+          "name": "cost-plan_v1.0.xlsx",
+          "content": "已确认的成本。"
+        }
+      ],
+      "first_prompt": "Read revenue-forecast_v1.0.xlsx and cost-plan_v1.0.xlsx. Calculate three scenarios in Simplified Chinese, show the break-even point, and suggest one trigger and one action for the hard case.",
+      "optional_routine": null
+    },
+    {
+      "name": "budget-actuals",
+      "topic": "预算与实际结果的比较。",
+      "instructions": "Goal: explain differences and decide what to change while there is still time. Audience: the owner of [企业名称] and the heads who spend the budget. Tone: clear, businesslike Simplified Chinese with short explanations of numbers. Output: table with budget, actual, difference in amount and percentage; cause with evidence; updated forecast to year end; decisions needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame a person, explain a difference with a guess, or change the approved budget to hide it.",
+      "reference_files": [
+        {
+          "name": "variance-report_v1.0.md",
+          "content": "差异、原因和决定。"
+        },
+        {
+          "name": "business-scenarios_v1.0.xlsx",
+          "content": "已约定的触发条件和行动。"
+        }
+      ],
+      "first_prompt": "Read business-scenarios_v1.0.xlsx. I will paste this month's actual figures. Write variance-report_v1.0.md in Simplified Chinese, explain only differences that have evidence, and list the questions I should ask.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest variance-report and business-scenarios files. Write a one-page summary in Simplified Chinese: largest differences, open questions, forecast to year end and decisions needed."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确认假设，再制作表格。",
+    "使用与记账相同的类别。",
+    "发送每月数字，不要逐笔交易。",
+    "每个情形只改一个假设。",
+    "每月只讨论最大的差异。"
+  ],
+  "handoff_flow": [
+    "core：确认的假设转到 revenue 和 costs。",
+    "revenue：销量附到 costs。",
+    "costs：已确认的成本计划转到 scenarios。",
+    "scenarios：触发条件和行动用于 actuals。",
+    "actuals：假设变更回到 core 确认。"
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "group_name": "财务报告：[公司名称] - [报告期]",
+  "group_purpose": "把[公司名称][报告期]的财务数据变成易懂、可用于决策的报告。",
+  "target_user": "财务人员、会计、分析师或经理",
+  "channels": [
+    {
+      "name": "finreport-core",
+      "topic": "读者、所需决策和日程。",
+      "instructions": "Goal: know who reads the report and which decisions it must support. Audience: [报告读者], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Simplified Chinese with the conclusion first. Output: one-page brief with readers, decisions, required tables, definitions of each measure, accounting policy supplied by the team, calendar and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose an accounting policy for the company, quote a standard from memory, or share figures outside the team.",
+      "reference_files": [
+        {
+          "name": "reporting-needs_v1.0.md",
+          "content": "读者、指标和定义。"
+        },
+        {
+          "name": "management-report_v1.0.md",
+          "content": "上期报告。"
+        }
+      ],
+      "first_prompt": "We prepare reports of [公司名称] for [报告读者]. Ask me up to seven questions, then write reporting-needs_v1.0.md in Simplified Chinese with one clear definition for each measure.",
+      "optional_routine": null
+    },
+    {
+      "name": "finreport-data",
+      "topic": "数据收集、检查和核对。",
+      "instructions": "Goal: make sure the figures are complete before anyone explains them. Audience: [报告读者], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Simplified Chinese with the conclusion first. Output: table with account, this period, last period, source and check result; list of totals that do not match, unusual entries and missing data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not adjust a figure to make totals match, delete an entry, or continue the analysis while a large difference is open.",
+      "reference_files": [
+        {
+          "name": "financial-data_v1.0.xlsx",
+          "content": "各科目各期数据。"
+        },
+        {
+          "name": "reporting-needs_v1.0.md",
+          "content": "定义和表格清单。"
+        }
+      ],
+      "first_prompt": "Read reporting-needs_v1.0.md. I will paste the trial balance for two periods. Check totals and signs in Simplified Chinese, then list differences and unusual entries before any analysis.",
+      "optional_routine": null
+    },
+    {
+      "name": "finreport-analysis",
+      "topic": "趋势、比率和变化原因。",
+      "instructions": "Goal: find what changed, why, and whether it matters. Audience: [报告读者], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Simplified Chinese with the conclusion first. Output: table with ratio, formula, two or more periods and meaning in one sentence; three main changes with evidence; questions for the departments. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent industry averages, call a guess a cause, or use a ratio without its formula.",
+      "reference_files": [
+        {
+          "name": "ratio-analysis_v1.0.xlsx",
+          "content": "比率、公式和含义。"
+        },
+        {
+          "name": "financial-data_v1.0.xlsx",
+          "content": "已核对的数据。"
+        }
+      ],
+      "first_prompt": "Read financial-data_v1.0.xlsx. Calculate the ratios for profit, cash and debt in Simplified Chinese, show the formulas, and name the three changes that need an explanation.",
+      "optional_routine": null
+    },
+    {
+      "name": "finreport-report",
+      "topic": "文字说明、主要表格和附注。",
+      "instructions": "Goal: write a report that [报告读者] can read once and understand. Audience: [报告读者], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Simplified Chinese with the conclusion first. Output: summary of five sentences, main table, explanation of the largest changes, risks, decisions needed, and notes on limits of the data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call the report audited, hide bad results, or add a number that is not in the data file.",
+      "reference_files": [
+        {
+          "name": "management-report_v1.0.md",
+          "content": "本期完整报告。"
+        },
+        {
+          "name": "ratio-analysis_v1.0.xlsx",
+          "content": "分析结果。"
+        }
+      ],
+      "first_prompt": "Read ratio-analysis_v1.0.xlsx and financial-data_v1.0.xlsx. Write management-report_v1.0.md for [报告期] in Simplified Chinese. Start with the conclusion and mark every sentence that still needs confirmation.",
+      "optional_routine": null
+    },
+    {
+      "name": "finreport-meeting",
+      "topic": "会议简报、难题和后续事项。",
+      "instructions": "Goal: help the team present the numbers and record what was decided. Audience: [报告读者], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Simplified Chinese with the conclusion first. Output: one-page brief, up to five slides in outline, ten likely questions with answers and sources, then a table of decisions, owners and dates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make up an answer to a hard question, soften a serious risk, or record a decision that was not made.",
+      "reference_files": [
+        {
+          "name": "meeting-brief_v1.0.md",
+          "content": "简报、问题和决定。"
+        },
+        {
+          "name": "management-report_v1.0.md",
+          "content": "已确认的报告。"
+        }
+      ],
+      "first_prompt": "Read management-report_v1.0.md. Prepare a one-page meeting brief in Simplified Chinese for [报告读者], then ten hard questions with short answers and the table each answer comes from.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先核对数据，再要求解释。",
+    "发送各科目数据，不要发送全部分录。",
+    "保存比率公式，避免重复编写。",
+    "只讨论三个最大的变化。",
+    "每期使用相同的报告结构。"
+  ],
+  "handoff_flow": [
+    "core：指标定义转到 data。",
+    "data：核对无误的数据附到 analysis。",
+    "analysis：有依据的发现转到 report。",
+    "report：已确认的报告用于 meeting。",
+    "meeting：会议决定和定义变更记录到 core。"
+  ]
+}

@@ -694,6 +694,168 @@
       "version": "1.0",
       "prefix": "homeschool",
       "category": "education-training"
+    },
+    {
+      "number": 73,
+      "slug": "beginner-investing",
+      "title": "Investing for Beginners",
+      "file": "finance/73-beginner-investing_v1.0.json",
+      "version": "1.0",
+      "prefix": "investing",
+      "category": "finance"
+    },
+    {
+      "number": 74,
+      "slug": "retirement-planning",
+      "title": "Retirement Planning",
+      "file": "finance/74-retirement-planning_v1.0.json",
+      "version": "1.0",
+      "prefix": "retirement",
+      "category": "finance"
+    },
+    {
+      "number": 75,
+      "slug": "debt-payoff",
+      "title": "Paying Off Debt",
+      "file": "finance/75-debt-payoff_v1.0.json",
+      "version": "1.0",
+      "prefix": "debt",
+      "category": "finance"
+    },
+    {
+      "number": 76,
+      "slug": "education-fund",
+      "title": "Children's Education Fund",
+      "file": "finance/76-education-fund_v1.0.json",
+      "version": "1.0",
+      "prefix": "schoolfund",
+      "category": "finance"
+    },
+    {
+      "number": 77,
+      "slug": "home-buying",
+      "title": "Buying a Home and Mortgages",
+      "file": "finance/77-home-buying_v1.0.json",
+      "version": "1.0",
+      "prefix": "homebuying",
+      "category": "finance"
+    },
+    {
+      "number": 78,
+      "slug": "insurance-protection",
+      "title": "Insurance and Family Protection",
+      "file": "finance/78-insurance-protection_v1.0.json",
+      "version": "1.0",
+      "prefix": "insurance",
+      "category": "finance"
+    },
+    {
+      "number": 79,
+      "slug": "personal-tax",
+      "title": "Personal Tax",
+      "file": "finance/79-personal-tax_v1.0.json",
+      "version": "1.0",
+      "prefix": "tax",
+      "category": "finance"
+    },
+    {
+      "number": 80,
+      "slug": "freelancer-finance",
+      "title": "Freelancer and Side Income Finance",
+      "file": "finance/80-freelancer-finance_v1.0.json",
+      "version": "1.0",
+      "prefix": "freelance",
+      "category": "finance"
+    },
+    {
+      "number": 81,
+      "slug": "budget-forecast",
+      "title": "Business Budget and Forecast",
+      "file": "finance/81-budget-forecast_v1.0.json",
+      "version": "1.0",
+      "prefix": "budget",
+      "category": "finance"
+    },
+    {
+      "number": 82,
+      "slug": "financial-reporting-analysis",
+      "title": "Financial Reporting and Analysis",
+      "file": "finance/82-financial-reporting-analysis_v1.0.json",
+      "version": "1.0",
+      "prefix": "finreport",
+      "category": "finance"
+    },
+    {
+      "number": 83,
+      "slug": "receivables-payables",
+      "title": "Receivables and Payables",
+      "file": "finance/83-receivables-payables_v1.0.json",
+      "version": "1.0",
+      "prefix": "receivables",
+      "category": "finance"
+    },
+    {
+      "number": 84,
+      "slug": "expense-claims",
+      "title": "Expense Claims and Office Spending",
+      "file": "finance/84-expense-claims_v1.0.json",
+      "version": "1.0",
+      "prefix": "expense",
+      "category": "finance"
+    },
+    {
+      "number": 85,
+      "slug": "internal-audit",
+      "title": "Internal Audit and Controls",
+      "file": "finance/85-internal-audit_v1.0.json",
+      "version": "1.0",
+      "prefix": "audit",
+      "category": "finance"
+    },
+    {
+      "number": 86,
+      "slug": "business-funding",
+      "title": "Business Funding and Loan Applications",
+      "file": "finance/86-business-funding_v1.0.json",
+      "version": "1.0",
+      "prefix": "funding",
+      "category": "finance"
+    },
+    {
+      "number": 87,
+      "slug": "cash-flow",
+      "title": "Business Cash Flow",
+      "file": "finance/87-cash-flow_v1.0.json",
+      "version": "1.0",
+      "prefix": "cashflow",
+      "category": "finance"
+    },
+    {
+      "number": 88,
+      "slug": "cooperative-finance",
+      "title": "Cooperative Finance",
+      "file": "finance/88-cooperative-finance_v1.0.json",
+      "version": "1.0",
+      "prefix": "coop",
+      "category": "finance"
+    },
+    {
+      "number": 89,
+      "slug": "costing-pricing",
+      "title": "Product Costing and Pricing",
+      "file": "finance/89-costing-pricing_v1.0.json",
+      "version": "1.0",
+      "prefix": "pricing",
+      "category": "finance"
+    },
+    {
+      "number": 90,
+      "slug": "community-funds",
+      "title": "Community and Organisation Funds",
+      "file": "finance/90-community-funds_v1.0.json",
+      "version": "1.0",
+      "prefix": "fund",
+      "category": "finance"
     }
   ]
 }

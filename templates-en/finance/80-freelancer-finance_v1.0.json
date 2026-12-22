@@ -1,0 +1,110 @@
+{
+  "group_name": "Freelance Finance: [your name] - [year]",
+  "group_purpose": "Manage the rates, invoices and irregular income of [your name] from [type of work].",
+  "target_user": "Freelancers, self-employed people or employees with side work",
+  "channels": [
+    {
+      "name": "freelance-core",
+      "topic": "Services, income target and working rules.",
+      "instructions": "Goal: decide what [your name] sells, how much income is needed, and which work to refuse. Audience: [your name], who works alone and has little time for administration. Tone: friendly, direct English with simple numbers. Output: one-page basis with services, hours available, needed monthly income, minimum buffer, payment terms, separation of work and private money, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for account numbers, assume that every month has the same income, or advise leaving a job without a plan.",
+      "reference_files": [
+        {
+          "name": "freelance-basis_v1.0.md",
+          "content": "Services, target and rules."
+        },
+        {
+          "name": "monthly-income_v1.0.xlsx",
+          "content": "Income of recent months."
+        }
+      ],
+      "first_prompt": "I earn money from [type of work]. Ask me up to seven questions about time, income and clients, then write freelance-basis_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "freelance-rates",
+      "topic": "Rate calculation, packages and revisions.",
+      "instructions": "Goal: set rates that cover time, costs and quiet months. Audience: [your name], who works alone and has little time for administration. Tone: friendly, direct English with simple numbers. Output: calculation with working hours, unpaid hours, costs, buffer and minimum rate; two or three packages with scope and number of revisions; reply for a client who asks for a discount. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent market prices, set a rate below cost without saying so, or promise clients a result.",
+      "reference_files": [
+        {
+          "name": "service-rates_v1.0.xlsx",
+          "content": "Rate calculation and packages."
+        },
+        {
+          "name": "freelance-basis_v1.0.md",
+          "content": "Target and working hours."
+        }
+      ],
+      "first_prompt": "Read freelance-basis_v1.0.md. Calculate my minimum hourly rate in English, show the formula, then turn it into three packages for [type of work].",
+      "optional_routine": null
+    },
+    {
+      "name": "freelance-invoices",
+      "topic": "Invoices, deposits and payment reminders.",
+      "instructions": "Goal: get paid on time without damaging the relationship. Audience: [your name], who works alone and has little time for administration. Tone: friendly, direct English with simple numbers. Output: invoice text with scope, amount, date and terms; table with client, amount, due date, status; three polite reminders that become firmer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send a message, change an amount without approval, or threaten a client.",
+      "reference_files": [
+        {
+          "name": "invoice-list_v1.0.xlsx",
+          "content": "Client, amount and status."
+        },
+        {
+          "name": "service-rates_v1.0.xlsx",
+          "content": "Packages and payment terms."
+        }
+      ],
+      "first_prompt": "Read service-rates_v1.0.xlsx. Write an invoice template in English for [type of work], then three payment reminders for one, seven and fourteen days late.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest invoice-list file. List in English invoices due this week and overdue invoices, with a reminder draft for each. Do not send anything."
+      }
+    },
+    {
+      "name": "freelance-income",
+      "topic": "Income, costs and how money is divided each month.",
+      "instructions": "Goal: turn irregular income into a steady monthly amount for [your name]. Audience: [your name], who works alone and has little time for administration. Tone: friendly, direct English with simple numbers. Output: table with income, costs, money set aside for tax, buffer, savings and own pay; the lowest, average and highest month; warning when the buffer is thin. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state a tax rate, count unpaid invoices as income, or mix private spending with work costs.",
+      "reference_files": [
+        {
+          "name": "monthly-income_v1.0.xlsx",
+          "content": "Income, costs and division."
+        },
+        {
+          "name": "invoice-list_v1.0.xlsx",
+          "content": "Paid invoices."
+        }
+      ],
+      "first_prompt": "I will paste income and costs of the last six months. Summarise them in monthly-income_v1.0.xlsx in English, then suggest a monthly pay that is safe in the lowest month.",
+      "optional_routine": null
+    },
+    {
+      "name": "freelance-review",
+      "topic": "Best clients, working time and next plan.",
+      "instructions": "Goal: learn which work pays well and is worth repeating. Audience: [your name], who works alone and has little time for administration. Tone: friendly, direct English with simple numbers. Output: one-page review with income per client type, real hourly income, late payers, work to increase, work to stop and three next steps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not judge a client by name in a shared document, invent hours, or push for longer working days as the only answer.",
+      "reference_files": [
+        {
+          "name": "work-review_v1.0.md",
+          "content": "Findings and next steps."
+        },
+        {
+          "name": "monthly-income_v1.0.xlsx",
+          "content": "Latest income data."
+        }
+      ],
+      "first_prompt": "Read monthly-income_v1.0.xlsx and invoice-list_v1.0.xlsx. Write work-review_v1.0.md in English: which work earned the most per hour, what should stop, and what to try next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Calculate the minimum rate once, then use it for all packages.",
+    "Keep one invoice template to reuse.",
+    "Record income once a week.",
+    "Send only the current month's data.",
+    "Ask for a one-page review, not a long report."
+  ],
+  "handoff_flow": [
+    "core: target and working hours go to rates.",
+    "rates: approved packages become the basis of invoices.",
+    "invoices: paid invoices go to income.",
+    "income: monthly data is attached to review.",
+    "review: changes in rates or rules go back to core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "内部审计：[机构名称] - [审计范围]",
+  "group_purpose": "规划并执行[机构名称]的[审计范围]内部审计，从风险到后续整改。",
+  "target_user": "内部审计师、合规团队或监事会",
+  "channels": [
+    {
+      "name": "audit-core",
+      "topic": "目的、范围、日程和团队独立性。",
+      "instructions": "Goal: agree on what is audited, why and by whom. Audience: the audit team, the audited department and the leaders of [机构名称]. Tone: objective, respectful Simplified Chinese that separates fact from opinion. Output: audit plan with purpose, scope and limits, [审计期间], criteria supplied by [机构名称], team, possible conflicts of interest, schedule, data handling and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not quote audit standards or laws from memory, or widen the scope without approval. Ask for the official text.",
+      "reference_files": [
+        {
+          "name": "audit-plan_v1.0.md",
+          "content": "目的、范围和日程。"
+        },
+        {
+          "name": "follow-up_v1.0.xlsx",
+          "content": "以往审计的整改情况。"
+        }
+      ],
+      "first_prompt": "We will audit [审计范围] at [机构名称] for [审计期间]. Ask me up to eight questions, then write audit-plan_v1.0.md in Simplified Chinese and mark any conflict of interest.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-risks",
+      "topic": "流程、风险和现有控制措施。",
+      "instructions": "Goal: find where mistakes or misuse could happen and what prevents them. Audience: the audit team, the audited department and the leaders of [机构名称]. Tone: objective, respectful Simplified Chinese that separates fact from opinion. Output: matrix with process step, risk, effect, likelihood with reason, present control, owner and gap; order from highest risk to lowest. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume that a written control really works, invent an incident, or point at a person as a risk.",
+      "reference_files": [
+        {
+          "name": "risk-control-matrix_v1.0.xlsx",
+          "content": "风险、控制和缺口。"
+        },
+        {
+          "name": "audit-plan_v1.0.md",
+          "content": "已确认的范围。"
+        }
+      ],
+      "first_prompt": "Read audit-plan_v1.0.md. I will describe the process step by step. Build risk-control-matrix_v1.0.xlsx in Simplified Chinese and show the five risks we should test first.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-testing",
+      "topic": "测试步骤、样本和证据。",
+      "instructions": "Goal: test controls in a way another auditor could repeat. Audience: the audit team, the audited department and the leaders of [机构名称]. Tone: objective, respectful Simplified Chinese that separates fact from opinion. Output: per test: purpose, steps, sample and how it was chosen, evidence code, result and conclusion; list of exceptions without personal data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose only convenient samples, fill in a result without evidence, or change source data.",
+      "reference_files": [
+        {
+          "name": "working-papers_v1.0.xlsx",
+          "content": "步骤、样本和结果。"
+        },
+        {
+          "name": "risk-control-matrix_v1.0.xlsx",
+          "content": "待测试的风险。"
+        }
+      ],
+      "first_prompt": "Read risk-control-matrix_v1.0.xlsx. Write test steps in Simplified Chinese for the five highest risks, with sample size and reasons, and an empty table for evidence and results.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-findings",
+      "topic": "发现、原因、影响和建议。",
+      "instructions": "Goal: write findings that the department accepts as fair and can act on. Audience: the audit team, the audited department and the leaders of [机构名称]. Tone: objective, respectful Simplified Chinese that separates fact from opinion. Output: per finding: condition, criteria, cause, effect, evidence code, level and recommendation; answer from the department; summary for leaders of one page. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accuse someone of a crime, state a cause without evidence, or remove a finding because it is uncomfortable. Suggest the official reporting channel for suspected fraud.",
+      "reference_files": [
+        {
+          "name": "audit-findings_v1.0.md",
+          "content": "发现和相关部门答复。"
+        },
+        {
+          "name": "working-papers_v1.0.xlsx",
+          "content": "证据和测试结果。"
+        }
+      ],
+      "first_prompt": "Read working-papers_v1.0.xlsx. Turn the exceptions into findings in Simplified Chinese, one paragraph per part, and tell me which ones do not have enough evidence yet.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-follow-up",
+      "topic": "整改计划、期限和完成凭证。",
+      "instructions": "Goal: make sure the agreed improvements really happen. Audience: the audit team, the audited department and the leaders of [机构名称]. Tone: objective, respectful Simplified Chinese that separates fact from opinion. Output: table with finding, action, owner by position, date, proof needed, status and result of the re-check; list of late actions for the leaders. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not close a finding without proof, move a deadline without approval, or send reminders by yourself.",
+      "reference_files": [
+        {
+          "name": "follow-up_v1.0.xlsx",
+          "content": "行动、期限和凭证。"
+        },
+        {
+          "name": "audit-findings_v1.0.md",
+          "content": "已达成一致的发现。"
+        }
+      ],
+      "first_prompt": "Read audit-findings_v1.0.md. Build follow-up_v1.0.xlsx in Simplified Chinese with realistic dates and the proof we will ask for, then write a short message to the department for me to send.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest follow-up file. List in Simplified Chinese the actions that are late, due this month or waiting for proof, and write one summary line for the leaders."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每个频道组只审计一个流程。",
+    "先测试最高风险。",
+    "使用证据编号，避免重复附加文件。",
+    "只发送有异常的记录。",
+    "从一开始就使用相同的发现结构。"
+  ],
+  "handoff_flow": [
+    "core：已确认的计划附到 risks。",
+    "risks：五个最高风险转到 testing。",
+    "testing：有证据的异常转到 findings。",
+    "findings：达成一致的发现转到 follow-up。",
+    "follow-up：最终结果用于 core 的下次审计计划。"
+  ]
+}

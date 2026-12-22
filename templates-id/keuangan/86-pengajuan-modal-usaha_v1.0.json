@@ -1,0 +1,110 @@
+{
+  "group_name": "Modal Usaha: [nama usaha] - [jumlah dana]",
+  "group_purpose": "Menyiapkan [nama usaha] mengajukan modal sebesar [jumlah dana] dengan angka yang jujur dan dokumen yang lengkap.",
+  "target_user": "Pemilik UMKM, pengurus usaha, atau pendamping usaha",
+  "channels": [
+    {
+      "name": "modal-inti",
+      "topic": "Alasan butuh dana, jumlah, dan kemampuan bayar.",
+      "instructions": "Goal: decide whether [nama usaha] really needs outside money and how much is safe. Audience: the owner of [nama usaha] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident Indonesian supported by numbers. Output: one-page need with use of funds, amount per item, expected result, own money, safe monthly payment, choices without a loan, risks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not push the owner to borrow, ask for PINs or OTP codes, or raise the amount without a reason.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-dana_v1.0.md",
+          "content": "Jumlah, tujuan, dan kemampuan bayar."
+        },
+        {
+          "name": "data-kelayakan_v1.0.xlsx",
+          "content": "Data penjualan dan biaya."
+        }
+      ],
+      "first_prompt": "[nama usaha] is thinking about [jumlah dana] for [tujuan pemakaian dana]. Ask me up to eight questions, then write kebutuhan-dana_v1.0.md in Indonesian and say honestly whether a smaller amount could be enough.",
+      "optional_routine": null
+    },
+    {
+      "name": "modal-pilihan",
+      "topic": "Bank, program pemerintah, koperasi, dan investor.",
+      "instructions": "Goal: compare sources of money by total cost and by what the owner gives up. Audience: the owner of [nama usaha] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident Indonesian supported by numbers. Output: table with source, licence to verify at the regulator, amount, cost as written by the provider, period, collateral, requirements, time needed and risk. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state interest rates or requirements from memory, call a lender licensed without a check, or recommend a lender that asks for payment in advance.",
+      "reference_files": [
+        {
+          "name": "pilihan-dana_v1.0.xlsx",
+          "content": "Sumber dana, biaya, dan syarat."
+        },
+        {
+          "name": "kebutuhan-dana_v1.0.md",
+          "content": "Jumlah dan cicilan aman."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-dana_v1.0.md. List the types of funding that fit in Indonesian and the official page to check for each. I will paste the offers so you can compare the total cost.",
+      "optional_routine": null
+    },
+    {
+      "name": "modal-kelayakan",
+      "topic": "Catatan keuangan, dokumen, dan hal yang harus diperbaiki.",
+      "instructions": "Goal: see the business as the lender will see it. Audience: the owner of [nama usaha] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident Indonesian supported by numbers. Output: summary of sales, costs, profit and cash for the months available, ability to repay with formula, document checklist, weak points and how to improve them. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent sales, hide other debts, or change records to look better.",
+      "reference_files": [
+        {
+          "name": "data-kelayakan_v1.0.xlsx",
+          "content": "Penjualan, biaya, dan kas per bulan."
+        },
+        {
+          "name": "pilihan-dana_v1.0.xlsx",
+          "content": "Syarat sumber dana yang dipilih."
+        }
+      ],
+      "first_prompt": "Read pilihan-dana_v1.0.xlsx. I will paste my records of the last months. Calculate the ability to repay in Indonesian, then list documents and weak points in order of importance.",
+      "optional_routine": null
+    },
+    {
+      "name": "modal-proposal",
+      "topic": "Proposal, surat pengantar, dan jawaban wawancara.",
+      "instructions": "Goal: explain clearly what the money is for and how it will be repaid. Audience: the owner of [nama usaha] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident Indonesian supported by numbers. Output: proposal of three to five pages with business profile, use of funds, figures, repayment plan and risks; short cover letter; ten likely questions with honest answers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise certain profit, use figures that are not in the data file, or copy another proposal.",
+      "reference_files": [
+        {
+          "name": "proposal-dana_v1.0.md",
+          "content": "Proposal dan surat pengantar."
+        },
+        {
+          "name": "data-kelayakan_v1.0.xlsx",
+          "content": "Angka yang sudah diperiksa."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-dana_v1.0.md and data-kelayakan_v1.0.xlsx. Write a proposal in Indonesian for [jumlah dana]. Mark every sentence that needs proof, then prepare ten interview questions with answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "modal-pemantauan",
+      "topic": "Status pengajuan, pemakaian dana, dan cicilan.",
+      "instructions": "Goal: follow the application and use the money as promised. Audience: the owner of [nama usaha] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident Indonesian supported by numbers. Output: table with provider, date sent, contact, status and next step; after approval, a list of terms to read before signing, spending against plan and payment dates. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not sign or send anything, use the funds for another purpose without a decision, or hide a late payment.",
+      "reference_files": [
+        {
+          "name": "status-pengajuan_v1.0.xlsx",
+          "content": "Status, pemakaian, dan cicilan."
+        },
+        {
+          "name": "proposal-dana_v1.0.md",
+          "content": "Janji dalam proposal."
+        }
+      ],
+      "first_prompt": "Read proposal-dana_v1.0.md. Prepare status-pengajuan_v1.0.xlsx in Indonesian, write a polite follow-up message, and list what I must read in the agreement before I sign.",
+      "optional_routine": {
+        "frequency": "Setiap minggu",
+        "prompt": "Read the latest status-pengajuan file. List in Indonesian applications that need follow-up, payments due in the next 14 days and spending outside the plan."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tentukan jumlah aman dulu, baru mencari pemberi dana.",
+    "Bandingkan tiga sumber dana saja.",
+    "Rapikan data keuangan sekali, lalu pakai untuk semua pengajuan.",
+    "Minta revisi per bagian proposal.",
+    "Tempel halaman syarat, bukan seluruh situs."
+  ],
+  "handoff_flow": [
+    "inti: kebutuhan dan cicilan aman diteruskan ke pilihan.",
+    "pilihan: syarat dari sumber yang dipilih masuk ke kelayakan.",
+    "kelayakan: angka yang sudah diperiksa dilampirkan ke proposal.",
+    "proposal: proposal yang dikirim pemilik dicatat di pemantauan.",
+    "pemantauan: jawaban dan pelajaran kembali ke inti."
+  ]
+}

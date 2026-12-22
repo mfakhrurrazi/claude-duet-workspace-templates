@@ -2,7 +2,7 @@
 
 **Bahasa Indonesia** | [English](README.en.md) | [简体中文](README.cn.md)
 
-Tujuh puluh tiga template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
+Sembilan puluh satu template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
 
 Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](templates-en), dan Cina di [templates-cn](templates-cn). Di dalamnya, template dikelompokkan menurut jenis pekerjaan. Nomor dan susunannya sama di ketiga bahasa.
 
@@ -90,6 +90,24 @@ Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 |---:|---|---|---|
 | 14 | [Keuangan Pribadi dan Keluarga](templates-id/keuangan/14-keuangan-keluarga_v1.0.json) | Perorangan, pasangan, atau keluarga yang ingin keuangannya lebih rapi | inti, anggaran, pengeluaran, tabungan-utang, evaluasi-bulanan |
 | 17 | [Keuangan dan Pembukuan Usaha](templates-id/keuangan/17-pembukuan-usaha_v1.0.json) | Pemilik usaha kecil atau staf administrasi keuangan | inti, transaksi, tagihan, pajak, laporan |
+| 73 | [Investasi untuk Pemula](templates-id/keuangan/73-investasi-pemula_v1.0.json) | Orang yang baru mulai atau ingin mulai berinvestasi | inti, belajar, periksa, catatan, tinjauan |
+| 74 | [Perencanaan Pensiun](templates-id/keuangan/74-perencanaan-pensiun_v1.0.json) | Pekerja, pelaku usaha, atau pasangan yang menyiapkan masa pensiun | inti, kebutuhan, sumber-dana, skenario, langkah |
+| 75 | [Pelunasan Utang dan Cicilan](templates-id/keuangan/75-pelunasan-utang_v1.0.json) | Perorangan atau keluarga yang ingin melunasi beberapa utang | inti, daftar, rencana, negosiasi, kemajuan |
+| 76 | [Dana Pendidikan Anak](templates-id/keuangan/76-dana-pendidikan-anak_v1.0.json) | Orang tua atau wali yang menyiapkan biaya sekolah dan kuliah | inti, biaya, tabungan, bantuan, tinjauan |
+| 77 | [Beli Rumah dan KPR](templates-id/keuangan/77-beli-rumah-kpr_v1.0.json) | Pembeli rumah pertama, pasangan, atau keluarga | inti, kemampuan, survei, pembiayaan, dokumen |
+| 78 | [Asuransi dan Perlindungan Keluarga](templates-id/keuangan/78-asuransi-perlindungan_v1.0.json) | Perorangan atau keluarga yang punya atau mempertimbangkan asuransi | inti, polis, baca, banding, klaim |
+| 79 | [Pajak Pribadi](templates-id/keuangan/79-pajak-pribadi_v1.0.json) | Karyawan, pekerja lepas, atau pemilik usaha perorangan | inti, dokumen, rekap, aturan, jadwal |
+| 80 | [Keuangan Pekerja Lepas dan Penghasilan Sampingan](templates-id/keuangan/80-keuangan-pekerja-lepas_v1.0.json) | Pekerja lepas, pekerja mandiri, atau karyawan dengan usaha sampingan | inti, tarif, tagihan, penghasilan, tinjauan |
+| 81 | [Anggaran dan Proyeksi Usaha](templates-id/keuangan/81-anggaran-proyeksi-usaha_v1.0.json) | Pemilik usaha, manajer keuangan, atau kepala bagian | inti, pendapatan, biaya, skenario, realisasi |
+| 82 | [Laporan dan Analisis Keuangan](templates-id/keuangan/82-laporan-analisis-keuangan_v1.0.json) | Staf keuangan, akuntan, analis, atau manajer | inti, data, analisis, laporan, rapat |
+| 83 | [Piutang dan Tagihan Usaha](templates-id/keuangan/83-piutang-tagihan_v1.0.json) | Staf keuangan, bagian penagihan, atau pemilik usaha | inti, faktur, umur-piutang, penagihan, pembayaran |
+| 84 | [Klaim Biaya dan Pengeluaran Kantor](templates-id/keuangan/84-klaim-biaya-kantor_v1.0.json) | Staf administrasi, keuangan, atau pengelola kantor | inti, pengajuan, pemeriksaan, pembayaran, laporan |
+| 85 | [Audit Internal dan Pengendalian](templates-id/keuangan/85-audit-internal_v1.0.json) | Auditor internal, tim kepatuhan, atau pengawas lembaga | inti, risiko, pengujian, temuan, tindak-lanjut |
+| 86 | [Pengajuan Modal dan Pinjaman Usaha](templates-id/keuangan/86-pengajuan-modal-usaha_v1.0.json) | Pemilik UMKM, pengurus usaha, atau pendamping usaha | inti, pilihan, kelayakan, proposal, pemantauan |
+| 87 | [Arus Kas Usaha](templates-id/keuangan/87-arus-kas-usaha_v1.0.json) | Pemilik usaha kecil, manajer toko, atau staf keuangan | inti, catatan, proyeksi, stok-bayar, tinjauan |
+| 88 | [Keuangan Koperasi](templates-id/keuangan/88-keuangan-koperasi_v1.0.json) | Pengurus, pengawas, atau staf koperasi | inti, simpan-pinjam, unit-usaha, laporan, rapat-anggota |
+| 89 | [HPP dan Harga Jual](templates-id/keuangan/89-hpp-harga-jual_v1.0.json) | Pemilik usaha makanan, kerajinan, toko, atau jasa | inti, hpp, pasar, harga, tinjauan |
+| 90 | [Kas Organisasi dan Komunitas](templates-id/keuangan/90-kas-organisasi_v1.0.json) | Bendahara RT, tempat ibadah, sekolah, yayasan, atau komunitas | inti, buku-kas, iuran-donasi, kegiatan, laporan |
 
 ### [Pendidikan dan Pelatihan](templates-id/pendidikan-pelatihan)
 

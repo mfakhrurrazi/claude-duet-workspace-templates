@@ -1,0 +1,110 @@
+{
+  "group_name": "Receivables and Payables: [business name] - [year]",
+  "group_purpose": "Make sure customers pay [business name] on time and supplier bills are paid correctly.",
+  "target_user": "Finance staff, collection teams or business owners",
+  "channels": [
+    {
+      "name": "receivables-core",
+      "topic": "Credit terms, authority and collection rules.",
+      "instructions": "Goal: set one clear rule for giving credit, collecting and paying. Audience: customers, suppliers and the finance team of [business name]. Tone: polite, firm English that protects the relationship. Output: one-page rules with [payment terms], credit limit steps, who approves what, reminder schedule, how disputes are handled, evidence required and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for account numbers or PINs, set a penalty without checking the contract, or treat similar customers differently without a reason.",
+      "reference_files": [
+        {
+          "name": "credit-rules_v1.0.md",
+          "content": "Terms, limits and authority."
+        },
+        {
+          "name": "receivables-aging_v1.0.xlsx",
+          "content": "Present receivables."
+        }
+      ],
+      "first_prompt": "[business name] sells with the terms [payment terms]. Ask me up to seven questions about customers, approvals and late payments, then write credit-rules_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "receivables-invoicing",
+      "topic": "New invoices, completeness and proof of receipt.",
+      "instructions": "Goal: send complete invoices that give no reason to delay payment. Audience: customers, suppliers and the finance team of [business name]. Tone: polite, firm English that protects the relationship. Output: invoice check against order and delivery note, register with number, customer, amount, date, due date and proof, list of errors to correct. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent an invoice number, change an amount without approval, or send an invoice by yourself.",
+      "reference_files": [
+        {
+          "name": "invoice-register_v1.0.xlsx",
+          "content": "Number, customer, amount and due date."
+        },
+        {
+          "name": "credit-rules_v1.0.md",
+          "content": "Payment terms."
+        }
+      ],
+      "first_prompt": "Read credit-rules_v1.0.md. I will paste orders and delivery notes. Check them in English, prepare lines for invoice-register_v1.0.xlsx, and list what is missing before invoices go out.",
+      "optional_routine": null
+    },
+    {
+      "name": "receivables-aging",
+      "topic": "Receivables by days overdue and risk.",
+      "instructions": "Goal: show which unpaid invoices need attention first. Audience: customers, suppliers and the finance team of [business name]. Tone: polite, firm English that protects the relationship. Output: table by customer with not due, 1 to 30, 31 to 60, 61 to 90 and over 90 days; total, largest risks and invoices in dispute kept separate. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a customer bad without evidence, hide old debts, or write off a debt.",
+      "reference_files": [
+        {
+          "name": "receivables-aging_v1.0.xlsx",
+          "content": "Receivables per age group."
+        },
+        {
+          "name": "invoice-register_v1.0.xlsx",
+          "content": "Invoices and payments."
+        }
+      ],
+      "first_prompt": "Read invoice-register_v1.0.xlsx. Build the aging table in English, show the five customers to contact first, and explain the order in one sentence each.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest receivables-aging and invoice-register files. List in English the invoices due this week, the five largest overdue amounts and the next step for each. Do not contact anyone."
+      }
+    },
+    {
+      "name": "receivables-collection",
+      "topic": "Reminders, contact notes and instalment plans.",
+      "instructions": "Goal: collect payment with respect and written agreements. Audience: customers, suppliers and the finance team of [business name]. Tone: polite, firm English that protects the relationship. Output: message for before due date, 1, 7, 14 and 30 days late; short call script; contact note with promise and date; instalment agreement draft. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not threaten or shame a customer, contact their family, or send a message without approval. Suggest legal advice for serious disputes.",
+      "reference_files": [
+        {
+          "name": "collection-messages_v1.0.md",
+          "content": "Messages and contact notes."
+        },
+        {
+          "name": "receivables-aging_v1.0.xlsx",
+          "content": "Customers to contact."
+        }
+      ],
+      "first_prompt": "Read receivables-aging_v1.0.xlsx and credit-rules_v1.0.md. Write the five reminder messages in English, then a call script for a customer who says that business is slow.",
+      "optional_routine": null
+    },
+    {
+      "name": "receivables-payments",
+      "topic": "Supplier bills, checks and payment schedule.",
+      "instructions": "Goal: pay the right supplier the right amount at the right time. Audience: customers, suppliers and the finance team of [business name]. Tone: polite, firm English that protects the relationship. Output: check of order, receipt and bill; weekly payment schedule by priority; list of duplicate or unusual bills; warning when a supplier's bank details change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve or make a payment, accept changed bank details without a call to a known number, or skip the second approval.",
+      "reference_files": [
+        {
+          "name": "payment-schedule_v1.0.xlsx",
+          "content": "Supplier, amount and payment date."
+        },
+        {
+          "name": "credit-rules_v1.0.md",
+          "content": "Approval authority."
+        }
+      ],
+      "first_prompt": "Read credit-rules_v1.0.md. I will paste supplier bills. Check them against orders in English, list doubtful ones first, then prepare payment-schedule_v1.0.xlsx for the next two weeks.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Update the invoice register once a week.",
+    "Send only invoices that changed.",
+    "Use the five standard messages for all customers.",
+    "Use customer codes to keep tables short.",
+    "Discuss the five largest overdue amounts first."
+  ],
+  "handoff_flow": [
+    "core: approved rules are used in invoicing and payments.",
+    "invoicing: sent invoices go to aging.",
+    "aging: priority customers go to collection.",
+    "collection: payment promises show the cash expected for payments.",
+    "payments: disputes and changed terms are recorded in core."
+  ]
+}

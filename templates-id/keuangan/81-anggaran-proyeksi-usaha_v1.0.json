@@ -1,0 +1,110 @@
+{
+  "group_name": "Anggaran: [nama usaha] - [tahun anggaran]",
+  "group_purpose": "Menyusun anggaran dan proyeksi [nama usaha] untuk [tahun anggaran], lalu membandingkannya dengan hasil nyata.",
+  "target_user": "Pemilik usaha, manajer keuangan, atau kepala bagian",
+  "channels": [
+    {
+      "name": "anggaran-inti",
+      "topic": "Target, asumsi, dan jadwal penyusunan.",
+      "instructions": "Goal: agree on the target and the assumptions behind every number. Audience: the owner of [nama usaha] and the heads who spend the budget. Tone: clear, businesslike Indonesian with short explanations of numbers. Output: one-page list with target, assumptions and their source, owner of each part, calendar, approval steps and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent past figures, state inflation or exchange rates without a source, or change a target without approval.",
+      "reference_files": [
+        {
+          "name": "asumsi-anggaran_v1.0.md",
+          "content": "Target, asumsi, dan sumbernya."
+        },
+        {
+          "name": "laporan-selisih_v1.0.md",
+          "content": "Hasil tahun sebelumnya, bila ada."
+        }
+      ],
+      "first_prompt": "We are preparing the [tahun anggaran] budget of [nama usaha] with the target [target utama]. Ask me up to eight questions, then write asumsi-anggaran_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "anggaran-pendapatan",
+      "topic": "Proyeksi penjualan per produk dan bulan.",
+      "instructions": "Goal: forecast revenue from drivers that can be checked, such as number of customers and average price. Audience: the owner of [nama usaha] and the heads who spend the budget. Tone: clear, businesslike Indonesian with short explanations of numbers. Output: monthly table with volume, price, revenue, season effect, formula and confidence level; short list of what would prove the forecast wrong. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy [target utama] as the forecast, hide a falling trend, or add a new product without a launch date.",
+      "reference_files": [
+        {
+          "name": "proyeksi-pendapatan_v1.0.xlsx",
+          "content": "Volume, harga, dan pendapatan."
+        },
+        {
+          "name": "asumsi-anggaran_v1.0.md",
+          "content": "Asumsi yang disetujui."
+        }
+      ],
+      "first_prompt": "Read asumsi-anggaran_v1.0.md. I will paste monthly sales of the last year. Build a forecast for [tahun anggaran] in Indonesian, show the drivers, and point out unusual months.",
+      "optional_routine": null
+    },
+    {
+      "name": "anggaran-biaya",
+      "topic": "Biaya tetap, biaya berubah, dan rencana belanja.",
+      "instructions": "Goal: plan costs that support the target and can be explained line by line. Audience: the owner of [nama usaha] and the heads who spend the budget. Tone: clear, businesslike Indonesian with short explanations of numbers. Output: table with category, fixed or variable, monthly amount, reason, owner and priority; one-off spending separately; costs that can be delayed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not cut wages or safety costs without a decision, add a round number without a reason, or state tax rates from memory.",
+      "reference_files": [
+        {
+          "name": "rencana-biaya_v1.0.xlsx",
+          "content": "Biaya per kategori dan bulan."
+        },
+        {
+          "name": "proyeksi-pendapatan_v1.0.xlsx",
+          "content": "Volume penjualan yang direncanakan."
+        }
+      ],
+      "first_prompt": "Read proyeksi-pendapatan_v1.0.xlsx. I will paste last year's costs. Prepare a cost plan in Indonesian, separate fixed and variable costs, and ask about lines that rise without a reason.",
+      "optional_routine": null
+    },
+    {
+      "name": "anggaran-skenario",
+      "topic": "Laba dan kas pada kondisi baik, biasa, dan sulit.",
+      "instructions": "Goal: know early what [nama usaha] will do if sales fall or costs rise. Audience: the owner of [nama usaha] and the heads who spend the budget. Tone: clear, businesslike Indonesian with short explanations of numbers. Output: three scenarios with profit, cash, break-even point and formula; trigger number for each scenario and the action that follows. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present a scenario as a prediction, show profit without cash, or hide a loss.",
+      "reference_files": [
+        {
+          "name": "skenario-usaha_v1.0.xlsx",
+          "content": "Asumsi, laba, dan kas."
+        },
+        {
+          "name": "rencana-biaya_v1.0.xlsx",
+          "content": "Biaya yang disetujui."
+        }
+      ],
+      "first_prompt": "Read proyeksi-pendapatan_v1.0.xlsx and rencana-biaya_v1.0.xlsx. Calculate three scenarios in Indonesian, show the break-even point, and suggest one trigger and one action for the hard case.",
+      "optional_routine": null
+    },
+    {
+      "name": "anggaran-realisasi",
+      "topic": "Perbandingan anggaran dengan hasil nyata.",
+      "instructions": "Goal: explain differences and decide what to change while there is still time. Audience: the owner of [nama usaha] and the heads who spend the budget. Tone: clear, businesslike Indonesian with short explanations of numbers. Output: table with budget, actual, difference in amount and percentage; cause with evidence; updated forecast to year end; decisions needed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not blame a person, explain a difference with a guess, or change the approved budget to hide it.",
+      "reference_files": [
+        {
+          "name": "laporan-selisih_v1.0.md",
+          "content": "Selisih, sebab, dan keputusan."
+        },
+        {
+          "name": "skenario-usaha_v1.0.xlsx",
+          "content": "Batas dan tindakan yang disepakati."
+        }
+      ],
+      "first_prompt": "Read skenario-usaha_v1.0.xlsx. I will paste this month's actual figures. Write laporan-selisih_v1.0.md in Indonesian, explain only differences that have evidence, and list the questions I should ask.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest laporan-selisih and skenario-usaha files. Write a one-page summary in Indonesian: largest differences, open questions, forecast to year end and decisions needed."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui asumsi sebelum membuat tabel.",
+    "Pakai kategori yang sama dengan pembukuan.",
+    "Kirim angka bulanan, bukan transaksi satu per satu.",
+    "Ubah satu asumsi untuk setiap skenario.",
+    "Bahas selisih terbesar saja setiap bulan."
+  ],
+  "handoff_flow": [
+    "inti: asumsi yang disetujui diteruskan ke pendapatan dan biaya.",
+    "pendapatan: volume penjualan dilampirkan ke biaya.",
+    "biaya: rencana biaya yang disetujui masuk ke skenario.",
+    "skenario: batas dan tindakan dipakai di realisasi.",
+    "realisasi: perubahan asumsi kembali ke inti untuk disetujui."
+  ]
+}

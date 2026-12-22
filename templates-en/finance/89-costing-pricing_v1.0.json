@@ -1,0 +1,110 @@
+{
+  "group_name": "Costing and Pricing: [business name] - [product or service]",
+  "group_purpose": "Calculate the real cost of [product or service] at [business name] and set a price that is profitable and fair.",
+  "target_user": "Owners of food, craft, retail or service businesses",
+  "channels": [
+    {
+      "name": "pricing-core",
+      "topic": "Pricing goal, profit target and discount rules.",
+      "instructions": "Goal: agree on what the price must achieve. Audience: the owner of [business name], who wants to know the real profit per item. Tone: simple, practical English with every formula shown. Output: one-page basis with products, customers, [sales channels], profit target chosen by the owner, lowest acceptable profit, discount rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose the profit target for the owner, ask for account data, or suggest misleading prices.",
+      "reference_files": [
+        {
+          "name": "pricing-basis_v1.0.md",
+          "content": "Goal, target and rules."
+        },
+        {
+          "name": "price-list_v1.0.xlsx",
+          "content": "Present prices."
+        }
+      ],
+      "first_prompt": "[business name] sells [product or service] through [sales channels]. Ask me up to seven questions, then write pricing-basis_v1.0.md in English on one page.",
+      "optional_routine": null
+    },
+    {
+      "name": "pricing-costing",
+      "topic": "Materials, labour, packaging and shared costs.",
+      "instructions": "Goal: calculate the full cost of one unit. Audience: the owner of [business name], who wants to know the real profit per item. Tone: simple, practical English with every formula shown. Output: table with materials and amounts, waste, labour time including the owner's own work, packaging, share of rent and power with the method shown, total cost per unit. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the price of materials, forget the owner's working time, or leave out waste and packaging.",
+      "reference_files": [
+        {
+          "name": "cost-calculation_v1.0.xlsx",
+          "content": "Cost per unit and formulas."
+        },
+        {
+          "name": "pricing-basis_v1.0.md",
+          "content": "Products to calculate."
+        }
+      ],
+      "first_prompt": "I will list the materials, amounts and time for [product or service]. Calculate the cost per unit in English, show the formulas, and ask about costs I may have forgotten.",
+      "optional_routine": null
+    },
+    {
+      "name": "pricing-market",
+      "topic": "Competitor prices, product value and buying power.",
+      "instructions": "Goal: understand what customers compare and why they choose [business name]. Audience: the owner of [business name], who wants to know the real profit per item. Tone: simple, practical English with every formula shown. Output: table with competitor product, size, price, place and date seen, difference in quality or service; reasons a customer would pay more or less; range that makes sense. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent competitor prices, copy the cheapest price, or agree on prices with a competitor.",
+      "reference_files": [
+        {
+          "name": "market-prices_v1.0.xlsx",
+          "content": "Comparison prices and dates."
+        },
+        {
+          "name": "pricing-basis_v1.0.md",
+          "content": "Customers and sales channels."
+        }
+      ],
+      "first_prompt": "I will paste prices I have seen for products like [product or service]. Compare them in English per equal size, and explain what makes ours different.",
+      "optional_routine": null
+    },
+    {
+      "name": "pricing-price",
+      "topic": "Selling price, bundles, wholesale and discounts.",
+      "instructions": "Goal: set prices that still leave profit in every channel. Audience: the owner of [business name], who wants to know the real profit per item. Tone: simple, practical English with every formula shown. Output: table per channel with cost, channel fees entered by the owner, price, profit in money and percentage; bundle and wholesale price; largest discount that is still safe. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state platform fees from memory, set a price below cost without a warning, or use a false original price for a discount.",
+      "reference_files": [
+        {
+          "name": "price-list_v1.0.xlsx",
+          "content": "Price per product and channel."
+        },
+        {
+          "name": "cost-calculation_v1.0.xlsx",
+          "content": "Checked unit cost."
+        }
+      ],
+      "first_prompt": "Read cost-calculation_v1.0.xlsx, market-prices_v1.0.xlsx and pricing-basis_v1.0.md. Suggest three prices for [product or service] in English, show the profit per channel, and tell me the largest safe discount.",
+      "optional_routine": null
+    },
+    {
+      "name": "pricing-review",
+      "topic": "Effect of prices, cost increases and notices.",
+      "instructions": "Goal: change prices for a clear reason and tell customers honestly. Audience: the owner of [business name], who wants to know the real profit per item. Tone: simple, practical English with every formula shown. Output: comparison of sales and profit before and after, materials that became more expensive, choice of new price, size or recipe, and a short notice for customers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not reduce size or quality without telling customers, change prices without approval, or judge from a few days of sales.",
+      "reference_files": [
+        {
+          "name": "price-review_v1.0.md",
+          "content": "Effects, causes and decisions."
+        },
+        {
+          "name": "price-list_v1.0.xlsx",
+          "content": "Prices in use."
+        }
+      ],
+      "first_prompt": "Read price-list_v1.0.xlsx and cost-calculation_v1.0.xlsx. I will paste sales and new material prices. Tell me in English which product needs a new price and write the notice for customers.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest cost-calculation and price-list files. List in English the products whose profit is below the lowest limit, the cause and one choice for each."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Calculate the three best sellers first.",
+    "Use one cost table for all products.",
+    "Update only the materials whose price changed.",
+    "Compare at most five competitors.",
+    "Review prices monthly, not daily."
+  ],
+  "handoff_flow": [
+    "core: products and targets go to costing.",
+    "costing: the checked cost is attached to price.",
+    "market: the sensible price range goes to price.",
+    "price: approved prices are used for sales, then results go to review.",
+    "review: new pricing rules are recorded in core."
+  ]
+}

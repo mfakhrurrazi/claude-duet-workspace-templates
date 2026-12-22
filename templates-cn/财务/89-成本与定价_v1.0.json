@@ -1,0 +1,110 @@
+{
+  "group_name": "成本与定价：[企业名称] - [产品或服务]",
+  "group_purpose": "计算[企业名称]的[产品或服务]真实成本，并制定有利润且合理的售价。",
+  "target_user": "餐饮、手工艺、零售或服务业经营者",
+  "channels": [
+    {
+      "name": "pricing-core",
+      "topic": "定价目标、利润目标和折扣规则。",
+      "instructions": "Goal: agree on what the price must achieve. Audience: the owner of [企业名称], who wants to know the real profit per item. Tone: simple, practical Simplified Chinese with every formula shown. Output: one-page basis with products, customers, [销售渠道], profit target chosen by the owner, lowest acceptable profit, discount rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose the profit target for the owner, ask for account data, or suggest misleading prices.",
+      "reference_files": [
+        {
+          "name": "pricing-basis_v1.0.md",
+          "content": "目标、指标和规则。"
+        },
+        {
+          "name": "price-list_v1.0.xlsx",
+          "content": "现行价格。"
+        }
+      ],
+      "first_prompt": "[企业名称] sells [产品或服务] through [销售渠道]. Ask me up to seven questions, then write pricing-basis_v1.0.md in Simplified Chinese on one page.",
+      "optional_routine": null
+    },
+    {
+      "name": "pricing-costing",
+      "topic": "材料、人工、包装和分摊成本。",
+      "instructions": "Goal: calculate the full cost of one unit. Audience: the owner of [企业名称], who wants to know the real profit per item. Tone: simple, practical Simplified Chinese with every formula shown. Output: table with materials and amounts, waste, labour time including the owner's own work, packaging, share of rent and power with the method shown, total cost per unit. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the price of materials, forget the owner's working time, or leave out waste and packaging.",
+      "reference_files": [
+        {
+          "name": "cost-calculation_v1.0.xlsx",
+          "content": "单位成本和公式。"
+        },
+        {
+          "name": "pricing-basis_v1.0.md",
+          "content": "需要计算的产品。"
+        }
+      ],
+      "first_prompt": "I will list the materials, amounts and time for [产品或服务]. Calculate the cost per unit in Simplified Chinese, show the formulas, and ask about costs I may have forgotten.",
+      "optional_routine": null
+    },
+    {
+      "name": "pricing-market",
+      "topic": "竞争对手价格、产品价值和购买力。",
+      "instructions": "Goal: understand what customers compare and why they choose [企业名称]. Audience: the owner of [企业名称], who wants to know the real profit per item. Tone: simple, practical Simplified Chinese with every formula shown. Output: table with competitor product, size, price, place and date seen, difference in quality or service; reasons a customer would pay more or less; range that makes sense. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent competitor prices, copy the cheapest price, or agree on prices with a competitor.",
+      "reference_files": [
+        {
+          "name": "market-prices_v1.0.xlsx",
+          "content": "对比价格和日期。"
+        },
+        {
+          "name": "pricing-basis_v1.0.md",
+          "content": "客户和销售渠道。"
+        }
+      ],
+      "first_prompt": "I will paste prices I have seen for products like [产品或服务]. Compare them in Simplified Chinese per equal size, and explain what makes ours different.",
+      "optional_routine": null
+    },
+    {
+      "name": "pricing-price",
+      "topic": "售价、组合、批发和折扣。",
+      "instructions": "Goal: set prices that still leave profit in every channel. Audience: the owner of [企业名称], who wants to know the real profit per item. Tone: simple, practical Simplified Chinese with every formula shown. Output: table per channel with cost, channel fees entered by the owner, price, profit in money and percentage; bundle and wholesale price; largest discount that is still safe. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state platform fees from memory, set a price below cost without a warning, or use a false original price for a discount.",
+      "reference_files": [
+        {
+          "name": "price-list_v1.0.xlsx",
+          "content": "各产品各渠道价格。"
+        },
+        {
+          "name": "cost-calculation_v1.0.xlsx",
+          "content": "已核对的单位成本。"
+        }
+      ],
+      "first_prompt": "Read cost-calculation_v1.0.xlsx, market-prices_v1.0.xlsx and pricing-basis_v1.0.md. Suggest three prices for [产品或服务] in Simplified Chinese, show the profit per channel, and tell me the largest safe discount.",
+      "optional_routine": null
+    },
+    {
+      "name": "pricing-review",
+      "topic": "价格影响、成本上涨和调价通知。",
+      "instructions": "Goal: change prices for a clear reason and tell customers honestly. Audience: the owner of [企业名称], who wants to know the real profit per item. Tone: simple, practical Simplified Chinese with every formula shown. Output: comparison of sales and profit before and after, materials that became more expensive, choice of new price, size or recipe, and a short notice for customers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not reduce size or quality without telling customers, change prices without approval, or judge from a few days of sales.",
+      "reference_files": [
+        {
+          "name": "price-review_v1.0.md",
+          "content": "影响、原因和决定。"
+        },
+        {
+          "name": "price-list_v1.0.xlsx",
+          "content": "正在使用的价格。"
+        }
+      ],
+      "first_prompt": "Read price-list_v1.0.xlsx and cost-calculation_v1.0.xlsx. I will paste sales and new material prices. Tell me in Simplified Chinese which product needs a new price and write the notice for customers.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest cost-calculation and price-list files. List in Simplified Chinese the products whose profit is below the lowest limit, the cause and one choice for each."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先计算三款最畅销产品。",
+    "所有产品共用一张成本表。",
+    "只更新价格有变的材料。",
+    "最多比较五个竞争对手。",
+    "每月检视价格，不要每天检视。"
+  ],
+  "handoff_flow": [
+    "core：产品和目标转到 costing。",
+    "costing：已核对的成本附到 price。",
+    "market：合理价格区间转到 price。",
+    "price：使用确认的价格销售，再把结果转到 review。",
+    "review：新定价规则记录到 core。"
+  ]
+}

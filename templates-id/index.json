@@ -694,6 +694,168 @@
       "version": "1.0",
       "prefix": "homeschool",
       "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 73,
+      "slug": "investasi-pemula",
+      "title": "Investasi untuk Pemula",
+      "file": "keuangan/73-investasi-pemula_v1.0.json",
+      "version": "1.0",
+      "prefix": "investasi",
+      "category": "keuangan"
+    },
+    {
+      "number": 74,
+      "slug": "perencanaan-pensiun",
+      "title": "Perencanaan Pensiun",
+      "file": "keuangan/74-perencanaan-pensiun_v1.0.json",
+      "version": "1.0",
+      "prefix": "pensiun",
+      "category": "keuangan"
+    },
+    {
+      "number": 75,
+      "slug": "pelunasan-utang",
+      "title": "Pelunasan Utang dan Cicilan",
+      "file": "keuangan/75-pelunasan-utang_v1.0.json",
+      "version": "1.0",
+      "prefix": "utang",
+      "category": "keuangan"
+    },
+    {
+      "number": 76,
+      "slug": "dana-pendidikan-anak",
+      "title": "Dana Pendidikan Anak",
+      "file": "keuangan/76-dana-pendidikan-anak_v1.0.json",
+      "version": "1.0",
+      "prefix": "danasekolah",
+      "category": "keuangan"
+    },
+    {
+      "number": 77,
+      "slug": "beli-rumah-kpr",
+      "title": "Beli Rumah dan KPR",
+      "file": "keuangan/77-beli-rumah-kpr_v1.0.json",
+      "version": "1.0",
+      "prefix": "kpr",
+      "category": "keuangan"
+    },
+    {
+      "number": 78,
+      "slug": "asuransi-perlindungan",
+      "title": "Asuransi dan Perlindungan Keluarga",
+      "file": "keuangan/78-asuransi-perlindungan_v1.0.json",
+      "version": "1.0",
+      "prefix": "asuransi",
+      "category": "keuangan"
+    },
+    {
+      "number": 79,
+      "slug": "pajak-pribadi",
+      "title": "Pajak Pribadi",
+      "file": "keuangan/79-pajak-pribadi_v1.0.json",
+      "version": "1.0",
+      "prefix": "pajak",
+      "category": "keuangan"
+    },
+    {
+      "number": 80,
+      "slug": "keuangan-pekerja-lepas",
+      "title": "Keuangan Pekerja Lepas dan Penghasilan Sampingan",
+      "file": "keuangan/80-keuangan-pekerja-lepas_v1.0.json",
+      "version": "1.0",
+      "prefix": "lepas",
+      "category": "keuangan"
+    },
+    {
+      "number": 81,
+      "slug": "anggaran-proyeksi-usaha",
+      "title": "Anggaran dan Proyeksi Usaha",
+      "file": "keuangan/81-anggaran-proyeksi-usaha_v1.0.json",
+      "version": "1.0",
+      "prefix": "anggaran",
+      "category": "keuangan"
+    },
+    {
+      "number": 82,
+      "slug": "laporan-analisis-keuangan",
+      "title": "Laporan dan Analisis Keuangan",
+      "file": "keuangan/82-laporan-analisis-keuangan_v1.0.json",
+      "version": "1.0",
+      "prefix": "analisis",
+      "category": "keuangan"
+    },
+    {
+      "number": 83,
+      "slug": "piutang-tagihan",
+      "title": "Piutang dan Tagihan Usaha",
+      "file": "keuangan/83-piutang-tagihan_v1.0.json",
+      "version": "1.0",
+      "prefix": "piutang",
+      "category": "keuangan"
+    },
+    {
+      "number": 84,
+      "slug": "klaim-biaya-kantor",
+      "title": "Klaim Biaya dan Pengeluaran Kantor",
+      "file": "keuangan/84-klaim-biaya-kantor_v1.0.json",
+      "version": "1.0",
+      "prefix": "klaim",
+      "category": "keuangan"
+    },
+    {
+      "number": 85,
+      "slug": "audit-internal",
+      "title": "Audit Internal dan Pengendalian",
+      "file": "keuangan/85-audit-internal_v1.0.json",
+      "version": "1.0",
+      "prefix": "audit",
+      "category": "keuangan"
+    },
+    {
+      "number": 86,
+      "slug": "pengajuan-modal-usaha",
+      "title": "Pengajuan Modal dan Pinjaman Usaha",
+      "file": "keuangan/86-pengajuan-modal-usaha_v1.0.json",
+      "version": "1.0",
+      "prefix": "modal",
+      "category": "keuangan"
+    },
+    {
+      "number": 87,
+      "slug": "arus-kas-usaha",
+      "title": "Arus Kas Usaha",
+      "file": "keuangan/87-arus-kas-usaha_v1.0.json",
+      "version": "1.0",
+      "prefix": "aruskas",
+      "category": "keuangan"
+    },
+    {
+      "number": 88,
+      "slug": "keuangan-koperasi",
+      "title": "Keuangan Koperasi",
+      "file": "keuangan/88-keuangan-koperasi_v1.0.json",
+      "version": "1.0",
+      "prefix": "koperasi",
+      "category": "keuangan"
+    },
+    {
+      "number": 89,
+      "slug": "hpp-harga-jual",
+      "title": "HPP dan Harga Jual",
+      "file": "keuangan/89-hpp-harga-jual_v1.0.json",
+      "version": "1.0",
+      "prefix": "hpp",
+      "category": "keuangan"
+    },
+    {
+      "number": 90,
+      "slug": "kas-organisasi",
+      "title": "Kas Organisasi dan Komunitas",
+      "file": "keuangan/90-kas-organisasi_v1.0.json",
+      "version": "1.0",
+      "prefix": "kas",
+      "category": "keuangan"
     }
   ]
 }

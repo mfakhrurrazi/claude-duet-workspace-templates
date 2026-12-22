@@ -1,0 +1,110 @@
+{
+  "group_name": "Budget: [business name] - [budget year]",
+  "group_purpose": "Prepare the budget and forecast of [business name] for [budget year], then compare them with actual results.",
+  "target_user": "Business owners, finance managers or department heads",
+  "channels": [
+    {
+      "name": "budget-core",
+      "topic": "Targets, assumptions and preparation schedule.",
+      "instructions": "Goal: agree on the target and the assumptions behind every number. Audience: the owner of [business name] and the heads who spend the budget. Tone: clear, businesslike English with short explanations of numbers. Output: one-page list with target, assumptions and their source, owner of each part, calendar, approval steps and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent past figures, state inflation or exchange rates without a source, or change a target without approval.",
+      "reference_files": [
+        {
+          "name": "budget-assumptions_v1.0.md",
+          "content": "Targets, assumptions and sources."
+        },
+        {
+          "name": "variance-report_v1.0.md",
+          "content": "Last year's results, if any."
+        }
+      ],
+      "first_prompt": "We are preparing the [budget year] budget of [business name] with the target [main target]. Ask me up to eight questions, then write budget-assumptions_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "budget-revenue",
+      "topic": "Sales forecast per product and month.",
+      "instructions": "Goal: forecast revenue from drivers that can be checked, such as number of customers and average price. Audience: the owner of [business name] and the heads who spend the budget. Tone: clear, businesslike English with short explanations of numbers. Output: monthly table with volume, price, revenue, season effect, formula and confidence level; short list of what would prove the forecast wrong. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy [main target] as the forecast, hide a falling trend, or add a new product without a launch date.",
+      "reference_files": [
+        {
+          "name": "revenue-forecast_v1.0.xlsx",
+          "content": "Volume, price and revenue."
+        },
+        {
+          "name": "budget-assumptions_v1.0.md",
+          "content": "Approved assumptions."
+        }
+      ],
+      "first_prompt": "Read budget-assumptions_v1.0.md. I will paste monthly sales of the last year. Build a forecast for [budget year] in English, show the drivers, and point out unusual months.",
+      "optional_routine": null
+    },
+    {
+      "name": "budget-costs",
+      "topic": "Fixed costs, variable costs and spending plans.",
+      "instructions": "Goal: plan costs that support the target and can be explained line by line. Audience: the owner of [business name] and the heads who spend the budget. Tone: clear, businesslike English with short explanations of numbers. Output: table with category, fixed or variable, monthly amount, reason, owner and priority; one-off spending separately; costs that can be delayed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not cut wages or safety costs without a decision, add a round number without a reason, or state tax rates from memory.",
+      "reference_files": [
+        {
+          "name": "cost-plan_v1.0.xlsx",
+          "content": "Costs per category and month."
+        },
+        {
+          "name": "revenue-forecast_v1.0.xlsx",
+          "content": "Planned sales volume."
+        }
+      ],
+      "first_prompt": "Read revenue-forecast_v1.0.xlsx. I will paste last year's costs. Prepare a cost plan in English, separate fixed and variable costs, and ask about lines that rise without a reason.",
+      "optional_routine": null
+    },
+    {
+      "name": "budget-scenarios",
+      "topic": "Profit and cash in good, normal and hard cases.",
+      "instructions": "Goal: know early what [business name] will do if sales fall or costs rise. Audience: the owner of [business name] and the heads who spend the budget. Tone: clear, businesslike English with short explanations of numbers. Output: three scenarios with profit, cash, break-even point and formula; trigger number for each scenario and the action that follows. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present a scenario as a prediction, show profit without cash, or hide a loss.",
+      "reference_files": [
+        {
+          "name": "business-scenarios_v1.0.xlsx",
+          "content": "Assumptions, profit and cash."
+        },
+        {
+          "name": "cost-plan_v1.0.xlsx",
+          "content": "Approved costs."
+        }
+      ],
+      "first_prompt": "Read revenue-forecast_v1.0.xlsx and cost-plan_v1.0.xlsx. Calculate three scenarios in English, show the break-even point, and suggest one trigger and one action for the hard case.",
+      "optional_routine": null
+    },
+    {
+      "name": "budget-actuals",
+      "topic": "Comparison of budget and actual results.",
+      "instructions": "Goal: explain differences and decide what to change while there is still time. Audience: the owner of [business name] and the heads who spend the budget. Tone: clear, businesslike English with short explanations of numbers. Output: table with budget, actual, difference in amount and percentage; cause with evidence; updated forecast to year end; decisions needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame a person, explain a difference with a guess, or change the approved budget to hide it.",
+      "reference_files": [
+        {
+          "name": "variance-report_v1.0.md",
+          "content": "Differences, causes and decisions."
+        },
+        {
+          "name": "business-scenarios_v1.0.xlsx",
+          "content": "Agreed triggers and actions."
+        }
+      ],
+      "first_prompt": "Read business-scenarios_v1.0.xlsx. I will paste this month's actual figures. Write variance-report_v1.0.md in English, explain only differences that have evidence, and list the questions I should ask.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest variance-report and business-scenarios files. Write a one-page summary in English: largest differences, open questions, forecast to year end and decisions needed."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the assumptions before making tables.",
+    "Use the same categories as the bookkeeping.",
+    "Send monthly figures, not single transactions.",
+    "Change one assumption per scenario.",
+    "Discuss only the largest differences each month."
+  ],
+  "handoff_flow": [
+    "core: approved assumptions go to revenue and costs.",
+    "revenue: the sales volume is attached to costs.",
+    "costs: the approved cost plan goes to scenarios.",
+    "scenarios: triggers and actions are used in actuals.",
+    "actuals: changed assumptions go back to core for approval."
+  ]
+}

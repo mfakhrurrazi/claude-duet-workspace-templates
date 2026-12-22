@@ -1,0 +1,107 @@
+{
+  "group_name": "购房：[购房者姓名] - [地区]",
+  "group_purpose": "帮助[购房者姓名]在[地区]购房，从还款能力、看房、房贷到交房。",
+  "target_user": "首次购房者、夫妻或家庭",
+  "channels": [
+    {
+      "name": "homebuying-core",
+      "topic": "需求、预算上限和家庭决定。",
+      "instructions": "Goal: agree on what the home must have and what the family will not pay. Audience: [购房者姓名] and family, who will live with this decision for years. Tone: clear, careful Simplified Chinese that explains each term. Output: one-page list of must-have, nice-to-have and deal-breakers, budget limit, target date, people who decide and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not push a purchase, compare with other families, or raise [预算上限] without approval.",
+      "reference_files": [
+        {
+          "name": "home-needs_v1.0.md",
+          "content": "需求、限度和决定。"
+        },
+        {
+          "name": "affordability_v1.0.xlsx",
+          "content": "初步财务情况。"
+        }
+      ],
+      "first_prompt": "We want to buy a home in [地区] with a limit of [预算上限]. Ask us up to eight questions, then write home-needs_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "homebuying-affordability",
+      "topic": "首付、安全月供和全部购房费用。",
+      "instructions": "Goal: find an instalment that still leaves room for daily life and savings. Audience: [购房者姓名] and family, who will live with this decision for years. Tone: clear, careful Simplified Chinese that explains each term. Output: table with income range, fixed costs, other debts, down payment, one-off buying costs to confirm, monthly home costs, and a test with a higher interest rate chosen by the family. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state interest rates, taxes or fees from memory, or treat the bank's maximum as the safe limit. Ask for the bank's or office's written figures.",
+      "reference_files": [
+        {
+          "name": "affordability_v1.0.xlsx",
+          "content": "收入、月供和费用。"
+        },
+        {
+          "name": "home-needs_v1.0.md",
+          "content": "预算上限。"
+        }
+      ],
+      "first_prompt": "Read home-needs_v1.0.md. I will paste our monthly numbers. Calculate a safe instalment range in Simplified Chinese, show the formula, and list every buying cost we still need to ask about.",
+      "optional_routine": null
+    },
+    {
+      "name": "homebuying-viewings",
+      "topic": "房源清单、看房结果和比较。",
+      "instructions": "Goal: compare homes with facts instead of first impressions. Audience: [购房者姓名] and family, who will live with this decision for years. Tone: clear, careful Simplified Chinese that explains each term. Output: visit checklist for building, water, electricity, flood risk, access and neighbours; score table using the family's criteria; questions for the seller. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a building safe from photos, invent market prices, or hide a deal-breaker behind a high score.",
+      "reference_files": [
+        {
+          "name": "home-viewings_v1.0.xlsx",
+          "content": "房源、评分和看房记录。"
+        },
+        {
+          "name": "home-needs_v1.0.md",
+          "content": "必备条件和不可接受项。"
+        }
+      ],
+      "first_prompt": "Read home-needs_v1.0.md. Make a one-page visit checklist in Simplified Chinese and a score table. After each visit I will paste my notes for you to compare.",
+      "optional_routine": null
+    },
+    {
+      "name": "homebuying-financing",
+      "topic": "房贷比较、条款和测算。",
+      "instructions": "Goal: understand the total cost of each mortgage offer. Audience: [购房者姓名] and family, who will live with this decision for years. Tone: clear, careful Simplified Chinese that explains each term. Output: table with bank, fixed period, rate after it as written in the offer, total paid, fees, early payment terms, insurance and questions; a simulation with the formula shown. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not recommend a bank as best without the written offer, fill in a missing rate, or suggest false income data.",
+      "reference_files": [
+        {
+          "name": "mortgage-comparison_v1.0.xlsx",
+          "content": "银行方案和测算。"
+        },
+        {
+          "name": "affordability_v1.0.xlsx",
+          "content": "家庭安全月供。"
+        }
+      ],
+      "first_prompt": "Read affordability_v1.0.xlsx. I will paste offers from two banks. Compare them in Simplified Chinese, show the total cost, and list the terms I should ask the bank to explain.",
+      "optional_routine": null
+    },
+    {
+      "name": "homebuying-documents",
+      "topic": "产权证、协议、时间表和交房。",
+      "instructions": "Goal: make sure nothing is signed or paid before the documents are checked. Audience: [购房者姓名] and family, who will live with this decision for years. Tone: clear, careful Simplified Chinese that explains each term. Output: checklist with document, who checks it, official office, status and risk; plain summary of agreement clauses; handover checklist for defects. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not declare a title valid, give final legal advice, or suggest paying without a receipt. Suggest a notary or lawyer for doubts.",
+      "reference_files": [
+        {
+          "name": "transaction-documents_v1.0.md",
+          "content": "文件、状态和问题。"
+        },
+        {
+          "name": "mortgage-comparison_v1.0.xlsx",
+          "content": "银行条款。"
+        }
+      ],
+      "first_prompt": "Make a document checklist in Simplified Chinese for buying a home in [地区], from booking fee to handover. Mark which items a notary or official office must confirm.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "看房前先确定必备条件。",
+    "每次看房使用同一记录格式。",
+    "每次最多比较三套房。",
+    "粘贴银行方案表，不要粘贴整本宣传册。",
+    "每条消息只问一个条款。"
+  ],
+  "handoff_flow": [
+    "core：需求和预算上限转到 affordability。",
+    "affordability：安全月供成为 viewings 和 financing 的上限。",
+    "viewings：家庭选定的房子转到 financing。",
+    "financing：银行条款附到 documents。",
+    "documents：最终决定和经验记录到 core。"
+  ]
+}

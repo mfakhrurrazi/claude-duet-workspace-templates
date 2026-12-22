@@ -1,0 +1,110 @@
+{
+  "group_name": "Funds: [organisation name] - [term of office]",
+  "group_purpose": "Help the treasurer of [organisation name] manage dues, donations and open cash reports during [term of office].",
+  "target_user": "Treasurers of neighbourhoods, places of worship, schools, foundations or clubs",
+  "channels": [
+    {
+      "name": "fund-core",
+      "topic": "Fund rules, authority and treasurer handover.",
+      "instructions": "Goal: set rules so that no one manages the money alone. Audience: the members of [organisation name] and the committee. Tone: open, courteous English that builds trust. Output: one-page rules with [sources of money], purpose of each fund, spending limits, two people who approve, proof needed, report schedule, handover checklist and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for PINs or account numbers, set the amount of dues for the members, or accuse an earlier treasurer.",
+      "reference_files": [
+        {
+          "name": "fund-rules_v1.0.md",
+          "content": "Rules, authority and schedule."
+        },
+        {
+          "name": "cash-book_v1.0.xlsx",
+          "content": "Balance at handover."
+        }
+      ],
+      "first_prompt": "I am the treasurer of [organisation name] for [term of office]. Ask me up to seven questions, then write fund-rules_v1.0.md in English and a checklist for taking over from the last treasurer.",
+      "optional_routine": null
+    },
+    {
+      "name": "fund-cash-book",
+      "topic": "Recording money in and out with proof.",
+      "instructions": "Goal: keep a cash book that anyone in the committee can check. Audience: the members of [organisation name] and the committee. Tone: open, courteous English that builds trust. Output: table with date, description, fund, in, out, balance and proof code; monthly check with counted cash and bank balance; list of entries without proof. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent proof, move money between funds without approval, or delete an entry instead of correcting it.",
+      "reference_files": [
+        {
+          "name": "cash-book_v1.0.xlsx",
+          "content": "Transactions, balance and proof codes."
+        },
+        {
+          "name": "fund-rules_v1.0.md",
+          "content": "Types of funds and authority."
+        }
+      ],
+      "first_prompt": "Use the columns of cash-book_v1.0.xlsx. I will paste transactions in free text. Tidy them in English, calculate the balance per fund, and list missing proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "fund-dues-donations",
+      "topic": "Member dues, donations and thank-you notes.",
+      "instructions": "Goal: collect money politely and thank people properly. Audience: the members of [organisation name] and the committee. Tone: open, courteous English that builds trust. Output: table with member code, period, status and amount; gentle reminder; donation message that states the purpose; receipt and thank-you text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish names of people who have not paid, pressure anyone, or use donations for another purpose.",
+      "reference_files": [
+        {
+          "name": "dues-donations_v1.0.xlsx",
+          "content": "Status of dues and donations."
+        },
+        {
+          "name": "fund-rules_v1.0.md",
+          "content": "Purpose of each fund."
+        }
+      ],
+      "first_prompt": "Read fund-rules_v1.0.md. Write in English a gentle dues reminder for a group chat, a private one for late members, a donation message and a thank-you note.",
+      "optional_routine": null
+    },
+    {
+      "name": "fund-activities",
+      "topic": "Activity budgets and accountability.",
+      "instructions": "Goal: plan each activity within the money that exists. Audience: the members of [organisation name] and the committee. Tone: open, courteous English that builds trust. Output: budget with items, amount, source and person in charge; comparison with actual spending; short accountability report with proof codes; what to do with money left over. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve a budget above the balance, guess prices as final, or accept spending without proof.",
+      "reference_files": [
+        {
+          "name": "activity-budget_v1.0.xlsx",
+          "content": "Activity budget and actual spending."
+        },
+        {
+          "name": "cash-book_v1.0.xlsx",
+          "content": "Available balance."
+        }
+      ],
+      "first_prompt": "Read cash-book_v1.0.xlsx. We plan an activity. Ask me what it is, then prepare a budget in English with prices to confirm and a cheaper version.",
+      "optional_routine": null
+    },
+    {
+      "name": "fund-reports",
+      "topic": "Regular reports and answers for members.",
+      "instructions": "Goal: show members clearly where their money went. Audience: the members of [organisation name] and the committee. Tone: open, courteous English that builds trust. Output: one-page report with opening balance, money in, money out per type, closing balance and notes; short version for a group chat; honest answers to likely questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide a difference, name members in arrears, or publish bank details beyond what the committee approved.",
+      "reference_files": [
+        {
+          "name": "fund-report_v1.0.md",
+          "content": "Report and short version."
+        },
+        {
+          "name": "cash-book_v1.0.xlsx",
+          "content": "Matched cash book."
+        }
+      ],
+      "first_prompt": "Read cash-book_v1.0.xlsx and activity-budget_v1.0.xlsx. Write fund-report_v1.0.md in English, then a version of at most ten lines for the members' group chat.",
+      "optional_routine": {
+        "frequency": "At the end of each month",
+        "prompt": "Read the latest cash-book file. Write in English a one-page fund report, a ten-line version for the group chat, and a list of entries without proof for the treasurer."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Record transactions once a week in one go.",
+    "Write freely, then ask for a table.",
+    "Use proof codes instead of repeated photos.",
+    "Use the same report form every month.",
+    "Keep the dues messages to reuse."
+  ],
+  "handoff_flow": [
+    "core: rules and types of funds go to cash-book.",
+    "cash-book: complete transactions are attached to reports.",
+    "dues-donations: dues and donations received are recorded in cash-book.",
+    "activities: actual activity spending goes to cash-book and reports.",
+    "reports: member feedback and new rules are recorded in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Protection: [family name] - [year]",
+  "group_purpose": "Help [family name] understand risks, read policies, compare offers and prepare claims.",
+  "target_user": "People or families who have or are considering insurance",
+  "channels": [
+    {
+      "name": "insurance-core",
+      "topic": "Main risks, dependants and present cover.",
+      "instructions": "Goal: see which risks would hurt [family name] most and what already covers them. Audience: [family name], who are not insurance experts. Tone: neutral, plain English that explains every insurance term. Output: one-page picture with dependants, main risks, public and employer cover, savings for emergencies, gaps, premium limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use fear to sell cover, ask for identity or policy numbers, or guess someone's health condition.",
+      "reference_files": [
+        {
+          "name": "family-risks_v1.0.md",
+          "content": "Risks, dependants and gaps."
+        },
+        {
+          "name": "policy-list_v1.0.xlsx",
+          "content": "Policies owned, without policy numbers."
+        }
+      ],
+      "first_prompt": "Help [family name] review protection for [year] with a premium limit of [premium limit]. Ask up to seven questions, then write family-risks_v1.0.md in English and show the largest gaps.",
+      "optional_routine": null
+    },
+    {
+      "name": "insurance-policies",
+      "topic": "Policy list, premiums and key dates.",
+      "instructions": "Goal: keep all policies in one list so that none lapses by accident. Audience: [family name], who are not insurance experts. Tone: neutral, plain English that explains every insurance term. Output: table with insurer, type, insured person's initials, benefit as written, premium, due date, end date, beneficiary status and place where the policy is stored. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess a benefit or date, store medical records, or advise stopping a policy without showing what is lost.",
+      "reference_files": [
+        {
+          "name": "policy-list_v1.0.xlsx",
+          "content": "Type, premium and due date."
+        },
+        {
+          "name": "family-risks_v1.0.md",
+          "content": "Risks that need cover."
+        }
+      ],
+      "first_prompt": "Use the columns of policy-list_v1.0.xlsx. I will paste details of each policy without numbers. Build the list in English and show dates in the next 90 days.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest policy-list file. List in English the premiums and policy dates in the next 45 days, and any missing information."
+      }
+    },
+    {
+      "name": "insurance-reading",
+      "topic": "Meaning of clauses, exclusions and waiting periods.",
+      "instructions": "Goal: help [family name] understand what a policy really covers. Audience: [family name], who are not insurance experts. Tone: neutral, plain English that explains every insurance term. Output: per policy: covered, not covered, waiting period, limits, duties of the holder, claim steps, each with the clause number; list of unclear sentences to ask the insurer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not explain a clause that was not pasted, say that a claim will surely be paid, or replace the insurer's written answer.",
+      "reference_files": [
+        {
+          "name": "policy-summary_v1.0.md",
+          "content": "Summary with clause numbers."
+        },
+        {
+          "name": "policy-list_v1.0.xlsx",
+          "content": "Policy being read."
+        }
+      ],
+      "first_prompt": "I will paste parts of a policy after removing personal data. Summarise them in English in the format of policy-summary_v1.0.md, with exclusions first and the clause number for each point.",
+      "optional_routine": null
+    },
+    {
+      "name": "insurance-comparison",
+      "topic": "Comparison of offers with the same criteria.",
+      "instructions": "Goal: compare offers fairly before the family decides. Audience: [family name], who are not insurance experts. Tone: neutral, plain English that explains every insurance term. Output: table with benefit, exclusions, waiting period, premium and how it can rise, claim process, licence to verify at the regulator and open questions; short view of who each offer suits. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name a winner without the family's criteria, mix insurance and investment results, or trust sales talk that is not in the policy.",
+      "reference_files": [
+        {
+          "name": "insurance-comparison_v1.0.xlsx",
+          "content": "Offers and criteria."
+        },
+        {
+          "name": "family-risks_v1.0.md",
+          "content": "Gaps and premium limit."
+        }
+      ],
+      "first_prompt": "Read family-risks_v1.0.md. I will paste two offers. Compare them in English against our gaps, and list the promises that are not written in the policy.",
+      "optional_routine": null
+    },
+    {
+      "name": "insurance-claims",
+      "topic": "Documents, dates and letters for claims.",
+      "instructions": "Goal: prepare a complete and honest claim. Audience: [family name], who are not insurance experts. Tone: neutral, plain English that explains every insurance term. Output: document checklist, time limit as written in the policy, timeline of contacts, draft letter, and next step if a claim is refused, including official complaint channels. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent facts for a claim, hide information from the insurer, or give a final legal opinion.",
+      "reference_files": [
+        {
+          "name": "claim-log_v1.0.md",
+          "content": "Event, documents and contacts."
+        },
+        {
+          "name": "policy-summary_v1.0.md",
+          "content": "Claim clauses in the policy."
+        }
+      ],
+      "first_prompt": "Read policy-summary_v1.0.md. I need to prepare a claim. Ask me what happened, then write a document checklist, a timeline and a draft letter in English.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Remove personal data before pasting a policy.",
+    "Paste only the clause in question.",
+    "Use the same table for every offer.",
+    "Keep the policy summary so it is not read again.",
+    "Compare at most three offers."
+  ],
+  "handoff_flow": [
+    "core: protection gaps go to policies and comparison.",
+    "policies: unclear policies go to reading.",
+    "reading: clause summaries are attached to comparison and claims.",
+    "comparison: the policy the family chooses is recorded in policies.",
+    "claims: lessons from claims are recorded in core."
+  ]
+}

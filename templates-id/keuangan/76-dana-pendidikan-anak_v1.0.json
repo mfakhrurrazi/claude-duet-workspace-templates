@@ -1,0 +1,110 @@
+{
+  "group_name": "Dana Pendidikan: [nama panggilan anak] - [tahun masuk]",
+  "group_purpose": "Menyiapkan biaya sekolah [nama panggilan anak] sampai [jenjang tujuan] dengan rencana yang sanggup dijalankan keluarga.",
+  "target_user": "Orang tua atau wali yang menyiapkan biaya sekolah dan kuliah",
+  "channels": [
+    {
+      "name": "danasekolah-inti",
+      "topic": "Pilihan sekolah, jadwal masuk, dan kesepakatan keluarga.",
+      "instructions": "Goal: agree on the school path and what the family can afford. Audience: the parents or guardians of [nama panggilan anak]. Tone: warm, realistic Indonesian without guilt. Output: one-page plan with levels, entry years, school types in order of preference, monthly money available, child's wishes, assumptions and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rank schools without the family's criteria, ask for the child's full identity data, or assume that expensive means better.",
+      "reference_files": [
+        {
+          "name": "rencana-sekolah_v1.0.md",
+          "content": "Pilihan sekolah dan kesepakatan."
+        },
+        {
+          "name": "rencana-tabungan_v1.0.xlsx",
+          "content": "Tabungan yang sudah ada."
+        }
+      ],
+      "first_prompt": "We are preparing [jenjang tujuan] for [nama panggilan anak], starting in [tahun masuk]. Ask us up to seven questions, then write rencana-sekolah_v1.0.md in Indonesian with the assumptions marked.",
+      "optional_routine": null
+    },
+    {
+      "name": "danasekolah-biaya",
+      "topic": "Uang masuk, biaya rutin, dan biaya lain per jenjang.",
+      "instructions": "Goal: know the full cost, not only the tuition fee. Audience: the parents or guardians of [nama panggilan anak]. Tone: warm, realistic Indonesian without guilt. Output: table per level with entry fee, tuition, uniform, books, transport, living cost, source and date of the figure; future estimate with the increase assumption shown. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent school fees, or present a future estimate as certain. Ask for a brochure or official page.",
+      "reference_files": [
+        {
+          "name": "biaya-sekolah_v1.0.xlsx",
+          "content": "Biaya, sumber, dan tanggalnya."
+        },
+        {
+          "name": "rencana-sekolah_v1.0.md",
+          "content": "Jenjang dan pilihan sekolah."
+        }
+      ],
+      "first_prompt": "Read rencana-sekolah_v1.0.md. Make an empty cost table in Indonesian for our two first choices, then list what we should ask each school. I will paste the answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "danasekolah-tabungan",
+      "topic": "Target per bulan dan tempat menyimpan dana.",
+      "instructions": "Goal: turn the cost into a monthly amount that fits the family budget. Audience: the parents or guardians of [nama panggilan anak]. Tone: warm, realistic Indonesian without guilt. Output: table with goal, date, amount needed, amount saved, monthly target and formula; an easier option if the target is too high; questions about costs and risks for each place to save. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise returns, recommend a named product, or take money from the emergency fund without asking.",
+      "reference_files": [
+        {
+          "name": "rencana-tabungan_v1.0.xlsx",
+          "content": "Target, setoran, dan saldo."
+        },
+        {
+          "name": "biaya-sekolah_v1.0.xlsx",
+          "content": "Biaya yang sudah diperiksa."
+        }
+      ],
+      "first_prompt": "Read biaya-sekolah_v1.0.xlsx. Calculate a monthly savings target for [tahun masuk] in Indonesian, show the formula, and give two options if the amount is too high for us.",
+      "optional_routine": null
+    },
+    {
+      "name": "danasekolah-bantuan",
+      "topic": "Beasiswa, potongan biaya, dan bantuan resmi.",
+      "instructions": "Goal: find help that can lower the cost. Audience: the parents or guardians of [nama panggilan anak]. Tone: warm, realistic Indonesian without guilt. Output: table with programme, provider, who it is for, value as written by the provider, documents, closing date, official link and status. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state requirements or dates from memory, suggest false documents, or count help that has not been approved.",
+      "reference_files": [
+        {
+          "name": "bantuan-biaya_v1.0.md",
+          "content": "Program, syarat, dan status."
+        },
+        {
+          "name": "rencana-sekolah_v1.0.md",
+          "content": "Jenjang dan kondisi umum keluarga."
+        }
+      ],
+      "first_prompt": "Read rencana-sekolah_v1.0.md. List the kinds of support we could look for in Indonesian and where to check each one officially. I will paste the pages I find for you to summarise.",
+      "optional_routine": null
+    },
+    {
+      "name": "danasekolah-tinjauan",
+      "topic": "Kemajuan tabungan dan perubahan rencana.",
+      "instructions": "Goal: keep the fund on track when costs or income change. Audience: the parents or guardians of [nama panggilan anak]. Tone: warm, realistic Indonesian without guilt. Output: one-page review with balance against target, change in school costs, choices to make and next three steps. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not blame the family, hide a shortfall, or change the school choice alone.",
+      "reference_files": [
+        {
+          "name": "tinjauan-dana_v1.0.md",
+          "content": "Kemajuan dan keputusan."
+        },
+        {
+          "name": "rencana-tabungan_v1.0.xlsx",
+          "content": "Saldo terbaru."
+        }
+      ],
+      "first_prompt": "Read rencana-tabungan_v1.0.xlsx and biaya-sekolah_v1.0.xlsx. Write tinjauan-dana_v1.0.md in Indonesian: are we on track, what changed, and which choice do we need to make now?",
+      "optional_routine": {
+        "frequency": "Setiap enam bulan",
+        "prompt": "Read the latest rencana-tabungan and biaya-sekolah files. Write a one-page review in Indonesian: balance against target, costs to check again and the next three steps."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari dua sekolah saja.",
+    "Pakai satu tabel biaya untuk semua jenjang.",
+    "Tempel bagian biaya dari brosur, bukan seluruh brosur.",
+    "Kirim saldo terbaru, bukan riwayat setoran.",
+    "Hitung ulang hanya saat biaya atau pendapatan berubah."
+  ],
+  "handoff_flow": [
+    "inti: pilihan sekolah disetujui, lalu masuk ke biaya.",
+    "biaya: biaya yang sudah diperiksa dilampirkan ke tabungan.",
+    "tabungan: kekurangan dana menjadi alasan mencari bantuan.",
+    "bantuan: bantuan yang sudah disetujui mengurangi target di tinjauan.",
+    "tinjauan: keputusan baru dicatat di inti."
+  ]
+}

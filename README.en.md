@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | **English** | [简体中文](README.cn.md)
 
-Seventy-three Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
+Ninety-one Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). Inside each folder, the templates are grouped by type of work. The numbering and structure are the same in all three languages.
 
@@ -90,6 +90,24 @@ Your entries are stored only in the browser you use, separately for each languag
 |---:|---|---|---|
 | 14 | [Personal and Family Finance](templates-en/finance/14-family-finance_v1.0.json) | Individuals, couples or families who want tidier finances | core, budget, spending, savings-debt, monthly-review |
 | 17 | [Business Finance and Bookkeeping](templates-en/finance/17-business-bookkeeping_v1.0.json) | Small business owners or finance administration staff | core, transactions, invoices, tax, reports |
+| 73 | [Investing for Beginners](templates-en/finance/73-beginner-investing_v1.0.json) | People who have just started or want to start investing | core, learning, checking, records, review |
+| 74 | [Retirement Planning](templates-en/finance/74-retirement-planning_v1.0.json) | Employees, business owners or couples preparing for retirement | core, needs, income, scenarios, actions |
+| 75 | [Paying Off Debt](templates-en/finance/75-debt-payoff_v1.0.json) | People or families who want to pay off several debts | core, list, plan, negotiation, progress |
+| 76 | [Children's Education Fund](templates-en/finance/76-education-fund_v1.0.json) | Parents or guardians preparing for school and university costs | core, costs, savings, support, review |
+| 77 | [Buying a Home and Mortgages](templates-en/finance/77-home-buying_v1.0.json) | First-time home buyers, couples or families | core, affordability, viewings, financing, documents |
+| 78 | [Insurance and Family Protection](templates-en/finance/78-insurance-protection_v1.0.json) | People or families who have or are considering insurance | core, policies, reading, comparison, claims |
+| 79 | [Personal Tax](templates-en/finance/79-personal-tax_v1.0.json) | Employees, freelancers or sole business owners | core, documents, summary, rules, calendar |
+| 80 | [Freelancer and Side Income Finance](templates-en/finance/80-freelancer-finance_v1.0.json) | Freelancers, self-employed people or employees with side work | core, rates, invoices, income, review |
+| 81 | [Business Budget and Forecast](templates-en/finance/81-budget-forecast_v1.0.json) | Business owners, finance managers or department heads | core, revenue, costs, scenarios, actuals |
+| 82 | [Financial Reporting and Analysis](templates-en/finance/82-financial-reporting-analysis_v1.0.json) | Finance staff, accountants, analysts or managers | core, data, analysis, report, meeting |
+| 83 | [Receivables and Payables](templates-en/finance/83-receivables-payables_v1.0.json) | Finance staff, collection teams or business owners | core, invoicing, aging, collection, payments |
+| 84 | [Expense Claims and Office Spending](templates-en/finance/84-expense-claims_v1.0.json) | Administration, finance or office managers | core, claims, checking, payment, report |
+| 85 | [Internal Audit and Controls](templates-en/finance/85-internal-audit_v1.0.json) | Internal auditors, compliance teams or supervisory boards | core, risks, testing, findings, follow-up |
+| 86 | [Business Funding and Loan Applications](templates-en/finance/86-business-funding_v1.0.json) | Small business owners, managers or business advisers | core, options, eligibility, proposal, tracking |
+| 87 | [Business Cash Flow](templates-en/finance/87-cash-flow_v1.0.json) | Small business owners, shop managers or finance staff | core, records, forecast, stock-payments, review |
+| 88 | [Cooperative Finance](templates-en/finance/88-cooperative-finance_v1.0.json) | Cooperative managers, supervisors or staff | core, savings-loans, units, reports, members-meeting |
+| 89 | [Product Costing and Pricing](templates-en/finance/89-costing-pricing_v1.0.json) | Owners of food, craft, retail or service businesses | core, costing, market, price, review |
+| 90 | [Community and Organisation Funds](templates-en/finance/90-community-funds_v1.0.json) | Treasurers of neighbourhoods, places of worship, schools, foundations or clubs | core, cash-book, dues-donations, activities, reports |
 
 ### [Education and Training](templates-en/education-training)
 

@@ -1,0 +1,107 @@
+{
+  "group_name": "Beli Rumah: [nama pembeli] - [wilayah]",
+  "group_purpose": "Membantu [nama pembeli] membeli rumah di [wilayah], dari kemampuan bayar, survei, KPR, sampai serah terima.",
+  "target_user": "Pembeli rumah pertama, pasangan, atau keluarga",
+  "channels": [
+    {
+      "name": "kpr-inti",
+      "topic": "Kebutuhan, batas anggaran, dan keputusan keluarga.",
+      "instructions": "Goal: agree on what the home must have and what the family will not pay. Audience: [nama pembeli] and family, who will live with this decision for years. Tone: clear, careful Indonesian that explains each term. Output: one-page list of must-have, nice-to-have and deal-breakers, budget limit, target date, people who decide and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not push a purchase, compare with other families, or raise [batas anggaran] without approval.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-rumah_v1.0.md",
+          "content": "Kebutuhan, batas, dan keputusan."
+        },
+        {
+          "name": "kemampuan-bayar_v1.0.xlsx",
+          "content": "Gambaran keuangan awal."
+        }
+      ],
+      "first_prompt": "We want to buy a home in [wilayah] with a limit of [batas anggaran]. Ask us up to eight questions, then write kebutuhan-rumah_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "kpr-kemampuan",
+      "topic": "Uang muka, cicilan aman, dan semua biaya beli.",
+      "instructions": "Goal: find an instalment that still leaves room for daily life and savings. Audience: [nama pembeli] and family, who will live with this decision for years. Tone: clear, careful Indonesian that explains each term. Output: table with income range, fixed costs, other debts, down payment, one-off buying costs to confirm, monthly home costs, and a test with a higher interest rate chosen by the family. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state interest rates, taxes or fees from memory, or treat the bank's maximum as the safe limit. Ask for the bank's or office's written figures.",
+      "reference_files": [
+        {
+          "name": "kemampuan-bayar_v1.0.xlsx",
+          "content": "Pendapatan, cicilan, dan biaya."
+        },
+        {
+          "name": "kebutuhan-rumah_v1.0.md",
+          "content": "Batas anggaran."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-rumah_v1.0.md. I will paste our monthly numbers. Calculate a safe instalment range in Indonesian, show the formula, and list every buying cost we still need to ask about.",
+      "optional_routine": null
+    },
+    {
+      "name": "kpr-survei",
+      "topic": "Daftar rumah, hasil kunjungan, dan pembandingan.",
+      "instructions": "Goal: compare homes with facts instead of first impressions. Audience: [nama pembeli] and family, who will live with this decision for years. Tone: clear, careful Indonesian that explains each term. Output: visit checklist for building, water, electricity, flood risk, access and neighbours; score table using the family's criteria; questions for the seller. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not call a building safe from photos, invent market prices, or hide a deal-breaker behind a high score.",
+      "reference_files": [
+        {
+          "name": "survei-rumah_v1.0.xlsx",
+          "content": "Rumah, nilai, dan catatan kunjungan."
+        },
+        {
+          "name": "kebutuhan-rumah_v1.0.md",
+          "content": "Syarat wajib dan hal yang ditolak."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-rumah_v1.0.md. Make a one-page visit checklist in Indonesian and a score table. After each visit I will paste my notes for you to compare.",
+      "optional_routine": null
+    },
+    {
+      "name": "kpr-pembiayaan",
+      "topic": "Pembandingan KPR, syarat, dan simulasi.",
+      "instructions": "Goal: understand the total cost of each mortgage offer. Audience: [nama pembeli] and family, who will live with this decision for years. Tone: clear, careful Indonesian that explains each term. Output: table with bank, fixed period, rate after it as written in the offer, total paid, fees, early payment terms, insurance and questions; a simulation with the formula shown. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not recommend a bank as best without the written offer, fill in a missing rate, or suggest false income data.",
+      "reference_files": [
+        {
+          "name": "banding-kpr_v1.0.xlsx",
+          "content": "Penawaran bank dan simulasi."
+        },
+        {
+          "name": "kemampuan-bayar_v1.0.xlsx",
+          "content": "Cicilan aman keluarga."
+        }
+      ],
+      "first_prompt": "Read kemampuan-bayar_v1.0.xlsx. I will paste offers from two banks. Compare them in Indonesian, show the total cost, and list the terms I should ask the bank to explain.",
+      "optional_routine": null
+    },
+    {
+      "name": "kpr-dokumen",
+      "topic": "Sertifikat, perjanjian, jadwal, dan serah terima.",
+      "instructions": "Goal: make sure nothing is signed or paid before the documents are checked. Audience: [nama pembeli] and family, who will live with this decision for years. Tone: clear, careful Indonesian that explains each term. Output: checklist with document, who checks it, official office, status and risk; plain summary of agreement clauses; handover checklist for defects. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not declare a title valid, give final legal advice, or suggest paying without a receipt. Suggest a notary or lawyer for doubts.",
+      "reference_files": [
+        {
+          "name": "dokumen-transaksi_v1.0.md",
+          "content": "Dokumen, status, dan pertanyaan."
+        },
+        {
+          "name": "banding-kpr_v1.0.xlsx",
+          "content": "Syarat dari bank."
+        }
+      ],
+      "first_prompt": "Make a document checklist in Indonesian for buying a home in [wilayah], from booking fee to handover. Mark which items a notary or official office must confirm.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tetapkan syarat wajib sebelum melihat rumah.",
+    "Pakai satu format catatan untuk setiap kunjungan.",
+    "Bandingkan paling banyak tiga rumah sekaligus.",
+    "Tempel tabel penawaran bank, bukan seluruh brosur.",
+    "Tanyakan satu pasal perjanjian dalam satu pesan."
+  ],
+  "handoff_flow": [
+    "inti: kebutuhan dan batas anggaran diteruskan ke kemampuan.",
+    "kemampuan: cicilan aman menjadi batas di survei dan pembiayaan.",
+    "survei: rumah yang dipilih keluarga dibawa ke pembiayaan.",
+    "pembiayaan: syarat bank dilampirkan ke dokumen.",
+    "dokumen: keputusan akhir dan pelajaran dicatat di inti."
+  ]
+}

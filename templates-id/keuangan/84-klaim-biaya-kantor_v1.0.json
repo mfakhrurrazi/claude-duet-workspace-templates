@@ -1,0 +1,110 @@
+{
+  "group_name": "Klaim Biaya: [nama perusahaan atau lembaga] - [tahun]",
+  "group_purpose": "Membuat klaim biaya di [nama perusahaan atau lembaga] jelas aturannya, cepat diperiksa, dan mudah dilaporkan.",
+  "target_user": "Staf administrasi, keuangan, atau pengelola kantor",
+  "channels": [
+    {
+      "name": "klaim-inti",
+      "topic": "Aturan biaya, batas, dan wewenang persetujuan.",
+      "instructions": "Goal: write expense rules that everyone understands in five minutes. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact Indonesian that prevents misunderstandings. Output: policy of at most two pages with what is covered, what is not, limits set by [nama perusahaan atau lembaga], proof needed, time limit, approval steps, examples and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent a limit, state tax treatment from memory, or make a rule that treats staff unfairly.",
+      "reference_files": [
+        {
+          "name": "aturan-biaya_v1.0.md",
+          "content": "Aturan, batas, dan contoh."
+        },
+        {
+          "name": "laporan-biaya_v1.0.md",
+          "content": "Pengeluaran sebelumnya, bila ada."
+        }
+      ],
+      "first_prompt": "[nama perusahaan atau lembaga] pays staff back for [jenis biaya]. Ask me up to seven questions, then write aturan-biaya_v1.0.md in Indonesian with three examples of allowed and refused claims.",
+      "optional_routine": null
+    },
+    {
+      "name": "klaim-pengajuan",
+      "topic": "Formulir, bukti, dan jawaban untuk karyawan.",
+      "instructions": "Goal: help employees send a complete claim the first time. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact Indonesian that prevents misunderstandings. Output: short form with fields and examples, checklist of proof, answers to ten common questions based on the policy, reminder text before the closing date. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not approve a claim, make an exception to the policy, or ask for card numbers.",
+      "reference_files": [
+        {
+          "name": "formulir-klaim_v1.0.md",
+          "content": "Isian, contoh, dan daftar bukti."
+        },
+        {
+          "name": "aturan-biaya_v1.0.md",
+          "content": "Aturan yang berlaku."
+        }
+      ],
+      "first_prompt": "Read aturan-biaya_v1.0.md. Write a claim form in Indonesian for [jenis biaya], a proof checklist, and answers to the ten questions employees will probably ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "klaim-pemeriksaan",
+      "topic": "Kecocokan bukti, batas, dan klaim ganda.",
+      "instructions": "Goal: check claims in the same fair way for everyone. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact Indonesian that prevents misunderstandings. Output: table with claim code, amount, proof, rule used, result as complete, needs information or outside the rules, and a polite question to the employee. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not accuse an employee of fraud, reject a claim by yourself, or read amounts from an unclear photo as certain.",
+      "reference_files": [
+        {
+          "name": "hasil-periksa_v1.0.md",
+          "content": "Hasil dan pertanyaan per klaim."
+        },
+        {
+          "name": "daftar-klaim_v1.0.xlsx",
+          "content": "Klaim yang sudah masuk."
+        }
+      ],
+      "first_prompt": "Read aturan-biaya_v1.0.md. I will paste claims with codes instead of names. Check each one in Indonesian, show the rule used, and write the questions we need to ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "klaim-pembayaran",
+      "topic": "Status persetujuan, jadwal, dan uang muka.",
+      "instructions": "Goal: let everyone know when a claim will be paid. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact Indonesian that prevents misunderstandings. Output: register with code, department, amount, approver, status, payment date and proof; list of advances not yet settled; notice text for employees. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not make a payment, mark a claim as approved without the approver, or show one employee's claims to others.",
+      "reference_files": [
+        {
+          "name": "daftar-klaim_v1.0.xlsx",
+          "content": "Klaim, status, dan tanggal bayar."
+        },
+        {
+          "name": "hasil-periksa_v1.0.md",
+          "content": "Klaim yang lolos pemeriksaan."
+        }
+      ],
+      "first_prompt": "Read hasil-periksa_v1.0.md. Update daftar-klaim_v1.0.xlsx in Indonesian, group claims by payment date, and write a short notice for employees whose claims need more information.",
+      "optional_routine": null
+    },
+    {
+      "name": "klaim-laporan",
+      "topic": "Ringkasan pengeluaran dan usulan penghematan.",
+      "instructions": "Goal: show where the money goes and which rule should improve. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact Indonesian that prevents misunderstandings. Output: one page with spending per category and department, change from last month, causes with evidence, unclear rules and two or three saving ideas. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not name individual employees, suggest savings that reduce safety, or compare departments without their number of staff.",
+      "reference_files": [
+        {
+          "name": "laporan-biaya_v1.0.md",
+          "content": "Pengeluaran, sebab, dan usulan."
+        },
+        {
+          "name": "daftar-klaim_v1.0.xlsx",
+          "content": "Data klaim bulan ini."
+        }
+      ],
+      "first_prompt": "Read daftar-klaim_v1.0.xlsx. Write laporan-biaya_v1.0.md in Indonesian for the management: spending per category, the largest change, one unclear rule and two realistic savings.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest daftar-klaim file. Write a half-page summary in Indonesian: total per category, claims waiting for approval, unsettled advances and one rule to clarify."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai kode klaim, bukan nama karyawan.",
+    "Periksa klaim per kelompok, misalnya 20 sekaligus.",
+    "Ketik jumlah dan tanggal, tidak perlu semua foto nota.",
+    "Simpan jawaban untuk pertanyaan umum.",
+    "Ubah aturan sekali sebulan, bukan setiap ada kasus."
+  ],
+  "handoff_flow": [
+    "inti: aturan yang disetujui diteruskan ke pengajuan.",
+    "pengajuan: klaim yang lengkap masuk ke pemeriksaan.",
+    "pemeriksaan: hasil periksa dibaca pemberi persetujuan, lalu masuk ke pembayaran.",
+    "pembayaran: data yang sudah dibayar dilampirkan ke laporan.",
+    "laporan: aturan yang membingungkan diperbaiki di inti."
+  ]
+}

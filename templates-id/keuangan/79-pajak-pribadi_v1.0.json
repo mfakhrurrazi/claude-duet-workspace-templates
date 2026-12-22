@@ -1,0 +1,110 @@
+{
+  "group_name": "Pajak Pribadi: [nama panggilan Anda] - [tahun pajak]",
+  "group_purpose": "Menyiapkan dokumen dan data pajak [nama panggilan Anda] untuk [tahun pajak] agar lengkap, benar, dan tepat waktu.",
+  "target_user": "Karyawan, pekerja lepas, atau pemilik usaha perorangan",
+  "channels": [
+    {
+      "name": "pajak-inti",
+      "topic": "Profil penghasilan, status, dan keputusan pajak.",
+      "instructions": "Goal: describe the tax situation of [nama panggilan Anda] in general terms. Audience: [nama panggilan Anda], who prepares their own tax report. Tone: precise, calm Indonesian with every tax term explained. Output: one-page profile with income types, employers or clients in short names, dependants, assets and debts by type, changes this year, open questions and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for tax numbers, passwords or OTP codes, decide the tax status, or suggest hiding income.",
+      "reference_files": [
+        {
+          "name": "profil-pajak_v1.0.md",
+          "content": "Jenis penghasilan dan perubahan tahun ini."
+        },
+        {
+          "name": "sumber-aturan_v1.0.md",
+          "content": "Aturan resmi yang sudah dibaca."
+        }
+      ],
+      "first_prompt": "I have income from [jenis penghasilan] in [tahun pajak]. Ask me up to seven questions without identity numbers, then write profil-pajak_v1.0.md in Indonesian and list what may need a tax consultant.",
+      "optional_routine": null
+    },
+    {
+      "name": "pajak-dokumen",
+      "topic": "Bukti potong, bukti biaya, dan daftar harta.",
+      "instructions": "Goal: collect every document before the report is filled in. Audience: [nama panggilan Anda], who prepares their own tax report. Tone: precise, calm Indonesian with every tax term explained. Output: checklist with document, source, period, status, place where it is stored and what to do if it is missing. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent a document, accept proof with a wrong period, or store scans of identity cards.",
+      "reference_files": [
+        {
+          "name": "dokumen-pajak_v1.0.xlsx",
+          "content": "Dokumen, sumber, dan status."
+        },
+        {
+          "name": "profil-pajak_v1.0.md",
+          "content": "Jenis penghasilan."
+        }
+      ],
+      "first_prompt": "Read profil-pajak_v1.0.md. Make a document checklist in Indonesian for [tahun pajak]. Mark which items must be confirmed on the tax office's official site.",
+      "optional_routine": null
+    },
+    {
+      "name": "pajak-rekap",
+      "topic": "Rekap penghasilan, potongan, dan data yang belum cocok.",
+      "instructions": "Goal: turn documents into numbers that are ready to be checked. Audience: [nama panggilan Anda], who prepares their own tax report. Tone: precise, calm Indonesian with every tax term explained. Output: table with month, source, gross income, tax already withheld as written, cost with proof, and differences between documents; no final tax amount without a cited official rule. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess a number, apply a tax rate from memory, or change figures to lower the tax.",
+      "reference_files": [
+        {
+          "name": "rekap-penghasilan_v1.0.xlsx",
+          "content": "Penghasilan dan potongan per bulan."
+        },
+        {
+          "name": "dokumen-pajak_v1.0.xlsx",
+          "content": "Dokumen yang sudah lengkap."
+        }
+      ],
+      "first_prompt": "Use the columns of rekap-penghasilan_v1.0.xlsx. I will paste my data by month. Summarise it in Indonesian, compare the totals with the slips, and show every difference.",
+      "optional_routine": null
+    },
+    {
+      "name": "pajak-aturan",
+      "topic": "Pertanyaan aturan dan sumber resminya.",
+      "instructions": "Goal: answer tax questions only with current official sources. Audience: [nama panggilan Anda], who prepares their own tax report. Tone: precise, calm Indonesian with every tax term explained. Output: per question: short answer, official source with link and date, the part that applies to [nama panggilan Anda], what is uncertain, and question for the tax office or consultant. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not quote a rate, limit or deadline without an official source, use an old rule without saying so, or present an answer as legal advice.",
+      "reference_files": [
+        {
+          "name": "sumber-aturan_v1.0.md",
+          "content": "Pertanyaan, jawaban, dan tautan resmi."
+        },
+        {
+          "name": "profil-pajak_v1.0.md",
+          "content": "Situasi yang ditanyakan."
+        }
+      ],
+      "first_prompt": "Read profil-pajak_v1.0.md. List in Indonesian the five rule questions that matter most for [tahun pajak]. For each, search the official tax site or tell me which page to paste.",
+      "optional_routine": null
+    },
+    {
+      "name": "pajak-jadwal",
+      "topic": "Tenggat, pemeriksaan akhir, dan arsip.",
+      "instructions": "Goal: finish early and keep proof. Audience: [nama panggilan Anda], who prepares their own tax report. Tone: precise, calm Indonesian with every tax term explained. Output: calendar with deadlines copied from official pages, weekly steps, final checklist before [nama panggilan Anda] submits, and archive list with proof of submission and payment. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not submit a report, pay for [nama panggilan Anda], or write a deadline without its official source.",
+      "reference_files": [
+        {
+          "name": "kalender-pajak_v1.0.md",
+          "content": "Tenggat, langkah, dan bukti."
+        },
+        {
+          "name": "rekap-penghasilan_v1.0.xlsx",
+          "content": "Rekap yang sudah cocok."
+        }
+      ],
+      "first_prompt": "Read sumber-aturan_v1.0.md and dokumen-pajak_v1.0.xlsx. Make a weekly plan in Indonesian that finishes two weeks before the official deadline, with a final checklist for me.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest kalender-pajak and dokumen-pajak files. List in Indonesian the steps for this month, missing documents and official pages to check again."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kumpulkan dokumen dulu, baru menghitung.",
+    "Kirim data per bulan dalam format yang sama.",
+    "Simpan jawaban aturan dengan tautannya.",
+    "Tanyakan satu aturan dalam satu pesan.",
+    "Tutup nomor identitas sebelum mengirim dokumen."
+  ],
+  "handoff_flow": [
+    "inti: profil diteruskan ke dokumen dan aturan.",
+    "dokumen: dokumen yang lengkap dilampirkan ke rekap.",
+    "rekap: selisih angka diperbaiki dulu, lalu rekap masuk ke jadwal.",
+    "aturan: aturan dengan sumber resmi dipakai di rekap dan jadwal.",
+    "jadwal: bukti lapor dan pelajaran dicatat di inti."
+  ]
+}

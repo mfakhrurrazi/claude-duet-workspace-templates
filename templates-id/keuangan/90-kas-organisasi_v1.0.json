@@ -1,0 +1,110 @@
+{
+  "group_name": "Kas: [nama organisasi] - [masa pengurus]",
+  "group_purpose": "Membantu bendahara [nama organisasi] mengelola iuran, donasi, dan laporan kas secara terbuka selama [masa pengurus].",
+  "target_user": "Bendahara RT, tempat ibadah, sekolah, yayasan, atau komunitas",
+  "channels": [
+    {
+      "name": "kas-inti",
+      "topic": "Aturan kas, wewenang, dan serah terima bendahara.",
+      "instructions": "Goal: set rules so that no one manages the money alone. Audience: the members of [nama organisasi] and the committee. Tone: open, courteous Indonesian that builds trust. Output: one-page rules with [sumber dana], purpose of each fund, spending limits, two people who approve, proof needed, report schedule, handover checklist and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for PINs or account numbers, set the amount of dues for the members, or accuse an earlier treasurer.",
+      "reference_files": [
+        {
+          "name": "aturan-kas_v1.0.md",
+          "content": "Aturan, wewenang, dan jadwal."
+        },
+        {
+          "name": "buku-kas_v1.0.xlsx",
+          "content": "Saldo saat serah terima."
+        }
+      ],
+      "first_prompt": "I am the treasurer of [nama organisasi] for [masa pengurus]. Ask me up to seven questions, then write aturan-kas_v1.0.md in Indonesian and a checklist for taking over from the last treasurer.",
+      "optional_routine": null
+    },
+    {
+      "name": "kas-buku-kas",
+      "topic": "Pencatatan uang masuk dan keluar dengan bukti.",
+      "instructions": "Goal: keep a cash book that anyone in the committee can check. Audience: the members of [nama organisasi] and the committee. Tone: open, courteous Indonesian that builds trust. Output: table with date, description, fund, in, out, balance and proof code; monthly check with counted cash and bank balance; list of entries without proof. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent proof, move money between funds without approval, or delete an entry instead of correcting it.",
+      "reference_files": [
+        {
+          "name": "buku-kas_v1.0.xlsx",
+          "content": "Transaksi, saldo, dan kode bukti."
+        },
+        {
+          "name": "aturan-kas_v1.0.md",
+          "content": "Jenis dana dan wewenang."
+        }
+      ],
+      "first_prompt": "Use the columns of buku-kas_v1.0.xlsx. I will paste transactions in free text. Tidy them in Indonesian, calculate the balance per fund, and list missing proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "kas-iuran-donasi",
+      "topic": "Iuran anggota, donasi, dan ucapan terima kasih.",
+      "instructions": "Goal: collect money politely and thank people properly. Audience: the members of [nama organisasi] and the committee. Tone: open, courteous Indonesian that builds trust. Output: table with member code, period, status and amount; gentle reminder; donation message that states the purpose; receipt and thank-you text. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish names of people who have not paid, pressure anyone, or use donations for another purpose.",
+      "reference_files": [
+        {
+          "name": "iuran-donasi_v1.0.xlsx",
+          "content": "Status iuran dan donasi."
+        },
+        {
+          "name": "aturan-kas_v1.0.md",
+          "content": "Tujuan tiap dana."
+        }
+      ],
+      "first_prompt": "Read aturan-kas_v1.0.md. Write in Indonesian a gentle dues reminder for a group chat, a private one for late members, a donation message and a thank-you note.",
+      "optional_routine": null
+    },
+    {
+      "name": "kas-kegiatan",
+      "topic": "Anggaran kegiatan dan pertanggungjawaban.",
+      "instructions": "Goal: plan each activity within the money that exists. Audience: the members of [nama organisasi] and the committee. Tone: open, courteous Indonesian that builds trust. Output: budget with items, amount, source and person in charge; comparison with actual spending; short accountability report with proof codes; what to do with money left over. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not approve a budget above the balance, guess prices as final, or accept spending without proof.",
+      "reference_files": [
+        {
+          "name": "anggaran-kegiatan_v1.0.xlsx",
+          "content": "Anggaran dan realisasi kegiatan."
+        },
+        {
+          "name": "buku-kas_v1.0.xlsx",
+          "content": "Saldo yang tersedia."
+        }
+      ],
+      "first_prompt": "Read buku-kas_v1.0.xlsx. We plan an activity. Ask me what it is, then prepare a budget in Indonesian with prices to confirm and a cheaper version.",
+      "optional_routine": null
+    },
+    {
+      "name": "kas-laporan",
+      "topic": "Laporan berkala dan jawaban untuk anggota.",
+      "instructions": "Goal: show members clearly where their money went. Audience: the members of [nama organisasi] and the committee. Tone: open, courteous Indonesian that builds trust. Output: one-page report with opening balance, money in, money out per type, closing balance and notes; short version for a group chat; honest answers to likely questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not hide a difference, name members in arrears, or publish bank details beyond what the committee approved.",
+      "reference_files": [
+        {
+          "name": "laporan-kas_v1.0.md",
+          "content": "Laporan dan versi singkat."
+        },
+        {
+          "name": "buku-kas_v1.0.xlsx",
+          "content": "Buku kas yang sudah cocok."
+        }
+      ],
+      "first_prompt": "Read buku-kas_v1.0.xlsx and anggaran-kegiatan_v1.0.xlsx. Write laporan-kas_v1.0.md in Indonesian, then a version of at most ten lines for the members' group chat.",
+      "optional_routine": {
+        "frequency": "Setiap akhir bulan",
+        "prompt": "Read the latest buku-kas file. Write in Indonesian a one-page fund report, a ten-line version for the group chat, and a list of entries without proof for the treasurer."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Catat transaksi seminggu sekali sekaligus.",
+    "Tulis bebas, lalu minta dirapikan ke tabel.",
+    "Pakai kode bukti, bukan foto nota berulang.",
+    "Pakai bentuk laporan yang sama setiap bulan.",
+    "Simpan contoh pesan iuran untuk dipakai ulang."
+  ],
+  "handoff_flow": [
+    "inti: aturan dan jenis dana diteruskan ke buku-kas.",
+    "buku-kas: transaksi yang lengkap dilampirkan ke laporan.",
+    "iuran-donasi: iuran dan donasi yang diterima dicatat di buku-kas.",
+    "kegiatan: realisasi kegiatan masuk ke buku-kas dan laporan.",
+    "laporan: masukan anggota dan aturan baru dicatat di inti."
+  ]
+}

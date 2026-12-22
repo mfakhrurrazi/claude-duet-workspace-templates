@@ -1,0 +1,110 @@
+{
+  "group_name": "Education Fund: [child's nickname] - [entry year]",
+  "group_purpose": "Prepare the school costs of [child's nickname] up to [target level] with a plan the family can keep.",
+  "target_user": "Parents or guardians preparing for school and university costs",
+  "channels": [
+    {
+      "name": "schoolfund-core",
+      "topic": "School choices, entry dates and family agreements.",
+      "instructions": "Goal: agree on the school path and what the family can afford. Audience: the parents or guardians of [child's nickname]. Tone: warm, realistic English without guilt. Output: one-page plan with levels, entry years, school types in order of preference, monthly money available, child's wishes, assumptions and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rank schools without the family's criteria, ask for the child's full identity data, or assume that expensive means better.",
+      "reference_files": [
+        {
+          "name": "school-plan_v1.0.md",
+          "content": "School choices and agreements."
+        },
+        {
+          "name": "savings-plan_v1.0.xlsx",
+          "content": "Existing savings."
+        }
+      ],
+      "first_prompt": "We are preparing [target level] for [child's nickname], starting in [entry year]. Ask us up to seven questions, then write school-plan_v1.0.md in English with the assumptions marked.",
+      "optional_routine": null
+    },
+    {
+      "name": "schoolfund-costs",
+      "topic": "Entry fees, regular fees and other costs per level.",
+      "instructions": "Goal: know the full cost, not only the tuition fee. Audience: the parents or guardians of [child's nickname]. Tone: warm, realistic English without guilt. Output: table per level with entry fee, tuition, uniform, books, transport, living cost, source and date of the figure; future estimate with the increase assumption shown. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent school fees, or present a future estimate as certain. Ask for a brochure or official page.",
+      "reference_files": [
+        {
+          "name": "school-costs_v1.0.xlsx",
+          "content": "Costs, source and date."
+        },
+        {
+          "name": "school-plan_v1.0.md",
+          "content": "Levels and school choices."
+        }
+      ],
+      "first_prompt": "Read school-plan_v1.0.md. Make an empty cost table in English for our two first choices, then list what we should ask each school. I will paste the answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "schoolfund-savings",
+      "topic": "Monthly target and where to keep the money.",
+      "instructions": "Goal: turn the cost into a monthly amount that fits the family budget. Audience: the parents or guardians of [child's nickname]. Tone: warm, realistic English without guilt. Output: table with goal, date, amount needed, amount saved, monthly target and formula; an easier option if the target is too high; questions about costs and risks for each place to save. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise returns, recommend a named product, or take money from the emergency fund without asking.",
+      "reference_files": [
+        {
+          "name": "savings-plan_v1.0.xlsx",
+          "content": "Target, deposits and balance."
+        },
+        {
+          "name": "school-costs_v1.0.xlsx",
+          "content": "Checked costs."
+        }
+      ],
+      "first_prompt": "Read school-costs_v1.0.xlsx. Calculate a monthly savings target for [entry year] in English, show the formula, and give two options if the amount is too high for us.",
+      "optional_routine": null
+    },
+    {
+      "name": "schoolfund-support",
+      "topic": "Scholarships, fee reductions and official support.",
+      "instructions": "Goal: find help that can lower the cost. Audience: the parents or guardians of [child's nickname]. Tone: warm, realistic English without guilt. Output: table with programme, provider, who it is for, value as written by the provider, documents, closing date, official link and status. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state requirements or dates from memory, suggest false documents, or count help that has not been approved.",
+      "reference_files": [
+        {
+          "name": "financial-help_v1.0.md",
+          "content": "Programme, requirements and status."
+        },
+        {
+          "name": "school-plan_v1.0.md",
+          "content": "Level and general family situation."
+        }
+      ],
+      "first_prompt": "Read school-plan_v1.0.md. List the kinds of support we could look for in English and where to check each one officially. I will paste the pages I find for you to summarise.",
+      "optional_routine": null
+    },
+    {
+      "name": "schoolfund-review",
+      "topic": "Savings progress and plan changes.",
+      "instructions": "Goal: keep the fund on track when costs or income change. Audience: the parents or guardians of [child's nickname]. Tone: warm, realistic English without guilt. Output: one-page review with balance against target, change in school costs, choices to make and next three steps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame the family, hide a shortfall, or change the school choice alone.",
+      "reference_files": [
+        {
+          "name": "fund-review_v1.0.md",
+          "content": "Progress and decisions."
+        },
+        {
+          "name": "savings-plan_v1.0.xlsx",
+          "content": "Latest balance."
+        }
+      ],
+      "first_prompt": "Read savings-plan_v1.0.xlsx and school-costs_v1.0.xlsx. Write fund-review_v1.0.md in English: are we on track, what changed, and which choice do we need to make now?",
+      "optional_routine": {
+        "frequency": "Every six months",
+        "prompt": "Read the latest savings-plan and school-costs files. Write a one-page review in English: balance against target, costs to check again and the next three steps."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with only two schools.",
+    "Use one cost table for all levels.",
+    "Paste only the cost section of a brochure.",
+    "Send the latest balance, not the deposit history.",
+    "Recalculate only when costs or income change."
+  ],
+  "handoff_flow": [
+    "core: the school choices are approved, then go to costs.",
+    "costs: checked costs are attached to savings.",
+    "savings: a shortfall is the reason to look in support.",
+    "support: approved support lowers the target in review.",
+    "review: new decisions are recorded in core."
+  ]
+}

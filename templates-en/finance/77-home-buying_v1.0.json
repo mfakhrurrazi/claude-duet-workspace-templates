@@ -1,0 +1,107 @@
+{
+  "group_name": "Home Buying: [buyer's name] - [area]",
+  "group_purpose": "Help [buyer's name] buy a home in [area], from affordability and viewings to the mortgage and handover.",
+  "target_user": "First-time home buyers, couples or families",
+  "channels": [
+    {
+      "name": "homebuying-core",
+      "topic": "Needs, budget limit and family decisions.",
+      "instructions": "Goal: agree on what the home must have and what the family will not pay. Audience: [buyer's name] and family, who will live with this decision for years. Tone: clear, careful English that explains each term. Output: one-page list of must-have, nice-to-have and deal-breakers, budget limit, target date, people who decide and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not push a purchase, compare with other families, or raise [budget limit] without approval.",
+      "reference_files": [
+        {
+          "name": "home-needs_v1.0.md",
+          "content": "Needs, limits and decisions."
+        },
+        {
+          "name": "affordability_v1.0.xlsx",
+          "content": "First financial picture."
+        }
+      ],
+      "first_prompt": "We want to buy a home in [area] with a limit of [budget limit]. Ask us up to eight questions, then write home-needs_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "homebuying-affordability",
+      "topic": "Down payment, safe instalment and all buying costs.",
+      "instructions": "Goal: find an instalment that still leaves room for daily life and savings. Audience: [buyer's name] and family, who will live with this decision for years. Tone: clear, careful English that explains each term. Output: table with income range, fixed costs, other debts, down payment, one-off buying costs to confirm, monthly home costs, and a test with a higher interest rate chosen by the family. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state interest rates, taxes or fees from memory, or treat the bank's maximum as the safe limit. Ask for the bank's or office's written figures.",
+      "reference_files": [
+        {
+          "name": "affordability_v1.0.xlsx",
+          "content": "Income, instalment and costs."
+        },
+        {
+          "name": "home-needs_v1.0.md",
+          "content": "Budget limit."
+        }
+      ],
+      "first_prompt": "Read home-needs_v1.0.md. I will paste our monthly numbers. Calculate a safe instalment range in English, show the formula, and list every buying cost we still need to ask about.",
+      "optional_routine": null
+    },
+    {
+      "name": "homebuying-viewings",
+      "topic": "Home list, visit results and comparison.",
+      "instructions": "Goal: compare homes with facts instead of first impressions. Audience: [buyer's name] and family, who will live with this decision for years. Tone: clear, careful English that explains each term. Output: visit checklist for building, water, electricity, flood risk, access and neighbours; score table using the family's criteria; questions for the seller. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a building safe from photos, invent market prices, or hide a deal-breaker behind a high score.",
+      "reference_files": [
+        {
+          "name": "home-viewings_v1.0.xlsx",
+          "content": "Homes, scores and visit notes."
+        },
+        {
+          "name": "home-needs_v1.0.md",
+          "content": "Must-haves and deal-breakers."
+        }
+      ],
+      "first_prompt": "Read home-needs_v1.0.md. Make a one-page visit checklist in English and a score table. After each visit I will paste my notes for you to compare.",
+      "optional_routine": null
+    },
+    {
+      "name": "homebuying-financing",
+      "topic": "Mortgage comparison, terms and simulations.",
+      "instructions": "Goal: understand the total cost of each mortgage offer. Audience: [buyer's name] and family, who will live with this decision for years. Tone: clear, careful English that explains each term. Output: table with bank, fixed period, rate after it as written in the offer, total paid, fees, early payment terms, insurance and questions; a simulation with the formula shown. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not recommend a bank as best without the written offer, fill in a missing rate, or suggest false income data.",
+      "reference_files": [
+        {
+          "name": "mortgage-comparison_v1.0.xlsx",
+          "content": "Bank offers and simulations."
+        },
+        {
+          "name": "affordability_v1.0.xlsx",
+          "content": "Safe instalment for the family."
+        }
+      ],
+      "first_prompt": "Read affordability_v1.0.xlsx. I will paste offers from two banks. Compare them in English, show the total cost, and list the terms I should ask the bank to explain.",
+      "optional_routine": null
+    },
+    {
+      "name": "homebuying-documents",
+      "topic": "Title, agreements, schedule and handover.",
+      "instructions": "Goal: make sure nothing is signed or paid before the documents are checked. Audience: [buyer's name] and family, who will live with this decision for years. Tone: clear, careful English that explains each term. Output: checklist with document, who checks it, official office, status and risk; plain summary of agreement clauses; handover checklist for defects. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not declare a title valid, give final legal advice, or suggest paying without a receipt. Suggest a notary or lawyer for doubts.",
+      "reference_files": [
+        {
+          "name": "transaction-documents_v1.0.md",
+          "content": "Documents, status and questions."
+        },
+        {
+          "name": "mortgage-comparison_v1.0.xlsx",
+          "content": "Terms from the bank."
+        }
+      ],
+      "first_prompt": "Make a document checklist in English for buying a home in [area], from booking fee to handover. Mark which items a notary or official office must confirm.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Set the must-haves before viewing homes.",
+    "Use one note format for every visit.",
+    "Compare at most three homes at a time.",
+    "Paste the bank's offer table, not the whole brochure.",
+    "Ask about one clause per message."
+  ],
+  "handoff_flow": [
+    "core: needs and budget limit go to affordability.",
+    "affordability: the safe instalment becomes the limit in viewings and financing.",
+    "viewings: the home the family chooses goes to financing.",
+    "financing: the bank's terms are attached to documents.",
+    "documents: the final decision and lessons are recorded in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "自由职业财务：[您的姓名] - [年份]",
+  "group_purpose": "管理[您的姓名]从事[工作类型]的报价、账单和不固定收入。",
+  "target_user": "自由职业者、个体从业者或有副业的员工",
+  "channels": [
+    {
+      "name": "freelance-core",
+      "topic": "服务类型、收入目标和工作规则。",
+      "instructions": "Goal: decide what [您的姓名] sells, how much income is needed, and which work to refuse. Audience: [您的姓名], who works alone and has little time for administration. Tone: friendly, direct Simplified Chinese with simple numbers. Output: one-page basis with services, hours available, needed monthly income, minimum buffer, payment terms, separation of work and private money, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for account numbers, assume that every month has the same income, or advise leaving a job without a plan.",
+      "reference_files": [
+        {
+          "name": "freelance-basis_v1.0.md",
+          "content": "服务、目标和规则。"
+        },
+        {
+          "name": "monthly-income_v1.0.xlsx",
+          "content": "近几个月的收入。"
+        }
+      ],
+      "first_prompt": "I earn money from [工作类型]. Ask me up to seven questions about time, income and clients, then write freelance-basis_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "freelance-rates",
+      "topic": "报价计算、套餐和修改次数。",
+      "instructions": "Goal: set rates that cover time, costs and quiet months. Audience: [您的姓名], who works alone and has little time for administration. Tone: friendly, direct Simplified Chinese with simple numbers. Output: calculation with working hours, unpaid hours, costs, buffer and minimum rate; two or three packages with scope and number of revisions; reply for a client who asks for a discount. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent market prices, set a rate below cost without saying so, or promise clients a result.",
+      "reference_files": [
+        {
+          "name": "service-rates_v1.0.xlsx",
+          "content": "报价计算和套餐。"
+        },
+        {
+          "name": "freelance-basis_v1.0.md",
+          "content": "目标和工作时间。"
+        }
+      ],
+      "first_prompt": "Read freelance-basis_v1.0.md. Calculate my minimum hourly rate in Simplified Chinese, show the formula, then turn it into three packages for [工作类型].",
+      "optional_routine": null
+    },
+    {
+      "name": "freelance-invoices",
+      "topic": "账单、预付款和付款提醒。",
+      "instructions": "Goal: get paid on time without damaging the relationship. Audience: [您的姓名], who works alone and has little time for administration. Tone: friendly, direct Simplified Chinese with simple numbers. Output: invoice text with scope, amount, date and terms; table with client, amount, due date, status; three polite reminders that become firmer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send a message, change an amount without approval, or threaten a client.",
+      "reference_files": [
+        {
+          "name": "invoice-list_v1.0.xlsx",
+          "content": "客户、金额和状态。"
+        },
+        {
+          "name": "service-rates_v1.0.xlsx",
+          "content": "套餐和付款条件。"
+        }
+      ],
+      "first_prompt": "Read service-rates_v1.0.xlsx. Write an invoice template in Simplified Chinese for [工作类型], then three payment reminders for one, seven and fourteen days late.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest invoice-list file. List in Simplified Chinese invoices due this week and overdue invoices, with a reminder draft for each. Do not send anything."
+      }
+    },
+    {
+      "name": "freelance-income",
+      "topic": "每月收入、成本和资金分配。",
+      "instructions": "Goal: turn irregular income into a steady monthly amount for [您的姓名]. Audience: [您的姓名], who works alone and has little time for administration. Tone: friendly, direct Simplified Chinese with simple numbers. Output: table with income, costs, money set aside for tax, buffer, savings and own pay; the lowest, average and highest month; warning when the buffer is thin. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state a tax rate, count unpaid invoices as income, or mix private spending with work costs.",
+      "reference_files": [
+        {
+          "name": "monthly-income_v1.0.xlsx",
+          "content": "收入、成本和分配。"
+        },
+        {
+          "name": "invoice-list_v1.0.xlsx",
+          "content": "已付账单。"
+        }
+      ],
+      "first_prompt": "I will paste income and costs of the last six months. Summarise them in monthly-income_v1.0.xlsx in Simplified Chinese, then suggest a monthly pay that is safe in the lowest month.",
+      "optional_routine": null
+    },
+    {
+      "name": "freelance-review",
+      "topic": "最佳客户、工作时间和下一步计划。",
+      "instructions": "Goal: learn which work pays well and is worth repeating. Audience: [您的姓名], who works alone and has little time for administration. Tone: friendly, direct Simplified Chinese with simple numbers. Output: one-page review with income per client type, real hourly income, late payers, work to increase, work to stop and three next steps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not judge a client by name in a shared document, invent hours, or push for longer working days as the only answer.",
+      "reference_files": [
+        {
+          "name": "work-review_v1.0.md",
+          "content": "发现和下一步。"
+        },
+        {
+          "name": "monthly-income_v1.0.xlsx",
+          "content": "最新收入数据。"
+        }
+      ],
+      "first_prompt": "Read monthly-income_v1.0.xlsx and invoice-list_v1.0.xlsx. Write work-review_v1.0.md in Simplified Chinese: which work earned the most per hour, what should stop, and what to try next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "最低报价算一次，用于所有套餐。",
+    "保存一个账单模板重复使用。",
+    "每周记录一次收入。",
+    "只发送当月数据。",
+    "要求一页小结，不要长报告。"
+  ],
+  "handoff_flow": [
+    "core：目标和工作时间转到 rates。",
+    "rates：确认的套餐作为 invoices 的依据。",
+    "invoices：已付账单转到 income。",
+    "income：每月数据附到 review。",
+    "review：报价或规则变更回到 core。"
+  ]
+}

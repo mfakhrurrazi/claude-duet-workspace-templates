@@ -1,0 +1,110 @@
+{
+  "group_name": "Audit Internal: [nama lembaga] - [bagian yang diaudit]",
+  "group_purpose": "Merencanakan dan menjalankan audit internal [bagian yang diaudit] di [nama lembaga], dari risiko sampai tindak lanjut.",
+  "target_user": "Auditor internal, tim kepatuhan, atau pengawas lembaga",
+  "channels": [
+    {
+      "name": "audit-inti",
+      "topic": "Tujuan, lingkup, jadwal, dan independensi tim.",
+      "instructions": "Goal: agree on what is audited, why and by whom. Audience: the audit team, the audited department and the leaders of [nama lembaga]. Tone: objective, respectful Indonesian that separates fact from opinion. Output: audit plan with purpose, scope and limits, [periode audit], criteria supplied by [nama lembaga], team, possible conflicts of interest, schedule, data handling and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not quote audit standards or laws from memory, or widen the scope without approval. Ask for the official text.",
+      "reference_files": [
+        {
+          "name": "rencana-audit_v1.0.md",
+          "content": "Tujuan, lingkup, dan jadwal."
+        },
+        {
+          "name": "tindak-lanjut_v1.0.xlsx",
+          "content": "Tindak lanjut audit sebelumnya."
+        }
+      ],
+      "first_prompt": "We will audit [bagian yang diaudit] at [nama lembaga] for [periode audit]. Ask me up to eight questions, then write rencana-audit_v1.0.md in Indonesian and mark any conflict of interest.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-risiko",
+      "topic": "Alur proses, risiko, dan pengendalian yang ada.",
+      "instructions": "Goal: find where mistakes or misuse could happen and what prevents them. Audience: the audit team, the audited department and the leaders of [nama lembaga]. Tone: objective, respectful Indonesian that separates fact from opinion. Output: matrix with process step, risk, effect, likelihood with reason, present control, owner and gap; order from highest risk to lowest. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not assume that a written control really works, invent an incident, or point at a person as a risk.",
+      "reference_files": [
+        {
+          "name": "risiko-kendali_v1.0.xlsx",
+          "content": "Risiko, kendali, dan celah."
+        },
+        {
+          "name": "rencana-audit_v1.0.md",
+          "content": "Lingkup yang disetujui."
+        }
+      ],
+      "first_prompt": "Read rencana-audit_v1.0.md. I will describe the process step by step. Build risiko-kendali_v1.0.xlsx in Indonesian and show the five risks we should test first.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-pengujian",
+      "topic": "Langkah uji, contoh data, dan bukti.",
+      "instructions": "Goal: test controls in a way another auditor could repeat. Audience: the audit team, the audited department and the leaders of [nama lembaga]. Tone: objective, respectful Indonesian that separates fact from opinion. Output: per test: purpose, steps, sample and how it was chosen, evidence code, result and conclusion; list of exceptions without personal data. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not choose only convenient samples, fill in a result without evidence, or change source data.",
+      "reference_files": [
+        {
+          "name": "kertas-kerja_v1.0.xlsx",
+          "content": "Langkah, contoh, dan hasil uji."
+        },
+        {
+          "name": "risiko-kendali_v1.0.xlsx",
+          "content": "Risiko yang diuji."
+        }
+      ],
+      "first_prompt": "Read risiko-kendali_v1.0.xlsx. Write test steps in Indonesian for the five highest risks, with sample size and reasons, and an empty table for evidence and results.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-temuan",
+      "topic": "Temuan, sebab, dampak, dan rekomendasi.",
+      "instructions": "Goal: write findings that the department accepts as fair and can act on. Audience: the audit team, the audited department and the leaders of [nama lembaga]. Tone: objective, respectful Indonesian that separates fact from opinion. Output: per finding: condition, criteria, cause, effect, evidence code, level and recommendation; answer from the department; summary for leaders of one page. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not accuse someone of a crime, state a cause without evidence, or remove a finding because it is uncomfortable. Suggest the official reporting channel for suspected fraud.",
+      "reference_files": [
+        {
+          "name": "temuan-audit_v1.0.md",
+          "content": "Temuan dan jawaban bagian terkait."
+        },
+        {
+          "name": "kertas-kerja_v1.0.xlsx",
+          "content": "Bukti dan hasil uji."
+        }
+      ],
+      "first_prompt": "Read kertas-kerja_v1.0.xlsx. Turn the exceptions into findings in Indonesian, one paragraph per part, and tell me which ones do not have enough evidence yet.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-tindak-lanjut",
+      "topic": "Rencana perbaikan, tenggat, dan bukti selesai.",
+      "instructions": "Goal: make sure the agreed improvements really happen. Audience: the audit team, the audited department and the leaders of [nama lembaga]. Tone: objective, respectful Indonesian that separates fact from opinion. Output: table with finding, action, owner by position, date, proof needed, status and result of the re-check; list of late actions for the leaders. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not close a finding without proof, move a deadline without approval, or send reminders by yourself.",
+      "reference_files": [
+        {
+          "name": "tindak-lanjut_v1.0.xlsx",
+          "content": "Tindakan, tenggat, dan bukti."
+        },
+        {
+          "name": "temuan-audit_v1.0.md",
+          "content": "Temuan yang disepakati."
+        }
+      ],
+      "first_prompt": "Read temuan-audit_v1.0.md. Build tindak-lanjut_v1.0.xlsx in Indonesian with realistic dates and the proof we will ask for, then write a short message to the department for me to send.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest tindak-lanjut file. List in Indonesian the actions that are late, due this month or waiting for proof, and write one summary line for the leaders."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Batasi lingkup pada satu proses untuk satu grup.",
+    "Uji risiko tertinggi dulu.",
+    "Pakai kode bukti, bukan lampiran ulang.",
+    "Kirim baris yang menyimpang saja.",
+    "Pakai susunan temuan yang sama sejak awal."
+  ],
+  "handoff_flow": [
+    "inti: rencana yang disetujui dilampirkan ke risiko.",
+    "risiko: lima risiko tertinggi diteruskan ke pengujian.",
+    "pengujian: penyimpangan yang punya bukti masuk ke temuan.",
+    "temuan: temuan yang disepakati masuk ke tindak-lanjut.",
+    "tindak-lanjut: hasil akhir menjadi bahan rencana audit berikutnya di inti."
+  ]
+}

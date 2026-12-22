@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md) | **简体中文**
 
-AiCI 制作的七十三个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
+AiCI 制作的九十一个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。各文件夹内的模板按工作类型分组。三个版本的编号和结构相同。
 
@@ -90,6 +90,24 @@ AiCI 制作的七十三个 Claude Duet 频道组模板，提供印尼语、英�
 |---:|---|---|---|
 | 14 | [个人与家庭财务](templates-cn/财务/14-个人与家庭财务_v1.0.json) | 希望财务更有条理的个人、伴侣或家庭 | core、budget、spending、savings-debt、monthly-review |
 | 17 | [企业财务与记账](templates-cn/财务/17-企业财务与记账_v1.0.json) | 小企业主或财务行政人员 | core、transactions、invoices、tax、reports |
+| 73 | [新手投资](templates-cn/财务/73-新手投资_v1.0.json) | 刚开始或准备开始投资的人 | core、learning、checking、records、review |
+| 74 | [退休规划](templates-cn/财务/74-退休规划_v1.0.json) | 准备退休的员工、经营者或夫妻 | core、needs、income、scenarios、actions |
+| 75 | [债务清偿](templates-cn/财务/75-债务清偿_v1.0.json) | 想还清多笔债务的个人或家庭 | core、list、plan、negotiation、progress |
+| 76 | [子女教育金](templates-cn/财务/76-子女教育金_v1.0.json) | 准备中小学和大学费用的父母或监护人 | core、costs、savings、support、review |
+| 77 | [购房与房贷](templates-cn/财务/77-购房与房贷_v1.0.json) | 首次购房者、夫妻或家庭 | core、affordability、viewings、financing、documents |
+| 78 | [保险与家庭保障](templates-cn/财务/78-保险与保障_v1.0.json) | 已有或考虑购买保险的个人或家庭 | core、policies、reading、comparison、claims |
+| 79 | [个人税务](templates-cn/财务/79-个人税务_v1.0.json) | 员工、自由职业者或个体经营者 | core、documents、summary、rules、calendar |
+| 80 | [自由职业与副业财务](templates-cn/财务/80-自由职业者财务_v1.0.json) | 自由职业者、个体从业者或有副业的员工 | core、rates、invoices、income、review |
+| 81 | [企业预算与预测](templates-cn/财务/81-预算与预测_v1.0.json) | 企业主、财务经理或部门负责人 | core、revenue、costs、scenarios、actuals |
+| 82 | [财务报告与分析](templates-cn/财务/82-财务报告与分析_v1.0.json) | 财务人员、会计、分析师或经理 | core、data、analysis、report、meeting |
+| 83 | [应收与应付账款](templates-cn/财务/83-应收与应付账款_v1.0.json) | 财务人员、催收团队或企业主 | core、invoicing、aging、collection、payments |
+| 84 | [费用报销与办公支出](templates-cn/财务/84-费用报销_v1.0.json) | 行政、财务或办公室管理人员 | core、claims、checking、payment、report |
+| 85 | [内部审计与控制](templates-cn/财务/85-内部审计_v1.0.json) | 内部审计师、合规团队或监事会 | core、risks、testing、findings、follow-up |
+| 86 | [企业融资与贷款申请](templates-cn/财务/86-企业融资申请_v1.0.json) | 小微企业主、管理者或企业顾问 | core、options、eligibility、proposal、tracking |
+| 87 | [企业现金流](templates-cn/财务/87-现金流管理_v1.0.json) | 小企业主、店长或财务人员 | core、records、forecast、stock-payments、review |
+| 88 | [合作社财务](templates-cn/财务/88-合作社财务_v1.0.json) | 合作社管理者、监事或工作人员 | core、savings-loans、units、reports、members-meeting |
+| 89 | [产品成本与定价](templates-cn/财务/89-成本与定价_v1.0.json) | 餐饮、手工艺、零售或服务业经营者 | core、costing、market、price、review |
+| 90 | [社团与组织资金](templates-cn/财务/90-社团资金管理_v1.0.json) | 社区、宗教场所、学校、基金会或社团的财务负责人 | core、cash-book、dues-donations、activities、reports |
 
 ### [教育与培训](templates-cn/教育培训)
 

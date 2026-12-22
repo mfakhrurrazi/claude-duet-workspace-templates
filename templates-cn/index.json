@@ -694,6 +694,168 @@
       "version": "1.0",
       "prefix": "homeschool",
       "category": "教育培训"
+    },
+    {
+      "number": 73,
+      "slug": "beginner-investing",
+      "title": "新手投资",
+      "file": "财务/73-新手投资_v1.0.json",
+      "version": "1.0",
+      "prefix": "investing",
+      "category": "财务"
+    },
+    {
+      "number": 74,
+      "slug": "retirement-planning",
+      "title": "退休规划",
+      "file": "财务/74-退休规划_v1.0.json",
+      "version": "1.0",
+      "prefix": "retirement",
+      "category": "财务"
+    },
+    {
+      "number": 75,
+      "slug": "debt-payoff",
+      "title": "债务清偿",
+      "file": "财务/75-债务清偿_v1.0.json",
+      "version": "1.0",
+      "prefix": "debt",
+      "category": "财务"
+    },
+    {
+      "number": 76,
+      "slug": "education-fund",
+      "title": "子女教育金",
+      "file": "财务/76-子女教育金_v1.0.json",
+      "version": "1.0",
+      "prefix": "schoolfund",
+      "category": "财务"
+    },
+    {
+      "number": 77,
+      "slug": "home-buying",
+      "title": "购房与房贷",
+      "file": "财务/77-购房与房贷_v1.0.json",
+      "version": "1.0",
+      "prefix": "homebuying",
+      "category": "财务"
+    },
+    {
+      "number": 78,
+      "slug": "insurance-protection",
+      "title": "保险与家庭保障",
+      "file": "财务/78-保险与保障_v1.0.json",
+      "version": "1.0",
+      "prefix": "insurance",
+      "category": "财务"
+    },
+    {
+      "number": 79,
+      "slug": "personal-tax",
+      "title": "个人税务",
+      "file": "财务/79-个人税务_v1.0.json",
+      "version": "1.0",
+      "prefix": "tax",
+      "category": "财务"
+    },
+    {
+      "number": 80,
+      "slug": "freelancer-finance",
+      "title": "自由职业与副业财务",
+      "file": "财务/80-自由职业者财务_v1.0.json",
+      "version": "1.0",
+      "prefix": "freelance",
+      "category": "财务"
+    },
+    {
+      "number": 81,
+      "slug": "budget-forecast",
+      "title": "企业预算与预测",
+      "file": "财务/81-预算与预测_v1.0.json",
+      "version": "1.0",
+      "prefix": "budget",
+      "category": "财务"
+    },
+    {
+      "number": 82,
+      "slug": "financial-reporting-analysis",
+      "title": "财务报告与分析",
+      "file": "财务/82-财务报告与分析_v1.0.json",
+      "version": "1.0",
+      "prefix": "finreport",
+      "category": "财务"
+    },
+    {
+      "number": 83,
+      "slug": "receivables-payables",
+      "title": "应收与应付账款",
+      "file": "财务/83-应收与应付账款_v1.0.json",
+      "version": "1.0",
+      "prefix": "receivables",
+      "category": "财务"
+    },
+    {
+      "number": 84,
+      "slug": "expense-claims",
+      "title": "费用报销与办公支出",
+      "file": "财务/84-费用报销_v1.0.json",
+      "version": "1.0",
+      "prefix": "expense",
+      "category": "财务"
+    },
+    {
+      "number": 85,
+      "slug": "internal-audit",
+      "title": "内部审计与控制",
+      "file": "财务/85-内部审计_v1.0.json",
+      "version": "1.0",
+      "prefix": "audit",
+      "category": "财务"
+    },
+    {
+      "number": 86,
+      "slug": "business-funding",
+      "title": "企业融资与贷款申请",
+      "file": "财务/86-企业融资申请_v1.0.json",
+      "version": "1.0",
+      "prefix": "funding",
+      "category": "财务"
+    },
+    {
+      "number": 87,
+      "slug": "cash-flow",
+      "title": "企业现金流",
+      "file": "财务/87-现金流管理_v1.0.json",
+      "version": "1.0",
+      "prefix": "cashflow",
+      "category": "财务"
+    },
+    {
+      "number": 88,
+      "slug": "cooperative-finance",
+      "title": "合作社财务",
+      "file": "财务/88-合作社财务_v1.0.json",
+      "version": "1.0",
+      "prefix": "coop",
+      "category": "财务"
+    },
+    {
+      "number": 89,
+      "slug": "costing-pricing",
+      "title": "产品成本与定价",
+      "file": "财务/89-成本与定价_v1.0.json",
+      "version": "1.0",
+      "prefix": "pricing",
+      "category": "财务"
+    },
+    {
+      "number": 90,
+      "slug": "community-funds",
+      "title": "社团与组织资金",
+      "file": "财务/90-社团资金管理_v1.0.json",
+      "version": "1.0",
+      "prefix": "fund",
+      "category": "财务"
     }
   ]
 }

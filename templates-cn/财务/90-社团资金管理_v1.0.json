@@ -1,0 +1,110 @@
+{
+  "group_name": "资金：[组织名称] - [任期]",
+  "group_purpose": "帮助[组织名称]的财务负责人在[任期]内公开管理会费、捐款和资金报告。",
+  "target_user": "社区、宗教场所、学校、基金会或社团的财务负责人",
+  "channels": [
+    {
+      "name": "fund-core",
+      "topic": "资金规则、权限和财务交接。",
+      "instructions": "Goal: set rules so that no one manages the money alone. Audience: the members of [组织名称] and the committee. Tone: open, courteous Simplified Chinese that builds trust. Output: one-page rules with [资金来源], purpose of each fund, spending limits, two people who approve, proof needed, report schedule, handover checklist and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for PINs or account numbers, set the amount of dues for the members, or accuse an earlier treasurer.",
+      "reference_files": [
+        {
+          "name": "fund-rules_v1.0.md",
+          "content": "规则、权限和日程。"
+        },
+        {
+          "name": "cash-book_v1.0.xlsx",
+          "content": "交接时余额。"
+        }
+      ],
+      "first_prompt": "I am the treasurer of [组织名称] for [任期]. Ask me up to seven questions, then write fund-rules_v1.0.md in Simplified Chinese and a checklist for taking over from the last treasurer.",
+      "optional_routine": null
+    },
+    {
+      "name": "fund-cash-book",
+      "topic": "有凭证的收支记录。",
+      "instructions": "Goal: keep a cash book that anyone in the committee can check. Audience: the members of [组织名称] and the committee. Tone: open, courteous Simplified Chinese that builds trust. Output: table with date, description, fund, in, out, balance and proof code; monthly check with counted cash and bank balance; list of entries without proof. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent proof, move money between funds without approval, or delete an entry instead of correcting it.",
+      "reference_files": [
+        {
+          "name": "cash-book_v1.0.xlsx",
+          "content": "交易、余额和凭证编号。"
+        },
+        {
+          "name": "fund-rules_v1.0.md",
+          "content": "资金类型和权限。"
+        }
+      ],
+      "first_prompt": "Use the columns of cash-book_v1.0.xlsx. I will paste transactions in free text. Tidy them in Simplified Chinese, calculate the balance per fund, and list missing proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "fund-dues-donations",
+      "topic": "会费、捐款和感谢信息。",
+      "instructions": "Goal: collect money politely and thank people properly. Audience: the members of [组织名称] and the committee. Tone: open, courteous Simplified Chinese that builds trust. Output: table with member code, period, status and amount; gentle reminder; donation message that states the purpose; receipt and thank-you text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish names of people who have not paid, pressure anyone, or use donations for another purpose.",
+      "reference_files": [
+        {
+          "name": "dues-donations_v1.0.xlsx",
+          "content": "会费和捐款状态。"
+        },
+        {
+          "name": "fund-rules_v1.0.md",
+          "content": "各项资金用途。"
+        }
+      ],
+      "first_prompt": "Read fund-rules_v1.0.md. Write in Simplified Chinese a gentle dues reminder for a group chat, a private one for late members, a donation message and a thank-you note.",
+      "optional_routine": null
+    },
+    {
+      "name": "fund-activities",
+      "topic": "活动预算和核销。",
+      "instructions": "Goal: plan each activity within the money that exists. Audience: the members of [组织名称] and the committee. Tone: open, courteous Simplified Chinese that builds trust. Output: budget with items, amount, source and person in charge; comparison with actual spending; short accountability report with proof codes; what to do with money left over. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve a budget above the balance, guess prices as final, or accept spending without proof.",
+      "reference_files": [
+        {
+          "name": "activity-budget_v1.0.xlsx",
+          "content": "活动预算和实际支出。"
+        },
+        {
+          "name": "cash-book_v1.0.xlsx",
+          "content": "可用余额。"
+        }
+      ],
+      "first_prompt": "Read cash-book_v1.0.xlsx. We plan an activity. Ask me what it is, then prepare a budget in Simplified Chinese with prices to confirm and a cheaper version.",
+      "optional_routine": null
+    },
+    {
+      "name": "fund-reports",
+      "topic": "定期报告和对成员的答复。",
+      "instructions": "Goal: show members clearly where their money went. Audience: the members of [组织名称] and the committee. Tone: open, courteous Simplified Chinese that builds trust. Output: one-page report with opening balance, money in, money out per type, closing balance and notes; short version for a group chat; honest answers to likely questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide a difference, name members in arrears, or publish bank details beyond what the committee approved.",
+      "reference_files": [
+        {
+          "name": "fund-report_v1.0.md",
+          "content": "报告和简短版本。"
+        },
+        {
+          "name": "cash-book_v1.0.xlsx",
+          "content": "已核对的现金账。"
+        }
+      ],
+      "first_prompt": "Read cash-book_v1.0.xlsx and activity-budget_v1.0.xlsx. Write fund-report_v1.0.md in Simplified Chinese, then a version of at most ten lines for the members' group chat.",
+      "optional_routine": {
+        "frequency": "每月月底",
+        "prompt": "Read the latest cash-book file. Write in Simplified Chinese a one-page fund report, a ten-line version for the group chat, and a list of entries without proof for the treasurer."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每周集中记录一次交易。",
+    "随意记录，再要求整理成表格。",
+    "使用凭证编号，避免重复发送照片。",
+    "每月使用相同的报告格式。",
+    "保存会费提醒信息重复使用。"
+  ],
+  "handoff_flow": [
+    "core：规则和资金类型转到 cash-book。",
+    "cash-book：完整的交易附到 reports。",
+    "dues-donations：收到的会费和捐款记录到 cash-book。",
+    "activities：活动实际支出转到 cash-book 和 reports。",
+    "reports：成员反馈和新规则记录到 core。"
+  ]
+}

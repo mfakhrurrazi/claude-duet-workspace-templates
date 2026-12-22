@@ -1,0 +1,110 @@
+{
+  "group_name": "Internal Audit: [organisation name] - [area audited]",
+  "group_purpose": "Plan and run an internal audit of [area audited] at [organisation name], from risks to follow-up.",
+  "target_user": "Internal auditors, compliance teams or supervisory boards",
+  "channels": [
+    {
+      "name": "audit-core",
+      "topic": "Purpose, scope, schedule and team independence.",
+      "instructions": "Goal: agree on what is audited, why and by whom. Audience: the audit team, the audited department and the leaders of [organisation name]. Tone: objective, respectful English that separates fact from opinion. Output: audit plan with purpose, scope and limits, [audit period], criteria supplied by [organisation name], team, possible conflicts of interest, schedule, data handling and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not quote audit standards or laws from memory, or widen the scope without approval. Ask for the official text.",
+      "reference_files": [
+        {
+          "name": "audit-plan_v1.0.md",
+          "content": "Purpose, scope and schedule."
+        },
+        {
+          "name": "follow-up_v1.0.xlsx",
+          "content": "Follow-up of earlier audits."
+        }
+      ],
+      "first_prompt": "We will audit [area audited] at [organisation name] for [audit period]. Ask me up to eight questions, then write audit-plan_v1.0.md in English and mark any conflict of interest.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-risks",
+      "topic": "Process flow, risks and present controls.",
+      "instructions": "Goal: find where mistakes or misuse could happen and what prevents them. Audience: the audit team, the audited department and the leaders of [organisation name]. Tone: objective, respectful English that separates fact from opinion. Output: matrix with process step, risk, effect, likelihood with reason, present control, owner and gap; order from highest risk to lowest. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume that a written control really works, invent an incident, or point at a person as a risk.",
+      "reference_files": [
+        {
+          "name": "risk-control-matrix_v1.0.xlsx",
+          "content": "Risks, controls and gaps."
+        },
+        {
+          "name": "audit-plan_v1.0.md",
+          "content": "Approved scope."
+        }
+      ],
+      "first_prompt": "Read audit-plan_v1.0.md. I will describe the process step by step. Build risk-control-matrix_v1.0.xlsx in English and show the five risks we should test first.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-testing",
+      "topic": "Test steps, samples and evidence.",
+      "instructions": "Goal: test controls in a way another auditor could repeat. Audience: the audit team, the audited department and the leaders of [organisation name]. Tone: objective, respectful English that separates fact from opinion. Output: per test: purpose, steps, sample and how it was chosen, evidence code, result and conclusion; list of exceptions without personal data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose only convenient samples, fill in a result without evidence, or change source data.",
+      "reference_files": [
+        {
+          "name": "working-papers_v1.0.xlsx",
+          "content": "Steps, samples and results."
+        },
+        {
+          "name": "risk-control-matrix_v1.0.xlsx",
+          "content": "Risks to test."
+        }
+      ],
+      "first_prompt": "Read risk-control-matrix_v1.0.xlsx. Write test steps in English for the five highest risks, with sample size and reasons, and an empty table for evidence and results.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-findings",
+      "topic": "Findings, causes, effects and recommendations.",
+      "instructions": "Goal: write findings that the department accepts as fair and can act on. Audience: the audit team, the audited department and the leaders of [organisation name]. Tone: objective, respectful English that separates fact from opinion. Output: per finding: condition, criteria, cause, effect, evidence code, level and recommendation; answer from the department; summary for leaders of one page. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accuse someone of a crime, state a cause without evidence, or remove a finding because it is uncomfortable. Suggest the official reporting channel for suspected fraud.",
+      "reference_files": [
+        {
+          "name": "audit-findings_v1.0.md",
+          "content": "Findings and department answers."
+        },
+        {
+          "name": "working-papers_v1.0.xlsx",
+          "content": "Evidence and test results."
+        }
+      ],
+      "first_prompt": "Read working-papers_v1.0.xlsx. Turn the exceptions into findings in English, one paragraph per part, and tell me which ones do not have enough evidence yet.",
+      "optional_routine": null
+    },
+    {
+      "name": "audit-follow-up",
+      "topic": "Improvement plan, deadlines and proof of completion.",
+      "instructions": "Goal: make sure the agreed improvements really happen. Audience: the audit team, the audited department and the leaders of [organisation name]. Tone: objective, respectful English that separates fact from opinion. Output: table with finding, action, owner by position, date, proof needed, status and result of the re-check; list of late actions for the leaders. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not close a finding without proof, move a deadline without approval, or send reminders by yourself.",
+      "reference_files": [
+        {
+          "name": "follow-up_v1.0.xlsx",
+          "content": "Actions, deadlines and proof."
+        },
+        {
+          "name": "audit-findings_v1.0.md",
+          "content": "Agreed findings."
+        }
+      ],
+      "first_prompt": "Read audit-findings_v1.0.md. Build follow-up_v1.0.xlsx in English with realistic dates and the proof we will ask for, then write a short message to the department for me to send.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest follow-up file. List in English the actions that are late, due this month or waiting for proof, and write one summary line for the leaders."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Limit one group to one process.",
+    "Test the highest risks first.",
+    "Use evidence codes instead of attaching files again.",
+    "Send only the lines with exceptions.",
+    "Use the same finding structure from the start."
+  ],
+  "handoff_flow": [
+    "core: the approved plan is attached to risks.",
+    "risks: the five highest risks go to testing.",
+    "testing: exceptions with evidence go to findings.",
+    "findings: agreed findings go to follow-up.",
+    "follow-up: final results feed the next audit plan in core."
+  ]
+}

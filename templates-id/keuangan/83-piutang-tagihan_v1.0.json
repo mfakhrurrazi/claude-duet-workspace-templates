@@ -1,0 +1,110 @@
+{
+  "group_name": "Piutang dan Tagihan: [nama usaha] - [tahun]",
+  "group_purpose": "Memastikan pelanggan membayar [nama usaha] tepat waktu dan tagihan pemasok dibayar dengan benar.",
+  "target_user": "Staf keuangan, bagian penagihan, atau pemilik usaha",
+  "channels": [
+    {
+      "name": "piutang-inti",
+      "topic": "Syarat kredit, wewenang, dan aturan penagihan.",
+      "instructions": "Goal: set one clear rule for giving credit, collecting and paying. Audience: customers, suppliers and the finance team of [nama usaha]. Tone: polite, firm Indonesian that protects the relationship. Output: one-page rules with [syarat pembayaran], credit limit steps, who approves what, reminder schedule, how disputes are handled, evidence required and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for account numbers or PINs, set a penalty without checking the contract, or treat similar customers differently without a reason.",
+      "reference_files": [
+        {
+          "name": "aturan-kredit_v1.0.md",
+          "content": "Syarat, batas, dan wewenang."
+        },
+        {
+          "name": "umur-piutang_v1.0.xlsx",
+          "content": "Kondisi piutang saat ini."
+        }
+      ],
+      "first_prompt": "[nama usaha] sells with the terms [syarat pembayaran]. Ask me up to seven questions about customers, approvals and late payments, then write aturan-kredit_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "piutang-faktur",
+      "topic": "Faktur baru, kelengkapan, dan bukti terima.",
+      "instructions": "Goal: send complete invoices that give no reason to delay payment. Audience: customers, suppliers and the finance team of [nama usaha]. Tone: polite, firm Indonesian that protects the relationship. Output: invoice check against order and delivery note, register with number, customer, amount, date, due date and proof, list of errors to correct. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent an invoice number, change an amount without approval, or send an invoice by yourself.",
+      "reference_files": [
+        {
+          "name": "daftar-faktur_v1.0.xlsx",
+          "content": "Nomor, pelanggan, jumlah, dan jatuh tempo."
+        },
+        {
+          "name": "aturan-kredit_v1.0.md",
+          "content": "Syarat pembayaran."
+        }
+      ],
+      "first_prompt": "Read aturan-kredit_v1.0.md. I will paste orders and delivery notes. Check them in Indonesian, prepare lines for daftar-faktur_v1.0.xlsx, and list what is missing before invoices go out.",
+      "optional_routine": null
+    },
+    {
+      "name": "piutang-umur-piutang",
+      "topic": "Piutang menurut lama tunggakan dan risikonya.",
+      "instructions": "Goal: show which unpaid invoices need attention first. Audience: customers, suppliers and the finance team of [nama usaha]. Tone: polite, firm Indonesian that protects the relationship. Output: table by customer with not due, 1 to 30, 31 to 60, 61 to 90 and over 90 days; total, largest risks and invoices in dispute kept separate. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not call a customer bad without evidence, hide old debts, or write off a debt.",
+      "reference_files": [
+        {
+          "name": "umur-piutang_v1.0.xlsx",
+          "content": "Piutang per kelompok hari."
+        },
+        {
+          "name": "daftar-faktur_v1.0.xlsx",
+          "content": "Faktur dan pembayaran."
+        }
+      ],
+      "first_prompt": "Read daftar-faktur_v1.0.xlsx. Build the aging table in Indonesian, show the five customers to contact first, and explain the order in one sentence each.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest umur-piutang and daftar-faktur files. List in Indonesian the invoices due this week, the five largest overdue amounts and the next step for each. Do not contact anyone."
+      }
+    },
+    {
+      "name": "piutang-penagihan",
+      "topic": "Pengingat, catatan kontak, dan rencana cicilan.",
+      "instructions": "Goal: collect payment with respect and written agreements. Audience: customers, suppliers and the finance team of [nama usaha]. Tone: polite, firm Indonesian that protects the relationship. Output: message for before due date, 1, 7, 14 and 30 days late; short call script; contact note with promise and date; instalment agreement draft. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not threaten or shame a customer, contact their family, or send a message without approval. Suggest legal advice for serious disputes.",
+      "reference_files": [
+        {
+          "name": "pesan-penagihan_v1.0.md",
+          "content": "Pesan dan catatan kontak."
+        },
+        {
+          "name": "umur-piutang_v1.0.xlsx",
+          "content": "Pelanggan yang harus dihubungi."
+        }
+      ],
+      "first_prompt": "Read umur-piutang_v1.0.xlsx and aturan-kredit_v1.0.md. Write the five reminder messages in Indonesian, then a call script for a customer who says that business is slow.",
+      "optional_routine": null
+    },
+    {
+      "name": "piutang-pembayaran",
+      "topic": "Tagihan pemasok, pemeriksaan, dan jadwal bayar.",
+      "instructions": "Goal: pay the right supplier the right amount at the right time. Audience: customers, suppliers and the finance team of [nama usaha]. Tone: polite, firm Indonesian that protects the relationship. Output: check of order, receipt and bill; weekly payment schedule by priority; list of duplicate or unusual bills; warning when a supplier's bank details change. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not approve or make a payment, accept changed bank details without a call to a known number, or skip the second approval.",
+      "reference_files": [
+        {
+          "name": "jadwal-bayar_v1.0.xlsx",
+          "content": "Pemasok, jumlah, dan tanggal bayar."
+        },
+        {
+          "name": "aturan-kredit_v1.0.md",
+          "content": "Wewenang persetujuan."
+        }
+      ],
+      "first_prompt": "Read aturan-kredit_v1.0.md. I will paste supplier bills. Check them against orders in Indonesian, list doubtful ones first, then prepare jadwal-bayar_v1.0.xlsx for the next two weeks.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Perbarui daftar faktur sekali seminggu.",
+    "Kirim faktur yang berubah saja.",
+    "Pakai lima pesan standar untuk semua pelanggan.",
+    "Pakai kode pelanggan supaya tabel tetap pendek.",
+    "Bahas lima tunggakan terbesar dulu."
+  ],
+  "handoff_flow": [
+    "inti: aturan yang disetujui dipakai di faktur dan pembayaran.",
+    "faktur: faktur yang terkirim masuk ke umur-piutang.",
+    "umur-piutang: pelanggan prioritas diteruskan ke penagihan.",
+    "penagihan: janji bayar memperkirakan uang masuk untuk pembayaran.",
+    "pembayaran: sengketa dan perubahan syarat dicatat di inti."
+  ]
+}

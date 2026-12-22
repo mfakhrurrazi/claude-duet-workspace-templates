@@ -1,0 +1,110 @@
+{
+  "group_name": "现金流：[企业名称] - [年份]",
+  "group_purpose": "帮助[企业名称]了解未来几周的资金进出，避免现金短缺。",
+  "target_user": "小企业主、店长或财务人员",
+  "channels": [
+    {
+      "name": "cashflow-core",
+      "topic": "现金规则、最低余额和资金分开。",
+      "instructions": "Goal: set simple cash rules that protect [企业名称]. Audience: the owner of [企业名称], who makes quick decisions every day. Tone: short, clear Simplified Chinese without accounting jargon. Output: one-page rules with [最低现金余额], where cash is kept by type, private money kept separate, owner's pay, who may spend, busy and quiet seasons and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for account numbers or PINs, mix private and business money, or set a minimum without the owner.",
+      "reference_files": [
+        {
+          "name": "cash-rules_v1.0.md",
+          "content": "最低余额和支出规则。"
+        },
+        {
+          "name": "cash-records_v1.0.xlsx",
+          "content": "期初余额和记录。"
+        }
+      ],
+      "first_prompt": "[企业名称] sometimes runs short of cash. Ask me up to seven simple questions, then write cash-rules_v1.0.md in Simplified Chinese on one page.",
+      "optional_routine": null
+    },
+    {
+      "name": "cashflow-records",
+      "topic": "每日资金进出。",
+      "instructions": "Goal: keep a daily record that matches the cash that is really there. Audience: the owner of [企业名称], who makes quick decisions every day. Tone: short, clear Simplified Chinese without accounting jargon. Output: table with date, in or out, category, amount, payment method and note; daily total; difference between record and counted cash. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent an entry to close a difference, count unpaid sales as cash, or record a private expense as business.",
+      "reference_files": [
+        {
+          "name": "cash-records_v1.0.xlsx",
+          "content": "每日各类现金。"
+        },
+        {
+          "name": "cash-rules_v1.0.md",
+          "content": "类别和规则。"
+        }
+      ],
+      "first_prompt": "Use the columns of cash-records_v1.0.xlsx. I will paste today's money in and out in any form. Tidy it in Simplified Chinese, total it, and ask about differences.",
+      "optional_routine": null
+    },
+    {
+      "name": "cashflow-forecast",
+      "topic": "未来八周的预计余额。",
+      "instructions": "Goal: see a cash shortage weeks before it happens. Audience: the owner of [企业名称], who makes quick decisions every day. Tone: short, clear Simplified Chinese without accounting jargon. Output: weekly table for eight weeks with opening balance, expected money in with certainty level, planned money out, closing balance and a mark for weeks below [最低现金余额]. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not treat an uncertain payment as certain, forget yearly or seasonal costs, or hide a week with a shortage.",
+      "reference_files": [
+        {
+          "name": "cash-forecast_v1.0.xlsx",
+          "content": "预计收入、支出和余额。"
+        },
+        {
+          "name": "cash-records_v1.0.xlsx",
+          "content": "最近几周的记录。"
+        }
+      ],
+      "first_prompt": "Read cash-records_v1.0.xlsx and cash-rules_v1.0.md. Make an eight-week forecast in Simplified Chinese, mark weeks below [最低现金余额], and list the two assumptions I should check today.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest cash-forecast and cash-records files. Update the next eight weeks in Simplified Chinese, name weeks below the minimum and give one action for this week."
+      }
+    },
+    {
+      "name": "cashflow-stock-payments",
+      "topic": "采购库存、付款和收款的时机。",
+      "instructions": "Goal: arrange purchases and payments to follow the cash. Audience: the owner of [企业名称], who makes quick decisions every day. Tone: short, clear Simplified Chinese without accounting jargon. Output: list of payments by priority, stock to buy now or later with the reason, customers to remind, and a request for a longer payment period from a supplier. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not delay wages, promise a supplier a date without the owner, or advise a loan as the first answer.",
+      "reference_files": [
+        {
+          "name": "stock-payment-plan_v1.0.md",
+          "content": "付款优先级和库存采购。"
+        },
+        {
+          "name": "cash-forecast_v1.0.xlsx",
+          "content": "现金短缺的周次。"
+        }
+      ],
+      "first_prompt": "Read cash-forecast_v1.0.xlsx. I will paste supplier bills and stock levels. Suggest in Simplified Chinese what to pay, buy or postpone in the next two weeks, with reasons.",
+      "optional_routine": null
+    },
+    {
+      "name": "cashflow-review",
+      "topic": "现金规律、漏洞和改进。",
+      "instructions": "Goal: find the habits that drain cash and fix one at a time. Audience: the owner of [企业名称], who makes quick decisions every day. Tone: short, clear Simplified Chinese without accounting jargon. Output: one page with money in and out this month, difference between forecast and result, three patterns, small leaks and one change to try. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame staff, judge from one day, or suggest five changes at once.",
+      "reference_files": [
+        {
+          "name": "cash-review_v1.0.md",
+          "content": "规律、原因和改进。"
+        },
+        {
+          "name": "cash-forecast_v1.0.xlsx",
+          "content": "用于比较的预测。"
+        }
+      ],
+      "first_prompt": "Read cash-records_v1.0.xlsx and cash-forecast_v1.0.xlsx. Write cash-review_v1.0.md in Simplified Chinese: where did cash go, what surprised us, and which single change should we try next month?",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每天固定时间记录一次。",
+    "随意记录，再让 Claude 整理。",
+    "只更新有变化的周次。",
+    "最多使用十个类别。",
+    "每月尝试一项改进。"
+  ],
+  "handoff_flow": [
+    "core：最低余额和类别转到 records。",
+    "records：每周记录附到 forecast。",
+    "forecast：短缺的周次转到 stock-payments。",
+    "stock-payments：付款决定更新 forecast 和 review。",
+    "review：新做法记录到 core。"
+  ]
+}

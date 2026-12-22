@@ -1,0 +1,110 @@
+{
+  "group_name": "Funding: [business name] - [amount needed]",
+  "group_purpose": "Prepare [business name] to apply for [amount needed] with honest figures and complete documents.",
+  "target_user": "Small business owners, managers or business advisers",
+  "channels": [
+    {
+      "name": "funding-core",
+      "topic": "Reason for funding, amount and ability to repay.",
+      "instructions": "Goal: decide whether [business name] really needs outside money and how much is safe. Audience: the owner of [business name] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident English supported by numbers. Output: one-page need with use of funds, amount per item, expected result, own money, safe monthly payment, choices without a loan, risks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not push the owner to borrow, ask for PINs or OTP codes, or raise the amount without a reason.",
+      "reference_files": [
+        {
+          "name": "funding-need_v1.0.md",
+          "content": "Amount, purpose and ability to repay."
+        },
+        {
+          "name": "eligibility-data_v1.0.xlsx",
+          "content": "Sales and cost data."
+        }
+      ],
+      "first_prompt": "[business name] is thinking about [amount needed] for [use of funds]. Ask me up to eight questions, then write funding-need_v1.0.md in English and say honestly whether a smaller amount could be enough.",
+      "optional_routine": null
+    },
+    {
+      "name": "funding-options",
+      "topic": "Banks, government programmes, cooperatives and investors.",
+      "instructions": "Goal: compare sources of money by total cost and by what the owner gives up. Audience: the owner of [business name] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident English supported by numbers. Output: table with source, licence to verify at the regulator, amount, cost as written by the provider, period, collateral, requirements, time needed and risk. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state interest rates or requirements from memory, call a lender licensed without a check, or recommend a lender that asks for payment in advance.",
+      "reference_files": [
+        {
+          "name": "funding-options_v1.0.xlsx",
+          "content": "Sources, costs and requirements."
+        },
+        {
+          "name": "funding-need_v1.0.md",
+          "content": "Amount and safe instalment."
+        }
+      ],
+      "first_prompt": "Read funding-need_v1.0.md. List the types of funding that fit in English and the official page to check for each. I will paste the offers so you can compare the total cost.",
+      "optional_routine": null
+    },
+    {
+      "name": "funding-eligibility",
+      "topic": "Financial records, documents and things to improve.",
+      "instructions": "Goal: see the business as the lender will see it. Audience: the owner of [business name] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident English supported by numbers. Output: summary of sales, costs, profit and cash for the months available, ability to repay with formula, document checklist, weak points and how to improve them. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent sales, hide other debts, or change records to look better.",
+      "reference_files": [
+        {
+          "name": "eligibility-data_v1.0.xlsx",
+          "content": "Sales, costs and cash per month."
+        },
+        {
+          "name": "funding-options_v1.0.xlsx",
+          "content": "Requirements of the chosen source."
+        }
+      ],
+      "first_prompt": "Read funding-options_v1.0.xlsx. I will paste my records of the last months. Calculate the ability to repay in English, then list documents and weak points in order of importance.",
+      "optional_routine": null
+    },
+    {
+      "name": "funding-proposal",
+      "topic": "Proposal, cover letter and interview answers.",
+      "instructions": "Goal: explain clearly what the money is for and how it will be repaid. Audience: the owner of [business name] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident English supported by numbers. Output: proposal of three to five pages with business profile, use of funds, figures, repayment plan and risks; short cover letter; ten likely questions with honest answers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise certain profit, use figures that are not in the data file, or copy another proposal.",
+      "reference_files": [
+        {
+          "name": "funding-proposal_v1.0.md",
+          "content": "Proposal and cover letter."
+        },
+        {
+          "name": "eligibility-data_v1.0.xlsx",
+          "content": "Checked figures."
+        }
+      ],
+      "first_prompt": "Read funding-need_v1.0.md and eligibility-data_v1.0.xlsx. Write a proposal in English for [amount needed]. Mark every sentence that needs proof, then prepare ten interview questions with answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "funding-tracking",
+      "topic": "Application status, use of funds and instalments.",
+      "instructions": "Goal: follow the application and use the money as promised. Audience: the owner of [business name] and the bank, cooperative or investor who reads the proposal. Tone: honest, confident English supported by numbers. Output: table with provider, date sent, contact, status and next step; after approval, a list of terms to read before signing, spending against plan and payment dates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not sign or send anything, use the funds for another purpose without a decision, or hide a late payment.",
+      "reference_files": [
+        {
+          "name": "application-status_v1.0.xlsx",
+          "content": "Status, use and instalments."
+        },
+        {
+          "name": "funding-proposal_v1.0.md",
+          "content": "Promises in the proposal."
+        }
+      ],
+      "first_prompt": "Read funding-proposal_v1.0.md. Prepare application-status_v1.0.xlsx in English, write a polite follow-up message, and list what I must read in the agreement before I sign.",
+      "optional_routine": {
+        "frequency": "Every week",
+        "prompt": "Read the latest application-status file. List in English applications that need follow-up, payments due in the next 14 days and spending outside the plan."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Decide the safe amount before looking for funders.",
+    "Compare only three funding sources.",
+    "Clean the financial data once and use it for all applications.",
+    "Ask for changes one proposal section at a time.",
+    "Paste the requirements page, not the whole site."
+  ],
+  "handoff_flow": [
+    "core: the need and safe instalment go to options.",
+    "options: requirements of the chosen source go to eligibility.",
+    "eligibility: checked figures are attached to proposal.",
+    "proposal: proposals the owner sends are recorded in tracking.",
+    "tracking: answers and lessons go back to core."
+  ]
+}

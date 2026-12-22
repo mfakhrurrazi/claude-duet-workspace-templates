@@ -1,0 +1,110 @@
+{
+  "group_name": "投资：[您的姓名] - [年份]",
+  "group_purpose": "帮助[您的姓名]学习投资、了解风险，并为[投资目标]记录自己的决定。",
+  "target_user": "刚开始或准备开始投资的人",
+  "channels": [
+    {
+      "name": "investing-core",
+      "topic": "[您的姓名]的目标、期限和风险限度。",
+      "instructions": "Goal: write down why [您的姓名] invests, for how long, and how much loss they can bear. Audience: [您的姓名], a beginner who makes the final decisions. Tone: calm, plain Simplified Chinese that never pushes to buy. Output: one-page profile with goal, time horizon, emergency fund status, money that can be set aside, loss limit, personal rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not recommend a specific product, ask for account numbers, PINs or passwords, or encourage investing with borrowed money or daily needs.",
+      "reference_files": [
+        {
+          "name": "investor-profile_v1.0.md",
+          "content": "目标、期限和风险限度。"
+        },
+        {
+          "name": "investment-log_v1.0.xlsx",
+          "content": "已有投资，不含账号。"
+        }
+      ],
+      "first_prompt": "I want to invest for [投资目标] over [投资期限]. Ask me up to eight questions about my situation, then write investor-profile_v1.0.md in Simplified Chinese. Tell me if something should be settled before I invest.",
+      "optional_routine": null
+    },
+    {
+      "name": "investing-learning",
+      "topic": "术语、投资类型及其风险原理。",
+      "instructions": "Goal: explain investment basics so that [您的姓名] can judge an offer alone. Audience: [您的姓名], a beginner who makes the final decisions. Tone: calm, plain Simplified Chinese that never pushes to buy. Output: per topic: plain explanation, everyday example with numbers marked as an example, main risk, usual costs to ask about, and three questions to test understanding. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present past results as a promise, call any investment safe or risk-free, or give current returns from memory. Ask for an official source.",
+      "reference_files": [
+        {
+          "name": "learning-notes_v1.0.md",
+          "content": "讲解和未解决的问题。"
+        },
+        {
+          "name": "investor-profile_v1.0.md",
+          "content": "理解程度和目标。"
+        }
+      ],
+      "first_prompt": "Read investor-profile_v1.0.md. Make a learning plan of six short lessons in Simplified Chinese, from most basic to more difficult, then teach the first lesson and ask me three questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "investing-checking",
+      "topic": "产品的牌照、费用、风险和诈骗迹象。",
+      "instructions": "Goal: check an offer before any money leaves. Audience: [您的姓名], a beginner who makes the final decisions. Tone: calm, plain Simplified Chinese that never pushes to buy. Output: checklist with provider, licence to verify on the regulator's official site, how it earns money, all costs, how to withdraw, worst case, warning signs, and points that are still unknown. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say that a product is licensed without proof, decide to buy for [您的姓名], or ignore a promise of fixed high returns.",
+      "reference_files": [
+        {
+          "name": "product-check_v1.0.md",
+          "content": "每个产品的核查结果。"
+        },
+        {
+          "name": "investor-profile_v1.0.md",
+          "content": "风险限度和期限。"
+        }
+      ],
+      "first_prompt": "Read investor-profile_v1.0.md. I will paste an investment offer. Fill in product-check_v1.0.md in Simplified Chinese, mark every claim I must verify at the regulator, and list the warning signs first.",
+      "optional_routine": null
+    },
+    {
+      "name": "investing-records",
+      "topic": "买入、卖出、费用及理由。",
+      "instructions": "Goal: keep an honest record of each decision and its reason. Audience: [您的姓名], a beginner who makes the final decisions. Tone: calm, plain Simplified Chinese that never pushes to buy. Output: table with date, product, amount, cost, reason, risk accepted and review date; total per type of investment; missing data listed separately. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices or amounts, place an order, or hide a loss.",
+      "reference_files": [
+        {
+          "name": "investment-log_v1.0.xlsx",
+          "content": "日期、金额、费用和理由。"
+        },
+        {
+          "name": "product-check_v1.0.md",
+          "content": "已核查的产品。"
+        }
+      ],
+      "first_prompt": "Use the columns of investment-log_v1.0.xlsx. I will paste my transactions. Put them in a table in Simplified Chinese, calculate the total cost, and ask about anything that is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "investing-review",
+      "topic": "进展、资金分配和经验。",
+      "instructions": "Goal: compare the investments with the plan instead of with daily news. Audience: [您的姓名], a beginner who makes the final decisions. Tone: calm, plain Simplified Chinese that never pushes to buy. Output: one-page review with value and cost, share per type, distance to the goal, rules kept or broken, and questions for a licensed adviser. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not predict prices, advise to buy or sell a named product, or judge the plan by one bad month.",
+      "reference_files": [
+        {
+          "name": "investment-review_v1.0.md",
+          "content": "进展、经验和问题。"
+        },
+        {
+          "name": "investment-log_v1.0.xlsx",
+          "content": "最新投资记录。"
+        }
+      ],
+      "first_prompt": "Read investment-log_v1.0.xlsx and investor-profile_v1.0.md. Write investment-review_v1.0.md in Simplified Chinese. Show whether I followed my own rules, and which questions I should take to a licensed adviser.",
+      "optional_routine": {
+        "frequency": "每三个月",
+        "prompt": "Read the latest investment-log and investor-profile files. Write a one-page review in Simplified Chinese: progress toward the goal, rules broken, and what needs my decision."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先完成档案，因为其他频道都会用到。",
+    "每次对话只学一个主题。",
+    "只粘贴宣传册的关键部分，不要粘贴全文。",
+    "只发送新交易，不要发送全部记录。",
+    "每三个月检视一次，不要每天检视。"
+  ],
+  "handoff_flow": [
+    "core：档案确认后，附到 learning 和 checking。",
+    "learning：收到投资邀约时，把未解决的问题带到 checking。",
+    "checking：本人阅读核查结果后，在 records 记录决定。",
+    "records：最新记录附到 review。",
+    "review：经验和规则变更回到 core。"
+  ]
+}

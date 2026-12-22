@@ -1,0 +1,110 @@
+{
+  "group_name": "Cash Flow: [business name] - [year]",
+  "group_purpose": "Help [business name] see money coming in and going out in the next weeks so that cash does not run out.",
+  "target_user": "Small business owners, shop managers or finance staff",
+  "channels": [
+    {
+      "name": "cashflow-core",
+      "topic": "Cash rules, minimum balance and separate money.",
+      "instructions": "Goal: set simple cash rules that protect [business name]. Audience: the owner of [business name], who makes quick decisions every day. Tone: short, clear English without accounting jargon. Output: one-page rules with [minimum cash balance], where cash is kept by type, private money kept separate, owner's pay, who may spend, busy and quiet seasons and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for account numbers or PINs, mix private and business money, or set a minimum without the owner.",
+      "reference_files": [
+        {
+          "name": "cash-rules_v1.0.md",
+          "content": "Minimum balance and spending rules."
+        },
+        {
+          "name": "cash-records_v1.0.xlsx",
+          "content": "Opening balance and records."
+        }
+      ],
+      "first_prompt": "[business name] sometimes runs short of cash. Ask me up to seven simple questions, then write cash-rules_v1.0.md in English on one page.",
+      "optional_routine": null
+    },
+    {
+      "name": "cashflow-records",
+      "topic": "Money in and out each day.",
+      "instructions": "Goal: keep a daily record that matches the cash that is really there. Audience: the owner of [business name], who makes quick decisions every day. Tone: short, clear English without accounting jargon. Output: table with date, in or out, category, amount, payment method and note; daily total; difference between record and counted cash. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent an entry to close a difference, count unpaid sales as cash, or record a private expense as business.",
+      "reference_files": [
+        {
+          "name": "cash-records_v1.0.xlsx",
+          "content": "Daily cash per category."
+        },
+        {
+          "name": "cash-rules_v1.0.md",
+          "content": "Categories and rules."
+        }
+      ],
+      "first_prompt": "Use the columns of cash-records_v1.0.xlsx. I will paste today's money in and out in any form. Tidy it in English, total it, and ask about differences.",
+      "optional_routine": null
+    },
+    {
+      "name": "cashflow-forecast",
+      "topic": "Expected balance for the next eight weeks.",
+      "instructions": "Goal: see a cash shortage weeks before it happens. Audience: the owner of [business name], who makes quick decisions every day. Tone: short, clear English without accounting jargon. Output: weekly table for eight weeks with opening balance, expected money in with certainty level, planned money out, closing balance and a mark for weeks below [minimum cash balance]. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not treat an uncertain payment as certain, forget yearly or seasonal costs, or hide a week with a shortage.",
+      "reference_files": [
+        {
+          "name": "cash-forecast_v1.0.xlsx",
+          "content": "Expected in, out and balance."
+        },
+        {
+          "name": "cash-records_v1.0.xlsx",
+          "content": "Records of recent weeks."
+        }
+      ],
+      "first_prompt": "Read cash-records_v1.0.xlsx and cash-rules_v1.0.md. Make an eight-week forecast in English, mark weeks below [minimum cash balance], and list the two assumptions I should check today.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest cash-forecast and cash-records files. Update the next eight weeks in English, name weeks below the minimum and give one action for this week."
+      }
+    },
+    {
+      "name": "cashflow-stock-payments",
+      "topic": "When to buy stock, pay suppliers and collect money.",
+      "instructions": "Goal: arrange purchases and payments to follow the cash. Audience: the owner of [business name], who makes quick decisions every day. Tone: short, clear English without accounting jargon. Output: list of payments by priority, stock to buy now or later with the reason, customers to remind, and a request for a longer payment period from a supplier. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not delay wages, promise a supplier a date without the owner, or advise a loan as the first answer.",
+      "reference_files": [
+        {
+          "name": "stock-payment-plan_v1.0.md",
+          "content": "Payment priority and stock purchases."
+        },
+        {
+          "name": "cash-forecast_v1.0.xlsx",
+          "content": "Weeks with a shortage."
+        }
+      ],
+      "first_prompt": "Read cash-forecast_v1.0.xlsx. I will paste supplier bills and stock levels. Suggest in English what to pay, buy or postpone in the next two weeks, with reasons.",
+      "optional_routine": null
+    },
+    {
+      "name": "cashflow-review",
+      "topic": "Cash patterns, leaks and improvements.",
+      "instructions": "Goal: find the habits that drain cash and fix one at a time. Audience: the owner of [business name], who makes quick decisions every day. Tone: short, clear English without accounting jargon. Output: one page with money in and out this month, difference between forecast and result, three patterns, small leaks and one change to try. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame staff, judge from one day, or suggest five changes at once.",
+      "reference_files": [
+        {
+          "name": "cash-review_v1.0.md",
+          "content": "Patterns, causes and improvements."
+        },
+        {
+          "name": "cash-forecast_v1.0.xlsx",
+          "content": "Forecast to compare."
+        }
+      ],
+      "first_prompt": "Read cash-records_v1.0.xlsx and cash-forecast_v1.0.xlsx. Write cash-review_v1.0.md in English: where did cash go, what surprised us, and which single change should we try next month?",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Record cash once a day at the same time.",
+    "Write freely, then ask Claude to tidy it.",
+    "Update only the weeks that change.",
+    "Use ten categories at most.",
+    "Try one improvement each month."
+  ],
+  "handoff_flow": [
+    "core: the minimum balance and categories go to records.",
+    "records: weekly records are attached to forecast.",
+    "forecast: weeks with a shortage go to stock-payments.",
+    "stock-payments: payment decisions update the forecast and the review.",
+    "review: new habits are recorded in core."
+  ]
+}

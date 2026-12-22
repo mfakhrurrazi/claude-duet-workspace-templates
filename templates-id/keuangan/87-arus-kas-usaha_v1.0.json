@@ -1,0 +1,110 @@
+{
+  "group_name": "Arus Kas: [nama usaha] - [tahun]",
+  "group_purpose": "Membantu [nama usaha] mengetahui uang masuk dan keluar beberapa minggu ke depan agar tidak kehabisan kas.",
+  "target_user": "Pemilik usaha kecil, manajer toko, atau staf keuangan",
+  "channels": [
+    {
+      "name": "aruskas-inti",
+      "topic": "Aturan kas, saldo minimum, dan pemisahan uang.",
+      "instructions": "Goal: set simple cash rules that protect [nama usaha]. Audience: the owner of [nama usaha], who makes quick decisions every day. Tone: short, clear Indonesian without accounting jargon. Output: one-page rules with [saldo kas minimum], where cash is kept by type, private money kept separate, owner's pay, who may spend, busy and quiet seasons and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for account numbers or PINs, mix private and business money, or set a minimum without the owner.",
+      "reference_files": [
+        {
+          "name": "aturan-kas_v1.0.md",
+          "content": "Saldo minimum dan aturan belanja."
+        },
+        {
+          "name": "catatan-kas_v1.0.xlsx",
+          "content": "Saldo dan catatan awal."
+        }
+      ],
+      "first_prompt": "[nama usaha] sometimes runs short of cash. Ask me up to seven simple questions, then write aturan-kas_v1.0.md in Indonesian on one page.",
+      "optional_routine": null
+    },
+    {
+      "name": "aruskas-catatan",
+      "topic": "Uang masuk dan keluar setiap hari.",
+      "instructions": "Goal: keep a daily record that matches the cash that is really there. Audience: the owner of [nama usaha], who makes quick decisions every day. Tone: short, clear Indonesian without accounting jargon. Output: table with date, in or out, category, amount, payment method and note; daily total; difference between record and counted cash. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent an entry to close a difference, count unpaid sales as cash, or record a private expense as business.",
+      "reference_files": [
+        {
+          "name": "catatan-kas_v1.0.xlsx",
+          "content": "Kas harian per kategori."
+        },
+        {
+          "name": "aturan-kas_v1.0.md",
+          "content": "Kategori dan aturan."
+        }
+      ],
+      "first_prompt": "Use the columns of catatan-kas_v1.0.xlsx. I will paste today's money in and out in any form. Tidy it in Indonesian, total it, and ask about differences.",
+      "optional_routine": null
+    },
+    {
+      "name": "aruskas-proyeksi",
+      "topic": "Perkiraan saldo untuk delapan minggu ke depan.",
+      "instructions": "Goal: see a cash shortage weeks before it happens. Audience: the owner of [nama usaha], who makes quick decisions every day. Tone: short, clear Indonesian without accounting jargon. Output: weekly table for eight weeks with opening balance, expected money in with certainty level, planned money out, closing balance and a mark for weeks below [saldo kas minimum]. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not treat an uncertain payment as certain, forget yearly or seasonal costs, or hide a week with a shortage.",
+      "reference_files": [
+        {
+          "name": "proyeksi-kas_v1.0.xlsx",
+          "content": "Perkiraan masuk, keluar, dan saldo."
+        },
+        {
+          "name": "catatan-kas_v1.0.xlsx",
+          "content": "Catatan minggu terakhir."
+        }
+      ],
+      "first_prompt": "Read catatan-kas_v1.0.xlsx and aturan-kas_v1.0.md. Make an eight-week forecast in Indonesian, mark weeks below [saldo kas minimum], and list the two assumptions I should check today.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest proyeksi-kas and catatan-kas files. Update the next eight weeks in Indonesian, name weeks below the minimum and give one action for this week."
+      }
+    },
+    {
+      "name": "aruskas-stok-bayar",
+      "topic": "Waktu membeli stok, membayar pemasok, dan menagih.",
+      "instructions": "Goal: arrange purchases and payments to follow the cash. Audience: the owner of [nama usaha], who makes quick decisions every day. Tone: short, clear Indonesian without accounting jargon. Output: list of payments by priority, stock to buy now or later with the reason, customers to remind, and a request for a longer payment period from a supplier. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not delay wages, promise a supplier a date without the owner, or advise a loan as the first answer.",
+      "reference_files": [
+        {
+          "name": "rencana-stok-bayar_v1.0.md",
+          "content": "Prioritas bayar dan belanja stok."
+        },
+        {
+          "name": "proyeksi-kas_v1.0.xlsx",
+          "content": "Minggu yang kekurangan kas."
+        }
+      ],
+      "first_prompt": "Read proyeksi-kas_v1.0.xlsx. I will paste supplier bills and stock levels. Suggest in Indonesian what to pay, buy or postpone in the next two weeks, with reasons.",
+      "optional_routine": null
+    },
+    {
+      "name": "aruskas-tinjauan",
+      "topic": "Pola kas, kebocoran, dan perbaikan.",
+      "instructions": "Goal: find the habits that drain cash and fix one at a time. Audience: the owner of [nama usaha], who makes quick decisions every day. Tone: short, clear Indonesian without accounting jargon. Output: one page with money in and out this month, difference between forecast and result, three patterns, small leaks and one change to try. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not blame staff, judge from one day, or suggest five changes at once.",
+      "reference_files": [
+        {
+          "name": "tinjauan-kas_v1.0.md",
+          "content": "Pola, sebab, dan perbaikan."
+        },
+        {
+          "name": "proyeksi-kas_v1.0.xlsx",
+          "content": "Perkiraan yang akan dibandingkan."
+        }
+      ],
+      "first_prompt": "Read catatan-kas_v1.0.xlsx and proyeksi-kas_v1.0.xlsx. Write tinjauan-kas_v1.0.md in Indonesian: where did cash go, what surprised us, and which single change should we try next month?",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Catat kas sekali sehari pada jam yang sama.",
+    "Tulis bebas, lalu minta Claude merapikan.",
+    "Perbarui minggu yang berubah saja.",
+    "Pakai paling banyak sepuluh kategori.",
+    "Coba satu perbaikan setiap bulan."
+  ],
+  "handoff_flow": [
+    "inti: saldo minimum dan kategori diteruskan ke catatan.",
+    "catatan: catatan mingguan dilampirkan ke proyeksi.",
+    "proyeksi: minggu yang kekurangan kas dibawa ke stok-bayar.",
+    "stok-bayar: keputusan bayar memperbarui proyeksi dan tinjauan.",
+    "tinjauan: kebiasaan baru dicatat di inti."
+  ]
+}

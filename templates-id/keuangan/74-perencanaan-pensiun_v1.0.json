@@ -1,0 +1,110 @@
+{
+  "group_name": "Pensiun: [nama Anda atau pasangan] - [tahun pensiun]",
+  "group_purpose": "Menyusun rencana agar [nama Anda atau pasangan] siap berhenti bekerja pada [tahun pensiun], dari kebutuhan hidup sampai sumber dananya.",
+  "target_user": "Pekerja, pelaku usaha, atau pasangan yang menyiapkan masa pensiun",
+  "channels": [
+    {
+      "name": "pensiun-inti",
+      "topic": "Harapan masa pensiun, kondisi sekarang, dan keputusan.",
+      "instructions": "Goal: agree on what a good retirement means for [nama Anda atau pasangan]. Audience: [nama Anda atau pasangan] and the family members who share the plan. Tone: patient, respectful Indonesian without fear. Output: one-page basis with planned year, place, activities, dependants, health points to consider, present assets and debts in round numbers, assumptions and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for account or membership numbers, guess health conditions, or judge how [nama Anda atau pasangan] wants to live.",
+      "reference_files": [
+        {
+          "name": "dasar-pensiun_v1.0.md",
+          "content": "Harapan, kondisi, dan asumsi."
+        },
+        {
+          "name": "langkah-tahunan_v1.0.md",
+          "content": "Langkah yang sudah berjalan."
+        }
+      ],
+      "first_prompt": "[nama Anda atau pasangan] plans to retire in [tahun pensiun] and live in [rencana tempat tinggal]. Ask me up to eight questions, then write dasar-pensiun_v1.0.md in Indonesian with every assumption marked.",
+      "optional_routine": null
+    },
+    {
+      "name": "pensiun-kebutuhan",
+      "topic": "Perkiraan biaya hidup setelah berhenti bekerja.",
+      "instructions": "Goal: estimate the monthly cost of life in retirement, including costs that rise with age. Audience: [nama Anda atau pasangan] and the family members who share the plan. Tone: patient, respectful Indonesian without fear. Output: table with category, cost today, change after retirement, future estimate with the inflation assumption shown, and a buffer for health and home repair. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state inflation or medical costs as facts, or leave out health costs. Ask [nama Anda atau pasangan] to choose an assumption from an official source.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-pensiun_v1.0.xlsx",
+          "content": "Biaya per kategori dan asumsi."
+        },
+        {
+          "name": "dasar-pensiun_v1.0.md",
+          "content": "Rencana hidup dan tempat tinggal."
+        }
+      ],
+      "first_prompt": "Read dasar-pensiun_v1.0.md. I will paste our present monthly spending. Estimate the monthly need in [tahun pensiun] in Indonesian, show the formula, and mark the assumptions I should check.",
+      "optional_routine": null
+    },
+    {
+      "name": "pensiun-sumber-dana",
+      "topic": "Program pensiun, tabungan, aset, dan usaha.",
+      "instructions": "Goal: list everything that could pay for retirement and how certain it is. Audience: [nama Anda atau pasangan] and the family members who share the plan. Tone: patient, respectful Indonesian without fear. Output: table with source, present value, expected income, start date, certainty level, document needed and question for the provider. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state pension benefits or claim rules from memory, promise a return, or count an uncertain source as certain.",
+      "reference_files": [
+        {
+          "name": "sumber-dana_v1.0.xlsx",
+          "content": "Sumber, nilai, dan tingkat kepastian."
+        },
+        {
+          "name": "kebutuhan-pensiun_v1.0.xlsx",
+          "content": "Kebutuhan bulanan."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-pensiun_v1.0.xlsx. Help me list our income sources in Indonesian. For each one, say what I must confirm with the official provider before we rely on it.",
+      "optional_routine": null
+    },
+    {
+      "name": "pensiun-skenario",
+      "topic": "Perhitungan kasus baik, biasa, dan sulit.",
+      "instructions": "Goal: show whether the plan still works when things go worse than expected. Audience: [nama Anda atau pasangan] and the family members who share the plan. Tone: patient, respectful Indonesian without fear. Output: three scenarios with the same formula, a table of assumptions, yearly shortfall or surplus, and the two choices that change the result most, such as retiring later or spending less. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present a scenario as a prediction, hide a shortfall, or recommend a named financial product.",
+      "reference_files": [
+        {
+          "name": "skenario-pensiun_v1.0.md",
+          "content": "Asumsi dan hasil tiga skenario."
+        },
+        {
+          "name": "sumber-dana_v1.0.xlsx",
+          "content": "Sumber dana yang sudah diperiksa."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-pensiun_v1.0.xlsx and sumber-dana_v1.0.xlsx. Calculate three scenarios in Indonesian, show the formula, and explain in simple words which assumption matters most.",
+      "optional_routine": null
+    },
+    {
+      "name": "pensiun-langkah",
+      "topic": "Tindakan per tahun, dokumen, dan tinjauan.",
+      "instructions": "Goal: turn the plan into a few steps each year. Audience: [nama Anda atau pasangan] and the family members who share the plan. Tone: patient, respectful Indonesian without fear. Output: list per year with action, owner, date, document and result; short note of what changed in the plan; questions for a licensed planner. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not move money, change a decision without [nama Anda atau pasangan], or fill a year with more than five steps.",
+      "reference_files": [
+        {
+          "name": "langkah-tahunan_v1.0.md",
+          "content": "Langkah, tanggal, dan hasil."
+        },
+        {
+          "name": "skenario-pensiun_v1.0.md",
+          "content": "Skenario yang dipilih."
+        }
+      ],
+      "first_prompt": "Read skenario-pensiun_v1.0.md. Write the steps for the next three years in Indonesian, at most five per year, and list the documents we should prepare first.",
+      "optional_routine": {
+        "frequency": "Setiap awal tahun",
+        "prompt": "Read the latest langkah-tahunan and skenario-pensiun files. Write a one-page review in Indonesian: steps done, assumptions that changed, and three steps for this year."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai angka bulat, karena rencana ini jangka panjang.",
+    "Setujui asumsi sekali, lalu pakai di semua channel.",
+    "Ubah satu asumsi dalam satu percobaan.",
+    "Minta tabel ringkas, bukan rincian tiap bulan.",
+    "Tinjau setahun sekali atau saat ada perubahan besar."
+  ],
+  "handoff_flow": [
+    "inti: dasar rencana disetujui pasangan, lalu masuk ke kebutuhan.",
+    "kebutuhan: kebutuhan bulanan dilampirkan ke sumber-dana.",
+    "sumber-dana: sumber yang sudah diperiksa masuk ke skenario.",
+    "skenario: skenario yang dipilih diteruskan ke langkah.",
+    "langkah: perubahan tahunan dicatat kembali di inti."
+  ]
+}

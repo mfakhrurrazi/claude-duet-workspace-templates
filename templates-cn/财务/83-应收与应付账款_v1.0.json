@@ -1,0 +1,110 @@
+{
+  "group_name": "应收应付：[企业名称] - [年份]",
+  "group_purpose": "确保客户按时向[企业名称]付款，并正确支付供应商账单。",
+  "target_user": "财务人员、催收团队或企业主",
+  "channels": [
+    {
+      "name": "receivables-core",
+      "topic": "信用条件、权限和催收规则。",
+      "instructions": "Goal: set one clear rule for giving credit, collecting and paying. Audience: customers, suppliers and the finance team of [企业名称]. Tone: polite, firm Simplified Chinese that protects the relationship. Output: one-page rules with [付款条件], credit limit steps, who approves what, reminder schedule, how disputes are handled, evidence required and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for account numbers or PINs, set a penalty without checking the contract, or treat similar customers differently without a reason.",
+      "reference_files": [
+        {
+          "name": "credit-rules_v1.0.md",
+          "content": "条件、额度和权限。"
+        },
+        {
+          "name": "receivables-aging_v1.0.xlsx",
+          "content": "当前应收情况。"
+        }
+      ],
+      "first_prompt": "[企业名称] sells with the terms [付款条件]. Ask me up to seven questions about customers, approvals and late payments, then write credit-rules_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "receivables-invoicing",
+      "topic": "新发票、完整性和签收凭证。",
+      "instructions": "Goal: send complete invoices that give no reason to delay payment. Audience: customers, suppliers and the finance team of [企业名称]. Tone: polite, firm Simplified Chinese that protects the relationship. Output: invoice check against order and delivery note, register with number, customer, amount, date, due date and proof, list of errors to correct. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent an invoice number, change an amount without approval, or send an invoice by yourself.",
+      "reference_files": [
+        {
+          "name": "invoice-register_v1.0.xlsx",
+          "content": "编号、客户、金额和到期日。"
+        },
+        {
+          "name": "credit-rules_v1.0.md",
+          "content": "付款条件。"
+        }
+      ],
+      "first_prompt": "Read credit-rules_v1.0.md. I will paste orders and delivery notes. Check them in Simplified Chinese, prepare lines for invoice-register_v1.0.xlsx, and list what is missing before invoices go out.",
+      "optional_routine": null
+    },
+    {
+      "name": "receivables-aging",
+      "topic": "按逾期天数和风险划分的应收款。",
+      "instructions": "Goal: show which unpaid invoices need attention first. Audience: customers, suppliers and the finance team of [企业名称]. Tone: polite, firm Simplified Chinese that protects the relationship. Output: table by customer with not due, 1 to 30, 31 to 60, 61 to 90 and over 90 days; total, largest risks and invoices in dispute kept separate. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a customer bad without evidence, hide old debts, or write off a debt.",
+      "reference_files": [
+        {
+          "name": "receivables-aging_v1.0.xlsx",
+          "content": "各账龄应收款。"
+        },
+        {
+          "name": "invoice-register_v1.0.xlsx",
+          "content": "发票和付款。"
+        }
+      ],
+      "first_prompt": "Read invoice-register_v1.0.xlsx. Build the aging table in Simplified Chinese, show the five customers to contact first, and explain the order in one sentence each.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest receivables-aging and invoice-register files. List in Simplified Chinese the invoices due this week, the five largest overdue amounts and the next step for each. Do not contact anyone."
+      }
+    },
+    {
+      "name": "receivables-collection",
+      "topic": "提醒、联系记录和分期计划。",
+      "instructions": "Goal: collect payment with respect and written agreements. Audience: customers, suppliers and the finance team of [企业名称]. Tone: polite, firm Simplified Chinese that protects the relationship. Output: message for before due date, 1, 7, 14 and 30 days late; short call script; contact note with promise and date; instalment agreement draft. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not threaten or shame a customer, contact their family, or send a message without approval. Suggest legal advice for serious disputes.",
+      "reference_files": [
+        {
+          "name": "collection-messages_v1.0.md",
+          "content": "信息和联系记录。"
+        },
+        {
+          "name": "receivables-aging_v1.0.xlsx",
+          "content": "需要联系的客户。"
+        }
+      ],
+      "first_prompt": "Read receivables-aging_v1.0.xlsx and credit-rules_v1.0.md. Write the five reminder messages in Simplified Chinese, then a call script for a customer who says that business is slow.",
+      "optional_routine": null
+    },
+    {
+      "name": "receivables-payments",
+      "topic": "供应商账单、核对和付款安排。",
+      "instructions": "Goal: pay the right supplier the right amount at the right time. Audience: customers, suppliers and the finance team of [企业名称]. Tone: polite, firm Simplified Chinese that protects the relationship. Output: check of order, receipt and bill; weekly payment schedule by priority; list of duplicate or unusual bills; warning when a supplier's bank details change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve or make a payment, accept changed bank details without a call to a known number, or skip the second approval.",
+      "reference_files": [
+        {
+          "name": "payment-schedule_v1.0.xlsx",
+          "content": "供应商、金额和付款日。"
+        },
+        {
+          "name": "credit-rules_v1.0.md",
+          "content": "审批权限。"
+        }
+      ],
+      "first_prompt": "Read credit-rules_v1.0.md. I will paste supplier bills. Check them against orders in Simplified Chinese, list doubtful ones first, then prepare payment-schedule_v1.0.xlsx for the next two weeks.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每周更新一次发票登记表。",
+    "只发送有变动的发票。",
+    "所有客户使用五条标准信息。",
+    "使用客户代码，让表格更简短。",
+    "先处理五笔最大的逾期款。"
+  ],
+  "handoff_flow": [
+    "core：已确认的规则用于 invoicing 和 payments。",
+    "invoicing：已发出的发票转到 aging。",
+    "aging：重点客户转到 collection。",
+    "collection：付款承诺为 payments 提供预计回款。",
+    "payments：争议和条件变更记录到 core。"
+  ]
+}

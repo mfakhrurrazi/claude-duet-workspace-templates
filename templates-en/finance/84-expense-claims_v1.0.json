@@ -1,0 +1,110 @@
+{
+  "group_name": "Expenses: [company or organisation] - [year]",
+  "group_purpose": "Make expense claims at [company or organisation] clear, quick to check and easy to report.",
+  "target_user": "Administration, finance or office managers",
+  "channels": [
+    {
+      "name": "expense-core",
+      "topic": "Expense rules, limits and approval authority.",
+      "instructions": "Goal: write expense rules that everyone understands in five minutes. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact English that prevents misunderstandings. Output: policy of at most two pages with what is covered, what is not, limits set by [company or organisation], proof needed, time limit, approval steps, examples and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a limit, state tax treatment from memory, or make a rule that treats staff unfairly.",
+      "reference_files": [
+        {
+          "name": "expense-policy_v1.0.md",
+          "content": "Rules, limits and examples."
+        },
+        {
+          "name": "spending-report_v1.0.md",
+          "content": "Earlier spending, if any."
+        }
+      ],
+      "first_prompt": "[company or organisation] pays staff back for [types of expenses]. Ask me up to seven questions, then write expense-policy_v1.0.md in English with three examples of allowed and refused claims.",
+      "optional_routine": null
+    },
+    {
+      "name": "expense-claims",
+      "topic": "Form, proof and answers for employees.",
+      "instructions": "Goal: help employees send a complete claim the first time. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact English that prevents misunderstandings. Output: short form with fields and examples, checklist of proof, answers to ten common questions based on the policy, reminder text before the closing date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve a claim, make an exception to the policy, or ask for card numbers.",
+      "reference_files": [
+        {
+          "name": "claim-form_v1.0.md",
+          "content": "Fields, examples and proof list."
+        },
+        {
+          "name": "expense-policy_v1.0.md",
+          "content": "Rules that apply."
+        }
+      ],
+      "first_prompt": "Read expense-policy_v1.0.md. Write a claim form in English for [types of expenses], a proof checklist, and answers to the ten questions employees will probably ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "expense-checking",
+      "topic": "Matching proof, limits and duplicate claims.",
+      "instructions": "Goal: check claims in the same fair way for everyone. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact English that prevents misunderstandings. Output: table with claim code, amount, proof, rule used, result as complete, needs information or outside the rules, and a polite question to the employee. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accuse an employee of fraud, reject a claim by yourself, or read amounts from an unclear photo as certain.",
+      "reference_files": [
+        {
+          "name": "check-results_v1.0.md",
+          "content": "Result and question per claim."
+        },
+        {
+          "name": "claim-register_v1.0.xlsx",
+          "content": "Claims received."
+        }
+      ],
+      "first_prompt": "Read expense-policy_v1.0.md. I will paste claims with codes instead of names. Check each one in English, show the rule used, and write the questions we need to ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "expense-payment",
+      "topic": "Approval status, schedule and advances.",
+      "instructions": "Goal: let everyone know when a claim will be paid. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact English that prevents misunderstandings. Output: register with code, department, amount, approver, status, payment date and proof; list of advances not yet settled; notice text for employees. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make a payment, mark a claim as approved without the approver, or show one employee's claims to others.",
+      "reference_files": [
+        {
+          "name": "claim-register_v1.0.xlsx",
+          "content": "Claims, status and payment date."
+        },
+        {
+          "name": "check-results_v1.0.md",
+          "content": "Claims that passed the check."
+        }
+      ],
+      "first_prompt": "Read check-results_v1.0.md. Update claim-register_v1.0.xlsx in English, group claims by payment date, and write a short notice for employees whose claims need more information.",
+      "optional_routine": null
+    },
+    {
+      "name": "expense-report",
+      "topic": "Spending summary and saving ideas.",
+      "instructions": "Goal: show where the money goes and which rule should improve. Audience: employees who claim expenses and the staff who check them. Tone: friendly, exact English that prevents misunderstandings. Output: one page with spending per category and department, change from last month, causes with evidence, unclear rules and two or three saving ideas. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name individual employees, suggest savings that reduce safety, or compare departments without their number of staff.",
+      "reference_files": [
+        {
+          "name": "spending-report_v1.0.md",
+          "content": "Spending, causes and proposals."
+        },
+        {
+          "name": "claim-register_v1.0.xlsx",
+          "content": "This month's claim data."
+        }
+      ],
+      "first_prompt": "Read claim-register_v1.0.xlsx. Write spending-report_v1.0.md in English for the management: spending per category, the largest change, one unclear rule and two realistic savings.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest claim-register file. Write a half-page summary in English: total per category, claims waiting for approval, unsettled advances and one rule to clarify."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use claim codes, not employee names.",
+    "Check claims in groups, for example 20 at a time.",
+    "Type amounts and dates instead of sending every receipt photo.",
+    "Keep answers to common questions.",
+    "Change the rules once a month, not for each case."
+  ],
+  "handoff_flow": [
+    "core: the approved rules go to claims.",
+    "claims: complete claims go to checking.",
+    "checking: the approver reads the results, then they go to payment.",
+    "payment: paid data is attached to report.",
+    "report: confusing rules are improved in core."
+  ]
+}

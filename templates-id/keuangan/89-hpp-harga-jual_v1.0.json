@@ -1,0 +1,110 @@
+{
+  "group_name": "HPP dan Harga: [nama usaha] - [produk atau jasa]",
+  "group_purpose": "Menghitung biaya pokok [produk atau jasa] di [nama usaha] dan menetapkan harga jual yang untung dan wajar.",
+  "target_user": "Pemilik usaha makanan, kerajinan, toko, atau jasa",
+  "channels": [
+    {
+      "name": "hpp-inti",
+      "topic": "Tujuan harga, target laba, dan aturan potongan.",
+      "instructions": "Goal: agree on what the price must achieve. Audience: the owner of [nama usaha], who wants to know the real profit per item. Tone: simple, practical Indonesian with every formula shown. Output: one-page basis with products, customers, [tempat berjualan], profit target chosen by the owner, lowest acceptable profit, discount rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not choose the profit target for the owner, ask for account data, or suggest misleading prices.",
+      "reference_files": [
+        {
+          "name": "dasar-harga_v1.0.md",
+          "content": "Tujuan, target, dan aturan."
+        },
+        {
+          "name": "daftar-harga_v1.0.xlsx",
+          "content": "Harga yang berlaku sekarang."
+        }
+      ],
+      "first_prompt": "[nama usaha] sells [produk atau jasa] through [tempat berjualan]. Ask me up to seven questions, then write dasar-harga_v1.0.md in Indonesian on one page.",
+      "optional_routine": null
+    },
+    {
+      "name": "hpp-hpp",
+      "topic": "Bahan, tenaga kerja, kemasan, dan biaya bersama.",
+      "instructions": "Goal: calculate the full cost of one unit. Audience: the owner of [nama usaha], who wants to know the real profit per item. Tone: simple, practical Indonesian with every formula shown. Output: table with materials and amounts, waste, labour time including the owner's own work, packaging, share of rent and power with the method shown, total cost per unit. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess the price of materials, forget the owner's working time, or leave out waste and packaging.",
+      "reference_files": [
+        {
+          "name": "hitung-hpp_v1.0.xlsx",
+          "content": "Biaya per satuan dan rumus."
+        },
+        {
+          "name": "dasar-harga_v1.0.md",
+          "content": "Produk yang dihitung."
+        }
+      ],
+      "first_prompt": "I will list the materials, amounts and time for [produk atau jasa]. Calculate the cost per unit in Indonesian, show the formulas, and ask about costs I may have forgotten.",
+      "optional_routine": null
+    },
+    {
+      "name": "hpp-pasar",
+      "topic": "Harga pesaing, nilai produk, dan daya beli.",
+      "instructions": "Goal: understand what customers compare and why they choose [nama usaha]. Audience: the owner of [nama usaha], who wants to know the real profit per item. Tone: simple, practical Indonesian with every formula shown. Output: table with competitor product, size, price, place and date seen, difference in quality or service; reasons a customer would pay more or less; range that makes sense. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent competitor prices, copy the cheapest price, or agree on prices with a competitor.",
+      "reference_files": [
+        {
+          "name": "harga-pasar_v1.0.xlsx",
+          "content": "Harga pembanding dan tanggalnya."
+        },
+        {
+          "name": "dasar-harga_v1.0.md",
+          "content": "Pelanggan dan tempat berjualan."
+        }
+      ],
+      "first_prompt": "I will paste prices I have seen for products like [produk atau jasa]. Compare them in Indonesian per equal size, and explain what makes ours different.",
+      "optional_routine": null
+    },
+    {
+      "name": "hpp-harga",
+      "topic": "Harga jual, paket, grosir, dan potongan.",
+      "instructions": "Goal: set prices that still leave profit in every channel. Audience: the owner of [nama usaha], who wants to know the real profit per item. Tone: simple, practical Indonesian with every formula shown. Output: table per channel with cost, channel fees entered by the owner, price, profit in money and percentage; bundle and wholesale price; largest discount that is still safe. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state platform fees from memory, set a price below cost without a warning, or use a false original price for a discount.",
+      "reference_files": [
+        {
+          "name": "daftar-harga_v1.0.xlsx",
+          "content": "Harga per produk dan tempat jual."
+        },
+        {
+          "name": "hitung-hpp_v1.0.xlsx",
+          "content": "HPP yang sudah diperiksa."
+        }
+      ],
+      "first_prompt": "Read hitung-hpp_v1.0.xlsx, harga-pasar_v1.0.xlsx and dasar-harga_v1.0.md. Suggest three prices for [produk atau jasa] in Indonesian, show the profit per channel, and tell me the largest safe discount.",
+      "optional_routine": null
+    },
+    {
+      "name": "hpp-tinjauan",
+      "topic": "Dampak harga, kenaikan biaya, dan pemberitahuan.",
+      "instructions": "Goal: change prices for a clear reason and tell customers honestly. Audience: the owner of [nama usaha], who wants to know the real profit per item. Tone: simple, practical Indonesian with every formula shown. Output: comparison of sales and profit before and after, materials that became more expensive, choice of new price, size or recipe, and a short notice for customers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not reduce size or quality without telling customers, change prices without approval, or judge from a few days of sales.",
+      "reference_files": [
+        {
+          "name": "tinjauan-harga_v1.0.md",
+          "content": "Dampak, sebab, dan keputusan."
+        },
+        {
+          "name": "daftar-harga_v1.0.xlsx",
+          "content": "Harga yang sedang berlaku."
+        }
+      ],
+      "first_prompt": "Read daftar-harga_v1.0.xlsx and hitung-hpp_v1.0.xlsx. I will paste sales and new material prices. Tell me in Indonesian which product needs a new price and write the notice for customers.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest hitung-hpp and daftar-harga files. List in Indonesian the products whose profit is below the lowest limit, the cause and one choice for each."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Hitung tiga produk terlaris dulu.",
+    "Pakai satu tabel HPP untuk semua produk.",
+    "Perbarui harga bahan yang berubah saja.",
+    "Bandingkan paling banyak lima pesaing.",
+    "Tinjau harga sebulan sekali, bukan setiap hari."
+  ],
+  "handoff_flow": [
+    "inti: daftar produk dan target diteruskan ke hpp.",
+    "hpp: hpp yang sudah diperiksa dilampirkan ke harga.",
+    "pasar: kisaran harga yang wajar masuk ke harga.",
+    "harga: harga yang disetujui dipakai berjualan, lalu hasilnya masuk ke tinjauan.",
+    "tinjauan: aturan harga baru dicatat di inti."
+  ]
+}

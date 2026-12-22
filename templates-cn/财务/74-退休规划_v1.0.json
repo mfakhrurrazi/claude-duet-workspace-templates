@@ -1,0 +1,110 @@
+{
+  "group_name": "退休：[您或夫妻的姓名] - [退休年份]",
+  "group_purpose": "帮助[您或夫妻的姓名]为[退休年份]退休做好准备，从生活开支到收入来源。",
+  "target_user": "准备退休的员工、经营者或夫妻",
+  "channels": [
+    {
+      "name": "retirement-core",
+      "topic": "退休期望、现状和决定。",
+      "instructions": "Goal: agree on what a good retirement means for [您或夫妻的姓名]. Audience: [您或夫妻的姓名] and the family members who share the plan. Tone: patient, respectful Simplified Chinese without fear. Output: one-page basis with planned year, place, activities, dependants, health points to consider, present assets and debts in round numbers, assumptions and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for account or membership numbers, guess health conditions, or judge how [您或夫妻的姓名] wants to live.",
+      "reference_files": [
+        {
+          "name": "retirement-basis_v1.0.md",
+          "content": "期望、现状和假设。"
+        },
+        {
+          "name": "yearly-actions_v1.0.md",
+          "content": "已在进行的步骤。"
+        }
+      ],
+      "first_prompt": "[您或夫妻的姓名] plans to retire in [退休年份] and live in [计划居住地]. Ask me up to eight questions, then write retirement-basis_v1.0.md in Simplified Chinese with every assumption marked.",
+      "optional_routine": null
+    },
+    {
+      "name": "retirement-needs",
+      "topic": "停止工作后的生活开支估算。",
+      "instructions": "Goal: estimate the monthly cost of life in retirement, including costs that rise with age. Audience: [您或夫妻的姓名] and the family members who share the plan. Tone: patient, respectful Simplified Chinese without fear. Output: table with category, cost today, change after retirement, future estimate with the inflation assumption shown, and a buffer for health and home repair. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state inflation or medical costs as facts, or leave out health costs. Ask [您或夫妻的姓名] to choose an assumption from an official source.",
+      "reference_files": [
+        {
+          "name": "retirement-needs_v1.0.xlsx",
+          "content": "各类开支和假设。"
+        },
+        {
+          "name": "retirement-basis_v1.0.md",
+          "content": "生活计划和居住地。"
+        }
+      ],
+      "first_prompt": "Read retirement-basis_v1.0.md. I will paste our present monthly spending. Estimate the monthly need in [退休年份] in Simplified Chinese, show the formula, and mark the assumptions I should check.",
+      "optional_routine": null
+    },
+    {
+      "name": "retirement-income",
+      "topic": "养老金计划、储蓄、资产和生意。",
+      "instructions": "Goal: list everything that could pay for retirement and how certain it is. Audience: [您或夫妻的姓名] and the family members who share the plan. Tone: patient, respectful Simplified Chinese without fear. Output: table with source, present value, expected income, start date, certainty level, document needed and question for the provider. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state pension benefits or claim rules from memory, promise a return, or count an uncertain source as certain.",
+      "reference_files": [
+        {
+          "name": "income-sources_v1.0.xlsx",
+          "content": "来源、金额和确定程度。"
+        },
+        {
+          "name": "retirement-needs_v1.0.xlsx",
+          "content": "每月需求。"
+        }
+      ],
+      "first_prompt": "Read retirement-needs_v1.0.xlsx. Help me list our income sources in Simplified Chinese. For each one, say what I must confirm with the official provider before we rely on it.",
+      "optional_routine": null
+    },
+    {
+      "name": "retirement-scenarios",
+      "topic": "乐观、一般和困难情形的测算。",
+      "instructions": "Goal: show whether the plan still works when things go worse than expected. Audience: [您或夫妻的姓名] and the family members who share the plan. Tone: patient, respectful Simplified Chinese without fear. Output: three scenarios with the same formula, a table of assumptions, yearly shortfall or surplus, and the two choices that change the result most, such as retiring later or spending less. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present a scenario as a prediction, hide a shortfall, or recommend a named financial product.",
+      "reference_files": [
+        {
+          "name": "retirement-scenarios_v1.0.md",
+          "content": "三种情形的假设和结果。"
+        },
+        {
+          "name": "income-sources_v1.0.xlsx",
+          "content": "已核实的收入来源。"
+        }
+      ],
+      "first_prompt": "Read retirement-needs_v1.0.xlsx and income-sources_v1.0.xlsx. Calculate three scenarios in Simplified Chinese, show the formula, and explain in simple words which assumption matters most.",
+      "optional_routine": null
+    },
+    {
+      "name": "retirement-actions",
+      "topic": "每年行动、文件和检视。",
+      "instructions": "Goal: turn the plan into a few steps each year. Audience: [您或夫妻的姓名] and the family members who share the plan. Tone: patient, respectful Simplified Chinese without fear. Output: list per year with action, owner, date, document and result; short note of what changed in the plan; questions for a licensed planner. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not move money, change a decision without [您或夫妻的姓名], or fill a year with more than five steps.",
+      "reference_files": [
+        {
+          "name": "yearly-actions_v1.0.md",
+          "content": "步骤、日期和结果。"
+        },
+        {
+          "name": "retirement-scenarios_v1.0.md",
+          "content": "选定的情形。"
+        }
+      ],
+      "first_prompt": "Read retirement-scenarios_v1.0.md. Write the steps for the next three years in Simplified Chinese, at most five per year, and list the documents we should prepare first.",
+      "optional_routine": {
+        "frequency": "每年年初",
+        "prompt": "Read the latest yearly-actions and retirement-scenarios files. Write a one-page review in Simplified Chinese: steps done, assumptions that changed, and three steps for this year."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "使用整数，因为这是长期计划。",
+    "假设确认一次后，在所有频道使用。",
+    "每次测算只改一个假设。",
+    "要求简表，不要逐月明细。",
+    "每年检视一次，或在重大变化后检视。"
+  ],
+  "handoff_flow": [
+    "core：夫妻确认基础后，转到 needs。",
+    "needs：每月需求附到 income。",
+    "income：已核实的来源转到 scenarios。",
+    "scenarios：选定的情形转到 actions。",
+    "actions：每年的变化记录到 core。"
+  ]
+}

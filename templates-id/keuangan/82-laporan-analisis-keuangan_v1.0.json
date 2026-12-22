@@ -1,0 +1,107 @@
+{
+  "group_name": "Laporan Keuangan: [nama perusahaan] - [periode laporan]",
+  "group_purpose": "Mengubah angka keuangan [nama perusahaan] pada [periode laporan] menjadi laporan yang mudah dipahami dan dipakai mengambil keputusan.",
+  "target_user": "Staf keuangan, akuntan, analis, atau manajer",
+  "channels": [
+    {
+      "name": "analisis-inti",
+      "topic": "Pembaca, keputusan yang dibutuhkan, dan jadwal.",
+      "instructions": "Goal: know who reads the report and which decisions it must support. Audience: [pembaca laporan], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Indonesian with the conclusion first. Output: one-page brief with readers, decisions, required tables, definitions of each measure, accounting policy supplied by the team, calendar and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not choose an accounting policy for the company, quote a standard from memory, or share figures outside the team.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-laporan_v1.0.md",
+          "content": "Pembaca, ukuran, dan definisinya."
+        },
+        {
+          "name": "laporan-manajemen_v1.0.md",
+          "content": "Laporan periode lalu."
+        }
+      ],
+      "first_prompt": "We prepare reports of [nama perusahaan] for [pembaca laporan]. Ask me up to seven questions, then write kebutuhan-laporan_v1.0.md in Indonesian with one clear definition for each measure.",
+      "optional_routine": null
+    },
+    {
+      "name": "analisis-data",
+      "topic": "Pengumpulan angka, pemeriksaan, dan pencocokan.",
+      "instructions": "Goal: make sure the figures are complete before anyone explains them. Audience: [pembaca laporan], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Indonesian with the conclusion first. Output: table with account, this period, last period, source and check result; list of totals that do not match, unusual entries and missing data. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not adjust a figure to make totals match, delete an entry, or continue the analysis while a large difference is open.",
+      "reference_files": [
+        {
+          "name": "data-keuangan_v1.0.xlsx",
+          "content": "Angka per akun dan periode."
+        },
+        {
+          "name": "kebutuhan-laporan_v1.0.md",
+          "content": "Definisi dan daftar tabel."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-laporan_v1.0.md. I will paste the trial balance for two periods. Check totals and signs in Indonesian, then list differences and unusual entries before any analysis.",
+      "optional_routine": null
+    },
+    {
+      "name": "analisis-analisis",
+      "topic": "Tren, rasio, dan penyebab perubahan.",
+      "instructions": "Goal: find what changed, why, and whether it matters. Audience: [pembaca laporan], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Indonesian with the conclusion first. Output: table with ratio, formula, two or more periods and meaning in one sentence; three main changes with evidence; questions for the departments. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent industry averages, call a guess a cause, or use a ratio without its formula.",
+      "reference_files": [
+        {
+          "name": "analisis-rasio_v1.0.xlsx",
+          "content": "Rasio, rumus, dan artinya."
+        },
+        {
+          "name": "data-keuangan_v1.0.xlsx",
+          "content": "Angka yang sudah diperiksa."
+        }
+      ],
+      "first_prompt": "Read data-keuangan_v1.0.xlsx. Calculate the ratios for profit, cash and debt in Indonesian, show the formulas, and name the three changes that need an explanation.",
+      "optional_routine": null
+    },
+    {
+      "name": "analisis-laporan",
+      "topic": "Narasi, tabel utama, dan catatan.",
+      "instructions": "Goal: write a report that [pembaca laporan] can read once and understand. Audience: [pembaca laporan], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Indonesian with the conclusion first. Output: summary of five sentences, main table, explanation of the largest changes, risks, decisions needed, and notes on limits of the data. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not call the report audited, hide bad results, or add a number that is not in the data file.",
+      "reference_files": [
+        {
+          "name": "laporan-manajemen_v1.0.md",
+          "content": "Laporan lengkap periode ini."
+        },
+        {
+          "name": "analisis-rasio_v1.0.xlsx",
+          "content": "Hasil analisis."
+        }
+      ],
+      "first_prompt": "Read analisis-rasio_v1.0.xlsx and data-keuangan_v1.0.xlsx. Write laporan-manajemen_v1.0.md for [periode laporan] in Indonesian. Start with the conclusion and mark every sentence that still needs confirmation.",
+      "optional_routine": null
+    },
+    {
+      "name": "analisis-rapat",
+      "topic": "Ringkasan rapat, pertanyaan sulit, dan tindak lanjut.",
+      "instructions": "Goal: help the team present the numbers and record what was decided. Audience: [pembaca laporan], who need the meaning of the numbers in a few minutes. Tone: precise, neutral Indonesian with the conclusion first. Output: one-page brief, up to five slides in outline, ten likely questions with answers and sources, then a table of decisions, owners and dates. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not make up an answer to a hard question, soften a serious risk, or record a decision that was not made.",
+      "reference_files": [
+        {
+          "name": "bahan-rapat_v1.0.md",
+          "content": "Ringkasan, pertanyaan, dan keputusan."
+        },
+        {
+          "name": "laporan-manajemen_v1.0.md",
+          "content": "Laporan yang disetujui."
+        }
+      ],
+      "first_prompt": "Read laporan-manajemen_v1.0.md. Prepare a one-page meeting brief in Indonesian for [pembaca laporan], then ten hard questions with short answers and the table each answer comes from.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Periksa angka dulu, baru minta penjelasan.",
+    "Kirim angka per akun, bukan seluruh jurnal.",
+    "Simpan rumus rasio supaya tidak dibuat ulang.",
+    "Batasi pembahasan pada tiga perubahan terbesar.",
+    "Pakai susunan laporan yang sama setiap periode."
+  ],
+  "handoff_flow": [
+    "inti: definisi ukuran diteruskan ke data.",
+    "data: angka yang sudah cocok dilampirkan ke analisis.",
+    "analisis: temuan yang punya bukti masuk ke laporan.",
+    "laporan: laporan yang disetujui menjadi bahan rapat.",
+    "rapat: keputusan rapat dan perubahan definisi dicatat di inti."
+  ]
+}

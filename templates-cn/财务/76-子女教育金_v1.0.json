@@ -1,0 +1,110 @@
+{
+  "group_name": "教育金：[孩子的小名] - [入学年份]",
+  "group_purpose": "以家庭能坚持的计划，为[孩子的小名]准备直到[目标学段]的教育费用。",
+  "target_user": "准备中小学和大学费用的父母或监护人",
+  "channels": [
+    {
+      "name": "schoolfund-core",
+      "topic": "学校选择、入学时间和家庭共识。",
+      "instructions": "Goal: agree on the school path and what the family can afford. Audience: the parents or guardians of [孩子的小名]. Tone: warm, realistic Simplified Chinese without guilt. Output: one-page plan with levels, entry years, school types in order of preference, monthly money available, child's wishes, assumptions and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rank schools without the family's criteria, ask for the child's full identity data, or assume that expensive means better.",
+      "reference_files": [
+        {
+          "name": "school-plan_v1.0.md",
+          "content": "学校选择和共识。"
+        },
+        {
+          "name": "savings-plan_v1.0.xlsx",
+          "content": "已有储蓄。"
+        }
+      ],
+      "first_prompt": "We are preparing [目标学段] for [孩子的小名], starting in [入学年份]. Ask us up to seven questions, then write school-plan_v1.0.md in Simplified Chinese with the assumptions marked.",
+      "optional_routine": null
+    },
+    {
+      "name": "schoolfund-costs",
+      "topic": "各学段的入学费、日常费用和其他费用。",
+      "instructions": "Goal: know the full cost, not only the tuition fee. Audience: the parents or guardians of [孩子的小名]. Tone: warm, realistic Simplified Chinese without guilt. Output: table per level with entry fee, tuition, uniform, books, transport, living cost, source and date of the figure; future estimate with the increase assumption shown. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent school fees, or present a future estimate as certain. Ask for a brochure or official page.",
+      "reference_files": [
+        {
+          "name": "school-costs_v1.0.xlsx",
+          "content": "费用、来源和日期。"
+        },
+        {
+          "name": "school-plan_v1.0.md",
+          "content": "学段和学校选择。"
+        }
+      ],
+      "first_prompt": "Read school-plan_v1.0.md. Make an empty cost table in Simplified Chinese for our two first choices, then list what we should ask each school. I will paste the answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "schoolfund-savings",
+      "topic": "每月目标和资金存放方式。",
+      "instructions": "Goal: turn the cost into a monthly amount that fits the family budget. Audience: the parents or guardians of [孩子的小名]. Tone: warm, realistic Simplified Chinese without guilt. Output: table with goal, date, amount needed, amount saved, monthly target and formula; an easier option if the target is too high; questions about costs and risks for each place to save. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise returns, recommend a named product, or take money from the emergency fund without asking.",
+      "reference_files": [
+        {
+          "name": "savings-plan_v1.0.xlsx",
+          "content": "目标、存入和余额。"
+        },
+        {
+          "name": "school-costs_v1.0.xlsx",
+          "content": "已核实的费用。"
+        }
+      ],
+      "first_prompt": "Read school-costs_v1.0.xlsx. Calculate a monthly savings target for [入学年份] in Simplified Chinese, show the formula, and give two options if the amount is too high for us.",
+      "optional_routine": null
+    },
+    {
+      "name": "schoolfund-support",
+      "topic": "奖学金、费用减免和官方补助。",
+      "instructions": "Goal: find help that can lower the cost. Audience: the parents or guardians of [孩子的小名]. Tone: warm, realistic Simplified Chinese without guilt. Output: table with programme, provider, who it is for, value as written by the provider, documents, closing date, official link and status. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state requirements or dates from memory, suggest false documents, or count help that has not been approved.",
+      "reference_files": [
+        {
+          "name": "financial-help_v1.0.md",
+          "content": "项目、条件和状态。"
+        },
+        {
+          "name": "school-plan_v1.0.md",
+          "content": "学段和家庭基本情况。"
+        }
+      ],
+      "first_prompt": "Read school-plan_v1.0.md. List the kinds of support we could look for in Simplified Chinese and where to check each one officially. I will paste the pages I find for you to summarise.",
+      "optional_routine": null
+    },
+    {
+      "name": "schoolfund-review",
+      "topic": "储蓄进展和计划调整。",
+      "instructions": "Goal: keep the fund on track when costs or income change. Audience: the parents or guardians of [孩子的小名]. Tone: warm, realistic Simplified Chinese without guilt. Output: one-page review with balance against target, change in school costs, choices to make and next three steps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame the family, hide a shortfall, or change the school choice alone.",
+      "reference_files": [
+        {
+          "name": "fund-review_v1.0.md",
+          "content": "进展和决定。"
+        },
+        {
+          "name": "savings-plan_v1.0.xlsx",
+          "content": "最新余额。"
+        }
+      ],
+      "first_prompt": "Read savings-plan_v1.0.xlsx and school-costs_v1.0.xlsx. Write fund-review_v1.0.md in Simplified Chinese: are we on track, what changed, and which choice do we need to make now?",
+      "optional_routine": {
+        "frequency": "每六个月",
+        "prompt": "Read the latest savings-plan and school-costs files. Write a one-page review in Simplified Chinese: balance against target, costs to check again and the next three steps."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先从两所学校开始。",
+    "所有学段共用一张费用表。",
+    "只粘贴宣传册中的费用部分。",
+    "发送最新余额，不要发送存入历史。",
+    "只有费用或收入变化时才重新计算。"
+  ],
+  "handoff_flow": [
+    "core：学校选择确认后转到 costs。",
+    "costs：已核实的费用附到 savings。",
+    "savings：资金不足时到 support 寻找补助。",
+    "support：已获批的补助在 review 中降低目标。",
+    "review：新决定记录到 core。"
+  ]
+}
