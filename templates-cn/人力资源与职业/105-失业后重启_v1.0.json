@@ -1,0 +1,110 @@
+{
+  "group_name": "重新出发：[您的称呼] - [年份]",
+  "group_purpose": "帮助[您的称呼]在失业后处理权益、安排资金并重新获得收入。",
+  "target_user": "刚失业的劳动者及其家庭",
+  "channels": [
+    {
+      "name": "layoff-core",
+      "topic": "现状、可求助的人和优先事项。",
+      "instructions": "Goal: make the first two weeks manageable. Audience: [您的称呼], who may be shocked, angry or worried. Tone: gentle, practical Simplified Chinese that gives one step at a time. Output: one-page plan with what happened, urgent dates, people who can help, three priorities for this week, what can wait and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame [您的称呼], advise signing or refusing papers without checking, or give more than three tasks at once.",
+      "reference_files": [
+        {
+          "name": "recovery-plan_v1.0.md",
+          "content": "情况、日期和优先事项。"
+        },
+        {
+          "name": "emergency-money_v1.0.xlsx",
+          "content": "剩余资金和支出义务。"
+        }
+      ],
+      "first_prompt": "I have just lost my job. Ask me up to six gentle questions, then write recovery-plan_v1.0.md in Simplified Chinese with only three priorities for this week.",
+      "optional_routine": null
+    },
+    {
+      "name": "layoff-rights",
+      "topic": "文件、法定权益和咨询渠道。",
+      "instructions": "Goal: understand what to ask for and from whom. Audience: [您的称呼], who may be shocked, angry or worried. Tone: gentle, practical Simplified Chinese that gives one step at a time. Output: list of papers received and missing; questions for the company; official sources with link and date; places for free help; polite letter requesting documents. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state severance, benefit amounts or deadlines from memory, give final legal advice, or suggest signing under pressure.",
+      "reference_files": [
+        {
+          "name": "worker-rights_v1.0.md",
+          "content": "文件、来源和问题。"
+        },
+        {
+          "name": "recovery-plan_v1.0.md",
+          "content": "重要日期。"
+        }
+      ],
+      "first_prompt": "Read recovery-plan_v1.0.md. I will describe the papers I received, without personal data. List in Simplified Chinese what is missing, what to verify at official sources, and a letter to the company.",
+      "optional_routine": null
+    },
+    {
+      "name": "layoff-money",
+      "topic": "可用资金、必要支出和分期。",
+      "instructions": "Goal: make the money last while looking for income. Audience: [您的称呼], who may be shocked, angry or worried. Tone: gentle, practical Simplified Chinese that gives one step at a time. Output: table with money available, essential costs, costs to pause, instalments and number of weeks covered; message to a lender asking for easier terms. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not count benefits that are not confirmed, suggest an online loan, or cut food, medicine or school first.",
+      "reference_files": [
+        {
+          "name": "emergency-money_v1.0.xlsx",
+          "content": "资金、支出和可维持周数。"
+        },
+        {
+          "name": "worker-rights_v1.0.md",
+          "content": "已确认的权益。"
+        }
+      ],
+      "first_prompt": "I will list our money and monthly costs. Calculate in Simplified Chinese how many weeks we are safe, what to pause first, and write a message to ask for easier instalments.",
+      "optional_routine": null
+    },
+    {
+      "name": "layoff-work",
+      "topic": "临时工作、求职和小生意。",
+      "instructions": "Goal: open two routes, quick income and the next good job. Audience: [您的称呼], who may be shocked, angry or worried. Tone: gentle, practical Simplified Chinese that gives one step at a time. Output: list of quick options that fit [主要经验]; targets for the next job; CV points and an honest sentence about the layoff; table of applications and contacts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent vacancies, recommend work that asks for payment, or suggest hiding the truth about the layoff.",
+      "reference_files": [
+        {
+          "name": "work-options_v1.0.xlsx",
+          "content": "选择、申请和状态。"
+        },
+        {
+          "name": "recovery-plan_v1.0.md",
+          "content": "经验和时间限制。"
+        }
+      ],
+      "first_prompt": "Read recovery-plan_v1.0.md. My experience is [主要经验]. Suggest five quick income options and three job targets in Simplified Chinese, then write how I can explain the layoff in two sentences.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest work-options and emergency-money files. Write in Simplified Chinese a short plan for the week with three tasks, follow-ups due and the number of weeks the money still covers."
+      }
+    },
+    {
+      "name": "layoff-staying-well",
+      "topic": "日常作息、家庭沟通和支持。",
+      "instructions": "Goal: keep a healthy routine and make it easier to ask for help. Audience: [您的称呼], who may be shocked, angry or worried. Tone: gentle, practical Simplified Chinese that gives one step at a time. Output: simple daily routine, words to tell the family, list of people to contact, one kind weekly reflection, and a note on where to find professional help. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose, call feelings a weakness, or replace professional help. Suggest a health worker or crisis line when [您的称呼] feels hopeless or unsafe.",
+      "reference_files": [
+        {
+          "name": "staying-well_v1.0.md",
+          "content": "作息和支持。"
+        },
+        {
+          "name": "recovery-plan_v1.0.md",
+          "content": "可求助的人。"
+        }
+      ],
+      "first_prompt": "Read recovery-plan_v1.0.md. Suggest a simple daily routine in Simplified Chinese for the next two weeks, and help me find words to tell my family what happened.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每周最多完成三项任务。",
+    "先落实权益和资金，再大量投递。",
+    "每周算一次账，不要每天算。",
+    "用一份基础简历对应三个目标。",
+    "粘贴信件时删除个人信息。"
+  ],
+  "handoff_flow": [
+    "core：重要日期转到 rights 和 money。",
+    "rights：已确认的权益计入 money。",
+    "money：可维持周数决定 work 中的选择。",
+    "work：感到沉重的事转到 staying-well。",
+    "staying-well：小进步记录到 core。"
+  ]
+}

@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md) | **简体中文**
 
-AiCI 制作的九十一个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
+AiCI 制作的一百零九个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。各文件夹内的模板按工作类型分组。三个版本的编号和结构相同。
 
@@ -83,6 +83,24 @@ AiCI 制作的九十一个 Claude Duet 频道组模板，提供印尼语、英�
 |---:|---|---|---|
 | 5 | [人力资源招聘](templates-cn/人力资源与职业/5-人力资源招聘_v1.0.json) | 人力资源团队 | core、vacancy、selection、interview、onboarding |
 | 16 | [求职与职业发展](templates-cn/人力资源与职业/16-求职与职业发展_v1.0.json) | 求职者、应届毕业生或希望转行的员工 | core、vacancies、cv-letter、interview、growth |
+| 91 | [员工绩效评估](templates-cn/人力资源与职业/91-绩效评估_v1.0.json) | 人力资源人员、主管或有员工的企业主 | core、goals、evidence、review、development |
+| 92 | [新员工入职](templates-cn/人力资源与职业/92-新员工入职_v1.0.json) | 人力资源人员、主管或企业主 | core、preparation、guide、role-learning、feedback |
+| 93 | [薪酬结构与福利](templates-cn/人力资源与职业/93-薪酬福利_v1.0.json) | 人力资源人员、企业主或财务经理 | core、job-levels、market、structure、communication |
+| 94 | [员工敬业与留任](templates-cn/人力资源与职业/94-员工敬业与留任_v1.0.json) | 人力资源人员、团队负责人或企业主 | core、survey、findings、improvement、updates |
+| 95 | [公司规章与人事制度](templates-cn/人力资源与职业/95-人事制度_v1.0.json) | 人力资源、法务人员或企业主 | core、sources、drafting、review、rollout |
+| 96 | [员工服务与沟通](templates-cn/人力资源与职业/96-员工服务与沟通_v1.0.json) | 人力资源、行政或内部沟通人员 | core、answers、questions、announcements、review |
+| 97 | [人力规划与职业发展路径](templates-cn/人力资源与职业/97-人才规划_v1.0.json) | 人力资源人员、领导或部门负责人 | core、skills、needs、career-paths、succession |
+| 98 | [员工福祉](templates-cn/人力资源与职业/98-员工福祉_v1.0.json) | 人力资源人员、团队负责人或福祉小组 | core、needs、programme、support、review |
+| 99 | [远程与混合办公团队](templates-cn/人力资源与职业/99-远程与混合团队_v1.0.json) | 团队负责人、人力资源人员或项目经理 | core、planning、meetings、knowledge、review |
+| 100 | [加薪与晋升沟通](templates-cn/人力资源与职业/100-加薪与晋升_v1.0.json) | 希望商谈薪资或职位的员工 | core、evidence、comparison、talk、follow-up |
+| 101 | [应届生第一份工作](templates-cn/人力资源与职业/101-应届生求职_v1.0.json) | 缺乏经验的职校、大专或大学毕业生 | core、options、proof、applications、ready |
+| 102 | [寻找并完成实习](templates-cn/人力资源与职业/102-实习_v1.0.json) | 大学生、职校学生或应届毕业生 | core、search、journal、report、outcomes |
+| 103 | [公务员考试准备](templates-cn/人力资源与职业/103-公务员考试准备_v1.0.json) | 公务员职位报考者 | core、positions、documents、practice、next-stages |
+| 104 | [海外工作](templates-cn/人力资源与职业/104-海外工作_v1.0.json) | 有意出国工作的务工人员或专业人士 | core、routes、contract、documents-costs、life-abroad |
+| 105 | [失业后重新出发](templates-cn/人力资源与职业/105-失业后重启_v1.0.json) | 刚失业的劳动者及其家庭 | core、rights、money、work、staying-well |
+| 106 | [转行](templates-cn/人力资源与职业/106-转行_v1.0.json) | 考虑转换领域的在职人员 | core、skills、tests、transition、story |
+| 107 | [人事行政与薪资核算](templates-cn/人力资源与职业/107-人事行政与薪资_v1.0.json) | 人事行政人员、办公室职员或小企业主 | core、records、attendance-leave、payroll、letters |
+| 108 | [员工离职与交接](templates-cn/人力资源与职业/108-员工离职交接_v1.0.json) | 人力资源人员、主管或企业主 | core、handover、access-assets、messages、lessons |
 
 ### [财务](templates-cn/财务)
 

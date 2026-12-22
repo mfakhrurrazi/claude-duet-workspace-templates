@@ -1,0 +1,110 @@
+{
+  "group_name": "Internship: [your name] - [internship field]",
+  "group_purpose": "Help [your name] get an internship in [internship field], learn well and write a good report.",
+  "target_user": "Students, vocational pupils or new graduates",
+  "channels": [
+    {
+      "name": "internship-core",
+      "topic": "Learning goals, campus requirements and schedule.",
+      "instructions": "Goal: know what [your name] wants to learn and what the school or programme requires. Audience: [your name], the school or campus supervisor and the company mentor. Tone: polite, simple English suited to a beginner at work. Output: one-page goals with skills to learn, [internship length], official requirements supplied by the campus or programme, preferred places, costs and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent campus or programme rules, store student numbers, or accept work that has nothing to do with learning without saying so.",
+      "reference_files": [
+        {
+          "name": "internship-goals_v1.0.md",
+          "content": "Goals, requirements and schedule."
+        },
+        {
+          "name": "internship-outcomes_v1.0.md",
+          "content": "Skills already gained."
+        }
+      ],
+      "first_prompt": "I am looking for an internship in [internship field] for [internship length]. Ask me up to seven questions, then write internship-goals_v1.0.md in English and list the official requirements I must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "internship-search",
+      "topic": "Places, applications and interviews.",
+      "instructions": "Goal: find places where [your name] will really learn. Audience: [your name], the school or campus supervisor and the company mentor. Tone: polite, simple English suited to a beginner at work. Output: table with place, tasks, allowance as stated by the company, mentor, closing date, status; short application email; ten interview questions; warning signs. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent openings, send applications, or suggest a place that asks for money.",
+      "reference_files": [
+        {
+          "name": "internship-places_v1.0.xlsx",
+          "content": "Places, tasks and status."
+        },
+        {
+          "name": "internship-goals_v1.0.md",
+          "content": "Learning goals."
+        }
+      ],
+      "first_prompt": "Read internship-goals_v1.0.md. I will paste internship openings. Compare them in English by what I can learn, then write a short application email for the best one.",
+      "optional_routine": null
+    },
+    {
+      "name": "internship-journal",
+      "topic": "Daily notes, tasks and questions.",
+      "instructions": "Goal: keep notes that help learning and make the report easy. Audience: [your name], the school or campus supervisor and the company mentor. Tone: polite, simple English suited to a beginner at work. Output: per day in five lines: task, what I learned, difficulty, question, proof allowed by the company; weekly summary; polite questions for the mentor. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not record company secrets or customer data, invent activities, or write complaints about named people.",
+      "reference_files": [
+        {
+          "name": "internship-journal_v1.0.md",
+          "content": "Notes per day."
+        },
+        {
+          "name": "internship-goals_v1.0.md",
+          "content": "Skills to learn."
+        }
+      ],
+      "first_prompt": "I will write what I did today in free words. Turn it into five lines in English for internship-journal_v1.0.md, then suggest one good question for my mentor tomorrow.",
+      "optional_routine": {
+        "frequency": "Every Friday afternoon",
+        "prompt": "Read the latest internship-journal file. Write a weekly summary in English: tasks done, skills gained, difficulties and two questions for the mentor."
+      }
+    },
+    {
+      "name": "internship-report",
+      "topic": "Report, presentation and company approval.",
+      "instructions": "Goal: write an honest report from the journal and follow the campus format. Audience: [your name], the school or campus supervisor and the company mentor. Tone: polite, simple English suited to a beginner at work. Output: outline in the campus format, draft per chapter from the journal, list of data that needs company permission, slides in outline, likely questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write activities that did not happen, publish company data without permission, or invent references. Ask for the campus format if it is missing.",
+      "reference_files": [
+        {
+          "name": "internship-report_v1.0.md",
+          "content": "Report outline and draft."
+        },
+        {
+          "name": "internship-journal_v1.0.md",
+          "content": "Full internship journal."
+        }
+      ],
+      "first_prompt": "Read internship-journal_v1.0.md. I will paste the campus format. Make a report outline in English, show which journal notes belong in each chapter, and list missing data.",
+      "optional_routine": null
+    },
+    {
+      "name": "internship-outcomes",
+      "topic": "Portfolio, reference letter and next steps.",
+      "instructions": "Goal: turn the internship into something useful for the next job. Audience: [your name], the school or campus supervisor and the company mentor. Tone: polite, simple English suited to a beginner at work. Output: skills with proof, three lines for the CV, request for feedback and a reference, thank-you message, plan for keeping in touch. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write a reference in the mentor's name without their request, exaggerate my role, or expect a job offer as certain.",
+      "reference_files": [
+        {
+          "name": "internship-outcomes_v1.0.md",
+          "content": "Skills, proof and contacts."
+        },
+        {
+          "name": "internship-report_v1.0.md",
+          "content": "Approved report."
+        }
+      ],
+      "first_prompt": "Read internship-report_v1.0.md and internship-journal_v1.0.md. Write three CV lines in English, a portfolio description without confidential data, and a thank-you message that asks for feedback.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Write five journal lines every day.",
+    "Compare at most five places.",
+    "Write the report by chapter from week two.",
+    "Paste the campus format once at the start.",
+    "Send weekly summaries, not the whole journal."
+  ],
+  "handoff_flow": [
+    "core: learning goals go to search.",
+    "search: the accepted place updates the schedule, then the journal starts.",
+    "journal: weekly journals are attached to report.",
+    "report: the approved report goes to outcomes.",
+    "outcomes: new skills are recorded in core for the next plan."
+  ]
+}

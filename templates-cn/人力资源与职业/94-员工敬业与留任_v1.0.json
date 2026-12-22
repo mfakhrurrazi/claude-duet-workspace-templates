@@ -1,0 +1,110 @@
+{
+  "group_name": "员工敬业：[公司名称] - [年份]",
+  "group_purpose": "帮助[公司名称]了解员工留任或离开的原因，并改进最重要的方面。",
+  "target_user": "人力资源人员、团队负责人或企业主",
+  "channels": [
+    {
+      "name": "engagement-core",
+      "topic": "问题、初始数据和保密承诺。",
+      "instructions": "Goal: define what [公司名称] wants to learn and what it is ready to change. Audience: employees in [员工群体] and the leaders who can change things. Tone: honest, appreciative Simplified Chinese that protects anonymity. Output: one-page direction with problem, known numbers with source, [员工群体], topics leaders are ready to act on, anonymity rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent turnover figures, promise something leaders have not approved, or try to find out who said what.",
+      "reference_files": [
+        {
+          "name": "engagement-direction_v1.0.md",
+          "content": "问题、数据和匿名规则。"
+        },
+        {
+          "name": "progress-update_v1.0.md",
+          "content": "以往的进展通报。"
+        }
+      ],
+      "first_prompt": "[公司名称] wants people in [员工群体] to stay and feel involved. Ask me up to seven questions, then write engagement-direction_v1.0.md in Simplified Chinese with clear anonymity rules.",
+      "optional_routine": null
+    },
+    {
+      "name": "engagement-survey",
+      "topic": "调查问题和访谈提纲。",
+      "instructions": "Goal: ask short questions that lead to action. Audience: employees in [员工群体] and the leaders who can change things. Tone: honest, appreciative Simplified Chinese that protects anonymity. Output: survey of at most 12 questions with scale and two open questions, reason for each question, invitation text, and guide for talks with people who stay and people who leave. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask about health, religion, politics or family plans, use leading questions, or ask for data that reveals identity.",
+      "reference_files": [
+        {
+          "name": "employee-survey_v1.0.md",
+          "content": "问题和邀请。"
+        },
+        {
+          "name": "engagement-direction_v1.0.md",
+          "content": "可采取行动的主题。"
+        }
+      ],
+      "first_prompt": "Read engagement-direction_v1.0.md. Write a survey of at most 12 questions in Simplified Chinese, explain which decision each question supports, and add an invitation that people can trust.",
+      "optional_routine": null
+    },
+    {
+      "name": "engagement-findings",
+      "topic": "回答规律和可能原因。",
+      "instructions": "Goal: find the few causes that matter most. Audience: employees in [员工群体] and the leaders who can change things. Tone: honest, appreciative Simplified Chinese that protects anonymity. Output: table with topic, score, number of answers, change and typical comment rewritten without identity; three main patterns with evidence; other possible explanations. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not show results for very small groups, quote a comment that reveals a person, or call a link a proven cause.",
+      "reference_files": [
+        {
+          "name": "survey-results_v1.0.xlsx",
+          "content": "匿名回答。"
+        },
+        {
+          "name": "employee-survey_v1.0.md",
+          "content": "各问题的含义。"
+        }
+      ],
+      "first_prompt": "Read survey-results_v1.0.xlsx. Summarise the results in Simplified Chinese, combine groups that are too small, and show three patterns with evidence and one other explanation for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "engagement-improvement",
+      "topic": "小行动、负责人和衡量标准。",
+      "instructions": "Goal: choose a few improvements that employees will notice. Audience: employees in [员工群体] and the leaders who can change things. Tone: honest, appreciative Simplified Chinese that protects anonymity. Output: table with cause, action, owner, cost, date, measure and effort; quick action for this month; one longer change; what will not be done and why. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan more than three actions, answer every problem with an event or gift, or give a task to a leader without agreement.",
+      "reference_files": [
+        {
+          "name": "improvement-plan_v1.0.xlsx",
+          "content": "行动、负责人和衡量标准。"
+        },
+        {
+          "name": "survey-results_v1.0.xlsx",
+          "content": "主要发现。"
+        }
+      ],
+      "first_prompt": "Read survey-results_v1.0.xlsx and engagement-direction_v1.0.md. Suggest three improvements in Simplified Chinese by effect and effort, and tell me which one employees will notice first.",
+      "optional_routine": null
+    },
+    {
+      "name": "engagement-updates",
+      "topic": "结果和进展通报。",
+      "instructions": "Goal: show employees that their answers led to something. Audience: employees in [员工群体] and the leaders who can change things. Tone: honest, appreciative Simplified Chinese that protects anonymity. Output: short announcement with what was heard, what will change, what will not and when; notes for team leaders; follow-up question after three months. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide bad results, claim a success without data, or publish anything without approval.",
+      "reference_files": [
+        {
+          "name": "progress-update_v1.0.md",
+          "content": "已确认的通报。"
+        },
+        {
+          "name": "improvement-plan_v1.0.xlsx",
+          "content": "行动进展。"
+        }
+      ],
+      "first_prompt": "Read improvement-plan_v1.0.xlsx and survey-results_v1.0.xlsx. Write an announcement in Simplified Chinese of at most 200 words: what we heard, what we will do, what we cannot do now and why.",
+      "optional_routine": {
+        "frequency": "每三个月",
+        "prompt": "Read the latest improvement-plan file. Write a short update in Simplified Chinese: actions finished, actions that are late, and one question to ask employees. Leave it as a draft."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "调查只涉及准备改进的主题。",
+    "分析前合并相似回答。",
+    "要求三个规律，不要汇总所有评论。",
+    "最多实施三项改进。",
+    "使用相同问题，便于比较结果。"
+  ],
+  "handoff_flow": [
+    "core：方向和匿名规则转到 survey。",
+    "survey：匿名回答附到 findings。",
+    "findings：三个主要规律转到 improvement。",
+    "improvement：已确认的行动通过 updates 公布。",
+    "updates：结果和经验记录到 core。"
+  ]
+}

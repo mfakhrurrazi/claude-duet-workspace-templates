@@ -1,0 +1,110 @@
+{
+  "group_name": "Naik Gaji: [nama Anda] - [tahun]",
+  "group_purpose": "Membantu [nama Anda] meminta kenaikan gaji atau promosi menjadi [jabatan atau target gaji] dengan bukti dan cara bicara yang baik.",
+  "target_user": "Karyawan yang ingin membahas gaji atau jabatan",
+  "channels": [
+    {
+      "name": "naikgaji-inti",
+      "topic": "Tujuan, alasan, waktu, dan pilihan lain.",
+      "instructions": "Goal: decide what [nama Anda] asks for, why now and what else would be acceptable. Audience: [nama Anda], and the manager who will hear the request. Tone: calm, confident Indonesian that stays respectful. Output: one-page goal with request, reasons, best time, person who decides, lowest acceptable result, choices besides money and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store salary slips or identity data, encourage threats to resign, or promise success.",
+      "reference_files": [
+        {
+          "name": "tujuan-negosiasi_v1.0.md",
+          "content": "Permintaan, alasan, dan waktu."
+        },
+        {
+          "name": "catatan-tindak-lanjut_v1.0.md",
+          "content": "Percakapan sebelumnya."
+        }
+      ],
+      "first_prompt": "I want to ask my manager about [jabatan atau target gaji]. Ask me up to seven questions, then write tujuan-negosiasi_v1.0.md in Indonesian and tell me honestly whether my timing is good.",
+      "optional_routine": null
+    },
+    {
+      "name": "naikgaji-bukti",
+      "topic": "Hasil kerja, dampak, dan pujian yang tercatat.",
+      "instructions": "Goal: turn daily work into evidence a manager can check. Audience: [nama Anda], and the manager who will hear the request. Tone: calm, confident Indonesian that stays respectful. Output: table with result, my part, effect in numbers, proof and date; five strongest points in one sentence each; gaps to fill before the talk. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent or inflate results, claim the team's work as mine alone, or include confidential company data.",
+      "reference_files": [
+        {
+          "name": "bukti-hasil_v1.0.xlsx",
+          "content": "Hasil, dampak, dan bukti."
+        },
+        {
+          "name": "tujuan-negosiasi_v1.0.md",
+          "content": "Alasan permintaan."
+        }
+      ],
+      "first_prompt": "Read tujuan-negosiasi_v1.0.md. I will list my work of the last year. Turn it into evidence in Indonesian, ask about numbers, and choose the five strongest points.",
+      "optional_routine": null
+    },
+    {
+      "name": "naikgaji-pembanding",
+      "topic": "Kisaran gaji dan tanggung jawab jabatan.",
+      "instructions": "Goal: ask for an amount that can be explained. Audience: [nama Anda], and the manager who will hear the request. Tone: calm, confident Indonesian that stays respectful. Output: table with source, date, job, area and range; quality of each source; comparison of present and target duties; suggested range with reasoning. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent salary figures, use one advertisement as proof, or ask colleagues' pay without their consent.",
+      "reference_files": [
+        {
+          "name": "pembanding-gaji_v1.0.xlsx",
+          "content": "Sumber dan kisaran."
+        },
+        {
+          "name": "tujuan-negosiasi_v1.0.md",
+          "content": "Target yang diinginkan."
+        }
+      ],
+      "first_prompt": "Read tujuan-negosiasi_v1.0.md. I will paste pay data I found. Judge each source in Indonesian, then suggest a range to ask for and how to explain it in two sentences.",
+      "optional_routine": null
+    },
+    {
+      "name": "naikgaji-bicara",
+      "topic": "Undangan, naskah singkat, dan latihan jawaban.",
+      "instructions": "Goal: prepare a talk of ten minutes that feels natural. Audience: [nama Anda], and the manager who will hear the request. Tone: calm, confident Indonesian that stays respectful. Output: message to request a meeting, two-minute opening, answers to eight likely objections, questions to ask, closing sentence; practice with one question at a time. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use pressure, compare with a named colleague, or send the message for me.",
+      "reference_files": [
+        {
+          "name": "naskah-bicara_v1.0.md",
+          "content": "Pembuka dan jawaban."
+        },
+        {
+          "name": "bukti-hasil_v1.0.xlsx",
+          "content": "Lima bukti terkuat."
+        }
+      ],
+      "first_prompt": "Read bukti-hasil_v1.0.xlsx and pembanding-gaji_v1.0.xlsx. Write my two-minute opening in Indonesian, then play my manager and practise eight objections with me, one at a time.",
+      "optional_routine": null
+    },
+    {
+      "name": "naikgaji-tindak-lanjut",
+      "topic": "Hasil pembicaraan, janji, dan langkah berikutnya.",
+      "instructions": "Goal: turn the answer into clear next steps, whatever it is. Audience: [nama Anda], and the manager who will hear the request. Tone: calm, confident Indonesian that stays respectful. Output: thank-you message with a summary, table of promises with dates, plan for a yes, a later or a no, and date of the next talk. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not treat a spoken promise as final, react in anger, or advise resigning without a plan.",
+      "reference_files": [
+        {
+          "name": "catatan-tindak-lanjut_v1.0.md",
+          "content": "Hasil, janji, dan tanggal."
+        },
+        {
+          "name": "tujuan-negosiasi_v1.0.md",
+          "content": "Pilihan lain yang diterima."
+        }
+      ],
+      "first_prompt": "Read tujuan-negosiasi_v1.0.md. I will tell you how the talk went. Write a polite summary message in Indonesian, then a plan for the next three months.",
+      "optional_routine": {
+        "frequency": "Setiap akhir bulan",
+        "prompt": "Read the latest catatan-tindak-lanjut and bukti-hasil files. List in Indonesian the promises that are due, new results to add as evidence, and one step for next month."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kumpulkan bukti sepanjang tahun.",
+    "Pilih lima hasil terkuat saja.",
+    "Latih satu keberatan dalam satu waktu.",
+    "Pakai dua atau tiga sumber gaji yang jelas.",
+    "Minta naskah pendek, lalu ucapkan dengan kata sendiri."
+  ],
+  "handoff_flow": [
+    "inti: tujuan dan alasan diteruskan ke bukti dan pembanding.",
+    "bukti: lima bukti terkuat dilampirkan ke bicara.",
+    "pembanding: kisaran yang wajar dipakai di bicara.",
+    "bicara: hasil pembicaraan dicatat di tindak-lanjut.",
+    "tindak-lanjut: pelajaran dan target baru kembali ke inti."
+  ]
+}

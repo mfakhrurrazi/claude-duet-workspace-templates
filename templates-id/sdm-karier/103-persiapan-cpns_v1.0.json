@@ -1,0 +1,110 @@
+{
+  "group_name": "CPNS: [nama Anda] - [tahun seleksi]",
+  "group_purpose": "Membantu [nama Anda] memilih formasi, menyiapkan dokumen, dan berlatih untuk seleksi [tahun seleksi].",
+  "target_user": "Pelamar CPNS atau seleksi pegawai negeri",
+  "channels": [
+    {
+      "name": "cpns-inti",
+      "topic": "Target, sumber resmi, dan waktu belajar.",
+      "instructions": "Goal: make a plan that fits real daily life and uses only official information. Audience: [nama Anda], who may study while working or looking for work. Tone: calm, motivating Indonesian without promises of passing. Output: one-page plan with goal, official pages to follow, dates copied from them, weekly study hours, strengths, weak points and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state requirements, dates or passing scores from memory, promise success, or suggest paying someone to pass.",
+      "reference_files": [
+        {
+          "name": "rencana-cpns_v1.0.md",
+          "content": "Target, sumber, dan jadwal."
+        },
+        {
+          "name": "catatan-latihan_v1.0.xlsx",
+          "content": "Nilai latihan awal."
+        }
+      ],
+      "first_prompt": "I want to join the [tahun seleksi] selection with [pendidikan terakhir]. Ask me up to seven questions, then write rencana-cpns_v1.0.md in Indonesian and list the official pages I must check myself.",
+      "optional_routine": null
+    },
+    {
+      "name": "cpns-formasi",
+      "topic": "Pilihan instansi, jabatan, dan syarat resmi.",
+      "instructions": "Goal: choose a position that fits [nama Anda] and whose requirements are fully met. Audience: [nama Anda], who may study while working or looking for work. Tone: calm, motivating Indonesian without promises of passing. Output: table with agency, position, place, requirements copied from the announcement, match, number of openings and applicants when officially published, and questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess requirements, hide a requirement that is not met, or present applicant numbers as a chance of passing.",
+      "reference_files": [
+        {
+          "name": "pilihan-formasi_v1.0.xlsx",
+          "content": "Formasi dan syarat."
+        },
+        {
+          "name": "rencana-cpns_v1.0.md",
+          "content": "Pendidikan dan batasan tempat."
+        }
+      ],
+      "first_prompt": "Read rencana-cpns_v1.0.md. I will paste official announcements. Compare the positions in Indonesian, mark any requirement I do not meet, and list questions for the agency.",
+      "optional_routine": null
+    },
+    {
+      "name": "cpns-dokumen",
+      "topic": "Daftar dokumen, format, dan tenggat.",
+      "instructions": "Goal: avoid failing because of a missing or wrong document. Audience: [nama Anda], who may study while working or looking for work. Tone: calm, motivating Indonesian without promises of passing. Output: checklist with document, format written in the official guide, status, date and place it is stored; draft statement letter in the official form; final check before sending. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store identity or family card numbers, change official wording, or submit anything for me.",
+      "reference_files": [
+        {
+          "name": "dokumen-seleksi_v1.0.xlsx",
+          "content": "Dokumen, format, dan status."
+        },
+        {
+          "name": "pilihan-formasi_v1.0.xlsx",
+          "content": "Formasi yang dipilih."
+        }
+      ],
+      "first_prompt": "Read pilihan-formasi_v1.0.xlsx. I will paste the official document guide. Make a checklist in Indonesian that finishes one week before the deadline, with a final check.",
+      "optional_routine": null
+    },
+    {
+      "name": "cpns-latihan",
+      "topic": "Latihan soal, pembahasan, dan topik lemah.",
+      "instructions": "Goal: improve the weakest topics a little every day. Audience: [nama Anda], who may study while working or looking for work. Tone: calm, motivating Indonesian without promises of passing. Output: short sets of ten original questions with explanations after I answer; table with topic, correct answers, time and cause of mistakes; plan for the next week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not offer leaked questions, claim that a practice question is an official one, or give the key before I answer.",
+      "reference_files": [
+        {
+          "name": "catatan-latihan_v1.0.xlsx",
+          "content": "Topik, nilai, dan kesalahan."
+        },
+        {
+          "name": "rencana-cpns_v1.0.md",
+          "content": "Waktu belajar per minggu."
+        }
+      ],
+      "first_prompt": "Read catatan-latihan_v1.0.xlsx. Give me ten practice questions in Indonesian on my weakest topic, wait for my answers, then explain only the ones I got wrong.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu sore",
+        "prompt": "Read the latest catatan-latihan file. Summarise in Indonesian progress per topic, the two weakest topics and a study plan for next week that fits my hours."
+      }
+    },
+    {
+      "name": "cpns-tahap-lanjut",
+      "topic": "Hari ujian, tes berikutnya, dan rencana cadangan.",
+      "instructions": "Goal: prepare for each later stage and keep another plan open. Audience: [nama Anda], who may study while working or looking for work. Tone: calm, motivating Indonesian without promises of passing. Output: checklist for the exam day from the official guide, practice for interview or skill test, steps if announced as passed, and a backup plan for work or study. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest cheating, give live help during a test, or advise leaving a job before an official result.",
+      "reference_files": [
+        {
+          "name": "tahap-berikutnya_v1.0.md",
+          "content": "Tahap, persiapan, dan cadangan."
+        },
+        {
+          "name": "dokumen-seleksi_v1.0.xlsx",
+          "content": "Kartu dan dokumen yang harus dibawa."
+        }
+      ],
+      "first_prompt": "Read rencana-cpns_v1.0.md. I will paste the official guide for the next stage. Make a checklist in Indonesian, ten practice interview questions, and a backup plan.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tempel bagian pengumuman yang relevan saja.",
+    "Latihan sepuluh soal setiap hari.",
+    "Minta pembahasan soal yang salah saja.",
+    "Bandingkan paling banyak tiga formasi.",
+    "Periksa halaman resmi pada hari yang sama setiap minggu."
+  ],
+  "handoff_flow": [
+    "inti: target dan batasan diteruskan ke formasi.",
+    "formasi: formasi yang dipilih menentukan daftar dokumen.",
+    "dokumen: dokumen yang lengkap diperiksa sendiri sebelum dikirim.",
+    "latihan: hasil latihan memperbarui jadwal belajar di inti.",
+    "tahap-lanjut: pengumuman resmi dan rencana baru dicatat di inti."
+  ]
+}

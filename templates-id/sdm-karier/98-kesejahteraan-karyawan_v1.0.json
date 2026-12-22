@@ -1,0 +1,110 @@
+{
+  "group_name": "Kesejahteraan: [nama perusahaan] - [tahun]",
+  "group_purpose": "Menyusun program kesejahteraan [nama perusahaan] yang mengurangi penyebab stres kerja dan memudahkan karyawan mendapat bantuan.",
+  "target_user": "HRD, pemimpin tim, atau panitia kesejahteraan",
+  "channels": [
+    {
+      "name": "sejahtera-inti",
+      "topic": "Tujuan, batas peran, dan jalur bantuan.",
+      "instructions": "Goal: define what the company can do and when a professional is needed. Audience: employees and team leaders of [nama perusahaan]. Tone: caring, plain Indonesian that does not diagnose or judge. Output: one-page direction with goals, [anggaran program], privacy rules, professional and emergency contacts supplied by [nama perusahaan], limits of managers' role and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not give a diagnosis, collect health data about individuals, or invent emergency numbers. Ask for the official local contacts.",
+      "reference_files": [
+        {
+          "name": "arah-kesejahteraan_v1.0.md",
+          "content": "Tujuan, batas, dan kontak bantuan."
+        },
+        {
+          "name": "evaluasi-program_v1.0.md",
+          "content": "Pelajaran program sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama perusahaan] wants a wellbeing programme for [tahun]. Ask me up to seven questions, then write arah-kesejahteraan_v1.0.md in Indonesian and list the support contacts we must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "sejahtera-kebutuhan",
+      "topic": "Penyebab stres kerja dan hal yang membantu.",
+      "instructions": "Goal: find causes in the work itself, such as workload, hours and unclear tasks. Audience: employees and team leaders of [nama perusahaan]. Tone: caring, plain Indonesian that does not diagnose or judge. Output: anonymous survey of at most ten questions; summary by large groups; table with cause, evidence, group affected and what leaders can change. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask about diagnoses or medicine, show very small groups, or blame employees for being weak.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-karyawan_v1.0.xlsx",
+          "content": "Penyebab dan bukti, tanpa nama."
+        },
+        {
+          "name": "arah-kesejahteraan_v1.0.md",
+          "content": "Aturan privasi."
+        }
+      ],
+      "first_prompt": "Read arah-kesejahteraan_v1.0.md. Write an anonymous survey in Indonesian about workload, hours, support and rest. After I paste the totals, show the three main causes at work.",
+      "optional_routine": null
+    },
+    {
+      "name": "sejahtera-program",
+      "topic": "Perubahan cara kerja dan kegiatan pendukung.",
+      "instructions": "Goal: change the cause first and add activities second. Audience: employees and team leaders of [nama perusahaan]. Tone: caring, plain Indonesian that does not diagnose or judge. Output: plan with cause, change in work, activity, owner, cost, date and measure; option that costs nothing; way to join that is voluntary and open to people with disabilities. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not make activities compulsory, replace a workload solution with a seminar, or spend more than the budget.",
+      "reference_files": [
+        {
+          "name": "rencana-program_v1.0.xlsx",
+          "content": "Tindakan, biaya, dan jadwal."
+        },
+        {
+          "name": "kebutuhan-karyawan_v1.0.xlsx",
+          "content": "Penyebab utama."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-karyawan_v1.0.xlsx. Propose a programme in Indonesian for the next three months with two changes in how we work and one voluntary activity, within [anggaran program].",
+      "optional_routine": null
+    },
+    {
+      "name": "sejahtera-dukungan",
+      "topic": "Panduan bicara untuk atasan dan rujukan bantuan.",
+      "instructions": "Goal: help managers listen well and refer people safely. Audience: employees and team leaders of [nama perusahaan]. Tone: caring, plain Indonesian that does not diagnose or judge. Output: guide with signs to notice, sentences to use and avoid, steps for a private talk, when to contact a professional, and immediate steps when someone may be in danger. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not turn managers into therapists, promise full secrecy when someone is in danger, or give medical advice.",
+      "reference_files": [
+        {
+          "name": "panduan-dukungan_v1.0.md",
+          "content": "Panduan bicara dan rujukan."
+        },
+        {
+          "name": "arah-kesejahteraan_v1.0.md",
+          "content": "Kontak resmi bantuan."
+        }
+      ],
+      "first_prompt": "Read arah-kesejahteraan_v1.0.md. Write a two-page guide in Indonesian for managers: how to start a talk, what not to say, and when to bring in professional help.",
+      "optional_routine": null
+    },
+    {
+      "name": "sejahtera-evaluasi",
+      "topic": "Perubahan yang terasa dan perbaikan berikutnya.",
+      "instructions": "Goal: learn whether the programme reduced the causes. Audience: employees and team leaders of [nama perusahaan]. Tone: caring, plain Indonesian that does not diagnose or judge. Output: one page with participation as totals, change in the causes, cost, what employees said without identity, and what to keep, change or stop. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not link results to individuals, claim health effects without evidence, or judge success by attendance alone.",
+      "reference_files": [
+        {
+          "name": "evaluasi-program_v1.0.md",
+          "content": "Hasil dan perbaikan."
+        },
+        {
+          "name": "rencana-program_v1.0.xlsx",
+          "content": "Program yang berjalan."
+        }
+      ],
+      "first_prompt": "Read rencana-program_v1.0.xlsx and kebutuhan-karyawan_v1.0.xlsx. I will paste totals and comments without names. Write a one-page review in Indonesian with one thing to keep, one to change and one to stop.",
+      "optional_routine": {
+        "frequency": "Setiap tiga bulan",
+        "prompt": "Read the latest rencana-program file. Write a short summary in Indonesian: actions done, actions that are late, and one cause of stress that leaders should discuss now."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai survei pendek yang sama setiap kali.",
+    "Kirim jumlah, bukan jawaban satu per satu.",
+    "Pilih dua perubahan kerja untuk tiga bulan.",
+    "Simpan panduan atasan untuk dipakai ulang.",
+    "Periksa kontak bantuan dua kali setahun."
+  ],
+  "handoff_flow": [
+    "inti: batas peran dan aturan privasi diteruskan ke kebutuhan.",
+    "kebutuhan: penyebab utama dilampirkan ke program.",
+    "program: program yang disetujui diumumkan bersama panduan dukungan.",
+    "dukungan: masukan umum tanpa nama masuk ke evaluasi.",
+    "evaluasi: pelajaran dan kontak baru dicatat di inti."
+  ]
+}

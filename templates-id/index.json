@@ -856,6 +856,168 @@
       "version": "1.0",
       "prefix": "kas",
       "category": "keuangan"
+    },
+    {
+      "number": 91,
+      "slug": "penilaian-kinerja",
+      "title": "Penilaian Kinerja Karyawan",
+      "file": "sdm-karier/91-penilaian-kinerja_v1.0.json",
+      "version": "1.0",
+      "prefix": "kinerja",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 92,
+      "slug": "onboarding-karyawan",
+      "title": "Onboarding Karyawan Baru",
+      "file": "sdm-karier/92-onboarding-karyawan_v1.0.json",
+      "version": "1.0",
+      "prefix": "onboarding",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 93,
+      "slug": "gaji-tunjangan",
+      "title": "Struktur Gaji dan Tunjangan",
+      "file": "sdm-karier/93-gaji-tunjangan_v1.0.json",
+      "version": "1.0",
+      "prefix": "upah",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 94,
+      "slug": "retensi-karyawan",
+      "title": "Keterlibatan dan Retensi Karyawan",
+      "file": "sdm-karier/94-retensi-karyawan_v1.0.json",
+      "version": "1.0",
+      "prefix": "keterlibatan",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 95,
+      "slug": "peraturan-kebijakan-hr",
+      "title": "Peraturan Perusahaan dan Kebijakan HR",
+      "file": "sdm-karier/95-peraturan-kebijakan-hr_v1.0.json",
+      "version": "1.0",
+      "prefix": "kebijakan",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 96,
+      "slug": "layanan-komunikasi-karyawan",
+      "title": "Layanan dan Komunikasi Karyawan",
+      "file": "sdm-karier/96-layanan-komunikasi-karyawan_v1.0.json",
+      "version": "1.0",
+      "prefix": "layananhr",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 97,
+      "slug": "perencanaan-talenta",
+      "title": "Perencanaan Tenaga Kerja dan Jalur Karier",
+      "file": "sdm-karier/97-perencanaan-talenta_v1.0.json",
+      "version": "1.0",
+      "prefix": "talenta",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 98,
+      "slug": "kesejahteraan-karyawan",
+      "title": "Kesejahteraan Karyawan",
+      "file": "sdm-karier/98-kesejahteraan-karyawan_v1.0.json",
+      "version": "1.0",
+      "prefix": "sejahtera",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 99,
+      "slug": "tim-jarak-jauh-hybrid",
+      "title": "Tim Jarak Jauh dan Hybrid",
+      "file": "sdm-karier/99-tim-jarak-jauh-hybrid_v1.0.json",
+      "version": "1.0",
+      "prefix": "hybrid",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 100,
+      "slug": "negosiasi-gaji-promosi",
+      "title": "Negosiasi Gaji dan Promosi",
+      "file": "sdm-karier/100-negosiasi-gaji-promosi_v1.0.json",
+      "version": "1.0",
+      "prefix": "naikgaji",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 101,
+      "slug": "kerja-pertama-lulusan-baru",
+      "title": "Kerja Pertama untuk Lulusan Baru",
+      "file": "sdm-karier/101-kerja-pertama-lulusan-baru_v1.0.json",
+      "version": "1.0",
+      "prefix": "lulusan",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 102,
+      "slug": "magang",
+      "title": "Mencari dan Menjalani Magang",
+      "file": "sdm-karier/102-magang_v1.0.json",
+      "version": "1.0",
+      "prefix": "magang",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 103,
+      "slug": "persiapan-cpns",
+      "title": "Persiapan CPNS",
+      "file": "sdm-karier/103-persiapan-cpns_v1.0.json",
+      "version": "1.0",
+      "prefix": "cpns",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 104,
+      "slug": "kerja-luar-negeri",
+      "title": "Kerja di Luar Negeri",
+      "file": "sdm-karier/104-kerja-luar-negeri_v1.0.json",
+      "version": "1.0",
+      "prefix": "luarnegeri",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 105,
+      "slug": "bangkit-setelah-phk",
+      "title": "Bangkit Setelah PHK",
+      "file": "sdm-karier/105-bangkit-setelah-phk_v1.0.json",
+      "version": "1.0",
+      "prefix": "bangkit",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 106,
+      "slug": "ganti-karier",
+      "title": "Ganti Karier",
+      "file": "sdm-karier/106-ganti-karier_v1.0.json",
+      "version": "1.0",
+      "prefix": "gantikarier",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 107,
+      "slug": "administrasi-karyawan",
+      "title": "Administrasi Karyawan dan Penggajian",
+      "file": "sdm-karier/107-administrasi-karyawan_v1.0.json",
+      "version": "1.0",
+      "prefix": "personalia",
+      "category": "sdm-karier"
+    },
+    {
+      "number": 108,
+      "slug": "karyawan-keluar",
+      "title": "Karyawan Keluar dan Serah Terima",
+      "file": "sdm-karier/108-karyawan-keluar_v1.0.json",
+      "version": "1.0",
+      "prefix": "serahterima",
+      "category": "sdm-karier"
     }
   ]
 }

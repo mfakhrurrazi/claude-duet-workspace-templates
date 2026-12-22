@@ -856,6 +856,168 @@
       "version": "1.0",
       "prefix": "fund",
       "category": "财务"
+    },
+    {
+      "number": 91,
+      "slug": "performance-review",
+      "title": "员工绩效评估",
+      "file": "人力资源与职业/91-绩效评估_v1.0.json",
+      "version": "1.0",
+      "prefix": "performance",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 92,
+      "slug": "employee-onboarding",
+      "title": "新员工入职",
+      "file": "人力资源与职业/92-新员工入职_v1.0.json",
+      "version": "1.0",
+      "prefix": "onboarding",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 93,
+      "slug": "pay-benefits",
+      "title": "薪酬结构与福利",
+      "file": "人力资源与职业/93-薪酬福利_v1.0.json",
+      "version": "1.0",
+      "prefix": "compensation",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 94,
+      "slug": "employee-engagement",
+      "title": "员工敬业与留任",
+      "file": "人力资源与职业/94-员工敬业与留任_v1.0.json",
+      "version": "1.0",
+      "prefix": "engagement",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 95,
+      "slug": "hr-policies",
+      "title": "公司规章与人事制度",
+      "file": "人力资源与职业/95-人事制度_v1.0.json",
+      "version": "1.0",
+      "prefix": "policy",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 96,
+      "slug": "hr-service-desk",
+      "title": "员工服务与沟通",
+      "file": "人力资源与职业/96-员工服务与沟通_v1.0.json",
+      "version": "1.0",
+      "prefix": "hrdesk",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 97,
+      "slug": "workforce-planning",
+      "title": "人力规划与职业发展路径",
+      "file": "人力资源与职业/97-人才规划_v1.0.json",
+      "version": "1.0",
+      "prefix": "talent",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 98,
+      "slug": "employee-wellbeing",
+      "title": "员工福祉",
+      "file": "人力资源与职业/98-员工福祉_v1.0.json",
+      "version": "1.0",
+      "prefix": "wellbeing",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 99,
+      "slug": "remote-hybrid-team",
+      "title": "远程与混合办公团队",
+      "file": "人力资源与职业/99-远程与混合团队_v1.0.json",
+      "version": "1.0",
+      "prefix": "hybrid",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 100,
+      "slug": "raise-promotion",
+      "title": "加薪与晋升沟通",
+      "file": "人力资源与职业/100-加薪与晋升_v1.0.json",
+      "version": "1.0",
+      "prefix": "raise",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 101,
+      "slug": "first-job-graduate",
+      "title": "应届生第一份工作",
+      "file": "人力资源与职业/101-应届生求职_v1.0.json",
+      "version": "1.0",
+      "prefix": "graduate",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 102,
+      "slug": "internship",
+      "title": "寻找并完成实习",
+      "file": "人力资源与职业/102-实习_v1.0.json",
+      "version": "1.0",
+      "prefix": "internship",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 103,
+      "slug": "civil-service-exam",
+      "title": "公务员考试准备",
+      "file": "人力资源与职业/103-公务员考试准备_v1.0.json",
+      "version": "1.0",
+      "prefix": "civilservice",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 104,
+      "slug": "working-abroad",
+      "title": "海外工作",
+      "file": "人力资源与职业/104-海外工作_v1.0.json",
+      "version": "1.0",
+      "prefix": "abroad",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 105,
+      "slug": "after-layoff",
+      "title": "失业后重新出发",
+      "file": "人力资源与职业/105-失业后重启_v1.0.json",
+      "version": "1.0",
+      "prefix": "layoff",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 106,
+      "slug": "career-change",
+      "title": "转行",
+      "file": "人力资源与职业/106-转行_v1.0.json",
+      "version": "1.0",
+      "prefix": "careerchange",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 107,
+      "slug": "hr-administration",
+      "title": "人事行政与薪资核算",
+      "file": "人力资源与职业/107-人事行政与薪资_v1.0.json",
+      "version": "1.0",
+      "prefix": "hradmin",
+      "category": "人力资源与职业"
+    },
+    {
+      "number": 108,
+      "slug": "employee-offboarding",
+      "title": "员工离职与交接",
+      "file": "人力资源与职业/108-员工离职交接_v1.0.json",
+      "version": "1.0",
+      "prefix": "offboarding",
+      "category": "人力资源与职业"
     }
   ]
 }

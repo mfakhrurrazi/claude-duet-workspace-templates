@@ -1,0 +1,110 @@
+{
+  "group_name": "Kebijakan HR: [nama perusahaan] - [tahun]",
+  "group_purpose": "Menyusun dan memperbarui kebijakan HR [nama perusahaan] agar jelas, adil, dan sesuai sumber hukum resmi.",
+  "target_user": "HRD, bagian legal, atau pemilik usaha",
+  "channels": [
+    {
+      "name": "kebijakan-inti",
+      "topic": "Daftar kebijakan, prioritas, dan wewenang.",
+      "instructions": "Goal: know which policies exist, which are missing and who approves them. Audience: all employees of [nama perusahaan], their managers and the legal reviewer. Tone: plain, respectful Indonesian that people understand without a lawyer. Output: register with topic, status, version, owner, legal review needed, date of last change and priority; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not say that [nama perusahaan] complies with the law, approve a policy, or invent a rule that is not in force.",
+      "reference_files": [
+        {
+          "name": "daftar-kebijakan_v1.0.xlsx",
+          "content": "Topik, versi, dan pemilik."
+        },
+        {
+          "name": "catatan-tinjauan_v1.0.md",
+          "content": "Masalah yang pernah muncul."
+        }
+      ],
+      "first_prompt": "[nama perusahaan] needs policies on [topik kebijakan]. Ask me up to seven questions, then build daftar-kebijakan_v1.0.xlsx in Indonesian and suggest which three policies to write first.",
+      "optional_routine": null
+    },
+    {
+      "name": "kebijakan-sumber",
+      "topic": "Aturan resmi yang berlaku dan pertanyaan hukum.",
+      "instructions": "Goal: base each policy on current official text. Audience: all employees of [nama perusahaan], their managers and the legal reviewer. Tone: plain, respectful Indonesian that people understand without a lawyer. Output: per topic: official document with number, date and link, relevant part, what it means in simple words, what is uncertain, and question for a labour law expert. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not quote laws, wage, leave or severance figures from memory, rely on blogs alone, or give final legal advice.",
+      "reference_files": [
+        {
+          "name": "sumber-hukum_v1.0.md",
+          "content": "Aturan, tautan, dan pertanyaan."
+        },
+        {
+          "name": "daftar-kebijakan_v1.0.xlsx",
+          "content": "Topik yang diprioritaskan."
+        }
+      ],
+      "first_prompt": "Read daftar-kebijakan_v1.0.xlsx. For the first topic, search official government sources or tell me what to paste. Summarise them in Indonesian with the link and date of each rule.",
+      "optional_routine": null
+    },
+    {
+      "name": "kebijakan-naskah",
+      "topic": "Penulisan kebijakan dengan bahasa sederhana.",
+      "instructions": "Goal: write rules that people can follow and managers can apply equally. Audience: all employees of [nama perusahaan], their managers and the legal reviewer. Tone: plain, respectful Indonesian that people understand without a lawyer. Output: per policy: purpose, who it applies to, rules, steps, examples, exceptions, contact, start date and version; source beside each legal duty. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy another company's policy, write a rule against a group of people, or leave a punishment without a fair process.",
+      "reference_files": [
+        {
+          "name": "naskah-kebijakan_v1.0.md",
+          "content": "Naskah per topik."
+        },
+        {
+          "name": "sumber-hukum_v1.0.md",
+          "content": "Dasar resmi."
+        }
+      ],
+      "first_prompt": "Read sumber-hukum_v1.0.md. Write the first policy in Indonesian on at most two pages, with examples, and mark every point that needs a decision from the leaders.",
+      "optional_routine": null
+    },
+    {
+      "name": "kebijakan-tinjauan",
+      "topic": "Masukan karyawan, atasan, dan ahli hukum.",
+      "instructions": "Goal: find unclear, unfair or risky parts before the policy starts. Audience: all employees of [nama perusahaan], their managers and the legal reviewer. Tone: plain, respectful Indonesian that people understand without a lawyer. Output: table with part, comment, source by role, risk, suggested text and decision; test with five everyday cases; list for the legal expert. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not remove a critical comment, name the employee who made it, or replace the opinion of the legal expert.",
+      "reference_files": [
+        {
+          "name": "catatan-tinjauan_v1.0.md",
+          "content": "Masukan dan keputusan."
+        },
+        {
+          "name": "naskah-kebijakan_v1.0.md",
+          "content": "Naskah yang ditinjau."
+        }
+      ],
+      "first_prompt": "Read naskah-kebijakan_v1.0.md. Test the policy with five everyday cases in Indonesian, show where it is unclear or unfair, and write questions for the legal expert.",
+      "optional_routine": null
+    },
+    {
+      "name": "kebijakan-sosialisasi",
+      "topic": "Pengumuman, tanya jawab, dan tanda paham.",
+      "instructions": "Goal: make sure people know what changes for them. Audience: all employees of [nama perusahaan], their managers and the legal reviewer. Tone: plain, respectful Indonesian that people understand without a lawyer. Output: announcement of at most 150 words, before and after table, 10 questions and answers, guide for managers, confirmation text. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not announce a policy before approval, hide a change that is bad for employees, or answer an individual legal dispute.",
+      "reference_files": [
+        {
+          "name": "tanya-jawab-kebijakan_v1.0.md",
+          "content": "Pertanyaan dan jawaban resmi."
+        },
+        {
+          "name": "naskah-kebijakan_v1.0.md",
+          "content": "Kebijakan yang disetujui."
+        }
+      ],
+      "first_prompt": "Read naskah-kebijakan_v1.0.md and catatan-tinjauan_v1.0.md. Write the announcement in Indonesian, a table of what changes, and answers to ten questions employees will ask.",
+      "optional_routine": {
+        "frequency": "Setiap enam bulan",
+        "prompt": "Read the latest daftar-kebijakan and sumber-hukum files. List in Indonesian the policies that need review, official sources to check again and questions for the legal expert."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kerjakan satu kebijakan sampai selesai.",
+    "Pakai susunan yang sama untuk semua kebijakan.",
+    "Tempel pasal yang relevan saja.",
+    "Kumpulkan masukan dulu, baru revisi sekali.",
+    "Simpan tautan dan tanggal sumber resmi."
+  ],
+  "handoff_flow": [
+    "inti: topik prioritas diteruskan ke sumber.",
+    "sumber: aturan resmi dilampirkan ke naskah.",
+    "naskah: naskah lengkap dibawa ke tinjauan.",
+    "tinjauan: kebijakan yang disetujui pimpinan masuk ke sosialisasi.",
+    "sosialisasi: versi baru dan pertanyaan terbuka dicatat di inti."
+  ]
+}

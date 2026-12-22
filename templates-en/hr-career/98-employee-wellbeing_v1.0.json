@@ -1,0 +1,110 @@
+{
+  "group_name": "Wellbeing: [company name] - [year]",
+  "group_purpose": "Build a wellbeing programme at [company name] that reduces causes of work stress and makes help easy to reach.",
+  "target_user": "HR staff, team leaders or wellbeing committees",
+  "channels": [
+    {
+      "name": "wellbeing-core",
+      "topic": "Goals, limits of the role and routes to help.",
+      "instructions": "Goal: define what the company can do and when a professional is needed. Audience: employees and team leaders of [company name]. Tone: caring, plain English that does not diagnose or judge. Output: one-page direction with goals, [programme budget], privacy rules, professional and emergency contacts supplied by [company name], limits of managers' role and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give a diagnosis, collect health data about individuals, or invent emergency numbers. Ask for the official local contacts.",
+      "reference_files": [
+        {
+          "name": "wellbeing-direction_v1.0.md",
+          "content": "Goals, limits and support contacts."
+        },
+        {
+          "name": "programme-review_v1.0.md",
+          "content": "Lessons from earlier programmes."
+        }
+      ],
+      "first_prompt": "[company name] wants a wellbeing programme for [year]. Ask me up to seven questions, then write wellbeing-direction_v1.0.md in English and list the support contacts we must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "wellbeing-needs",
+      "topic": "Causes of work stress and what helps.",
+      "instructions": "Goal: find causes in the work itself, such as workload, hours and unclear tasks. Audience: employees and team leaders of [company name]. Tone: caring, plain English that does not diagnose or judge. Output: anonymous survey of at most ten questions; summary by large groups; table with cause, evidence, group affected and what leaders can change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask about diagnoses or medicine, show very small groups, or blame employees for being weak.",
+      "reference_files": [
+        {
+          "name": "employee-needs_v1.0.xlsx",
+          "content": "Causes and evidence, without names."
+        },
+        {
+          "name": "wellbeing-direction_v1.0.md",
+          "content": "Privacy rules."
+        }
+      ],
+      "first_prompt": "Read wellbeing-direction_v1.0.md. Write an anonymous survey in English about workload, hours, support and rest. After I paste the totals, show the three main causes at work.",
+      "optional_routine": null
+    },
+    {
+      "name": "wellbeing-programme",
+      "topic": "Changes in work and supporting activities.",
+      "instructions": "Goal: change the cause first and add activities second. Audience: employees and team leaders of [company name]. Tone: caring, plain English that does not diagnose or judge. Output: plan with cause, change in work, activity, owner, cost, date and measure; option that costs nothing; way to join that is voluntary and open to people with disabilities. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make activities compulsory, replace a workload solution with a seminar, or spend more than the budget.",
+      "reference_files": [
+        {
+          "name": "programme-plan_v1.0.xlsx",
+          "content": "Actions, costs and schedule."
+        },
+        {
+          "name": "employee-needs_v1.0.xlsx",
+          "content": "Main causes."
+        }
+      ],
+      "first_prompt": "Read employee-needs_v1.0.xlsx. Propose a programme in English for the next three months with two changes in how we work and one voluntary activity, within [programme budget].",
+      "optional_routine": null
+    },
+    {
+      "name": "wellbeing-support",
+      "topic": "Talk guide for managers and referral to help.",
+      "instructions": "Goal: help managers listen well and refer people safely. Audience: employees and team leaders of [company name]. Tone: caring, plain English that does not diagnose or judge. Output: guide with signs to notice, sentences to use and avoid, steps for a private talk, when to contact a professional, and immediate steps when someone may be in danger. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not turn managers into therapists, promise full secrecy when someone is in danger, or give medical advice.",
+      "reference_files": [
+        {
+          "name": "support-guide_v1.0.md",
+          "content": "Talk and referral guide."
+        },
+        {
+          "name": "wellbeing-direction_v1.0.md",
+          "content": "Official support contacts."
+        }
+      ],
+      "first_prompt": "Read wellbeing-direction_v1.0.md. Write a two-page guide in English for managers: how to start a talk, what not to say, and when to bring in professional help.",
+      "optional_routine": null
+    },
+    {
+      "name": "wellbeing-review",
+      "topic": "Changes people notice and next improvements.",
+      "instructions": "Goal: learn whether the programme reduced the causes. Audience: employees and team leaders of [company name]. Tone: caring, plain English that does not diagnose or judge. Output: one page with participation as totals, change in the causes, cost, what employees said without identity, and what to keep, change or stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not link results to individuals, claim health effects without evidence, or judge success by attendance alone.",
+      "reference_files": [
+        {
+          "name": "programme-review_v1.0.md",
+          "content": "Results and improvements."
+        },
+        {
+          "name": "programme-plan_v1.0.xlsx",
+          "content": "Current programme."
+        }
+      ],
+      "first_prompt": "Read programme-plan_v1.0.xlsx and employee-needs_v1.0.xlsx. I will paste totals and comments without names. Write a one-page review in English with one thing to keep, one to change and one to stop.",
+      "optional_routine": {
+        "frequency": "Every three months",
+        "prompt": "Read the latest programme-plan file. Write a short summary in English: actions done, actions that are late, and one cause of stress that leaders should discuss now."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use the same short survey every time.",
+    "Send totals, not single answers.",
+    "Choose two changes in work for three months.",
+    "Keep the managers' guide to reuse.",
+    "Check the support contacts twice a year."
+  ],
+  "handoff_flow": [
+    "core: role limits and privacy rules go to needs.",
+    "needs: the main causes are attached to programme.",
+    "programme: the approved programme is announced with the support guide.",
+    "support: general feedback without names goes to review.",
+    "review: lessons and new contacts are recorded in core."
+  ]
+}

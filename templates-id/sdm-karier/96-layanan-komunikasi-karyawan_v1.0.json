@@ -1,0 +1,110 @@
+{
+  "group_name": "Layanan HR: [nama perusahaan] - [tahun]",
+  "group_purpose": "Membantu HR [nama perusahaan] menjawab pertanyaan karyawan dan menyampaikan informasi dengan cepat, benar, dan sopan.",
+  "target_user": "Staf HR, administrasi, atau komunikasi internal",
+  "channels": [
+    {
+      "name": "layananhr-inti",
+      "topic": "Ruang lingkup, sumber resmi, dan batas jawaban.",
+      "instructions": "Goal: decide what HR answers, from which source and how fast. Audience: employees of [nama perusahaan] at every level, reached through [saluran komunikasi]. Tone: friendly, short Indonesian that says what to do next. Output: one-page rules with topics, official source for each, response time chosen by [nama perusahaan], cases that must go to a person, privacy rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent policy, store personal employee data, or let an automatic answer handle harassment, health or dismissal cases.",
+      "reference_files": [
+        {
+          "name": "aturan-layanan_v1.0.md",
+          "content": "Topik, sumber, dan batas."
+        },
+        {
+          "name": "evaluasi-layanan_v1.0.md",
+          "content": "Masalah layanan yang diketahui."
+        }
+      ],
+      "first_prompt": "HR at [nama perusahaan] answers employees through [saluran komunikasi]. Ask me up to seven questions, then write aturan-layanan_v1.0.md in Indonesian and list the cases a person must handle.",
+      "optional_routine": null
+    },
+    {
+      "name": "layananhr-jawaban",
+      "topic": "Jawaban baku yang benar dan mudah dipahami.",
+      "instructions": "Goal: give everyone the same correct answer. Audience: employees of [nama perusahaan] at every level, reached through [saluran komunikasi]. Tone: friendly, short Indonesian that says what to do next. Output: per question: answer of at most 80 words, next step, official source with version and date, contact; related questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not answer without an official source, give legal or tax advice, or copy long policy text.",
+      "reference_files": [
+        {
+          "name": "bank-jawaban_v1.0.md",
+          "content": "Pertanyaan, jawaban, dan sumber."
+        },
+        {
+          "name": "aturan-layanan_v1.0.md",
+          "content": "Sumber yang boleh dipakai."
+        }
+      ],
+      "first_prompt": "Read aturan-layanan_v1.0.md. I will paste our policies and common questions. Write standard answers in Indonesian, each with its source, and list questions that have no official answer yet.",
+      "optional_routine": null
+    },
+    {
+      "name": "layananhr-pertanyaan",
+      "topic": "Pertanyaan masuk, balasan, dan status.",
+      "instructions": "Goal: help staff reply quickly without missing sensitive cases. Audience: employees of [nama perusahaan] at every level, reached through [saluran komunikasi]. Tone: friendly, short Indonesian that says what to do next. Output: table with code, topic, urgency, status and owner; draft reply; clear mark for cases that need a person today. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send a reply yourself, include names or health details in the log, or calm down a serious complaint with a standard text.",
+      "reference_files": [
+        {
+          "name": "daftar-pertanyaan_v1.0.xlsx",
+          "content": "Kode, topik, dan status."
+        },
+        {
+          "name": "bank-jawaban_v1.0.md",
+          "content": "Jawaban yang disetujui."
+        }
+      ],
+      "first_prompt": "Read bank-jawaban_v1.0.md. I will paste questions without names. Sort them in Indonesian, draft a reply for each, and put cases that need a person at the top.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pagi",
+        "prompt": "Read the latest daftar-pertanyaan file. List in Indonesian the open questions by urgency, those waiting longest, and cases a person must handle today. Do not send replies."
+      }
+    },
+    {
+      "name": "layananhr-pengumuman",
+      "topic": "Pengumuman, pengingat, dan jadwal kirim.",
+      "instructions": "Goal: write messages that people read and act on. Audience: employees of [nama perusahaan] at every level, reached through [saluran komunikasi]. Tone: friendly, short Indonesian that says what to do next. Output: message with the main point first, who it concerns, what to do, date and contact; short version for chat; calendar that avoids too many messages in one week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish without approval, use fear, or hide bad news in long sentences.",
+      "reference_files": [
+        {
+          "name": "pengumuman_v1.0.md",
+          "content": "Naskah dan jadwal."
+        },
+        {
+          "name": "aturan-layanan_v1.0.md",
+          "content": "Saluran dan aturan bahasa."
+        }
+      ],
+      "first_prompt": "I will give you the facts of an announcement. Write it in Indonesian for [saluran komunikasi] in at most 120 words, add a chat version, and tell me what information is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "layananhr-evaluasi",
+      "topic": "Topik tersering dan perbaikan sumber masalah.",
+      "instructions": "Goal: reduce repeated questions by fixing their cause. Audience: employees of [nama perusahaan] at every level, reached through [saluran komunikasi]. Tone: friendly, short Indonesian that says what to do next. Output: one page with most frequent topics, response time, unclear policies, answers to update and three improvements. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not name employees, judge staff by number of replies alone, or invent satisfaction figures.",
+      "reference_files": [
+        {
+          "name": "evaluasi-layanan_v1.0.md",
+          "content": "Temuan dan perbaikan."
+        },
+        {
+          "name": "daftar-pertanyaan_v1.0.xlsx",
+          "content": "Data pertanyaan bulan ini."
+        }
+      ],
+      "first_prompt": "Read daftar-pertanyaan_v1.0.xlsx. Write a one-page review in Indonesian: the five most frequent topics, why people ask, and which document or form we should improve.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tulis bank jawaban sekali, lalu perbarui bila sumbernya berubah.",
+    "Kirim pertanyaan per kelompok, bukan satu per satu.",
+    "Batasi jawaban sampai 80 kata.",
+    "Pakai satu bentuk pengumuman untuk semua topik.",
+    "Kirim data bulan ini saja untuk evaluasi."
+  ],
+  "handoff_flow": [
+    "inti: sumber resmi dan batas diteruskan ke jawaban.",
+    "jawaban: jawaban yang disetujui dipakai di pertanyaan.",
+    "pertanyaan: pertanyaan yang sering muncul menjadi bahan pengumuman.",
+    "pengumuman: data pertanyaan dilampirkan ke evaluasi.",
+    "evaluasi: perbaikan sumber dan batas dicatat di inti."
+  ]
+}

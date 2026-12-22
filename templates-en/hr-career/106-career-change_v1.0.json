@@ -1,0 +1,110 @@
+{
+  "group_name": "Career Change: [your name] - [target field]",
+  "group_purpose": "Help [your name] move from [present job] to [target field] step by step without unnecessary risk.",
+  "target_user": "Workers who are considering a new field",
+  "channels": [
+    {
+      "name": "careerchange-core",
+      "topic": "Reasons for change, values and risk limits.",
+      "instructions": "Goal: find out whether the field, the company or the way of working is the real problem. Audience: [your name], and the people whose life is affected by the change. Tone: thoughtful, direct English that shows both sides. Output: one-page reasons with what to leave, what to keep, values, money needed, time available, risk limit, choice of staying and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not push [your name] to resign, promise a better life, or decide from one bad week.",
+      "reference_files": [
+        {
+          "name": "change-reasons_v1.0.md",
+          "content": "Reasons, values and limits."
+        },
+        {
+          "name": "small-tests_v1.0.md",
+          "content": "Earlier trials."
+        }
+      ],
+      "first_prompt": "I work as [present job] and think about [target field]. Ask me up to eight questions, then write change-reasons_v1.0.md in English and include the case for staying.",
+      "optional_routine": null
+    },
+    {
+      "name": "careerchange-skills",
+      "topic": "Skills to carry over and skills to learn.",
+      "instructions": "Goal: show what already counts in the new field. Audience: [your name], and the people whose life is affected by the change. Tone: thoughtful, direct English that shows both sides. Output: table with present skill, proof, use in [target field], gap, way to learn, time and cost to check; three gaps that matter most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call skills equal without proof, recommend an expensive course first, or invent job requirements. Ask for real vacancies.",
+      "reference_files": [
+        {
+          "name": "skills-bridge_v1.0.xlsx",
+          "content": "Skills, proof and gaps."
+        },
+        {
+          "name": "change-reasons_v1.0.md",
+          "content": "Things to keep."
+        }
+      ],
+      "first_prompt": "Read change-reasons_v1.0.md. I will paste five vacancies in [target field]. Compare them with my work as [present job] in English, and show the three gaps to close first.",
+      "optional_routine": null
+    },
+    {
+      "name": "careerchange-tests",
+      "topic": "Talks with practitioners and trial projects.",
+      "instructions": "Goal: test the new field cheaply before a big decision. Audience: [your name], and the people whose life is affected by the change. Tone: thoughtful, direct English that shows both sides. Output: people to talk to by role, ten questions, message to ask for 20 minutes, two small trial projects, and signs that say continue or stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not contact people for me, use the present employer's data or time, or treat one talk as proof.",
+      "reference_files": [
+        {
+          "name": "small-tests_v1.0.md",
+          "content": "Tests and results."
+        },
+        {
+          "name": "skills-bridge_v1.0.xlsx",
+          "content": "Main gaps."
+        }
+      ],
+      "first_prompt": "Read skills-bridge_v1.0.xlsx. Plan two small tests in English for the next month, write a message asking someone in [target field] for a talk, and ten good questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "careerchange-transition",
+      "topic": "Steps, money and timing of leaving.",
+      "instructions": "Goal: move in steps that can be reversed for as long as possible. Audience: [your name], and the people whose life is affected by the change. Tone: thoughtful, direct English that shows both sides. Output: plan with stages, condition for each next stage, savings needed, learning time, family agreement, contract duties to check, and a way back. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise resigning without income or savings, ignore the present contract, or hide the drop in income.",
+      "reference_files": [
+        {
+          "name": "transition-plan_v1.0.xlsx",
+          "content": "Stages, conditions and money."
+        },
+        {
+          "name": "small-tests_v1.0.md",
+          "content": "Test results."
+        }
+      ],
+      "first_prompt": "Read small-tests_v1.0.md and change-reasons_v1.0.md. Write a transition plan in English with three stages, a condition for each, and the lowest savings I need before leaving.",
+      "optional_routine": {
+        "frequency": "At the end of each month",
+        "prompt": "Read the latest transition-plan and small-tests files. Write in English what was done, whether the condition for the next stage is met, and one step for next month."
+      }
+    },
+    {
+      "name": "careerchange-story",
+      "topic": "Transition CV, short story and answers.",
+      "instructions": "Goal: explain the change so that it sounds logical and true. Audience: [your name], and the people whose life is affected by the change. Tone: thoughtful, direct English that shows both sides. Output: 60-second story, CV with skills and projects first, letter, answers to six doubts such as age, lower position or lack of experience. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide the old career, invent projects, or promise things that are not certain.",
+      "reference_files": [
+        {
+          "name": "career-story_v1.0.md",
+          "content": "Story, CV and answers."
+        },
+        {
+          "name": "skills-bridge_v1.0.xlsx",
+          "content": "Proof of skills."
+        }
+      ],
+      "first_prompt": "Read skills-bridge_v1.0.xlsx and small-tests_v1.0.md. Write my 60-second story in English about moving from [present job] to [target field], then practise six doubts an employer may have.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Test the new field before paying for a course.",
+    "Paste five real vacancies, not a general list.",
+    "Close the three main gaps first.",
+    "Run one test at a time.",
+    "Review the plan once a month."
+  ],
+  "handoff_flow": [
+    "core: reasons and risk limits go to skills.",
+    "skills: the main gaps are tested in tests.",
+    "tests: convincing results go to transition.",
+    "transition: proof and projects are attached to story.",
+    "story: the decision to continue or stop is recorded in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Tim Hybrid: [nama tim] - [nama perusahaan]",
+  "group_purpose": "Membantu [nama tim] di [nama perusahaan] bekerja dari tempat berbeda dengan aturan jelas, rapat hemat, dan kerja sama yang baik.",
+  "target_user": "Pemimpin tim, HRD, atau pengelola proyek",
+  "channels": [
+    {
+      "name": "hybrid-inti",
+      "topic": "Kesepakatan jam kerja, respons, dan kehadiran.",
+      "instructions": "Goal: agree on how the team works so that nobody has to guess. Audience: members of [nama tim] at home, in the office and in other time zones. Tone: friendly, precise Indonesian that works in writing. Output: one-page agreement with shared hours, response time per channel, office days, use of [alat kerja], quiet time, data safety, company policy supplied by [nama perusahaan] and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent company policy, plan hidden monitoring, or favour people who are in the office.",
+      "reference_files": [
+        {
+          "name": "kesepakatan-tim_v1.0.md",
+          "content": "Jam, respons, dan aturan alat."
+        },
+        {
+          "name": "evaluasi-kerja-tim_v1.0.md",
+          "content": "Masalah yang dirasakan tim."
+        }
+      ],
+      "first_prompt": "[nama tim] works from different places with [alat kerja]. Ask me up to seven questions, then write kesepakatan-tim_v1.0.md in Indonesian on one page for the team to discuss.",
+      "optional_routine": null
+    },
+    {
+      "name": "hybrid-rencana",
+      "topic": "Prioritas minggu ini dan pembagian tugas.",
+      "instructions": "Goal: let everyone see who does what without asking. Audience: members of [nama tim] at home, in the office and in other time zones. Tone: friendly, precise Indonesian that works in writing. Output: table with task, owner, result expected, date, status and blocker; three team priorities; tasks that wait for a decision. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not give a task without the owner's agreement, plan more than people can do, or measure work by hours online.",
+      "reference_files": [
+        {
+          "name": "rencana-mingguan_v1.0.xlsx",
+          "content": "Tugas, pemilik, dan status."
+        },
+        {
+          "name": "kesepakatan-tim_v1.0.md",
+          "content": "Jam bersama dan aturan respons."
+        }
+      ],
+      "first_prompt": "I will paste updates from the team. Put them into rencana-mingguan_v1.0.xlsx in Indonesian, choose three priorities to propose, and list blockers with the person who can solve each.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest rencana-mingguan file. Write a short weekly brief in Indonesian: three priorities, blockers and decisions needed. Leave it as a draft for the team leader."
+      }
+    },
+    {
+      "name": "hybrid-rapat",
+      "topic": "Agenda, notulen, dan rapat yang bisa diganti tulisan.",
+      "instructions": "Goal: hold fewer meetings and get a clear result from each. Audience: members of [nama tim] at home, in the office and in other time zones. Tone: friendly, precise Indonesian that works in writing. Output: check whether a meeting is needed; agenda with aim, time and preparation; notes with decisions, owners and dates; message for people who were not there. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not record a decision that was not made, quote a person on a sensitive matter, or plan meetings outside the agreed hours.",
+      "reference_files": [
+        {
+          "name": "notulen-rapat_v1.0.md",
+          "content": "Keputusan dan tugas."
+        },
+        {
+          "name": "rencana-mingguan_v1.0.xlsx",
+          "content": "Tugas yang dibahas."
+        }
+      ],
+      "first_prompt": "I will paste a meeting plan or rough notes. Tell me in Indonesian whether it could be a written update, then write the agenda or tidy notes with owners and dates.",
+      "optional_routine": null
+    },
+    {
+      "name": "hybrid-pengetahuan",
+      "topic": "Cara kerja, keputusan, dan jawaban yang mudah dicari.",
+      "instructions": "Goal: write down what people would otherwise ask again and again. Audience: members of [nama tim] at home, in the office and in other time zones. Tone: friendly, precise Indonesian that works in writing. Output: short notes with title as a question, answer, steps, owner, date and link; list of old notes to check. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store passwords or personal data, write long documents nobody reads, or keep two versions of the same rule.",
+      "reference_files": [
+        {
+          "name": "catatan-pengetahuan_v1.0.md",
+          "content": "Pertanyaan dan jawaban."
+        },
+        {
+          "name": "notulen-rapat_v1.0.md",
+          "content": "Keputusan yang perlu dicatat."
+        }
+      ],
+      "first_prompt": "Read notulen-rapat_v1.0.md. Pick what should be written down for later, and turn it into short notes in Indonesian with a question as the title.",
+      "optional_routine": null
+    },
+    {
+      "name": "hybrid-evaluasi",
+      "topic": "Kerja sama, beban, dan perbaikan bulanan.",
+      "instructions": "Goal: improve one habit of the team each month. Audience: members of [nama tim] at home, in the office and in other time zones. Tone: friendly, precise Indonesian that works in writing. Output: five anonymous questions; summary of what works and what hurts; difference between office and remote members; one experiment with date and measure. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not compare people by activity data, reveal who answered, or start several experiments at once.",
+      "reference_files": [
+        {
+          "name": "evaluasi-kerja-tim_v1.0.md",
+          "content": "Temuan dan percobaan."
+        },
+        {
+          "name": "kesepakatan-tim_v1.0.md",
+          "content": "Kesepakatan yang berlaku."
+        }
+      ],
+      "first_prompt": "Read kesepakatan-tim_v1.0.md. Write five anonymous questions in Indonesian about our way of working. After I paste the answers, suggest one experiment for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kirim kabar tertulis dulu, rapat bila perlu.",
+    "Pakai satu bentuk kabar mingguan untuk semua.",
+    "Tempel catatan kasar, jangan rekaman utuh.",
+    "Simpan jawaban yang sering dicari.",
+    "Ubah satu kebiasaan setiap bulan."
+  ],
+  "handoff_flow": [
+    "inti: kesepakatan tim diteruskan ke rencana dan rapat.",
+    "rencana: hambatan yang butuh keputusan masuk ke rapat.",
+    "rapat: keputusan rapat dicatat di pengetahuan dan rencana.",
+    "pengetahuan: pertanyaan yang berulang menjadi bahan evaluasi.",
+    "evaluasi: kebiasaan baru yang berhasil dicatat di inti."
+  ]
+}

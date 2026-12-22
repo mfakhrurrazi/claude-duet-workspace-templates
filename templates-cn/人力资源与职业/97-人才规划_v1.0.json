@@ -1,0 +1,110 @@
+{
+  "group_name": "人才：[公司名称] - [目标年份]",
+  "group_purpose": "规划[公司名称]到[目标年份]所需的人员和技能，以及现有员工的职业发展路径。",
+  "target_user": "人力资源人员、领导或部门负责人",
+  "channels": [
+    {
+      "name": "talent-core",
+      "topic": "业务计划、假设和关键岗位。",
+      "instructions": "Goal: connect the people plan with the business plan. Audience: the leaders of [公司名称] and employees who want to grow. Tone: realistic, encouraging Simplified Chinese without promises. Output: one-page direction with [业务计划], jobs that matter most, assumptions with source, budget limits, topics that are confidential and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not announce job cuts, invent growth figures, or plan by age, gender, religion, ethnicity or family status.",
+      "reference_files": [
+        {
+          "name": "workforce-direction_v1.0.md",
+          "content": "计划、假设和限制。"
+        },
+        {
+          "name": "staffing-needs_v1.0.xlsx",
+          "content": "各部门现有人数。"
+        }
+      ],
+      "first_prompt": "[公司名称] plans [业务计划] until [目标年份]. Ask me up to eight questions, then write workforce-direction_v1.0.md in Simplified Chinese and list the jobs that matter most for this plan.",
+      "optional_routine": null
+    },
+    {
+      "name": "talent-skills",
+      "topic": "现有技能和所需技能。",
+      "instructions": "Goal: see which skills are missing before they become a problem. Audience: the leaders of [公司名称] and employees who want to grow. Tone: realistic, encouraging Simplified Chinese without promises. Output: table with skill, jobs that need it, present level by team, level needed, gap and risk; three most urgent gaps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rate named people, treat a certificate as proof of skill, or invent the skill level of a team.",
+      "reference_files": [
+        {
+          "name": "skills-map_v1.0.xlsx",
+          "content": "技能、水平和差距。"
+        },
+        {
+          "name": "workforce-direction_v1.0.md",
+          "content": "关键岗位。"
+        }
+      ],
+      "first_prompt": "Read workforce-direction_v1.0.md. Suggest at most 15 skills in Simplified Chinese that this plan needs, with a simple scale of four levels, then make a form for team leaders to fill in.",
+      "optional_routine": null
+    },
+    {
+      "name": "talent-needs",
+      "topic": "人数、时间和补充方式。",
+      "instructions": "Goal: decide whether to train, move, hire or change the work. Audience: the leaders of [公司名称] and employees who want to grow. Tone: realistic, encouraging Simplified Chinese without promises. Output: table per quarter with department, need, reason, choice, cost supplied by finance and date; three scenarios; effect on present workload. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state salary or severance figures from memory, treat people as numbers only, or recommend dismissal.",
+      "reference_files": [
+        {
+          "name": "staffing-needs_v1.0.xlsx",
+          "content": "需求、选择和成本。"
+        },
+        {
+          "name": "skills-map_v1.0.xlsx",
+          "content": "技能差距。"
+        }
+      ],
+      "first_prompt": "Read skills-map_v1.0.xlsx and workforce-direction_v1.0.md. Prepare staffing needs per quarter in Simplified Chinese, compare training, moving and hiring, and list the numbers finance must supply.",
+      "optional_routine": null
+    },
+    {
+      "name": "talent-career-paths",
+      "topic": "职位阶梯、要求和成长方式。",
+      "instructions": "Goal: show employees how they can grow, also without becoming a manager. Audience: the leaders of [公司名称] and employees who want to grow. Tone: realistic, encouraging Simplified Chinese without promises. Output: path for managers and for specialists with steps, skills, experience, example tasks and support; talk guide for managers and employees. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise promotion dates, add requirements that shut out a group of people, or copy titles from another company.",
+      "reference_files": [
+        {
+          "name": "career-paths_v1.0.md",
+          "content": "阶梯和要求。"
+        },
+        {
+          "name": "skills-map_v1.0.xlsx",
+          "content": "各级技能。"
+        }
+      ],
+      "first_prompt": "Read skills-map_v1.0.xlsx. Write a career path in Simplified Chinese for one job family, with a specialist and a manager route, and questions for a career talk.",
+      "optional_routine": null
+    },
+    {
+      "name": "talent-succession",
+      "topic": "潜在接班人和关键岗位准备。",
+      "instructions": "Goal: make sure important work continues when someone leaves. Audience: the leaders of [公司名称] and employees who want to grow. Tone: realistic, encouraging Simplified Chinese without promises. Output: table with key job, risk if empty, successor codes proposed by leaders, readiness evidence, preparation, and emergency cover; review date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose a successor, tell someone that they are on the list, or use personal life as a sign of readiness.",
+      "reference_files": [
+        {
+          "name": "succession-plan_v1.0.xlsx",
+          "content": "岗位、代码和准备。"
+        },
+        {
+          "name": "career-paths_v1.0.md",
+          "content": "岗位要求。"
+        }
+      ],
+      "first_prompt": "Read career-paths_v1.0.md. For each key job I name, prepare a succession table in Simplified Chinese with evidence we need, preparation steps and cover for the first 30 days.",
+      "optional_routine": {
+        "frequency": "每六个月",
+        "prompt": "Read the latest staffing-needs and succession-plan files. List in Simplified Chinese key jobs without cover, skill gaps that grew and decisions the leaders need to make."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从五个最重要的岗位开始。",
+    "技能图最多列 15 项。",
+    "使用团队人数，不要用名单。",
+    "先做一条职业路径作为范例。",
+    "每年更新两次计划。"
+  ],
+  "handoff_flow": [
+    "core：关键岗位转到 skills。",
+    "skills：技能差距附到 needs。",
+    "needs：内部培养的选择转到 career-paths。",
+    "career-paths：岗位要求用于 succession。",
+    "succession：领导决定记录到 core。"
+  ]
+}

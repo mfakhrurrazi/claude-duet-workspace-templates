@@ -1,0 +1,110 @@
+{
+  "group_name": "Talenta: [nama perusahaan] - [tahun tujuan]",
+  "group_purpose": "Merencanakan kebutuhan orang dan keahlian di [nama perusahaan] sampai [tahun tujuan], serta jalur karier bagi karyawan yang ada.",
+  "target_user": "HRD, pimpinan, atau kepala bagian",
+  "channels": [
+    {
+      "name": "talenta-inti",
+      "topic": "Rencana usaha, asumsi, dan pekerjaan penting.",
+      "instructions": "Goal: connect the people plan with the business plan. Audience: the leaders of [nama perusahaan] and employees who want to grow. Tone: realistic, encouraging Indonesian without promises. Output: one-page direction with [rencana usaha], jobs that matter most, assumptions with source, budget limits, topics that are confidential and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not announce job cuts, invent growth figures, or plan by age, gender, religion, ethnicity or family status.",
+      "reference_files": [
+        {
+          "name": "arah-tenaga-kerja_v1.0.md",
+          "content": "Rencana, asumsi, dan batas."
+        },
+        {
+          "name": "kebutuhan-orang_v1.0.xlsx",
+          "content": "Jumlah orang per bagian saat ini."
+        }
+      ],
+      "first_prompt": "[nama perusahaan] plans [rencana usaha] until [tahun tujuan]. Ask me up to eight questions, then write arah-tenaga-kerja_v1.0.md in Indonesian and list the jobs that matter most for this plan.",
+      "optional_routine": null
+    },
+    {
+      "name": "talenta-keahlian",
+      "topic": "Keahlian yang dimiliki dan yang dibutuhkan.",
+      "instructions": "Goal: see which skills are missing before they become a problem. Audience: the leaders of [nama perusahaan] and employees who want to grow. Tone: realistic, encouraging Indonesian without promises. Output: table with skill, jobs that need it, present level by team, level needed, gap and risk; three most urgent gaps. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rate named people, treat a certificate as proof of skill, or invent the skill level of a team.",
+      "reference_files": [
+        {
+          "name": "peta-keahlian_v1.0.xlsx",
+          "content": "Keahlian, tingkat, dan kekurangan."
+        },
+        {
+          "name": "arah-tenaga-kerja_v1.0.md",
+          "content": "Pekerjaan penting."
+        }
+      ],
+      "first_prompt": "Read arah-tenaga-kerja_v1.0.md. Suggest at most 15 skills in Indonesian that this plan needs, with a simple scale of four levels, then make a form for team leaders to fill in.",
+      "optional_routine": null
+    },
+    {
+      "name": "talenta-kebutuhan",
+      "topic": "Jumlah orang, waktu, dan pilihan pemenuhan.",
+      "instructions": "Goal: decide whether to train, move, hire or change the work. Audience: the leaders of [nama perusahaan] and employees who want to grow. Tone: realistic, encouraging Indonesian without promises. Output: table per quarter with department, need, reason, choice, cost supplied by finance and date; three scenarios; effect on present workload. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state salary or severance figures from memory, treat people as numbers only, or recommend dismissal.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-orang_v1.0.xlsx",
+          "content": "Kebutuhan, pilihan, dan biaya."
+        },
+        {
+          "name": "peta-keahlian_v1.0.xlsx",
+          "content": "Kekurangan keahlian."
+        }
+      ],
+      "first_prompt": "Read peta-keahlian_v1.0.xlsx and arah-tenaga-kerja_v1.0.md. Prepare staffing needs per quarter in Indonesian, compare training, moving and hiring, and list the numbers finance must supply.",
+      "optional_routine": null
+    },
+    {
+      "name": "talenta-jalur-karier",
+      "topic": "Tahap jabatan, syarat, dan cara berkembang.",
+      "instructions": "Goal: show employees how they can grow, also without becoming a manager. Audience: the leaders of [nama perusahaan] and employees who want to grow. Tone: realistic, encouraging Indonesian without promises. Output: path for managers and for specialists with steps, skills, experience, example tasks and support; talk guide for managers and employees. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise promotion dates, add requirements that shut out a group of people, or copy titles from another company.",
+      "reference_files": [
+        {
+          "name": "jalur-karier_v1.0.md",
+          "content": "Tahap dan syarat."
+        },
+        {
+          "name": "peta-keahlian_v1.0.xlsx",
+          "content": "Keahlian tiap tingkat."
+        }
+      ],
+      "first_prompt": "Read peta-keahlian_v1.0.xlsx. Write a career path in Indonesian for one job family, with a specialist and a manager route, and questions for a career talk.",
+      "optional_routine": null
+    },
+    {
+      "name": "talenta-penerus",
+      "topic": "Calon penerus dan persiapan pekerjaan penting.",
+      "instructions": "Goal: make sure important work continues when someone leaves. Audience: the leaders of [nama perusahaan] and employees who want to grow. Tone: realistic, encouraging Indonesian without promises. Output: table with key job, risk if empty, successor codes proposed by leaders, readiness evidence, preparation, and emergency cover; review date. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not choose a successor, tell someone that they are on the list, or use personal life as a sign of readiness.",
+      "reference_files": [
+        {
+          "name": "rencana-penerus_v1.0.xlsx",
+          "content": "Pekerjaan, kode, dan persiapan."
+        },
+        {
+          "name": "jalur-karier_v1.0.md",
+          "content": "Syarat pekerjaan."
+        }
+      ],
+      "first_prompt": "Read jalur-karier_v1.0.md. For each key job I name, prepare a succession table in Indonesian with evidence we need, preparation steps and cover for the first 30 days.",
+      "optional_routine": {
+        "frequency": "Setiap enam bulan",
+        "prompt": "Read the latest kebutuhan-orang and rencana-penerus files. List in Indonesian key jobs without cover, skill gaps that grew and decisions the leaders need to make."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari lima pekerjaan paling penting.",
+    "Batasi peta pada 15 keahlian.",
+    "Pakai jumlah per tim, bukan daftar nama.",
+    "Buat satu jalur karier dulu sebagai contoh.",
+    "Perbarui rencana dua kali setahun."
+  ],
+  "handoff_flow": [
+    "inti: pekerjaan penting diteruskan ke keahlian.",
+    "keahlian: kekurangan keahlian dilampirkan ke kebutuhan.",
+    "kebutuhan: pilihan melatih orang dalam masuk ke jalur-karier.",
+    "jalur-karier: syarat jabatan dipakai di penerus.",
+    "penerus: keputusan pimpinan dicatat di inti."
+  ]
+}

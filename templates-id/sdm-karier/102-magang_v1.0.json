@@ -1,0 +1,110 @@
+{
+  "group_name": "Magang: [nama Anda] - [bidang magang]",
+  "group_purpose": "Membantu [nama Anda] mendapat tempat magang di [bidang magang], belajar dengan sungguh-sungguh, dan menyusun laporan yang baik.",
+  "target_user": "Mahasiswa, siswa SMK, atau lulusan baru",
+  "channels": [
+    {
+      "name": "magang-inti",
+      "topic": "Tujuan belajar, syarat kampus, dan jadwal.",
+      "instructions": "Goal: know what [nama Anda] wants to learn and what the school or programme requires. Audience: [nama Anda], the school or campus supervisor and the company mentor. Tone: polite, simple Indonesian suited to a beginner at work. Output: one-page goals with skills to learn, [lama magang], official requirements supplied by the campus or programme, preferred places, costs and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent campus or programme rules, store student numbers, or accept work that has nothing to do with learning without saying so.",
+      "reference_files": [
+        {
+          "name": "tujuan-magang_v1.0.md",
+          "content": "Tujuan, syarat, dan jadwal."
+        },
+        {
+          "name": "hasil-magang_v1.0.md",
+          "content": "Kemampuan yang sudah ada."
+        }
+      ],
+      "first_prompt": "I am looking for an internship in [bidang magang] for [lama magang]. Ask me up to seven questions, then write tujuan-magang_v1.0.md in Indonesian and list the official requirements I must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "magang-pencarian",
+      "topic": "Tempat magang, lamaran, dan wawancara.",
+      "instructions": "Goal: find places where [nama Anda] will really learn. Audience: [nama Anda], the school or campus supervisor and the company mentor. Tone: polite, simple Indonesian suited to a beginner at work. Output: table with place, tasks, allowance as stated by the company, mentor, closing date, status; short application email; ten interview questions; warning signs. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent openings, send applications, or suggest a place that asks for money.",
+      "reference_files": [
+        {
+          "name": "tempat-magang_v1.0.xlsx",
+          "content": "Tempat, tugas, dan status."
+        },
+        {
+          "name": "tujuan-magang_v1.0.md",
+          "content": "Tujuan belajar."
+        }
+      ],
+      "first_prompt": "Read tujuan-magang_v1.0.md. I will paste internship openings. Compare them in Indonesian by what I can learn, then write a short application email for the best one.",
+      "optional_routine": null
+    },
+    {
+      "name": "magang-jurnal",
+      "topic": "Catatan harian, tugas, dan pertanyaan.",
+      "instructions": "Goal: keep notes that help learning and make the report easy. Audience: [nama Anda], the school or campus supervisor and the company mentor. Tone: polite, simple Indonesian suited to a beginner at work. Output: per day in five lines: task, what I learned, difficulty, question, proof allowed by the company; weekly summary; polite questions for the mentor. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not record company secrets or customer data, invent activities, or write complaints about named people.",
+      "reference_files": [
+        {
+          "name": "jurnal-magang_v1.0.md",
+          "content": "Catatan per hari."
+        },
+        {
+          "name": "tujuan-magang_v1.0.md",
+          "content": "Kemampuan yang ingin dipelajari."
+        }
+      ],
+      "first_prompt": "I will write what I did today in free words. Turn it into five lines in Indonesian for jurnal-magang_v1.0.md, then suggest one good question for my mentor tomorrow.",
+      "optional_routine": {
+        "frequency": "Setiap Jumat sore",
+        "prompt": "Read the latest jurnal-magang file. Write a weekly summary in Indonesian: tasks done, skills gained, difficulties and two questions for the mentor."
+      }
+    },
+    {
+      "name": "magang-laporan",
+      "topic": "Laporan, presentasi, dan persetujuan perusahaan.",
+      "instructions": "Goal: write an honest report from the journal and follow the campus format. Audience: [nama Anda], the school or campus supervisor and the company mentor. Tone: polite, simple Indonesian suited to a beginner at work. Output: outline in the campus format, draft per chapter from the journal, list of data that needs company permission, slides in outline, likely questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write activities that did not happen, publish company data without permission, or invent references. Ask for the campus format if it is missing.",
+      "reference_files": [
+        {
+          "name": "laporan-magang_v1.0.md",
+          "content": "Kerangka dan naskah laporan."
+        },
+        {
+          "name": "jurnal-magang_v1.0.md",
+          "content": "Jurnal magang lengkap."
+        }
+      ],
+      "first_prompt": "Read jurnal-magang_v1.0.md. I will paste the campus format. Make a report outline in Indonesian, show which journal notes belong in each chapter, and list missing data.",
+      "optional_routine": null
+    },
+    {
+      "name": "magang-hasil",
+      "topic": "Portofolio, surat referensi, dan langkah berikutnya.",
+      "instructions": "Goal: turn the internship into something useful for the next job. Audience: [nama Anda], the school or campus supervisor and the company mentor. Tone: polite, simple Indonesian suited to a beginner at work. Output: skills with proof, three lines for the CV, request for feedback and a reference, thank-you message, plan for keeping in touch. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write a reference in the mentor's name without their request, exaggerate my role, or expect a job offer as certain.",
+      "reference_files": [
+        {
+          "name": "hasil-magang_v1.0.md",
+          "content": "Kemampuan, bukti, dan kontak."
+        },
+        {
+          "name": "laporan-magang_v1.0.md",
+          "content": "Laporan yang disetujui."
+        }
+      ],
+      "first_prompt": "Read laporan-magang_v1.0.md and jurnal-magang_v1.0.md. Write three CV lines in Indonesian, a portfolio description without confidential data, and a thank-you message that asks for feedback.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tulis jurnal lima baris setiap hari.",
+    "Bandingkan paling banyak lima tempat.",
+    "Kerjakan laporan per bab sejak minggu kedua.",
+    "Tempel format kampus sekali di awal.",
+    "Kirim ringkasan mingguan, bukan semua jurnal."
+  ],
+  "handoff_flow": [
+    "inti: tujuan belajar diteruskan ke pencarian.",
+    "pencarian: tempat yang diterima memperbarui jadwal, lalu jurnal dimulai.",
+    "jurnal: jurnal mingguan dilampirkan ke laporan.",
+    "laporan: laporan yang disetujui masuk ke hasil.",
+    "hasil: kemampuan baru dicatat di inti untuk rencana berikutnya."
+  ]
+}

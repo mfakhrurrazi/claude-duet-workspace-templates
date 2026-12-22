@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | **English** | [简体中文](README.cn.md)
 
-Ninety-one Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
+One hundred and nine Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). Inside each folder, the templates are grouped by type of work. The numbering and structure are the same in all three languages.
 
@@ -83,6 +83,24 @@ Your entries are stored only in the browser you use, separately for each languag
 |---:|---|---|---|
 | 5 | [HR Recruitment](templates-en/hr-career/5-hr-recruitment_v1.0.json) | HR teams | core, vacancy, selection, interview, onboarding |
 | 16 | [Job Applications and Career](templates-en/hr-career/16-job-application-career_v1.0.json) | Job seekers, new graduates or employees who want to change careers | core, vacancies, cv-letter, interview, growth |
+| 91 | [Employee Performance Reviews](templates-en/hr-career/91-performance-review_v1.0.json) | HR staff, managers or business owners with employees | core, goals, evidence, review, development |
+| 92 | [New Employee Onboarding](templates-en/hr-career/92-employee-onboarding_v1.0.json) | HR staff, managers or business owners | core, preparation, guide, role-learning, feedback |
+| 93 | [Pay Structure and Benefits](templates-en/hr-career/93-pay-benefits_v1.0.json) | HR staff, business owners or finance managers | core, job-levels, market, structure, communication |
+| 94 | [Employee Engagement and Retention](templates-en/hr-career/94-employee-engagement_v1.0.json) | HR staff, team leaders or business owners | core, survey, findings, improvement, updates |
+| 95 | [Company Rules and HR Policies](templates-en/hr-career/95-hr-policies_v1.0.json) | HR staff, legal teams or business owners | core, sources, drafting, review, rollout |
+| 96 | [HR Service Desk and Employee Communication](templates-en/hr-career/96-hr-service-desk_v1.0.json) | HR, administration or internal communication staff | core, answers, questions, announcements, review |
+| 97 | [Workforce Planning and Career Paths](templates-en/hr-career/97-workforce-planning_v1.0.json) | HR staff, leaders or department heads | core, skills, needs, career-paths, succession |
+| 98 | [Employee Wellbeing](templates-en/hr-career/98-employee-wellbeing_v1.0.json) | HR staff, team leaders or wellbeing committees | core, needs, programme, support, review |
+| 99 | [Remote and Hybrid Teams](templates-en/hr-career/99-remote-hybrid-team_v1.0.json) | Team leaders, HR staff or project managers | core, planning, meetings, knowledge, review |
+| 100 | [Asking for a Raise or Promotion](templates-en/hr-career/100-raise-promotion_v1.0.json) | Employees who want to discuss pay or position | core, evidence, comparison, talk, follow-up |
+| 101 | [First Job for New Graduates](templates-en/hr-career/101-first-job-graduate_v1.0.json) | Vocational, diploma or university graduates without experience | core, options, proof, applications, ready |
+| 102 | [Finding and Completing an Internship](templates-en/hr-career/102-internship_v1.0.json) | Students, vocational pupils or new graduates | core, search, journal, report, outcomes |
+| 103 | [Civil Service Exam Preparation](templates-en/hr-career/103-civil-service-exam_v1.0.json) | Applicants for civil service positions | core, positions, documents, practice, next-stages |
+| 104 | [Working Abroad](templates-en/hr-career/104-working-abroad_v1.0.json) | Future migrant workers or professionals who want to work abroad | core, routes, contract, documents-costs, life-abroad |
+| 105 | [Recovering After a Layoff](templates-en/hr-career/105-after-layoff_v1.0.json) | Workers who have just lost a job, and their families | core, rights, money, work, staying-well |
+| 106 | [Changing Careers](templates-en/hr-career/106-career-change_v1.0.json) | Workers who are considering a new field | core, skills, tests, transition, story |
+| 107 | [HR Administration and Payroll](templates-en/hr-career/107-hr-administration_v1.0.json) | HR administrators, office staff or small business owners | core, records, attendance-leave, payroll, letters |
+| 108 | [Employee Offboarding and Handover](templates-en/hr-career/108-employee-offboarding_v1.0.json) | HR staff, managers or business owners | core, handover, access-assets, messages, lessons |
 
 ### [Finance](templates-en/finance)
 

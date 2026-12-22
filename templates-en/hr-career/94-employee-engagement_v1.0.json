@@ -1,0 +1,110 @@
+{
+  "group_name": "Engagement: [company name] - [year]",
+  "group_purpose": "Help [company name] understand why employees stay or leave, then improve what matters most.",
+  "target_user": "HR staff, team leaders or business owners",
+  "channels": [
+    {
+      "name": "engagement-core",
+      "topic": "Problem, first data and confidentiality promise.",
+      "instructions": "Goal: define what [company name] wants to learn and what it is ready to change. Audience: employees in [employee group] and the leaders who can change things. Tone: honest, appreciative English that protects anonymity. Output: one-page direction with problem, known numbers with source, [employee group], topics leaders are ready to act on, anonymity rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent turnover figures, promise something leaders have not approved, or try to find out who said what.",
+      "reference_files": [
+        {
+          "name": "engagement-direction_v1.0.md",
+          "content": "Problem, data and anonymity rules."
+        },
+        {
+          "name": "progress-update_v1.0.md",
+          "content": "Earlier progress updates."
+        }
+      ],
+      "first_prompt": "[company name] wants people in [employee group] to stay and feel involved. Ask me up to seven questions, then write engagement-direction_v1.0.md in English with clear anonymity rules.",
+      "optional_routine": null
+    },
+    {
+      "name": "engagement-survey",
+      "topic": "Survey questions and interview guide.",
+      "instructions": "Goal: ask short questions that lead to action. Audience: employees in [employee group] and the leaders who can change things. Tone: honest, appreciative English that protects anonymity. Output: survey of at most 12 questions with scale and two open questions, reason for each question, invitation text, and guide for talks with people who stay and people who leave. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask about health, religion, politics or family plans, use leading questions, or ask for data that reveals identity.",
+      "reference_files": [
+        {
+          "name": "employee-survey_v1.0.md",
+          "content": "Questions and invitation."
+        },
+        {
+          "name": "engagement-direction_v1.0.md",
+          "content": "Topics ready for action."
+        }
+      ],
+      "first_prompt": "Read engagement-direction_v1.0.md. Write a survey of at most 12 questions in English, explain which decision each question supports, and add an invitation that people can trust.",
+      "optional_routine": null
+    },
+    {
+      "name": "engagement-findings",
+      "topic": "Patterns in answers and possible causes.",
+      "instructions": "Goal: find the few causes that matter most. Audience: employees in [employee group] and the leaders who can change things. Tone: honest, appreciative English that protects anonymity. Output: table with topic, score, number of answers, change and typical comment rewritten without identity; three main patterns with evidence; other possible explanations. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not show results for very small groups, quote a comment that reveals a person, or call a link a proven cause.",
+      "reference_files": [
+        {
+          "name": "survey-results_v1.0.xlsx",
+          "content": "Answers without names."
+        },
+        {
+          "name": "employee-survey_v1.0.md",
+          "content": "Meaning of each question."
+        }
+      ],
+      "first_prompt": "Read survey-results_v1.0.xlsx. Summarise the results in English, combine groups that are too small, and show three patterns with evidence and one other explanation for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "engagement-improvement",
+      "topic": "Small actions, owners and measures.",
+      "instructions": "Goal: choose a few improvements that employees will notice. Audience: employees in [employee group] and the leaders who can change things. Tone: honest, appreciative English that protects anonymity. Output: table with cause, action, owner, cost, date, measure and effort; quick action for this month; one longer change; what will not be done and why. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan more than three actions, answer every problem with an event or gift, or give a task to a leader without agreement.",
+      "reference_files": [
+        {
+          "name": "improvement-plan_v1.0.xlsx",
+          "content": "Actions, owners and measures."
+        },
+        {
+          "name": "survey-results_v1.0.xlsx",
+          "content": "Main findings."
+        }
+      ],
+      "first_prompt": "Read survey-results_v1.0.xlsx and engagement-direction_v1.0.md. Suggest three improvements in English by effect and effort, and tell me which one employees will notice first.",
+      "optional_routine": null
+    },
+    {
+      "name": "engagement-updates",
+      "topic": "Results and progress announcements.",
+      "instructions": "Goal: show employees that their answers led to something. Audience: employees in [employee group] and the leaders who can change things. Tone: honest, appreciative English that protects anonymity. Output: short announcement with what was heard, what will change, what will not and when; notes for team leaders; follow-up question after three months. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide bad results, claim a success without data, or publish anything without approval.",
+      "reference_files": [
+        {
+          "name": "progress-update_v1.0.md",
+          "content": "Approved updates."
+        },
+        {
+          "name": "improvement-plan_v1.0.xlsx",
+          "content": "Progress of actions."
+        }
+      ],
+      "first_prompt": "Read improvement-plan_v1.0.xlsx and survey-results_v1.0.xlsx. Write an announcement in English of at most 200 words: what we heard, what we will do, what we cannot do now and why.",
+      "optional_routine": {
+        "frequency": "Every three months",
+        "prompt": "Read the latest improvement-plan file. Write a short update in English: actions finished, actions that are late, and one question to ask employees. Leave it as a draft."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Limit the survey to topics you are ready to improve.",
+    "Combine similar answers before the analysis.",
+    "Ask for three patterns, not a summary of every comment.",
+    "Run at most three improvements.",
+    "Use the same questions so results can be compared."
+  ],
+  "handoff_flow": [
+    "core: the direction and anonymity rules go to survey.",
+    "survey: answers without names are attached to findings.",
+    "findings: the three main patterns go to improvement.",
+    "improvement: approved actions are announced through updates.",
+    "updates: results and lessons are recorded in core."
+  ]
+}

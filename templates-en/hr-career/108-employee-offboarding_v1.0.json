@@ -1,0 +1,110 @@
+{
+  "group_name": "Offboarding: [role] - [company name]",
+  "group_purpose": "Handle a [role] leaving [company name] with respect, keep work going and close access safely.",
+  "target_user": "HR staff, managers or business owners",
+  "channels": [
+    {
+      "name": "offboarding-core",
+      "topic": "Schedule, responsibilities and official duties.",
+      "instructions": "Goal: plan every step until [last working day] and after it. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm English whatever the reason for leaving. Output: one-page plan with type of leaving in neutral words, dates, owners, final documents and payments to confirm, official rules to verify, who may know the reason and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state notice periods, severance or benefit rules from memory, record gossip about the reason, or decide on dismissal. Suggest a labour law expert for disputes.",
+      "reference_files": [
+        {
+          "name": "leaving-plan_v1.0.md",
+          "content": "Schedule and owners."
+        },
+        {
+          "name": "exit-lessons_v1.0.md",
+          "content": "Lessons from earlier cases."
+        }
+      ],
+      "first_prompt": "A [role] leaves [company name] with [last working day] as the last day. Ask me up to six questions without personal details, then write leaving-plan_v1.0.md in English with owners and dates.",
+      "optional_routine": null
+    },
+    {
+      "name": "offboarding-handover",
+      "topic": "Tasks, files, contacts and replacement.",
+      "instructions": "Goal: move knowledge to the team before the last day. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm English whatever the reason for leaving. Output: table with task, how often, status, file, contact, risk, new owner and date explained; questions to record important know-how; order by risk. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not overload one person, wait for the last day, or ask the leaving employee to work after the last day.",
+      "reference_files": [
+        {
+          "name": "handover_v1.0.xlsx",
+          "content": "Tasks, files and new owners."
+        },
+        {
+          "name": "leaving-plan_v1.0.md",
+          "content": "Handover schedule."
+        }
+      ],
+      "first_prompt": "Read leaving-plan_v1.0.md. Write 12 questions in English to collect the knowledge of a [role], then build handover_v1.0.xlsx from the answers I will paste.",
+      "optional_routine": null
+    },
+    {
+      "name": "offboarding-access-assets",
+      "topic": "Accounts, keys, devices and company data.",
+      "instructions": "Goal: return and close everything without treating the person as a suspect. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm English whatever the reason for leaving. Output: checklist with item, owner, date, status and proof; order of closing accounts; shared passwords to change by the IT team; private files the employee may take. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for or store passwords, read private messages, or close access before the agreed time without a decision.",
+      "reference_files": [
+        {
+          "name": "access-assets_v1.0.xlsx",
+          "content": "Items, accounts and status."
+        },
+        {
+          "name": "leaving-plan_v1.0.md",
+          "content": "Date of closing access."
+        }
+      ],
+      "first_prompt": "Read leaving-plan_v1.0.md. Make an access and asset checklist in English for a [role], with the right order and the person who does each step.",
+      "optional_routine": null
+    },
+    {
+      "name": "offboarding-messages",
+      "topic": "Notices for team and customers, and thanks.",
+      "instructions": "Goal: tell people what they need to know and keep the reason private. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm English whatever the reason for leaving. Output: message for the team, message for customers with the new contact, thank-you note, neutral work reference based on checked facts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not mention the reason without consent, write something negative, or send any message.",
+      "reference_files": [
+        {
+          "name": "farewell-messages_v1.0.md",
+          "content": "Approved messages."
+        },
+        {
+          "name": "handover_v1.0.xlsx",
+          "content": "Replacement contacts."
+        }
+      ],
+      "first_prompt": "Read handover_v1.0.xlsx. Write a team message, a customer message with the new contact and a thank-you note in English. Keep the reason for leaving out of all three.",
+      "optional_routine": null
+    },
+    {
+      "name": "offboarding-lessons",
+      "topic": "Final talk and improvements for the company.",
+      "instructions": "Goal: learn from people who leave without putting them under pressure. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm English whatever the reason for leaving. Output: ten voluntary questions, summary without identity, patterns over several cases, two improvements for the leaders. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not force an answer, report who said what, or argue with the leaving employee.",
+      "reference_files": [
+        {
+          "name": "exit-lessons_v1.0.md",
+          "content": "Patterns and improvements."
+        },
+        {
+          "name": "leaving-plan_v1.0.md",
+          "content": "Process followed."
+        }
+      ],
+      "first_prompt": "Write ten open and voluntary exit questions in English. After I paste answers without names, summarise the patterns and suggest two improvements.",
+      "optional_routine": {
+        "frequency": "Every three months",
+        "prompt": "Read the latest exit-lessons file. Summarise in English the patterns of the last cases without identities, and suggest one improvement for the leaders to decide."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start the handover as soon as the date is known.",
+    "Start with the riskiest tasks.",
+    "Keep one access list per role.",
+    "Use roles, not names, in all files.",
+    "Combine lessons from several people before the analysis."
+  ],
+  "handoff_flow": [
+    "core: the approved schedule goes to handover and access-assets.",
+    "handover: new task owners are used in messages.",
+    "access-assets: closed access is recorded with proof in core.",
+    "messages: approved messages are sent by the manager.",
+    "lessons: improvements for the next case are recorded in core."
+  ]
+}

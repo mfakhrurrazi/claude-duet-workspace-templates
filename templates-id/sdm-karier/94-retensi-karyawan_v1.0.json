@@ -1,0 +1,110 @@
+{
+  "group_name": "Keterlibatan: [nama perusahaan] - [tahun]",
+  "group_purpose": "Membantu [nama perusahaan] memahami mengapa karyawan bertahan atau pergi, lalu memperbaiki hal yang paling penting.",
+  "target_user": "HRD, pemimpin tim, atau pemilik usaha",
+  "channels": [
+    {
+      "name": "keterlibatan-inti",
+      "topic": "Masalah, data awal, dan janji kerahasiaan.",
+      "instructions": "Goal: define what [nama perusahaan] wants to learn and what it is ready to change. Audience: employees in [kelompok karyawan] and the leaders who can change things. Tone: honest, appreciative Indonesian that protects anonymity. Output: one-page direction with problem, known numbers with source, [kelompok karyawan], topics leaders are ready to act on, anonymity rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent turnover figures, promise something leaders have not approved, or try to find out who said what.",
+      "reference_files": [
+        {
+          "name": "arah-keterlibatan_v1.0.md",
+          "content": "Masalah, data, dan aturan anonim."
+        },
+        {
+          "name": "kabar-perbaikan_v1.0.md",
+          "content": "Kabar perbaikan sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama perusahaan] wants people in [kelompok karyawan] to stay and feel involved. Ask me up to seven questions, then write arah-keterlibatan_v1.0.md in Indonesian with clear anonymity rules.",
+      "optional_routine": null
+    },
+    {
+      "name": "keterlibatan-survei",
+      "topic": "Pertanyaan survei dan panduan percakapan.",
+      "instructions": "Goal: ask short questions that lead to action. Audience: employees in [kelompok karyawan] and the leaders who can change things. Tone: honest, appreciative Indonesian that protects anonymity. Output: survey of at most 12 questions with scale and two open questions, reason for each question, invitation text, and guide for talks with people who stay and people who leave. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask about health, religion, politics or family plans, use leading questions, or ask for data that reveals identity.",
+      "reference_files": [
+        {
+          "name": "survei-karyawan_v1.0.md",
+          "content": "Pertanyaan dan undangan."
+        },
+        {
+          "name": "arah-keterlibatan_v1.0.md",
+          "content": "Topik yang siap ditindaklanjuti."
+        }
+      ],
+      "first_prompt": "Read arah-keterlibatan_v1.0.md. Write a survey of at most 12 questions in Indonesian, explain which decision each question supports, and add an invitation that people can trust.",
+      "optional_routine": null
+    },
+    {
+      "name": "keterlibatan-temuan",
+      "topic": "Pola jawaban dan kemungkinan penyebab.",
+      "instructions": "Goal: find the few causes that matter most. Audience: employees in [kelompok karyawan] and the leaders who can change things. Tone: honest, appreciative Indonesian that protects anonymity. Output: table with topic, score, number of answers, change and typical comment rewritten without identity; three main patterns with evidence; other possible explanations. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not show results for very small groups, quote a comment that reveals a person, or call a link a proven cause.",
+      "reference_files": [
+        {
+          "name": "hasil-survei_v1.0.xlsx",
+          "content": "Jawaban tanpa nama."
+        },
+        {
+          "name": "survei-karyawan_v1.0.md",
+          "content": "Arti tiap pertanyaan."
+        }
+      ],
+      "first_prompt": "Read hasil-survei_v1.0.xlsx. Summarise the results in Indonesian, combine groups that are too small, and show three patterns with evidence and one other explanation for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "keterlibatan-perbaikan",
+      "topic": "Tindakan kecil, penanggung jawab, dan ukuran.",
+      "instructions": "Goal: choose a few improvements that employees will notice. Audience: employees in [kelompok karyawan] and the leaders who can change things. Tone: honest, appreciative Indonesian that protects anonymity. Output: table with cause, action, owner, cost, date, measure and effort; quick action for this month; one longer change; what will not be done and why. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not plan more than three actions, answer every problem with an event or gift, or give a task to a leader without agreement.",
+      "reference_files": [
+        {
+          "name": "rencana-perbaikan_v1.0.xlsx",
+          "content": "Tindakan, pemilik, dan ukuran."
+        },
+        {
+          "name": "hasil-survei_v1.0.xlsx",
+          "content": "Temuan utama."
+        }
+      ],
+      "first_prompt": "Read hasil-survei_v1.0.xlsx and arah-keterlibatan_v1.0.md. Suggest three improvements in Indonesian by effect and effort, and tell me which one employees will notice first.",
+      "optional_routine": null
+    },
+    {
+      "name": "keterlibatan-kabar",
+      "topic": "Pengumuman hasil dan kemajuan.",
+      "instructions": "Goal: show employees that their answers led to something. Audience: employees in [kelompok karyawan] and the leaders who can change things. Tone: honest, appreciative Indonesian that protects anonymity. Output: short announcement with what was heard, what will change, what will not and when; notes for team leaders; follow-up question after three months. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not hide bad results, claim a success without data, or publish anything without approval.",
+      "reference_files": [
+        {
+          "name": "kabar-perbaikan_v1.0.md",
+          "content": "Kabar yang sudah disetujui."
+        },
+        {
+          "name": "rencana-perbaikan_v1.0.xlsx",
+          "content": "Kemajuan tindakan."
+        }
+      ],
+      "first_prompt": "Read rencana-perbaikan_v1.0.xlsx and hasil-survei_v1.0.xlsx. Write an announcement in Indonesian of at most 200 words: what we heard, what we will do, what we cannot do now and why.",
+      "optional_routine": {
+        "frequency": "Setiap tiga bulan",
+        "prompt": "Read the latest rencana-perbaikan file. Write a short update in Indonesian: actions finished, actions that are late, and one question to ask employees. Leave it as a draft."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Batasi survei pada topik yang siap diperbaiki.",
+    "Gabungkan jawaban serupa sebelum dianalisis.",
+    "Minta tiga pola, bukan rangkuman semua komentar.",
+    "Jalankan paling banyak tiga perbaikan.",
+    "Pakai pertanyaan yang sama agar hasil bisa dibandingkan."
+  ],
+  "handoff_flow": [
+    "inti: arah dan aturan anonim diteruskan ke survei.",
+    "survei: jawaban tanpa nama dilampirkan ke temuan.",
+    "temuan: tiga pola utama masuk ke perbaikan.",
+    "perbaikan: tindakan yang disetujui diumumkan lewat kabar.",
+    "kabar: hasil dan pelajaran dicatat di inti."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Ganti Karier: [nama Anda] - [bidang tujuan]",
+  "group_purpose": "Membantu [nama Anda] pindah dari [pekerjaan sekarang] ke [bidang tujuan] secara bertahap tanpa mengambil risiko yang tidak perlu.",
+  "target_user": "Pekerja yang mempertimbangkan bidang baru",
+  "channels": [
+    {
+      "name": "gantikarier-inti",
+      "topic": "Alasan pindah, nilai hidup, dan batas risiko.",
+      "instructions": "Goal: find out whether the field, the company or the way of working is the real problem. Audience: [nama Anda], and the people whose life is affected by the change. Tone: thoughtful, direct Indonesian that shows both sides. Output: one-page reasons with what to leave, what to keep, values, money needed, time available, risk limit, choice of staying and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not push [nama Anda] to resign, promise a better life, or decide from one bad week.",
+      "reference_files": [
+        {
+          "name": "alasan-pindah_v1.0.md",
+          "content": "Alasan, nilai, dan batas."
+        },
+        {
+          "name": "percobaan-kecil_v1.0.md",
+          "content": "Pengalaman mencoba sebelumnya."
+        }
+      ],
+      "first_prompt": "I work as [pekerjaan sekarang] and think about [bidang tujuan]. Ask me up to eight questions, then write alasan-pindah_v1.0.md in Indonesian and include the case for staying.",
+      "optional_routine": null
+    },
+    {
+      "name": "gantikarier-keahlian",
+      "topic": "Keahlian yang bisa dibawa dan yang perlu dipelajari.",
+      "instructions": "Goal: show what already counts in the new field. Audience: [nama Anda], and the people whose life is affected by the change. Tone: thoughtful, direct Indonesian that shows both sides. Output: table with present skill, proof, use in [bidang tujuan], gap, way to learn, time and cost to check; three gaps that matter most. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not call skills equal without proof, recommend an expensive course first, or invent job requirements. Ask for real vacancies.",
+      "reference_files": [
+        {
+          "name": "jembatan-keahlian_v1.0.xlsx",
+          "content": "Keahlian, bukti, dan kekurangan."
+        },
+        {
+          "name": "alasan-pindah_v1.0.md",
+          "content": "Hal yang ingin dipertahankan."
+        }
+      ],
+      "first_prompt": "Read alasan-pindah_v1.0.md. I will paste five vacancies in [bidang tujuan]. Compare them with my work as [pekerjaan sekarang] in Indonesian, and show the three gaps to close first.",
+      "optional_routine": null
+    },
+    {
+      "name": "gantikarier-percobaan",
+      "topic": "Obrolan dengan pelaku dan proyek percobaan.",
+      "instructions": "Goal: test the new field cheaply before a big decision. Audience: [nama Anda], and the people whose life is affected by the change. Tone: thoughtful, direct Indonesian that shows both sides. Output: people to talk to by role, ten questions, message to ask for 20 minutes, two small trial projects, and signs that say continue or stop. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not contact people for me, use the present employer's data or time, or treat one talk as proof.",
+      "reference_files": [
+        {
+          "name": "percobaan-kecil_v1.0.md",
+          "content": "Percobaan dan hasil."
+        },
+        {
+          "name": "jembatan-keahlian_v1.0.xlsx",
+          "content": "Kekurangan utama."
+        }
+      ],
+      "first_prompt": "Read jembatan-keahlian_v1.0.xlsx. Plan two small tests in Indonesian for the next month, write a message asking someone in [bidang tujuan] for a talk, and ten good questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "gantikarier-rencana",
+      "topic": "Tahap pindah, uang, dan waktu mengundurkan diri.",
+      "instructions": "Goal: move in steps that can be reversed for as long as possible. Audience: [nama Anda], and the people whose life is affected by the change. Tone: thoughtful, direct Indonesian that shows both sides. Output: plan with stages, condition for each next stage, savings needed, learning time, family agreement, contract duties to check, and a way back. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not advise resigning without income or savings, ignore the present contract, or hide the drop in income.",
+      "reference_files": [
+        {
+          "name": "rencana-pindah_v1.0.xlsx",
+          "content": "Tahap, syarat, dan uang."
+        },
+        {
+          "name": "percobaan-kecil_v1.0.md",
+          "content": "Hasil percobaan."
+        }
+      ],
+      "first_prompt": "Read percobaan-kecil_v1.0.md and alasan-pindah_v1.0.md. Write a transition plan in Indonesian with three stages, a condition for each, and the lowest savings I need before leaving.",
+      "optional_routine": {
+        "frequency": "Setiap akhir bulan",
+        "prompt": "Read the latest rencana-pindah and percobaan-kecil files. Write in Indonesian what was done, whether the condition for the next stage is met, and one step for next month."
+      }
+    },
+    {
+      "name": "gantikarier-cerita",
+      "topic": "CV peralihan, cerita singkat, dan jawaban.",
+      "instructions": "Goal: explain the change so that it sounds logical and true. Audience: [nama Anda], and the people whose life is affected by the change. Tone: thoughtful, direct Indonesian that shows both sides. Output: 60-second story, CV with skills and projects first, letter, answers to six doubts such as age, lower position or lack of experience. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not hide the old career, invent projects, or promise things that are not certain.",
+      "reference_files": [
+        {
+          "name": "cerita-karier_v1.0.md",
+          "content": "Cerita, CV, dan jawaban."
+        },
+        {
+          "name": "jembatan-keahlian_v1.0.xlsx",
+          "content": "Bukti keahlian."
+        }
+      ],
+      "first_prompt": "Read jembatan-keahlian_v1.0.xlsx and percobaan-kecil_v1.0.md. Write my 60-second story in Indonesian about moving from [pekerjaan sekarang] to [bidang tujuan], then practise six doubts an employer may have.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Uji bidang baru sebelum membayar kursus.",
+    "Tempel lima lowongan nyata, bukan daftar umum.",
+    "Tutup tiga kekurangan utama dulu.",
+    "Jalankan satu percobaan dalam satu waktu.",
+    "Tinjau rencana sebulan sekali."
+  ],
+  "handoff_flow": [
+    "inti: alasan dan batas risiko diteruskan ke keahlian.",
+    "keahlian: kekurangan utama diuji di percobaan.",
+    "percobaan: hasil yang meyakinkan masuk ke rencana.",
+    "rencana: bukti dan proyek dilampirkan ke cerita.",
+    "cerita: keputusan lanjut atau berhenti dicatat di inti."
+  ]
+}

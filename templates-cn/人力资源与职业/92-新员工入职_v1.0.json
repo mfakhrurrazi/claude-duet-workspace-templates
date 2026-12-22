@@ -1,0 +1,107 @@
+{
+  "group_name": "入职：[职位] - [公司名称]",
+  "group_purpose": "让[公司名称]的新[职位]在最初[入职期时长]内做好工作准备、认识团队并感到受欢迎。",
+  "target_user": "人力资源人员、主管或企业主",
+  "channels": [
+    {
+      "name": "onboarding-core",
+      "topic": "入职期目标、角色和正式政策。",
+      "instructions": "Goal: agree on what the new [职位] should know and do after [入职期时长]. Audience: a new [职位], the direct manager and a buddy in the team. Tone: warm, clear Simplified Chinese that does not assume insider knowledge. Output: one-page basis with goals per period, manager and buddy tasks, official policies supplied by [公司名称], open questions and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent policy, benefits or pay, store personal data of the new employee, or repeat notes from the selection process.",
+      "reference_files": [
+        {
+          "name": "onboarding-basis_v1.0.md",
+          "content": "目标、角色和政策。"
+        },
+        {
+          "name": "new-employee-feedback_v1.0.md",
+          "content": "以往新员工的反馈。"
+        }
+      ],
+      "first_prompt": "A new [职位] joins [公司名称]. Ask me up to seven questions, then write onboarding-basis_v1.0.md in Simplified Chinese with clear goals for the first [入职期时长].",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-preparation",
+      "topic": "账号、工具、工位和欢迎信息。",
+      "instructions": "Goal: have everything ready before the first day. Audience: a new [职位], the direct manager and a buddy in the team. Tone: warm, clear Simplified Chinese that does not assume insider knowledge. Output: checklist with task, owner, date and status; welcome message with place, time and what to bring; schedule of the first day with breaks and people to meet. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages without approval, ask for passwords, or request more personal documents than the company needs.",
+      "reference_files": [
+        {
+          "name": "first-day-preparation_v1.0.xlsx",
+          "content": "任务、负责人和状态。"
+        },
+        {
+          "name": "onboarding-basis_v1.0.md",
+          "content": "主管和伙伴的角色。"
+        }
+      ],
+      "first_prompt": "Read onboarding-basis_v1.0.md. Write a preparation checklist in Simplified Chinese from two weeks before to the first day, then a warm welcome message and the first-day schedule.",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-guide",
+      "topic": "工作方式、术语、关键人员和问答。",
+      "instructions": "Goal: answer the questions every new employee is shy to ask. Audience: a new [职位], the direct manager and a buddy in the team. Tone: warm, clear Simplified Chinese that does not assume insider knowledge. Output: guide of at most four pages with how the company works, who to ask, tools, working hours and leave as written in official policy, terms, and 15 short answers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill a policy gap with a guess, include jokes about colleagues, or copy confidential documents.",
+      "reference_files": [
+        {
+          "name": "new-employee-guide_v1.0.md",
+          "content": "指南内容和问答。"
+        },
+        {
+          "name": "onboarding-basis_v1.0.md",
+          "content": "可使用的正式政策。"
+        }
+      ],
+      "first_prompt": "Read onboarding-basis_v1.0.md. Write the new employee guide in Simplified Chinese. Mark each part where I must supply an official policy, and add 15 questions new people usually ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-role-learning",
+      "topic": "循序渐进的任务和所需技能。",
+      "instructions": "Goal: move the new [职位] from watching to working alone in small steps. Audience: a new [职位], the direct manager and a buddy in the team. Tone: warm, clear Simplified Chinese that does not assume insider knowledge. Output: weekly table with task, what to learn, who shows it, practice, sign of success and time; first small success in week one. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan full workload from the first day, set secret tests, or leave a week without contact with the manager.",
+      "reference_files": [
+        {
+          "name": "role-learning-plan_v1.0.xlsx",
+          "content": "任务、练习和成功标志。"
+        },
+        {
+          "name": "new-employee-guide_v1.0.md",
+          "content": "工具和工作方式。"
+        }
+      ],
+      "first_prompt": "Read onboarding-basis_v1.0.md. I will list the main duties of a [职位]. Make a weekly learning plan in Simplified Chinese for the first [入职期时长], starting with one small success.",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-feedback",
+      "topic": "定期沟通和流程改进。",
+      "instructions": "Goal: notice problems early and improve the process for the next person. Audience: a new [职位], the direct manager and a buddy in the team. Tone: warm, clear Simplified Chinese that does not assume insider knowledge. Output: questions for week one, month one and the end of the period; table of findings without names; support needed now; three process improvements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide whether an employee passes probation, share private remarks, or turn a friendly talk into an assessment.",
+      "reference_files": [
+        {
+          "name": "new-employee-feedback_v1.0.md",
+          "content": "问题、发现和改进。"
+        },
+        {
+          "name": "role-learning-plan_v1.0.xlsx",
+          "content": "学习进展。"
+        }
+      ],
+      "first_prompt": "Read role-learning-plan_v1.0.xlsx. Write short questions in Simplified Chinese for talks in week one, month one and at the end. After I paste answers without names, suggest three improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "做一份适用于多个职位的基础文件。",
+    "保留通用指南，只修改职位部分。",
+    "只粘贴需要的政策。",
+    "要求每周计划，不要每小时计划。",
+    "收集反馈后，每批新人改进一次。"
+  ],
+  "handoff_flow": [
+    "core：目标和角色转到 preparation 和 guide。",
+    "preparation：主管确认后分享首日安排。",
+    "guide：指南附到 role-learning。",
+    "role-learning：每周进展用于 feedback 沟通。",
+    "feedback：已确认的改进记录到 core。"
+  ]
+}

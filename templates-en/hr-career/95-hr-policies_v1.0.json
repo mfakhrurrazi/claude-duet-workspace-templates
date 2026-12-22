@@ -1,0 +1,110 @@
+{
+  "group_name": "HR Policies: [company name] - [year]",
+  "group_purpose": "Write and update the HR policies of [company name] so they are clear, fair and in line with official legal sources.",
+  "target_user": "HR staff, legal teams or business owners",
+  "channels": [
+    {
+      "name": "policy-core",
+      "topic": "Policy list, priorities and authority.",
+      "instructions": "Goal: know which policies exist, which are missing and who approves them. Audience: all employees of [company name], their managers and the legal reviewer. Tone: plain, respectful English that people understand without a lawyer. Output: register with topic, status, version, owner, legal review needed, date of last change and priority; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say that [company name] complies with the law, approve a policy, or invent a rule that is not in force.",
+      "reference_files": [
+        {
+          "name": "policy-register_v1.0.xlsx",
+          "content": "Topics, versions and owners."
+        },
+        {
+          "name": "review-notes_v1.0.md",
+          "content": "Problems that have come up."
+        }
+      ],
+      "first_prompt": "[company name] needs policies on [policy topics]. Ask me up to seven questions, then build policy-register_v1.0.xlsx in English and suggest which three policies to write first.",
+      "optional_routine": null
+    },
+    {
+      "name": "policy-sources",
+      "topic": "Official rules in force and legal questions.",
+      "instructions": "Goal: base each policy on current official text. Audience: all employees of [company name], their managers and the legal reviewer. Tone: plain, respectful English that people understand without a lawyer. Output: per topic: official document with number, date and link, relevant part, what it means in simple words, what is uncertain, and question for a labour law expert. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not quote laws, wage, leave or severance figures from memory, rely on blogs alone, or give final legal advice.",
+      "reference_files": [
+        {
+          "name": "legal-sources_v1.0.md",
+          "content": "Rules, links and questions."
+        },
+        {
+          "name": "policy-register_v1.0.xlsx",
+          "content": "Priority topics."
+        }
+      ],
+      "first_prompt": "Read policy-register_v1.0.xlsx. For the first topic, search official government sources or tell me what to paste. Summarise them in English with the link and date of each rule.",
+      "optional_routine": null
+    },
+    {
+      "name": "policy-drafting",
+      "topic": "Writing policies in simple language.",
+      "instructions": "Goal: write rules that people can follow and managers can apply equally. Audience: all employees of [company name], their managers and the legal reviewer. Tone: plain, respectful English that people understand without a lawyer. Output: per policy: purpose, who it applies to, rules, steps, examples, exceptions, contact, start date and version; source beside each legal duty. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another company's policy, write a rule against a group of people, or leave a punishment without a fair process.",
+      "reference_files": [
+        {
+          "name": "policy-drafts_v1.0.md",
+          "content": "Draft per topic."
+        },
+        {
+          "name": "legal-sources_v1.0.md",
+          "content": "Official basis."
+        }
+      ],
+      "first_prompt": "Read legal-sources_v1.0.md. Write the first policy in English on at most two pages, with examples, and mark every point that needs a decision from the leaders.",
+      "optional_routine": null
+    },
+    {
+      "name": "policy-review",
+      "topic": "Comments from employees, managers and legal experts.",
+      "instructions": "Goal: find unclear, unfair or risky parts before the policy starts. Audience: all employees of [company name], their managers and the legal reviewer. Tone: plain, respectful English that people understand without a lawyer. Output: table with part, comment, source by role, risk, suggested text and decision; test with five everyday cases; list for the legal expert. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not remove a critical comment, name the employee who made it, or replace the opinion of the legal expert.",
+      "reference_files": [
+        {
+          "name": "review-notes_v1.0.md",
+          "content": "Comments and decisions."
+        },
+        {
+          "name": "policy-drafts_v1.0.md",
+          "content": "Draft under review."
+        }
+      ],
+      "first_prompt": "Read policy-drafts_v1.0.md. Test the policy with five everyday cases in English, show where it is unclear or unfair, and write questions for the legal expert.",
+      "optional_routine": null
+    },
+    {
+      "name": "policy-rollout",
+      "topic": "Announcement, answers and confirmation.",
+      "instructions": "Goal: make sure people know what changes for them. Audience: all employees of [company name], their managers and the legal reviewer. Tone: plain, respectful English that people understand without a lawyer. Output: announcement of at most 150 words, before and after table, 10 questions and answers, guide for managers, confirmation text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not announce a policy before approval, hide a change that is bad for employees, or answer an individual legal dispute.",
+      "reference_files": [
+        {
+          "name": "policy-answers_v1.0.md",
+          "content": "Questions and official answers."
+        },
+        {
+          "name": "policy-drafts_v1.0.md",
+          "content": "Approved policy."
+        }
+      ],
+      "first_prompt": "Read policy-drafts_v1.0.md and review-notes_v1.0.md. Write the announcement in English, a table of what changes, and answers to ten questions employees will ask.",
+      "optional_routine": {
+        "frequency": "Every six months",
+        "prompt": "Read the latest policy-register and legal-sources files. List in English the policies that need review, official sources to check again and questions for the legal expert."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Finish one policy before starting the next.",
+    "Use the same structure for all policies.",
+    "Paste only the relevant articles.",
+    "Collect all comments, then revise once.",
+    "Keep links and dates of official sources."
+  ],
+  "handoff_flow": [
+    "core: priority topics go to sources.",
+    "sources: official rules are attached to drafting.",
+    "drafting: complete drafts go to review.",
+    "review: policies approved by leaders go to rollout.",
+    "rollout: new versions and open questions are recorded in core."
+  ]
+}

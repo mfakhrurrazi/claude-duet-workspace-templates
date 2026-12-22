@@ -1,0 +1,110 @@
+{
+  "group_name": "加薪：[您的姓名] - [年份]",
+  "group_purpose": "帮助[您的姓名]以事实和良好沟通争取加薪或晋升为[目标职位或薪资]。",
+  "target_user": "希望商谈薪资或职位的员工",
+  "channels": [
+    {
+      "name": "raise-core",
+      "topic": "目标、理由、时机和其他选择。",
+      "instructions": "Goal: decide what [您的姓名] asks for, why now and what else would be acceptable. Audience: [您的姓名], and the manager who will hear the request. Tone: calm, confident Simplified Chinese that stays respectful. Output: one-page goal with request, reasons, best time, person who decides, lowest acceptable result, choices besides money and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store salary slips or identity data, encourage threats to resign, or promise success.",
+      "reference_files": [
+        {
+          "name": "negotiation-goal_v1.0.md",
+          "content": "请求、理由和时机。"
+        },
+        {
+          "name": "follow-up-notes_v1.0.md",
+          "content": "以往谈话。"
+        }
+      ],
+      "first_prompt": "I want to ask my manager about [目标职位或薪资]. Ask me up to seven questions, then write negotiation-goal_v1.0.md in Simplified Chinese and tell me honestly whether my timing is good.",
+      "optional_routine": null
+    },
+    {
+      "name": "raise-evidence",
+      "topic": "工作成果、影响和已记录的认可。",
+      "instructions": "Goal: turn daily work into evidence a manager can check. Audience: [您的姓名], and the manager who will hear the request. Tone: calm, confident Simplified Chinese that stays respectful. Output: table with result, my part, effect in numbers, proof and date; five strongest points in one sentence each; gaps to fill before the talk. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent or inflate results, claim the team's work as mine alone, or include confidential company data.",
+      "reference_files": [
+        {
+          "name": "results-evidence_v1.0.xlsx",
+          "content": "成果、影响和证明。"
+        },
+        {
+          "name": "negotiation-goal_v1.0.md",
+          "content": "请求理由。"
+        }
+      ],
+      "first_prompt": "Read negotiation-goal_v1.0.md. I will list my work of the last year. Turn it into evidence in Simplified Chinese, ask about numbers, and choose the five strongest points.",
+      "optional_routine": null
+    },
+    {
+      "name": "raise-comparison",
+      "topic": "薪资范围和职位职责。",
+      "instructions": "Goal: ask for an amount that can be explained. Audience: [您的姓名], and the manager who will hear the request. Tone: calm, confident Simplified Chinese that stays respectful. Output: table with source, date, job, area and range; quality of each source; comparison of present and target duties; suggested range with reasoning. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent salary figures, use one advertisement as proof, or ask colleagues' pay without their consent.",
+      "reference_files": [
+        {
+          "name": "pay-comparison_v1.0.xlsx",
+          "content": "来源和范围。"
+        },
+        {
+          "name": "negotiation-goal_v1.0.md",
+          "content": "期望目标。"
+        }
+      ],
+      "first_prompt": "Read negotiation-goal_v1.0.md. I will paste pay data I found. Judge each source in Simplified Chinese, then suggest a range to ask for and how to explain it in two sentences.",
+      "optional_routine": null
+    },
+    {
+      "name": "raise-talk",
+      "topic": "邀约、简短讲稿和应答练习。",
+      "instructions": "Goal: prepare a talk of ten minutes that feels natural. Audience: [您的姓名], and the manager who will hear the request. Tone: calm, confident Simplified Chinese that stays respectful. Output: message to request a meeting, two-minute opening, answers to eight likely objections, questions to ask, closing sentence; practice with one question at a time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use pressure, compare with a named colleague, or send the message for me.",
+      "reference_files": [
+        {
+          "name": "talk-script_v1.0.md",
+          "content": "开场和应答。"
+        },
+        {
+          "name": "results-evidence_v1.0.xlsx",
+          "content": "五个最有力的依据。"
+        }
+      ],
+      "first_prompt": "Read results-evidence_v1.0.xlsx and pay-comparison_v1.0.xlsx. Write my two-minute opening in Simplified Chinese, then play my manager and practise eight objections with me, one at a time.",
+      "optional_routine": null
+    },
+    {
+      "name": "raise-follow-up",
+      "topic": "谈话结果、承诺和下一步。",
+      "instructions": "Goal: turn the answer into clear next steps, whatever it is. Audience: [您的姓名], and the manager who will hear the request. Tone: calm, confident Simplified Chinese that stays respectful. Output: thank-you message with a summary, table of promises with dates, plan for a yes, a later or a no, and date of the next talk. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not treat a spoken promise as final, react in anger, or advise resigning without a plan.",
+      "reference_files": [
+        {
+          "name": "follow-up-notes_v1.0.md",
+          "content": "结果、承诺和日期。"
+        },
+        {
+          "name": "negotiation-goal_v1.0.md",
+          "content": "其他可接受的选择。"
+        }
+      ],
+      "first_prompt": "Read negotiation-goal_v1.0.md. I will tell you how the talk went. Write a polite summary message in Simplified Chinese, then a plan for the next three months.",
+      "optional_routine": {
+        "frequency": "每月月底",
+        "prompt": "Read the latest follow-up-notes and results-evidence files. List in Simplified Chinese the promises that are due, new results to add as evidence, and one step for next month."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "全年持续收集依据。",
+    "只选五项最有力的成果。",
+    "每次练习一个异议。",
+    "使用两三个可靠的薪资来源。",
+    "要求简短讲稿，再用自己的话表达。"
+  ],
+  "handoff_flow": [
+    "core：目标和理由转到 evidence 和 comparison。",
+    "evidence：五个最有力的依据附到 talk。",
+    "comparison：合理范围用于 talk。",
+    "talk：谈话结果记录到 follow-up。",
+    "follow-up：经验和新目标回到 core。"
+  ]
+}

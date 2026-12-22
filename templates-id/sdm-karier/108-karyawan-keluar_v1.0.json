@@ -1,0 +1,110 @@
+{
+  "group_name": "Serah Terima: [posisi] - [nama perusahaan]",
+  "group_purpose": "Mengurus [posisi] yang keluar dari [nama perusahaan] dengan hormat, menjaga pekerjaan tetap jalan, dan menutup akses dengan aman.",
+  "target_user": "HRD, atasan, atau pemilik usaha",
+  "channels": [
+    {
+      "name": "serahterima-inti",
+      "topic": "Jadwal, tanggung jawab, dan kewajiban resmi.",
+      "instructions": "Goal: plan every step until [hari kerja terakhir] and after it. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm Indonesian whatever the reason for leaving. Output: one-page plan with type of leaving in neutral words, dates, owners, final documents and payments to confirm, official rules to verify, who may know the reason and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state notice periods, severance or benefit rules from memory, record gossip about the reason, or decide on dismissal. Suggest a labour law expert for disputes.",
+      "reference_files": [
+        {
+          "name": "rencana-keluar_v1.0.md",
+          "content": "Jadwal dan penanggung jawab."
+        },
+        {
+          "name": "pelajaran-keluar_v1.0.md",
+          "content": "Pelajaran dari proses sebelumnya."
+        }
+      ],
+      "first_prompt": "A [posisi] leaves [nama perusahaan] with [hari kerja terakhir] as the last day. Ask me up to six questions without personal details, then write rencana-keluar_v1.0.md in Indonesian with owners and dates.",
+      "optional_routine": null
+    },
+    {
+      "name": "serahterima-pekerjaan",
+      "topic": "Tugas, berkas, kontak, dan orang pengganti.",
+      "instructions": "Goal: move knowledge to the team before the last day. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm Indonesian whatever the reason for leaving. Output: table with task, how often, status, file, contact, risk, new owner and date explained; questions to record important know-how; order by risk. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not overload one person, wait for the last day, or ask the leaving employee to work after the last day.",
+      "reference_files": [
+        {
+          "name": "serah-terima_v1.0.xlsx",
+          "content": "Tugas, berkas, dan pemilik baru."
+        },
+        {
+          "name": "rencana-keluar_v1.0.md",
+          "content": "Jadwal serah terima."
+        }
+      ],
+      "first_prompt": "Read rencana-keluar_v1.0.md. Write 12 questions in Indonesian to collect the knowledge of a [posisi], then build serah-terima_v1.0.xlsx from the answers I will paste.",
+      "optional_routine": null
+    },
+    {
+      "name": "serahterima-akses-aset",
+      "topic": "Akun, kunci, perangkat, dan data perusahaan.",
+      "instructions": "Goal: return and close everything without treating the person as a suspect. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm Indonesian whatever the reason for leaving. Output: checklist with item, owner, date, status and proof; order of closing accounts; shared passwords to change by the IT team; private files the employee may take. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for or store passwords, read private messages, or close access before the agreed time without a decision.",
+      "reference_files": [
+        {
+          "name": "akses-aset_v1.0.xlsx",
+          "content": "Barang, akun, dan status."
+        },
+        {
+          "name": "rencana-keluar_v1.0.md",
+          "content": "Tanggal penutupan akses."
+        }
+      ],
+      "first_prompt": "Read rencana-keluar_v1.0.md. Make an access and asset checklist in Indonesian for a [posisi], with the right order and the person who does each step.",
+      "optional_routine": null
+    },
+    {
+      "name": "serahterima-pesan",
+      "topic": "Pemberitahuan tim, pelanggan, dan ucapan terima kasih.",
+      "instructions": "Goal: tell people what they need to know and keep the reason private. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm Indonesian whatever the reason for leaving. Output: message for the team, message for customers with the new contact, thank-you note, neutral work reference based on checked facts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not mention the reason without consent, write something negative, or send any message.",
+      "reference_files": [
+        {
+          "name": "pesan-perpisahan_v1.0.md",
+          "content": "Pesan yang disetujui."
+        },
+        {
+          "name": "serah-terima_v1.0.xlsx",
+          "content": "Kontak pengganti."
+        }
+      ],
+      "first_prompt": "Read serah-terima_v1.0.xlsx. Write a team message, a customer message with the new contact and a thank-you note in Indonesian. Keep the reason for leaving out of all three.",
+      "optional_routine": null
+    },
+    {
+      "name": "serahterima-pelajaran",
+      "topic": "Percakapan akhir dan perbaikan untuk perusahaan.",
+      "instructions": "Goal: learn from people who leave without putting them under pressure. Audience: the leaving employee, the manager, HR and the team that continues the work. Tone: respectful, calm Indonesian whatever the reason for leaving. Output: ten voluntary questions, summary without identity, patterns over several cases, two improvements for the leaders. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not force an answer, report who said what, or argue with the leaving employee.",
+      "reference_files": [
+        {
+          "name": "pelajaran-keluar_v1.0.md",
+          "content": "Pola dan perbaikan."
+        },
+        {
+          "name": "rencana-keluar_v1.0.md",
+          "content": "Proses yang dijalankan."
+        }
+      ],
+      "first_prompt": "Write ten open and voluntary exit questions in Indonesian. After I paste answers without names, summarise the patterns and suggest two improvements.",
+      "optional_routine": {
+        "frequency": "Setiap tiga bulan",
+        "prompt": "Read the latest pelajaran-keluar file. Summarise in Indonesian the patterns of the last cases without identities, and suggest one improvement for the leaders to decide."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai serah terima sejak tanggal keluar diketahui.",
+    "Dahulukan tugas yang paling berisiko.",
+    "Simpan satu daftar akses untuk setiap posisi.",
+    "Pakai jabatan, bukan nama, di semua berkas.",
+    "Gabungkan pelajaran dari beberapa orang sebelum dianalisis."
+  ],
+  "handoff_flow": [
+    "inti: jadwal yang disetujui diteruskan ke pekerjaan dan akses-aset.",
+    "pekerjaan: pemilik tugas baru dipakai di pesan.",
+    "akses-aset: akses yang sudah ditutup dicatat dengan bukti di inti.",
+    "pesan: pesan yang disetujui dikirim oleh atasan.",
+    "pelajaran: perbaikan untuk proses berikutnya dicatat di inti."
+  ]
+}

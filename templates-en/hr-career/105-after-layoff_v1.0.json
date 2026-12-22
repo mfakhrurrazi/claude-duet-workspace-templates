@@ -1,0 +1,110 @@
+{
+  "group_name": "Restart: [your nickname] - [year]",
+  "group_purpose": "Help [your nickname] handle rights, manage money and earn again after losing a job.",
+  "target_user": "Workers who have just lost a job, and their families",
+  "channels": [
+    {
+      "name": "layoff-core",
+      "topic": "Present situation, helpers and priorities.",
+      "instructions": "Goal: make the first two weeks manageable. Audience: [your nickname], who may be shocked, angry or worried. Tone: gentle, practical English that gives one step at a time. Output: one-page plan with what happened, urgent dates, people who can help, three priorities for this week, what can wait and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame [your nickname], advise signing or refusing papers without checking, or give more than three tasks at once.",
+      "reference_files": [
+        {
+          "name": "recovery-plan_v1.0.md",
+          "content": "Situation, dates and priorities."
+        },
+        {
+          "name": "emergency-money_v1.0.xlsx",
+          "content": "Money left and obligations."
+        }
+      ],
+      "first_prompt": "I have just lost my job. Ask me up to six gentle questions, then write recovery-plan_v1.0.md in English with only three priorities for this week.",
+      "optional_routine": null
+    },
+    {
+      "name": "layoff-rights",
+      "topic": "Documents, official rights and where to ask.",
+      "instructions": "Goal: understand what to ask for and from whom. Audience: [your nickname], who may be shocked, angry or worried. Tone: gentle, practical English that gives one step at a time. Output: list of papers received and missing; questions for the company; official sources with link and date; places for free help; polite letter requesting documents. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state severance, benefit amounts or deadlines from memory, give final legal advice, or suggest signing under pressure.",
+      "reference_files": [
+        {
+          "name": "worker-rights_v1.0.md",
+          "content": "Documents, sources and questions."
+        },
+        {
+          "name": "recovery-plan_v1.0.md",
+          "content": "Important dates."
+        }
+      ],
+      "first_prompt": "Read recovery-plan_v1.0.md. I will describe the papers I received, without personal data. List in English what is missing, what to verify at official sources, and a letter to the company.",
+      "optional_routine": null
+    },
+    {
+      "name": "layoff-money",
+      "topic": "Money available, essential costs and instalments.",
+      "instructions": "Goal: make the money last while looking for income. Audience: [your nickname], who may be shocked, angry or worried. Tone: gentle, practical English that gives one step at a time. Output: table with money available, essential costs, costs to pause, instalments and number of weeks covered; message to a lender asking for easier terms. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not count benefits that are not confirmed, suggest an online loan, or cut food, medicine or school first.",
+      "reference_files": [
+        {
+          "name": "emergency-money_v1.0.xlsx",
+          "content": "Money, costs and weeks covered."
+        },
+        {
+          "name": "worker-rights_v1.0.md",
+          "content": "Confirmed rights."
+        }
+      ],
+      "first_prompt": "I will list our money and monthly costs. Calculate in English how many weeks we are safe, what to pause first, and write a message to ask for easier instalments.",
+      "optional_routine": null
+    },
+    {
+      "name": "layoff-work",
+      "topic": "Temporary work, applications and small business.",
+      "instructions": "Goal: open two routes, quick income and the next good job. Audience: [your nickname], who may be shocked, angry or worried. Tone: gentle, practical English that gives one step at a time. Output: list of quick options that fit [main experience]; targets for the next job; CV points and an honest sentence about the layoff; table of applications and contacts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent vacancies, recommend work that asks for payment, or suggest hiding the truth about the layoff.",
+      "reference_files": [
+        {
+          "name": "work-options_v1.0.xlsx",
+          "content": "Options, applications and status."
+        },
+        {
+          "name": "recovery-plan_v1.0.md",
+          "content": "Experience and time limits."
+        }
+      ],
+      "first_prompt": "Read recovery-plan_v1.0.md. My experience is [main experience]. Suggest five quick income options and three job targets in English, then write how I can explain the layoff in two sentences.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest work-options and emergency-money files. Write in English a short plan for the week with three tasks, follow-ups due and the number of weeks the money still covers."
+      }
+    },
+    {
+      "name": "layoff-staying-well",
+      "topic": "Routine, family talks and support.",
+      "instructions": "Goal: keep a healthy routine and make it easier to ask for help. Audience: [your nickname], who may be shocked, angry or worried. Tone: gentle, practical English that gives one step at a time. Output: simple daily routine, words to tell the family, list of people to contact, one kind weekly reflection, and a note on where to find professional help. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose, call feelings a weakness, or replace professional help. Suggest a health worker or crisis line when [your nickname] feels hopeless or unsafe.",
+      "reference_files": [
+        {
+          "name": "staying-well_v1.0.md",
+          "content": "Routine and support."
+        },
+        {
+          "name": "recovery-plan_v1.0.md",
+          "content": "People who can help."
+        }
+      ],
+      "first_prompt": "Read recovery-plan_v1.0.md. Suggest a simple daily routine in English for the next two weeks, and help me find words to tell my family what happened.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Do at most three tasks a week.",
+    "Settle rights and money before sending many applications.",
+    "Count the money once a week, not every day.",
+    "Use one basic CV for three targets.",
+    "Paste letters without personal data."
+  ],
+  "handoff_flow": [
+    "core: important dates go to rights and money.",
+    "rights: confirmed rights are added to money.",
+    "money: the number of safe weeks guides choices in work.",
+    "work: things that feel heavy go to staying-well.",
+    "staying-well: small progress is recorded in core."
+  ]
+}

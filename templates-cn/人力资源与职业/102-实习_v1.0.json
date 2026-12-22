@@ -1,0 +1,110 @@
+{
+  "group_name": "实习：[您的姓名] - [实习领域]",
+  "group_purpose": "帮助[您的姓名]获得[实习领域]的实习机会、认真学习并写好报告。",
+  "target_user": "大学生、职校学生或应届毕业生",
+  "channels": [
+    {
+      "name": "internship-core",
+      "topic": "学习目标、学校要求和日程。",
+      "instructions": "Goal: know what [您的姓名] wants to learn and what the school or programme requires. Audience: [您的姓名], the school or campus supervisor and the company mentor. Tone: polite, simple Simplified Chinese suited to a beginner at work. Output: one-page goals with skills to learn, [实习时长], official requirements supplied by the campus or programme, preferred places, costs and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent campus or programme rules, store student numbers, or accept work that has nothing to do with learning without saying so.",
+      "reference_files": [
+        {
+          "name": "internship-goals_v1.0.md",
+          "content": "目标、要求和日程。"
+        },
+        {
+          "name": "internship-outcomes_v1.0.md",
+          "content": "已具备的能力。"
+        }
+      ],
+      "first_prompt": "I am looking for an internship in [实习领域] for [实习时长]. Ask me up to seven questions, then write internship-goals_v1.0.md in Simplified Chinese and list the official requirements I must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "internship-search",
+      "topic": "实习单位、申请和面试。",
+      "instructions": "Goal: find places where [您的姓名] will really learn. Audience: [您的姓名], the school or campus supervisor and the company mentor. Tone: polite, simple Simplified Chinese suited to a beginner at work. Output: table with place, tasks, allowance as stated by the company, mentor, closing date, status; short application email; ten interview questions; warning signs. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent openings, send applications, or suggest a place that asks for money.",
+      "reference_files": [
+        {
+          "name": "internship-places_v1.0.xlsx",
+          "content": "单位、任务和状态。"
+        },
+        {
+          "name": "internship-goals_v1.0.md",
+          "content": "学习目标。"
+        }
+      ],
+      "first_prompt": "Read internship-goals_v1.0.md. I will paste internship openings. Compare them in Simplified Chinese by what I can learn, then write a short application email for the best one.",
+      "optional_routine": null
+    },
+    {
+      "name": "internship-journal",
+      "topic": "每日记录、任务和问题。",
+      "instructions": "Goal: keep notes that help learning and make the report easy. Audience: [您的姓名], the school or campus supervisor and the company mentor. Tone: polite, simple Simplified Chinese suited to a beginner at work. Output: per day in five lines: task, what I learned, difficulty, question, proof allowed by the company; weekly summary; polite questions for the mentor. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not record company secrets or customer data, invent activities, or write complaints about named people.",
+      "reference_files": [
+        {
+          "name": "internship-journal_v1.0.md",
+          "content": "每日记录。"
+        },
+        {
+          "name": "internship-goals_v1.0.md",
+          "content": "希望学习的技能。"
+        }
+      ],
+      "first_prompt": "I will write what I did today in free words. Turn it into five lines in Simplified Chinese for internship-journal_v1.0.md, then suggest one good question for my mentor tomorrow.",
+      "optional_routine": {
+        "frequency": "每周五下午",
+        "prompt": "Read the latest internship-journal file. Write a weekly summary in Simplified Chinese: tasks done, skills gained, difficulties and two questions for the mentor."
+      }
+    },
+    {
+      "name": "internship-report",
+      "topic": "报告、演示和公司批准。",
+      "instructions": "Goal: write an honest report from the journal and follow the campus format. Audience: [您的姓名], the school or campus supervisor and the company mentor. Tone: polite, simple Simplified Chinese suited to a beginner at work. Output: outline in the campus format, draft per chapter from the journal, list of data that needs company permission, slides in outline, likely questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write activities that did not happen, publish company data without permission, or invent references. Ask for the campus format if it is missing.",
+      "reference_files": [
+        {
+          "name": "internship-report_v1.0.md",
+          "content": "报告提纲和草稿。"
+        },
+        {
+          "name": "internship-journal_v1.0.md",
+          "content": "完整实习日志。"
+        }
+      ],
+      "first_prompt": "Read internship-journal_v1.0.md. I will paste the campus format. Make a report outline in Simplified Chinese, show which journal notes belong in each chapter, and list missing data.",
+      "optional_routine": null
+    },
+    {
+      "name": "internship-outcomes",
+      "topic": "作品集、推荐信和下一步。",
+      "instructions": "Goal: turn the internship into something useful for the next job. Audience: [您的姓名], the school or campus supervisor and the company mentor. Tone: polite, simple Simplified Chinese suited to a beginner at work. Output: skills with proof, three lines for the CV, request for feedback and a reference, thank-you message, plan for keeping in touch. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write a reference in the mentor's name without their request, exaggerate my role, or expect a job offer as certain.",
+      "reference_files": [
+        {
+          "name": "internship-outcomes_v1.0.md",
+          "content": "能力、证明和联系人。"
+        },
+        {
+          "name": "internship-report_v1.0.md",
+          "content": "已批准的报告。"
+        }
+      ],
+      "first_prompt": "Read internship-report_v1.0.md and internship-journal_v1.0.md. Write three CV lines in Simplified Chinese, a portfolio description without confidential data, and a thank-you message that asks for feedback.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每天写五行日志。",
+    "最多比较五个单位。",
+    "从第二周起逐章写报告。",
+    "开始时粘贴一次学校格式。",
+    "发送每周总结，不要发送全部日志。"
+  ],
+  "handoff_flow": [
+    "core：学习目标转到 search。",
+    "search：确定单位后更新日程并开始 journal。",
+    "journal：每周日志附到 report。",
+    "report：已批准的报告转到 outcomes。",
+    "outcomes：新能力记录到 core，用于下一步计划。"
+  ]
+}

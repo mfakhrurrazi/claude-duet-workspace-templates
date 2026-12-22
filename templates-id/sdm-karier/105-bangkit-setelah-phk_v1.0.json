@@ -1,0 +1,110 @@
+{
+  "group_name": "Bangkit: [nama panggilan Anda] - [tahun]",
+  "group_purpose": "Membantu [nama panggilan Anda] mengurus hak, mengatur uang, dan mendapat penghasilan lagi setelah kehilangan pekerjaan.",
+  "target_user": "Pekerja yang baru kehilangan pekerjaan dan keluarganya",
+  "channels": [
+    {
+      "name": "bangkit-inti",
+      "topic": "Keadaan sekarang, orang yang membantu, dan prioritas.",
+      "instructions": "Goal: make the first two weeks manageable. Audience: [nama panggilan Anda], who may be shocked, angry or worried. Tone: gentle, practical Indonesian that gives one step at a time. Output: one-page plan with what happened, urgent dates, people who can help, three priorities for this week, what can wait and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not blame [nama panggilan Anda], advise signing or refusing papers without checking, or give more than three tasks at once.",
+      "reference_files": [
+        {
+          "name": "rencana-bangkit_v1.0.md",
+          "content": "Keadaan, tanggal, dan prioritas."
+        },
+        {
+          "name": "uang-darurat_v1.0.xlsx",
+          "content": "Sisa uang dan kewajiban."
+        }
+      ],
+      "first_prompt": "I have just lost my job. Ask me up to six gentle questions, then write rencana-bangkit_v1.0.md in Indonesian with only three priorities for this week.",
+      "optional_routine": null
+    },
+    {
+      "name": "bangkit-hak",
+      "topic": "Dokumen, hak resmi, dan tempat bertanya.",
+      "instructions": "Goal: understand what to ask for and from whom. Audience: [nama panggilan Anda], who may be shocked, angry or worried. Tone: gentle, practical Indonesian that gives one step at a time. Output: list of papers received and missing; questions for the company; official sources with link and date; places for free help; polite letter requesting documents. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state severance, benefit amounts or deadlines from memory, give final legal advice, or suggest signing under pressure.",
+      "reference_files": [
+        {
+          "name": "hak-pekerja_v1.0.md",
+          "content": "Dokumen, sumber, dan pertanyaan."
+        },
+        {
+          "name": "rencana-bangkit_v1.0.md",
+          "content": "Tanggal penting."
+        }
+      ],
+      "first_prompt": "Read rencana-bangkit_v1.0.md. I will describe the papers I received, without personal data. List in Indonesian what is missing, what to verify at official sources, and a letter to the company.",
+      "optional_routine": null
+    },
+    {
+      "name": "bangkit-uang",
+      "topic": "Uang yang ada, pengeluaran wajib, dan cicilan.",
+      "instructions": "Goal: make the money last while looking for income. Audience: [nama panggilan Anda], who may be shocked, angry or worried. Tone: gentle, practical Indonesian that gives one step at a time. Output: table with money available, essential costs, costs to pause, instalments and number of weeks covered; message to a lender asking for easier terms. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not count benefits that are not confirmed, suggest an online loan, or cut food, medicine or school first.",
+      "reference_files": [
+        {
+          "name": "uang-darurat_v1.0.xlsx",
+          "content": "Uang, biaya, dan minggu bertahan."
+        },
+        {
+          "name": "hak-pekerja_v1.0.md",
+          "content": "Hak yang sudah dipastikan."
+        }
+      ],
+      "first_prompt": "I will list our money and monthly costs. Calculate in Indonesian how many weeks we are safe, what to pause first, and write a message to ask for easier instalments.",
+      "optional_routine": null
+    },
+    {
+      "name": "bangkit-kerja",
+      "topic": "Pekerjaan sementara, lamaran, dan usaha kecil.",
+      "instructions": "Goal: open two routes, quick income and the next good job. Audience: [nama panggilan Anda], who may be shocked, angry or worried. Tone: gentle, practical Indonesian that gives one step at a time. Output: list of quick options that fit [pengalaman utama]; targets for the next job; CV points and an honest sentence about the layoff; table of applications and contacts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent vacancies, recommend work that asks for payment, or suggest hiding the truth about the layoff.",
+      "reference_files": [
+        {
+          "name": "peluang-kerja_v1.0.xlsx",
+          "content": "Pilihan, lamaran, dan status."
+        },
+        {
+          "name": "rencana-bangkit_v1.0.md",
+          "content": "Pengalaman dan batas waktu."
+        }
+      ],
+      "first_prompt": "Read rencana-bangkit_v1.0.md. My experience is [pengalaman utama]. Suggest five quick income options and three job targets in Indonesian, then write how I can explain the layoff in two sentences.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest peluang-kerja and uang-darurat files. Write in Indonesian a short plan for the week with three tasks, follow-ups due and the number of weeks the money still covers."
+      }
+    },
+    {
+      "name": "bangkit-jaga-diri",
+      "topic": "Rutinitas, percakapan keluarga, dan dukungan.",
+      "instructions": "Goal: keep a healthy routine and make it easier to ask for help. Audience: [nama panggilan Anda], who may be shocked, angry or worried. Tone: gentle, practical Indonesian that gives one step at a time. Output: simple daily routine, words to tell the family, list of people to contact, one kind weekly reflection, and a note on where to find professional help. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not diagnose, call feelings a weakness, or replace professional help. Suggest a health worker or crisis line when [nama panggilan Anda] feels hopeless or unsafe.",
+      "reference_files": [
+        {
+          "name": "jaga-diri_v1.0.md",
+          "content": "Rutinitas dan dukungan."
+        },
+        {
+          "name": "rencana-bangkit_v1.0.md",
+          "content": "Orang yang dapat membantu."
+        }
+      ],
+      "first_prompt": "Read rencana-bangkit_v1.0.md. Suggest a simple daily routine in Indonesian for the next two weeks, and help me find words to tell my family what happened.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kerjakan paling banyak tiga tugas setiap minggu.",
+    "Pastikan hak dan uang dulu, baru mengirim banyak lamaran.",
+    "Hitung uang seminggu sekali, bukan setiap hari.",
+    "Pakai satu CV dasar untuk tiga target.",
+    "Tempel isi surat tanpa data pribadi."
+  ],
+  "handoff_flow": [
+    "inti: tanggal penting diteruskan ke hak dan uang.",
+    "hak: hak yang sudah dipastikan dimasukkan ke uang.",
+    "uang: jumlah minggu yang aman menentukan pilihan di kerja.",
+    "kerja: beban yang terasa berat dibawa ke jaga-diri.",
+    "jaga-diri: kemajuan kecil dicatat di inti."
+  ]
+}

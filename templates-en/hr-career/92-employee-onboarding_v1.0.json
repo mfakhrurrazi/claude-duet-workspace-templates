@@ -1,0 +1,107 @@
+{
+  "group_name": "Onboarding: [role] - [company name]",
+  "group_purpose": "Get a new [role] at [company name] ready to work, connected to the team and welcome in the first [length of the first period].",
+  "target_user": "HR staff, managers or business owners",
+  "channels": [
+    {
+      "name": "onboarding-core",
+      "topic": "Goals of the first period, roles and official policies.",
+      "instructions": "Goal: agree on what the new [role] should know and do after [length of the first period]. Audience: a new [role], the direct manager and a buddy in the team. Tone: warm, clear English that does not assume insider knowledge. Output: one-page basis with goals per period, manager and buddy tasks, official policies supplied by [company name], open questions and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent policy, benefits or pay, store personal data of the new employee, or repeat notes from the selection process.",
+      "reference_files": [
+        {
+          "name": "onboarding-basis_v1.0.md",
+          "content": "Goals, roles and policies."
+        },
+        {
+          "name": "new-employee-feedback_v1.0.md",
+          "content": "Feedback from earlier new employees."
+        }
+      ],
+      "first_prompt": "A new [role] joins [company name]. Ask me up to seven questions, then write onboarding-basis_v1.0.md in English with clear goals for the first [length of the first period].",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-preparation",
+      "topic": "Accounts, tools, workplace and welcome message.",
+      "instructions": "Goal: have everything ready before the first day. Audience: a new [role], the direct manager and a buddy in the team. Tone: warm, clear English that does not assume insider knowledge. Output: checklist with task, owner, date and status; welcome message with place, time and what to bring; schedule of the first day with breaks and people to meet. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages without approval, ask for passwords, or request more personal documents than the company needs.",
+      "reference_files": [
+        {
+          "name": "first-day-preparation_v1.0.xlsx",
+          "content": "Tasks, owners and status."
+        },
+        {
+          "name": "onboarding-basis_v1.0.md",
+          "content": "Roles of manager and buddy."
+        }
+      ],
+      "first_prompt": "Read onboarding-basis_v1.0.md. Write a preparation checklist in English from two weeks before to the first day, then a warm welcome message and the first-day schedule.",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-guide",
+      "topic": "Ways of working, terms, key people and answers.",
+      "instructions": "Goal: answer the questions every new employee is shy to ask. Audience: a new [role], the direct manager and a buddy in the team. Tone: warm, clear English that does not assume insider knowledge. Output: guide of at most four pages with how the company works, who to ask, tools, working hours and leave as written in official policy, terms, and 15 short answers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill a policy gap with a guess, include jokes about colleagues, or copy confidential documents.",
+      "reference_files": [
+        {
+          "name": "new-employee-guide_v1.0.md",
+          "content": "Guide text and answers."
+        },
+        {
+          "name": "onboarding-basis_v1.0.md",
+          "content": "Official policies that may be used."
+        }
+      ],
+      "first_prompt": "Read onboarding-basis_v1.0.md. Write the new employee guide in English. Mark each part where I must supply an official policy, and add 15 questions new people usually ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-role-learning",
+      "topic": "Step-by-step tasks and skills needed.",
+      "instructions": "Goal: move the new [role] from watching to working alone in small steps. Audience: a new [role], the direct manager and a buddy in the team. Tone: warm, clear English that does not assume insider knowledge. Output: weekly table with task, what to learn, who shows it, practice, sign of success and time; first small success in week one. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan full workload from the first day, set secret tests, or leave a week without contact with the manager.",
+      "reference_files": [
+        {
+          "name": "role-learning-plan_v1.0.xlsx",
+          "content": "Tasks, practice and signs of success."
+        },
+        {
+          "name": "new-employee-guide_v1.0.md",
+          "content": "Tools and ways of working."
+        }
+      ],
+      "first_prompt": "Read onboarding-basis_v1.0.md. I will list the main duties of a [role]. Make a weekly learning plan in English for the first [length of the first period], starting with one small success.",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-feedback",
+      "topic": "Regular talks and process improvement.",
+      "instructions": "Goal: notice problems early and improve the process for the next person. Audience: a new [role], the direct manager and a buddy in the team. Tone: warm, clear English that does not assume insider knowledge. Output: questions for week one, month one and the end of the period; table of findings without names; support needed now; three process improvements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide whether an employee passes probation, share private remarks, or turn a friendly talk into an assessment.",
+      "reference_files": [
+        {
+          "name": "new-employee-feedback_v1.0.md",
+          "content": "Questions, findings and improvements."
+        },
+        {
+          "name": "role-learning-plan_v1.0.xlsx",
+          "content": "Learning progress."
+        }
+      ],
+      "first_prompt": "Read role-learning-plan_v1.0.xlsx. Write short questions in English for talks in week one, month one and at the end. After I paste answers without names, suggest three improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Make one basis that works for many roles.",
+    "Keep the general guide and change only the role part.",
+    "Paste only the policies you need.",
+    "Ask for a weekly plan, not an hourly one.",
+    "Collect feedback, then improve once per intake."
+  ],
+  "handoff_flow": [
+    "core: goals and roles go to preparation and guide.",
+    "preparation: the first-day schedule is shared after the manager approves it.",
+    "guide: the guide is attached to role-learning.",
+    "role-learning: weekly progress feeds the feedback talks.",
+    "feedback: approved improvements are recorded in core."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "group_name": "薪酬福利：[公司名称] - [年份]",
+  "group_purpose": "为[公司名称]设计[年份]公平、清晰且可负担的薪酬福利结构。",
+  "target_user": "人力资源人员、企业主或财务经理",
+  "channels": [
+    {
+      "name": "compensation-core",
+      "topic": "原则、预算、法律义务和决定。",
+      "instructions": "Goal: agree on what [公司名称] pays for and what it can afford. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Simplified Chinese without promises. Output: one-page principles with goals, [薪酬预算], factors that may affect pay, legal duties to verify at the official source, who may see data and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state minimum wage, overtime or social security figures from memory, use age, gender, religion, ethnicity or marital status as a factor, or store pay data with names.",
+      "reference_files": [
+        {
+          "name": "pay-principles_v1.0.md",
+          "content": "原则、预算和官方来源。"
+        },
+        {
+          "name": "pay-structure_v1.0.xlsx",
+          "content": "现行结构。"
+        }
+      ],
+      "first_prompt": "[公司名称] wants a clear pay structure for [年份]. Ask me up to eight questions, then write pay-principles_v1.0.md in Simplified Chinese and list the official rules we must check first.",
+      "optional_routine": null
+    },
+    {
+      "name": "compensation-job-levels",
+      "topic": "按职责划分的职级。",
+      "instructions": "Goal: place jobs in levels by the work itself, not by the person doing it. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Simplified Chinese without promises. Output: factor table with responsibility, skill, difficulty and working conditions; level for each job with reasons; jobs that need discussion. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rate a person instead of a job, copy a famous company's levels, or lower a job because mostly women or men do it.",
+      "reference_files": [
+        {
+          "name": "job-levels_v1.0.xlsx",
+          "content": "因素、职级和理由。"
+        },
+        {
+          "name": "pay-principles_v1.0.md",
+          "content": "已确认的原则。"
+        }
+      ],
+      "first_prompt": "Read pay-principles_v1.0.md. I will paste short descriptions of our jobs. Place them in levels in Simplified Chinese, give the reason for each, and mark doubtful cases.",
+      "optional_routine": null
+    },
+    {
+      "name": "compensation-market",
+      "topic": "外部薪酬数据和内部公平性。",
+      "instructions": "Goal: compare pay with reliable data and find unfair differences inside. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Simplified Chinese without promises. Output: table with job, source, date, area, low, middle and high figure; quality note for each source; list of inside differences to explain, by code. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent market pay, ask competitors for secret data, or explain a pay difference with a guess.",
+      "reference_files": [
+        {
+          "name": "market-data_v1.0.xlsx",
+          "content": "来源、日期和范围。"
+        },
+        {
+          "name": "job-levels_v1.0.xlsx",
+          "content": "职级。"
+        }
+      ],
+      "first_prompt": "Read job-levels_v1.0.xlsx. I will paste pay data from surveys and our own figures with codes. Compare them in Simplified Chinese, rate each source, and show differences we must explain.",
+      "optional_routine": null
+    },
+    {
+      "name": "compensation-structure",
+      "topic": "薪酬范围、福利和成本测算。",
+      "instructions": "Goal: build ranges and benefits that fit the budget. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Simplified Chinese without promises. Output: table per level with minimum, middle and maximum; benefits with purpose and cost; simulation of total cost with formula; cost of bringing low pay up to the range. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set a range below the official minimum, cut present pay, or call the structure final before leaders and legal advisers approve.",
+      "reference_files": [
+        {
+          "name": "pay-structure_v1.0.xlsx",
+          "content": "范围、福利和成本。"
+        },
+        {
+          "name": "market-data_v1.0.xlsx",
+          "content": "对比数据。"
+        }
+      ],
+      "first_prompt": "Read job-levels_v1.0.xlsx, market-data_v1.0.xlsx and pay-principles_v1.0.md. Propose pay ranges per level in Simplified Chinese, calculate the yearly cost against [薪酬预算], and give one cheaper option.",
+      "optional_routine": null
+    },
+    {
+      "name": "compensation-communication",
+      "topic": "说明、问答和主管资料。",
+      "instructions": "Goal: explain the structure honestly so that people understand their own pay. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Simplified Chinese without promises. Output: one-page explanation, answers to 12 difficult questions, guide for managers' talks, plan for who hears what and when. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not share anyone's pay, promise a raise, or hide a change that is bad for employees.",
+      "reference_files": [
+        {
+          "name": "employee-explanation_v1.0.md",
+          "content": "说明和问答。"
+        },
+        {
+          "name": "pay-structure_v1.0.xlsx",
+          "content": "已确认的结构。"
+        }
+      ],
+      "first_prompt": "Read pay-structure_v1.0.xlsx and pay-principles_v1.0.md. Write an explanation for employees in Simplified Chinese, then honest answers to 12 difficult questions managers may hear.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "使用员工代码，不要用姓名。",
+    "先完成职级划分，再查找薪酬数据。",
+    "最多使用三个对比来源。",
+    "每次测算只改一个数字。",
+    "发送各职级汇总，不要发送全员名单。"
+  ],
+  "handoff_flow": [
+    "core：原则和预算转到 job-levels。",
+    "job-levels：职级附到 market。",
+    "market：可靠数据转到 structure。",
+    "structure：领导批准的结构转到 communication。",
+    "communication：员工问题和变更记录到 core。"
+  ]
+}

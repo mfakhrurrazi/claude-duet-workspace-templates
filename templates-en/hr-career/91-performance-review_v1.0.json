@@ -1,0 +1,110 @@
+{
+  "group_name": "Performance: [team or department] - [review period]",
+  "group_purpose": "Help [company name] review the performance of [team or department] in [review period] in a fair, evidence-based and useful way.",
+  "target_user": "HR staff, managers or business owners with employees",
+  "channels": [
+    {
+      "name": "performance-core",
+      "topic": "Purpose, scale, schedule and confidentiality rules.",
+      "instructions": "Goal: agree on a review process that every employee can understand. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific English that describes work and not character. Output: two-page guide with purpose, scale with an example for each level, schedule, who decides, how to object, who may see the results and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent company policy, use criteria such as age, gender, religion, ethnicity, marital status or disability, or set pay consequences.",
+      "reference_files": [
+        {
+          "name": "review-rules_v1.0.md",
+          "content": "Scale, schedule and confidentiality."
+        },
+        {
+          "name": "work-goals_v1.0.xlsx",
+          "content": "Existing goals."
+        }
+      ],
+      "first_prompt": "[company name] will review [team or department] for [review period]. Ask me up to seven questions, then write review-rules_v1.0.md in English with a clear example for every level of the scale.",
+      "optional_routine": null
+    },
+    {
+      "name": "performance-goals",
+      "topic": "Work goals, measures and first agreement.",
+      "instructions": "Goal: make goals that an employee can influence and a manager can check. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific English that describes work and not character. Output: table by role code with three to five goals, measure, target, source of data and date; note on goals that depend on other people. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set targets for the team without a discussion, use a measure nobody records, or write more than five goals per role.",
+      "reference_files": [
+        {
+          "name": "work-goals_v1.0.xlsx",
+          "content": "Goals, measures and data sources."
+        },
+        {
+          "name": "review-rules_v1.0.md",
+          "content": "Review scale."
+        }
+      ],
+      "first_prompt": "Read review-rules_v1.0.md. I will paste the main duties of each role. Write three to five goals per role in English, with a measure and where the data comes from.",
+      "optional_routine": null
+    },
+    {
+      "name": "performance-evidence",
+      "topic": "Notes on work results during the period.",
+      "instructions": "Goal: collect facts during the whole period, not only the last weeks. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific English that describes work and not character. Output: table with employee code, date, situation, action, result and source; balance of strengths and problems; gaps where there is not enough evidence. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use employee names, gossip or private messages, record health or family matters, or guess a motive.",
+      "reference_files": [
+        {
+          "name": "evidence-notes_v1.0.xlsx",
+          "content": "Code, situation and result."
+        },
+        {
+          "name": "work-goals_v1.0.xlsx",
+          "content": "Agreed goals."
+        }
+      ],
+      "first_prompt": "Use the columns of evidence-notes_v1.0.xlsx. I will paste my notes with codes. Tidy them into facts in English, separate opinions, and show which goals have no evidence yet.",
+      "optional_routine": {
+        "frequency": "At the end of each month",
+        "prompt": "Read the latest evidence-notes and work-goals files. List in English the goals without new evidence and three questions the manager can ask this month. Do not judge anyone."
+      }
+    },
+    {
+      "name": "performance-review",
+      "topic": "Draft reviews and preparation for the talk.",
+      "instructions": "Goal: help the manager write a fair review and prepare a calm conversation. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific English that describes work and not character. Output: per employee code: results against goals, two strengths, one or two points to improve with examples, questions for the employee; check for vague or biased words; talk outline. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide a rating, compare employees by name, or suggest dismissal; the manager and HR make every decision.",
+      "reference_files": [
+        {
+          "name": "review-drafts_v1.0.md",
+          "content": "Draft per employee code."
+        },
+        {
+          "name": "evidence-notes_v1.0.xlsx",
+          "content": "Tidied evidence."
+        }
+      ],
+      "first_prompt": "Read evidence-notes_v1.0.xlsx and review-rules_v1.0.md. Write a draft review in English for the first employee code. Mark every sentence that has no evidence, then prepare an outline for the talk.",
+      "optional_routine": null
+    },
+    {
+      "name": "performance-development",
+      "topic": "Learning plan, support and follow-up.",
+      "instructions": "Goal: turn each review into support that really happens. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific English that describes work and not character. Output: table with code, skill, action at work, support from the manager, date and sign of progress; short follow-up questions; summary of common needs in the team. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a promotion or raise, plan more than two actions per person, or share one employee's plan with others.",
+      "reference_files": [
+        {
+          "name": "development-plans_v1.0.xlsx",
+          "content": "Actions, support and dates."
+        },
+        {
+          "name": "review-drafts_v1.0.md",
+          "content": "Reviews already discussed."
+        }
+      ],
+      "first_prompt": "Read review-drafts_v1.0.md. Suggest one or two actions per code in English that can be done at work, and list the support the manager must give.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the scale and examples once at the start.",
+    "Note evidence monthly instead of at the end.",
+    "Handle one employee code per conversation.",
+    "Use the same review structure for everyone.",
+    "Ask for changes to weak sentences only."
+  ],
+  "handoff_flow": [
+    "core: the approved rules are attached to goals.",
+    "goals: agreed goals become the basis of evidence.",
+    "evidence: sufficient evidence goes to review.",
+    "review: reviews decided by the manager go to development.",
+    "development: shared needs and process improvements are recorded in core."
+  ]
+}

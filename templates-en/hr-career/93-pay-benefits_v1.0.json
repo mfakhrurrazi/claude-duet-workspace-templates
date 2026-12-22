@@ -1,0 +1,107 @@
+{
+  "group_name": "Pay and Benefits: [company name] - [year]",
+  "group_purpose": "Design a pay and benefits structure for [company name] in [year] that is fair, clear and affordable.",
+  "target_user": "HR staff, business owners or finance managers",
+  "channels": [
+    {
+      "name": "compensation-core",
+      "topic": "Principles, budget, legal duties and decisions.",
+      "instructions": "Goal: agree on what [company name] pays for and what it can afford. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent English without promises. Output: one-page principles with goals, [pay budget], factors that may affect pay, legal duties to verify at the official source, who may see data and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state minimum wage, overtime or social security figures from memory, use age, gender, religion, ethnicity or marital status as a factor, or store pay data with names.",
+      "reference_files": [
+        {
+          "name": "pay-principles_v1.0.md",
+          "content": "Principles, budget and official sources."
+        },
+        {
+          "name": "pay-structure_v1.0.xlsx",
+          "content": "Present structure."
+        }
+      ],
+      "first_prompt": "[company name] wants a clear pay structure for [year]. Ask me up to eight questions, then write pay-principles_v1.0.md in English and list the official rules we must check first.",
+      "optional_routine": null
+    },
+    {
+      "name": "compensation-job-levels",
+      "topic": "Job levels based on responsibility.",
+      "instructions": "Goal: place jobs in levels by the work itself, not by the person doing it. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent English without promises. Output: factor table with responsibility, skill, difficulty and working conditions; level for each job with reasons; jobs that need discussion. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rate a person instead of a job, copy a famous company's levels, or lower a job because mostly women or men do it.",
+      "reference_files": [
+        {
+          "name": "job-levels_v1.0.xlsx",
+          "content": "Factors, levels and reasons."
+        },
+        {
+          "name": "pay-principles_v1.0.md",
+          "content": "Approved principles."
+        }
+      ],
+      "first_prompt": "Read pay-principles_v1.0.md. I will paste short descriptions of our jobs. Place them in levels in English, give the reason for each, and mark doubtful cases.",
+      "optional_routine": null
+    },
+    {
+      "name": "compensation-market",
+      "topic": "Outside pay data and fairness inside the company.",
+      "instructions": "Goal: compare pay with reliable data and find unfair differences inside. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent English without promises. Output: table with job, source, date, area, low, middle and high figure; quality note for each source; list of inside differences to explain, by code. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent market pay, ask competitors for secret data, or explain a pay difference with a guess.",
+      "reference_files": [
+        {
+          "name": "market-data_v1.0.xlsx",
+          "content": "Source, date and range."
+        },
+        {
+          "name": "job-levels_v1.0.xlsx",
+          "content": "Job levels."
+        }
+      ],
+      "first_prompt": "Read job-levels_v1.0.xlsx. I will paste pay data from surveys and our own figures with codes. Compare them in English, rate each source, and show differences we must explain.",
+      "optional_routine": null
+    },
+    {
+      "name": "compensation-structure",
+      "topic": "Pay ranges, benefits and cost simulation.",
+      "instructions": "Goal: build ranges and benefits that fit the budget. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent English without promises. Output: table per level with minimum, middle and maximum; benefits with purpose and cost; simulation of total cost with formula; cost of bringing low pay up to the range. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set a range below the official minimum, cut present pay, or call the structure final before leaders and legal advisers approve.",
+      "reference_files": [
+        {
+          "name": "pay-structure_v1.0.xlsx",
+          "content": "Ranges, benefits and cost."
+        },
+        {
+          "name": "market-data_v1.0.xlsx",
+          "content": "Comparison data."
+        }
+      ],
+      "first_prompt": "Read job-levels_v1.0.xlsx, market-data_v1.0.xlsx and pay-principles_v1.0.md. Propose pay ranges per level in English, calculate the yearly cost against [pay budget], and give one cheaper option.",
+      "optional_routine": null
+    },
+    {
+      "name": "compensation-communication",
+      "topic": "Explanation, answers and material for managers.",
+      "instructions": "Goal: explain the structure honestly so that people understand their own pay. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent English without promises. Output: one-page explanation, answers to 12 difficult questions, guide for managers' talks, plan for who hears what and when. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not share anyone's pay, promise a raise, or hide a change that is bad for employees.",
+      "reference_files": [
+        {
+          "name": "employee-explanation_v1.0.md",
+          "content": "Explanation and answers."
+        },
+        {
+          "name": "pay-structure_v1.0.xlsx",
+          "content": "Approved structure."
+        }
+      ],
+      "first_prompt": "Read pay-structure_v1.0.xlsx and pay-principles_v1.0.md. Write an explanation for employees in English, then honest answers to 12 difficult questions managers may hear.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use employee codes, not names.",
+    "Finish job levels before looking for pay data.",
+    "Use at most three comparison sources.",
+    "Change one figure per simulation.",
+    "Send a summary per level, not a list of everyone."
+  ],
+  "handoff_flow": [
+    "core: principles and budget go to job-levels.",
+    "job-levels: job levels are attached to market.",
+    "market: reliable data goes to structure.",
+    "structure: the structure approved by leaders goes to communication.",
+    "communication: employee questions and changes are recorded in core."
+  ]
+}

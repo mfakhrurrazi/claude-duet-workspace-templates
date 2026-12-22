@@ -856,6 +856,168 @@
       "version": "1.0",
       "prefix": "fund",
       "category": "finance"
+    },
+    {
+      "number": 91,
+      "slug": "performance-review",
+      "title": "Employee Performance Reviews",
+      "file": "hr-career/91-performance-review_v1.0.json",
+      "version": "1.0",
+      "prefix": "performance",
+      "category": "hr-career"
+    },
+    {
+      "number": 92,
+      "slug": "employee-onboarding",
+      "title": "New Employee Onboarding",
+      "file": "hr-career/92-employee-onboarding_v1.0.json",
+      "version": "1.0",
+      "prefix": "onboarding",
+      "category": "hr-career"
+    },
+    {
+      "number": 93,
+      "slug": "pay-benefits",
+      "title": "Pay Structure and Benefits",
+      "file": "hr-career/93-pay-benefits_v1.0.json",
+      "version": "1.0",
+      "prefix": "compensation",
+      "category": "hr-career"
+    },
+    {
+      "number": 94,
+      "slug": "employee-engagement",
+      "title": "Employee Engagement and Retention",
+      "file": "hr-career/94-employee-engagement_v1.0.json",
+      "version": "1.0",
+      "prefix": "engagement",
+      "category": "hr-career"
+    },
+    {
+      "number": 95,
+      "slug": "hr-policies",
+      "title": "Company Rules and HR Policies",
+      "file": "hr-career/95-hr-policies_v1.0.json",
+      "version": "1.0",
+      "prefix": "policy",
+      "category": "hr-career"
+    },
+    {
+      "number": 96,
+      "slug": "hr-service-desk",
+      "title": "HR Service Desk and Employee Communication",
+      "file": "hr-career/96-hr-service-desk_v1.0.json",
+      "version": "1.0",
+      "prefix": "hrdesk",
+      "category": "hr-career"
+    },
+    {
+      "number": 97,
+      "slug": "workforce-planning",
+      "title": "Workforce Planning and Career Paths",
+      "file": "hr-career/97-workforce-planning_v1.0.json",
+      "version": "1.0",
+      "prefix": "talent",
+      "category": "hr-career"
+    },
+    {
+      "number": 98,
+      "slug": "employee-wellbeing",
+      "title": "Employee Wellbeing",
+      "file": "hr-career/98-employee-wellbeing_v1.0.json",
+      "version": "1.0",
+      "prefix": "wellbeing",
+      "category": "hr-career"
+    },
+    {
+      "number": 99,
+      "slug": "remote-hybrid-team",
+      "title": "Remote and Hybrid Teams",
+      "file": "hr-career/99-remote-hybrid-team_v1.0.json",
+      "version": "1.0",
+      "prefix": "hybrid",
+      "category": "hr-career"
+    },
+    {
+      "number": 100,
+      "slug": "raise-promotion",
+      "title": "Asking for a Raise or Promotion",
+      "file": "hr-career/100-raise-promotion_v1.0.json",
+      "version": "1.0",
+      "prefix": "raise",
+      "category": "hr-career"
+    },
+    {
+      "number": 101,
+      "slug": "first-job-graduate",
+      "title": "First Job for New Graduates",
+      "file": "hr-career/101-first-job-graduate_v1.0.json",
+      "version": "1.0",
+      "prefix": "graduate",
+      "category": "hr-career"
+    },
+    {
+      "number": 102,
+      "slug": "internship",
+      "title": "Finding and Completing an Internship",
+      "file": "hr-career/102-internship_v1.0.json",
+      "version": "1.0",
+      "prefix": "internship",
+      "category": "hr-career"
+    },
+    {
+      "number": 103,
+      "slug": "civil-service-exam",
+      "title": "Civil Service Exam Preparation",
+      "file": "hr-career/103-civil-service-exam_v1.0.json",
+      "version": "1.0",
+      "prefix": "civilservice",
+      "category": "hr-career"
+    },
+    {
+      "number": 104,
+      "slug": "working-abroad",
+      "title": "Working Abroad",
+      "file": "hr-career/104-working-abroad_v1.0.json",
+      "version": "1.0",
+      "prefix": "abroad",
+      "category": "hr-career"
+    },
+    {
+      "number": 105,
+      "slug": "after-layoff",
+      "title": "Recovering After a Layoff",
+      "file": "hr-career/105-after-layoff_v1.0.json",
+      "version": "1.0",
+      "prefix": "layoff",
+      "category": "hr-career"
+    },
+    {
+      "number": 106,
+      "slug": "career-change",
+      "title": "Changing Careers",
+      "file": "hr-career/106-career-change_v1.0.json",
+      "version": "1.0",
+      "prefix": "careerchange",
+      "category": "hr-career"
+    },
+    {
+      "number": 107,
+      "slug": "hr-administration",
+      "title": "HR Administration and Payroll",
+      "file": "hr-career/107-hr-administration_v1.0.json",
+      "version": "1.0",
+      "prefix": "hradmin",
+      "category": "hr-career"
+    },
+    {
+      "number": 108,
+      "slug": "employee-offboarding",
+      "title": "Employee Offboarding and Handover",
+      "file": "hr-career/108-employee-offboarding_v1.0.json",
+      "version": "1.0",
+      "prefix": "offboarding",
+      "category": "hr-career"
     }
   ]
 }

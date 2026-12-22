@@ -1,0 +1,110 @@
+{
+  "group_name": "Talent: [company name] - [target year]",
+  "group_purpose": "Plan the people and skills [company name] needs until [target year], and career paths for present employees.",
+  "target_user": "HR staff, leaders or department heads",
+  "channels": [
+    {
+      "name": "talent-core",
+      "topic": "Business plan, assumptions and key jobs.",
+      "instructions": "Goal: connect the people plan with the business plan. Audience: the leaders of [company name] and employees who want to grow. Tone: realistic, encouraging English without promises. Output: one-page direction with [business plan], jobs that matter most, assumptions with source, budget limits, topics that are confidential and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not announce job cuts, invent growth figures, or plan by age, gender, religion, ethnicity or family status.",
+      "reference_files": [
+        {
+          "name": "workforce-direction_v1.0.md",
+          "content": "Plan, assumptions and limits."
+        },
+        {
+          "name": "staffing-needs_v1.0.xlsx",
+          "content": "Present number of people per department."
+        }
+      ],
+      "first_prompt": "[company name] plans [business plan] until [target year]. Ask me up to eight questions, then write workforce-direction_v1.0.md in English and list the jobs that matter most for this plan.",
+      "optional_routine": null
+    },
+    {
+      "name": "talent-skills",
+      "topic": "Skills available and skills needed.",
+      "instructions": "Goal: see which skills are missing before they become a problem. Audience: the leaders of [company name] and employees who want to grow. Tone: realistic, encouraging English without promises. Output: table with skill, jobs that need it, present level by team, level needed, gap and risk; three most urgent gaps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rate named people, treat a certificate as proof of skill, or invent the skill level of a team.",
+      "reference_files": [
+        {
+          "name": "skills-map_v1.0.xlsx",
+          "content": "Skills, levels and gaps."
+        },
+        {
+          "name": "workforce-direction_v1.0.md",
+          "content": "Key jobs."
+        }
+      ],
+      "first_prompt": "Read workforce-direction_v1.0.md. Suggest at most 15 skills in English that this plan needs, with a simple scale of four levels, then make a form for team leaders to fill in.",
+      "optional_routine": null
+    },
+    {
+      "name": "talent-needs",
+      "topic": "Number of people, timing and ways to fill needs.",
+      "instructions": "Goal: decide whether to train, move, hire or change the work. Audience: the leaders of [company name] and employees who want to grow. Tone: realistic, encouraging English without promises. Output: table per quarter with department, need, reason, choice, cost supplied by finance and date; three scenarios; effect on present workload. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state salary or severance figures from memory, treat people as numbers only, or recommend dismissal.",
+      "reference_files": [
+        {
+          "name": "staffing-needs_v1.0.xlsx",
+          "content": "Needs, choices and costs."
+        },
+        {
+          "name": "skills-map_v1.0.xlsx",
+          "content": "Skill gaps."
+        }
+      ],
+      "first_prompt": "Read skills-map_v1.0.xlsx and workforce-direction_v1.0.md. Prepare staffing needs per quarter in English, compare training, moving and hiring, and list the numbers finance must supply.",
+      "optional_routine": null
+    },
+    {
+      "name": "talent-career-paths",
+      "topic": "Job steps, requirements and ways to grow.",
+      "instructions": "Goal: show employees how they can grow, also without becoming a manager. Audience: the leaders of [company name] and employees who want to grow. Tone: realistic, encouraging English without promises. Output: path for managers and for specialists with steps, skills, experience, example tasks and support; talk guide for managers and employees. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise promotion dates, add requirements that shut out a group of people, or copy titles from another company.",
+      "reference_files": [
+        {
+          "name": "career-paths_v1.0.md",
+          "content": "Steps and requirements."
+        },
+        {
+          "name": "skills-map_v1.0.xlsx",
+          "content": "Skills per level."
+        }
+      ],
+      "first_prompt": "Read skills-map_v1.0.xlsx. Write a career path in English for one job family, with a specialist and a manager route, and questions for a career talk.",
+      "optional_routine": null
+    },
+    {
+      "name": "talent-succession",
+      "topic": "Possible successors and preparation for key jobs.",
+      "instructions": "Goal: make sure important work continues when someone leaves. Audience: the leaders of [company name] and employees who want to grow. Tone: realistic, encouraging English without promises. Output: table with key job, risk if empty, successor codes proposed by leaders, readiness evidence, preparation, and emergency cover; review date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose a successor, tell someone that they are on the list, or use personal life as a sign of readiness.",
+      "reference_files": [
+        {
+          "name": "succession-plan_v1.0.xlsx",
+          "content": "Jobs, codes and preparation."
+        },
+        {
+          "name": "career-paths_v1.0.md",
+          "content": "Job requirements."
+        }
+      ],
+      "first_prompt": "Read career-paths_v1.0.md. For each key job I name, prepare a succession table in English with evidence we need, preparation steps and cover for the first 30 days.",
+      "optional_routine": {
+        "frequency": "Every six months",
+        "prompt": "Read the latest staffing-needs and succession-plan files. List in English key jobs without cover, skill gaps that grew and decisions the leaders need to make."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with the five most important jobs.",
+    "Limit the map to 15 skills.",
+    "Use numbers per team, not lists of names.",
+    "Make one career path first as an example.",
+    "Update the plan twice a year."
+  ],
+  "handoff_flow": [
+    "core: key jobs go to skills.",
+    "skills: skill gaps are attached to needs.",
+    "needs: the choice to train inside goes to career-paths.",
+    "career-paths: job requirements are used in succession.",
+    "succession: leaders' decisions are recorded in core."
+  ]
+}

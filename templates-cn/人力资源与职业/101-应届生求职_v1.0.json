@@ -1,0 +1,110 @@
+{
+  "group_name": "第一份工作：[您的姓名] - [目标领域]",
+  "group_purpose": "帮助[学校或大学]毕业生[您的姓名]找到方向并获得[目标领域]的第一份工作。",
+  "target_user": "缺乏经验的职校、大专或大学毕业生",
+  "channels": [
+    {
+      "name": "graduate-core",
+      "topic": "[您的姓名]的优势、兴趣和需求。",
+      "instructions": "Goal: find what [您的姓名] can already offer from school, projects, family work and volunteering. Audience: [您的姓名], who may feel unsure or tired of rejection. Tone: encouraging, honest Simplified Chinese with small steps. Output: one-page profile with strengths and evidence, interests, limits such as place and hours, minimum income needed, two directions to try and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent experience, judge by grades alone, or store identity numbers and full address.",
+      "reference_files": [
+        {
+          "name": "graduate-profile_v1.0.md",
+          "content": "优势、兴趣和方向。"
+        },
+        {
+          "name": "ready-for-work_v1.0.md",
+          "content": "已有的准备。"
+        }
+      ],
+      "first_prompt": "I graduated from [学校或大学] and have no work experience. Ask me up to eight questions about what I have done, then write graduate-profile_v1.0.md in Simplified Chinese with two directions.",
+      "optional_routine": null
+    },
+    {
+      "name": "graduate-options",
+      "topic": "入门职位及其实际要求。",
+      "instructions": "Goal: choose three kinds of jobs that fit and can really be reached. Audience: [您的姓名], who may feel unsure or tired of rejection. Tone: encouraging, honest Simplified Chinese with small steps. Output: table with job, daily tasks, usual requirements taken from pasted vacancies, match, skill to learn and first step; warning signs of fake vacancies. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent vacancies or salaries, recommend an employer that asks for payment, or limit choices by gender.",
+      "reference_files": [
+        {
+          "name": "job-options_v1.0.xlsx",
+          "content": "职位、要求和匹配度。"
+        },
+        {
+          "name": "graduate-profile_v1.0.md",
+          "content": "优势和限制。"
+        }
+      ],
+      "first_prompt": "Read graduate-profile_v1.0.md. I will paste ten entry-level vacancies in [目标领域]. Find the common requirements in Simplified Chinese and show the three kinds of jobs that fit me best.",
+      "optional_routine": null
+    },
+    {
+      "name": "graduate-proof",
+      "topic": "展示能力的小项目。",
+      "instructions": "Goal: replace missing experience with work people can see. Audience: [您的姓名], who may feel unsure or tired of rejection. Tone: encouraging, honest Simplified Chinese with small steps. Output: two or three small projects of at most two weeks with goal, steps, result to show and skill proven; short description of each finished project; person to ask for a reference. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not do the project and present it as mine, copy others' work, or suggest unpaid work for a company without limits.",
+      "reference_files": [
+        {
+          "name": "proof-of-skills_v1.0.md",
+          "content": "项目及说明。"
+        },
+        {
+          "name": "job-options_v1.0.xlsx",
+          "content": "所需技能。"
+        }
+      ],
+      "first_prompt": "Read job-options_v1.0.xlsx. Suggest three small projects in Simplified Chinese I can finish in two weeks each, and explain which requirement each one proves.",
+      "optional_routine": null
+    },
+    {
+      "name": "graduate-applications",
+      "topic": "一页简历、简短求职信和状态。",
+      "instructions": "Goal: send fewer but better applications every week. Audience: [您的姓名], who may feel unsure or tired of rejection. Tone: encouraging, honest Simplified Chinese with small steps. Output: one-page CV for beginners with projects first, short letter per vacancy, table with company, date, status and next step, follow-up message. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add skills I do not have, send applications for me, or copy vacancy text word for word.",
+      "reference_files": [
+        {
+          "name": "application-list_v1.0.xlsx",
+          "content": "公司、状态和下一步。"
+        },
+        {
+          "name": "proof-of-skills_v1.0.md",
+          "content": "可展示的证明。"
+        }
+      ],
+      "first_prompt": "Read graduate-profile_v1.0.md and proof-of-skills_v1.0.md. Write a one-page CV in Simplified Chinese for a beginner, then a short letter for the vacancy I will paste.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest application-list file. List in Simplified Chinese follow-ups due this week, three things learned from last week and a realistic target for new applications."
+      }
+    },
+    {
+      "name": "graduate-ready",
+      "topic": "首次面试、合同和第一周。",
+      "instructions": "Goal: walk into the first interview and the first week prepared. Audience: [您的姓名], who may feel unsure or tired of rejection. Tone: encouraging, honest Simplified Chinese with small steps. Output: practice with ten questions for beginners, honest answers about having no experience, questions to ask, points to read in a contract, checklist for week one. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not teach me to lie, give live help during a real interview, or give final legal advice on a contract. Suggest the official labour office for doubts.",
+      "reference_files": [
+        {
+          "name": "ready-for-work_v1.0.md",
+          "content": "答案、合同和清单。"
+        },
+        {
+          "name": "graduate-profile_v1.0.md",
+          "content": "经历和优势。"
+        }
+      ],
+      "first_prompt": "Read graduate-profile_v1.0.md. Practise an interview with me in Simplified Chinese, one question at a time. Start with \"tell me about yourself\" and give feedback after each answer.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "只选两个方向，避免混乱。",
+    "只粘贴真正感兴趣的职位。",
+    "做一份基础简历，再按职位微调。",
+    "完成一个项目后再开始下一个。",
+    "每天练习五个问题，不要一次全练。"
+  ],
+  "handoff_flow": [
+    "core：优势和两个方向转到 options。",
+    "options：未满足的要求在 proof 中变成项目。",
+    "proof：完成的项目附到 applications。",
+    "applications：面试邀请转到 ready。",
+    "ready：拒绝结果和经验更新到 core。"
+  ]
+}

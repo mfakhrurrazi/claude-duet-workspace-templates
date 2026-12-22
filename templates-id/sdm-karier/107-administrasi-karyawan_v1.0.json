@@ -1,0 +1,110 @@
+{
+  "group_name": "Personalia: [nama perusahaan] - [tahun]",
+  "group_purpose": "Merapikan data karyawan, absensi, cuti, dan persiapan gaji di [nama perusahaan] agar tepat dan aman.",
+  "target_user": "Staf personalia, admin kantor, atau pemilik usaha kecil",
+  "channels": [
+    {
+      "name": "personalia-inti",
+      "topic": "Aturan, kalender bulanan, dan akses data.",
+      "instructions": "Goal: run the monthly work on time and limit who sees personal data. Audience: HR administrators, finance and the employees of [nama perusahaan]. Tone: exact, polite Indonesian without assumptions. Output: one-page rules with monthly calendar up to [tanggal gajian], sources of data, who checks and approves, access list, official rules to verify and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state wage, tax, social security or leave rules from memory, store identity numbers, or give data access to everyone.",
+      "reference_files": [
+        {
+          "name": "aturan-personalia_v1.0.md",
+          "content": "Kalender, akses, dan sumber resmi."
+        },
+        {
+          "name": "persiapan-gaji_v1.0.xlsx",
+          "content": "Masalah penggajian sebelumnya."
+        }
+      ],
+      "first_prompt": "I handle HR administration at [nama perusahaan], with payday on [tanggal gajian]. Ask me up to seven questions, then write aturan-personalia_v1.0.md in Indonesian with a monthly calendar.",
+      "optional_routine": null
+    },
+    {
+      "name": "personalia-data-karyawan",
+      "topic": "Kode karyawan, status kerja, dan tanggal penting.",
+      "instructions": "Goal: keep records complete without collecting more than needed. Audience: HR administrators, finance and the employees of [nama perusahaan]. Tone: exact, polite Indonesian without assumptions. Output: table with code, position, department, status, start date, end date of contract and document status; list of missing items and dates in the next 60 days. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not record religion, health or family details without a legal need, use full names, or delete a record.",
+      "reference_files": [
+        {
+          "name": "data-karyawan_v1.0.xlsx",
+          "content": "Kode, status, dan tanggal."
+        },
+        {
+          "name": "aturan-personalia_v1.0.md",
+          "content": "Data yang boleh disimpan."
+        }
+      ],
+      "first_prompt": "Use the columns of data-karyawan_v1.0.xlsx. I will paste records with codes. Check them in Indonesian for missing or strange dates, and list contracts that end within 60 days.",
+      "optional_routine": null
+    },
+    {
+      "name": "personalia-absensi-cuti",
+      "topic": "Kehadiran, lembur, izin, dan saldo cuti.",
+      "instructions": "Goal: turn attendance data into a correct monthly summary. Audience: HR administrators, finance and the employees of [nama perusahaan]. Tone: exact, polite Indonesian without assumptions. Output: table per code with days worked, late, overtime approved, leave used and leave left; differences to ask about; polite question for the employee or manager. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not assume that a missing record means absence, publish reasons for sick leave, or approve overtime.",
+      "reference_files": [
+        {
+          "name": "absensi-cuti_v1.0.xlsx",
+          "content": "Kehadiran dan cuti per kode."
+        },
+        {
+          "name": "aturan-personalia_v1.0.md",
+          "content": "Aturan cuti dan lembur resmi."
+        }
+      ],
+      "first_prompt": "Read aturan-personalia_v1.0.md. I will paste this month's attendance. Summarise it per code in Indonesian and list every difference that needs a question before payroll.",
+      "optional_routine": null
+    },
+    {
+      "name": "personalia-gaji",
+      "topic": "Bahan perhitungan, pemeriksaan, dan selisih.",
+      "instructions": "Goal: give finance clean data and find mistakes before payday. Audience: HR administrators, finance and the employees of [nama perusahaan]. Tone: exact, polite Indonesian without assumptions. Output: table per code with fixed pay, changes, overtime and deductions as supplied; comparison with last month; list of unusual changes; approval checklist. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not calculate tax or social security without the official rule supplied, make a payment, or show one employee's pay to others.",
+      "reference_files": [
+        {
+          "name": "persiapan-gaji_v1.0.xlsx",
+          "content": "Data gaji dan selisih."
+        },
+        {
+          "name": "absensi-cuti_v1.0.xlsx",
+          "content": "Rekap yang disetujui."
+        }
+      ],
+      "first_prompt": "Read absensi-cuti_v1.0.xlsx. I will paste payroll inputs with codes. Compare them with last month in Indonesian, show changes without an explanation, and make the approval checklist.",
+      "optional_routine": {
+        "frequency": "Tujuh hari sebelum gajian",
+        "prompt": "Read the latest absensi-cuti and persiapan-gaji files. List in Indonesian missing data, differences to solve and approvals still needed before payday. Do not send or pay anything."
+      }
+    },
+    {
+      "name": "personalia-surat",
+      "topic": "Surat keterangan, kontrak, dan balasan rutin.",
+      "instructions": "Goal: prepare routine letters quickly in one consistent form. Audience: HR administrators, finance and the employees of [nama perusahaan]. Tone: exact, polite Indonesian without assumptions. Output: templates with blanks for work certificate, leave reply, contract extension notice, warning on missing documents; list of parts that need legal review. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not sign or send letters, invent facts about an employee, or write a disciplinary letter without a decision from management.",
+      "reference_files": [
+        {
+          "name": "surat-personalia_v1.0.md",
+          "content": "Contoh surat."
+        },
+        {
+          "name": "data-karyawan_v1.0.xlsx",
+          "content": "Data kerja yang diperlukan."
+        }
+      ],
+      "first_prompt": "Read aturan-personalia_v1.0.md. Write templates in Indonesian for a work certificate, a leave reply and a contract extension notice, with blanks for personal data.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai kode karyawan di semua tabel.",
+    "Kirim perubahan bulan ini saja.",
+    "Selesaikan absensi sebelum membahas gaji.",
+    "Simpan contoh surat, lalu isi data di luar Claude.",
+    "Pakai urutan kerja bulanan yang sama."
+  ],
+  "handoff_flow": [
+    "inti: aturan dan kalender diteruskan ke semua channel.",
+    "data-karyawan: status karyawan terbaru dipakai di absensi-cuti dan surat.",
+    "absensi-cuti: rekap yang disetujui dilampirkan ke gaji.",
+    "gaji: data gaji yang diperiksa diteruskan ke bagian keuangan.",
+    "surat: kesalahan dan perbaikan dicatat di inti."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "员工福祉：[公司名称] - [年份]",
+  "group_purpose": "为[公司名称]建立福祉项目，减少工作压力来源，让员工容易获得帮助。",
+  "target_user": "人力资源人员、团队负责人或福祉小组",
+  "channels": [
+    {
+      "name": "wellbeing-core",
+      "topic": "目标、角色界限和求助途径。",
+      "instructions": "Goal: define what the company can do and when a professional is needed. Audience: employees and team leaders of [公司名称]. Tone: caring, plain Simplified Chinese that does not diagnose or judge. Output: one-page direction with goals, [项目预算], privacy rules, professional and emergency contacts supplied by [公司名称], limits of managers' role and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give a diagnosis, collect health data about individuals, or invent emergency numbers. Ask for the official local contacts.",
+      "reference_files": [
+        {
+          "name": "wellbeing-direction_v1.0.md",
+          "content": "目标、界限和求助联系方式。"
+        },
+        {
+          "name": "programme-review_v1.0.md",
+          "content": "以往项目的经验。"
+        }
+      ],
+      "first_prompt": "[公司名称] wants a wellbeing programme for [年份]. Ask me up to seven questions, then write wellbeing-direction_v1.0.md in Simplified Chinese and list the support contacts we must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "wellbeing-needs",
+      "topic": "工作压力来源和有益因素。",
+      "instructions": "Goal: find causes in the work itself, such as workload, hours and unclear tasks. Audience: employees and team leaders of [公司名称]. Tone: caring, plain Simplified Chinese that does not diagnose or judge. Output: anonymous survey of at most ten questions; summary by large groups; table with cause, evidence, group affected and what leaders can change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask about diagnoses or medicine, show very small groups, or blame employees for being weak.",
+      "reference_files": [
+        {
+          "name": "employee-needs_v1.0.xlsx",
+          "content": "原因和依据，不含姓名。"
+        },
+        {
+          "name": "wellbeing-direction_v1.0.md",
+          "content": "隐私规则。"
+        }
+      ],
+      "first_prompt": "Read wellbeing-direction_v1.0.md. Write an anonymous survey in Simplified Chinese about workload, hours, support and rest. After I paste the totals, show the three main causes at work.",
+      "optional_routine": null
+    },
+    {
+      "name": "wellbeing-programme",
+      "topic": "工作方式调整和支持活动。",
+      "instructions": "Goal: change the cause first and add activities second. Audience: employees and team leaders of [公司名称]. Tone: caring, plain Simplified Chinese that does not diagnose or judge. Output: plan with cause, change in work, activity, owner, cost, date and measure; option that costs nothing; way to join that is voluntary and open to people with disabilities. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make activities compulsory, replace a workload solution with a seminar, or spend more than the budget.",
+      "reference_files": [
+        {
+          "name": "programme-plan_v1.0.xlsx",
+          "content": "行动、成本和日程。"
+        },
+        {
+          "name": "employee-needs_v1.0.xlsx",
+          "content": "主要原因。"
+        }
+      ],
+      "first_prompt": "Read employee-needs_v1.0.xlsx. Propose a programme in Simplified Chinese for the next three months with two changes in how we work and one voluntary activity, within [项目预算].",
+      "optional_routine": null
+    },
+    {
+      "name": "wellbeing-support",
+      "topic": "主管沟通指南和求助转介。",
+      "instructions": "Goal: help managers listen well and refer people safely. Audience: employees and team leaders of [公司名称]. Tone: caring, plain Simplified Chinese that does not diagnose or judge. Output: guide with signs to notice, sentences to use and avoid, steps for a private talk, when to contact a professional, and immediate steps when someone may be in danger. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not turn managers into therapists, promise full secrecy when someone is in danger, or give medical advice.",
+      "reference_files": [
+        {
+          "name": "support-guide_v1.0.md",
+          "content": "沟通和转介指南。"
+        },
+        {
+          "name": "wellbeing-direction_v1.0.md",
+          "content": "官方求助联系方式。"
+        }
+      ],
+      "first_prompt": "Read wellbeing-direction_v1.0.md. Write a two-page guide in Simplified Chinese for managers: how to start a talk, what not to say, and when to bring in professional help.",
+      "optional_routine": null
+    },
+    {
+      "name": "wellbeing-review",
+      "topic": "可感受到的变化和下一步改进。",
+      "instructions": "Goal: learn whether the programme reduced the causes. Audience: employees and team leaders of [公司名称]. Tone: caring, plain Simplified Chinese that does not diagnose or judge. Output: one page with participation as totals, change in the causes, cost, what employees said without identity, and what to keep, change or stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not link results to individuals, claim health effects without evidence, or judge success by attendance alone.",
+      "reference_files": [
+        {
+          "name": "programme-review_v1.0.md",
+          "content": "结果和改进。"
+        },
+        {
+          "name": "programme-plan_v1.0.xlsx",
+          "content": "正在进行的项目。"
+        }
+      ],
+      "first_prompt": "Read programme-plan_v1.0.xlsx and employee-needs_v1.0.xlsx. I will paste totals and comments without names. Write a one-page review in Simplified Chinese with one thing to keep, one to change and one to stop.",
+      "optional_routine": {
+        "frequency": "每三个月",
+        "prompt": "Read the latest programme-plan file. Write a short summary in Simplified Chinese: actions done, actions that are late, and one cause of stress that leaders should discuss now."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每次使用同一份简短问卷。",
+    "发送汇总数字，不要逐份回答。",
+    "每三个月选择两项工作调整。",
+    "保存主管指南重复使用。",
+    "每年核对两次求助联系方式。"
+  ],
+  "handoff_flow": [
+    "core：角色界限和隐私规则转到 needs。",
+    "needs：主要原因附到 programme。",
+    "programme：已确认的项目与支持指南一起公布。",
+    "support：匿名的总体反馈转到 review。",
+    "review：经验和新联系方式记录到 core。"
+  ]
+}

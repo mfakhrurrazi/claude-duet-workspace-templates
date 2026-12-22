@@ -1,0 +1,107 @@
+{
+  "group_name": "Gaji dan Tunjangan: [nama perusahaan] - [tahun]",
+  "group_purpose": "Menyusun struktur gaji dan tunjangan [nama perusahaan] untuk [tahun] yang adil, jelas, dan sanggup dibayar.",
+  "target_user": "HRD, pemilik usaha, atau manajer keuangan",
+  "channels": [
+    {
+      "name": "upah-inti",
+      "topic": "Prinsip, anggaran, kewajiban hukum, dan keputusan.",
+      "instructions": "Goal: agree on what [nama perusahaan] pays for and what it can afford. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Indonesian without promises. Output: one-page principles with goals, [anggaran gaji], factors that may affect pay, legal duties to verify at the official source, who may see data and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state minimum wage, overtime or social security figures from memory, use age, gender, religion, ethnicity or marital status as a factor, or store pay data with names.",
+      "reference_files": [
+        {
+          "name": "prinsip-gaji_v1.0.md",
+          "content": "Prinsip, anggaran, dan sumber resmi."
+        },
+        {
+          "name": "struktur-gaji_v1.0.xlsx",
+          "content": "Struktur yang berlaku sekarang."
+        }
+      ],
+      "first_prompt": "[nama perusahaan] wants a clear pay structure for [tahun]. Ask me up to eight questions, then write prinsip-gaji_v1.0.md in Indonesian and list the official rules we must check first.",
+      "optional_routine": null
+    },
+    {
+      "name": "upah-jabatan",
+      "topic": "Tingkat jabatan berdasarkan tanggung jawab.",
+      "instructions": "Goal: place jobs in levels by the work itself, not by the person doing it. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Indonesian without promises. Output: factor table with responsibility, skill, difficulty and working conditions; level for each job with reasons; jobs that need discussion. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rate a person instead of a job, copy a famous company's levels, or lower a job because mostly women or men do it.",
+      "reference_files": [
+        {
+          "name": "tingkat-jabatan_v1.0.xlsx",
+          "content": "Faktor, tingkat, dan alasan."
+        },
+        {
+          "name": "prinsip-gaji_v1.0.md",
+          "content": "Prinsip yang disetujui."
+        }
+      ],
+      "first_prompt": "Read prinsip-gaji_v1.0.md. I will paste short descriptions of our jobs. Place them in levels in Indonesian, give the reason for each, and mark doubtful cases.",
+      "optional_routine": null
+    },
+    {
+      "name": "upah-pembanding",
+      "topic": "Data gaji luar dan kewajaran di dalam perusahaan.",
+      "instructions": "Goal: compare pay with reliable data and find unfair differences inside. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Indonesian without promises. Output: table with job, source, date, area, low, middle and high figure; quality note for each source; list of inside differences to explain, by code. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent market pay, ask competitors for secret data, or explain a pay difference with a guess.",
+      "reference_files": [
+        {
+          "name": "data-pembanding_v1.0.xlsx",
+          "content": "Sumber, tanggal, dan kisaran."
+        },
+        {
+          "name": "tingkat-jabatan_v1.0.xlsx",
+          "content": "Tingkat jabatan."
+        }
+      ],
+      "first_prompt": "Read tingkat-jabatan_v1.0.xlsx. I will paste pay data from surveys and our own figures with codes. Compare them in Indonesian, rate each source, and show differences we must explain.",
+      "optional_routine": null
+    },
+    {
+      "name": "upah-struktur",
+      "topic": "Kisaran gaji, tunjangan, dan simulasi biaya.",
+      "instructions": "Goal: build ranges and benefits that fit the budget. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Indonesian without promises. Output: table per level with minimum, middle and maximum; benefits with purpose and cost; simulation of total cost with formula; cost of bringing low pay up to the range. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not set a range below the official minimum, cut present pay, or call the structure final before leaders and legal advisers approve.",
+      "reference_files": [
+        {
+          "name": "struktur-gaji_v1.0.xlsx",
+          "content": "Kisaran, tunjangan, dan biaya."
+        },
+        {
+          "name": "data-pembanding_v1.0.xlsx",
+          "content": "Data pembanding."
+        }
+      ],
+      "first_prompt": "Read tingkat-jabatan_v1.0.xlsx, data-pembanding_v1.0.xlsx and prinsip-gaji_v1.0.md. Propose pay ranges per level in Indonesian, calculate the yearly cost against [anggaran gaji], and give one cheaper option.",
+      "optional_routine": null
+    },
+    {
+      "name": "upah-komunikasi",
+      "topic": "Penjelasan, tanya jawab, dan bahan untuk atasan.",
+      "instructions": "Goal: explain the structure honestly so that people understand their own pay. Audience: the leaders who decide and the employees who are affected. Tone: careful, transparent Indonesian without promises. Output: one-page explanation, answers to 12 difficult questions, guide for managers' talks, plan for who hears what and when. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not share anyone's pay, promise a raise, or hide a change that is bad for employees.",
+      "reference_files": [
+        {
+          "name": "penjelasan-karyawan_v1.0.md",
+          "content": "Penjelasan dan tanya jawab."
+        },
+        {
+          "name": "struktur-gaji_v1.0.xlsx",
+          "content": "Struktur yang disetujui."
+        }
+      ],
+      "first_prompt": "Read struktur-gaji_v1.0.xlsx and prinsip-gaji_v1.0.md. Write an explanation for employees in Indonesian, then honest answers to 12 difficult questions managers may hear.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai kode karyawan, bukan nama.",
+    "Selesaikan tingkat jabatan sebelum mencari data gaji.",
+    "Pakai paling banyak tiga sumber pembanding.",
+    "Ubah satu angka dalam satu simulasi.",
+    "Kirim ringkasan per tingkat, bukan daftar semua orang."
+  ],
+  "handoff_flow": [
+    "inti: prinsip dan anggaran diteruskan ke jabatan.",
+    "jabatan: tingkat jabatan dilampirkan ke pembanding.",
+    "pembanding: data yang layak dipakai masuk ke struktur.",
+    "struktur: struktur yang disetujui pimpinan dibawa ke komunikasi.",
+    "komunikasi: pertanyaan karyawan dan perubahan dicatat di inti."
+  ]
+}

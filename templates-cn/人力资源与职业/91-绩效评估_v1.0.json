@@ -1,0 +1,110 @@
+{
+  "group_name": "绩效：[团队或部门] - [评估周期]",
+  "group_purpose": "帮助[公司名称]公平、有依据地评估[团队或部门]在[评估周期]的绩效，并对员工有所帮助。",
+  "target_user": "人力资源人员、主管或有员工的企业主",
+  "channels": [
+    {
+      "name": "performance-core",
+      "topic": "目的、等级、日程和保密规则。",
+      "instructions": "Goal: agree on a review process that every employee can understand. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Simplified Chinese that describes work and not character. Output: two-page guide with purpose, scale with an example for each level, schedule, who decides, how to object, who may see the results and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent company policy, use criteria such as age, gender, religion, ethnicity, marital status or disability, or set pay consequences.",
+      "reference_files": [
+        {
+          "name": "review-rules_v1.0.md",
+          "content": "等级、日程和保密。"
+        },
+        {
+          "name": "work-goals_v1.0.xlsx",
+          "content": "现有目标。"
+        }
+      ],
+      "first_prompt": "[公司名称] will review [团队或部门] for [评估周期]. Ask me up to seven questions, then write review-rules_v1.0.md in Simplified Chinese with a clear example for every level of the scale.",
+      "optional_routine": null
+    },
+    {
+      "name": "performance-goals",
+      "topic": "工作目标、衡量标准和初步约定。",
+      "instructions": "Goal: make goals that an employee can influence and a manager can check. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Simplified Chinese that describes work and not character. Output: table by role code with three to five goals, measure, target, source of data and date; note on goals that depend on other people. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set targets for the team without a discussion, use a measure nobody records, or write more than five goals per role.",
+      "reference_files": [
+        {
+          "name": "work-goals_v1.0.xlsx",
+          "content": "目标、衡量标准和数据来源。"
+        },
+        {
+          "name": "review-rules_v1.0.md",
+          "content": "评估等级。"
+        }
+      ],
+      "first_prompt": "Read review-rules_v1.0.md. I will paste the main duties of each role. Write three to five goals per role in Simplified Chinese, with a measure and where the data comes from.",
+      "optional_routine": null
+    },
+    {
+      "name": "performance-evidence",
+      "topic": "周期内的工作成果记录。",
+      "instructions": "Goal: collect facts during the whole period, not only the last weeks. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Simplified Chinese that describes work and not character. Output: table with employee code, date, situation, action, result and source; balance of strengths and problems; gaps where there is not enough evidence. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use employee names, gossip or private messages, record health or family matters, or guess a motive.",
+      "reference_files": [
+        {
+          "name": "evidence-notes_v1.0.xlsx",
+          "content": "代码、情况和结果。"
+        },
+        {
+          "name": "work-goals_v1.0.xlsx",
+          "content": "已约定的目标。"
+        }
+      ],
+      "first_prompt": "Use the columns of evidence-notes_v1.0.xlsx. I will paste my notes with codes. Tidy them into facts in Simplified Chinese, separate opinions, and show which goals have no evidence yet.",
+      "optional_routine": {
+        "frequency": "每月月底",
+        "prompt": "Read the latest evidence-notes and work-goals files. List in Simplified Chinese the goals without new evidence and three questions the manager can ask this month. Do not judge anyone."
+      }
+    },
+    {
+      "name": "performance-review",
+      "topic": "评估草稿和面谈准备。",
+      "instructions": "Goal: help the manager write a fair review and prepare a calm conversation. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Simplified Chinese that describes work and not character. Output: per employee code: results against goals, two strengths, one or two points to improve with examples, questions for the employee; check for vague or biased words; talk outline. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide a rating, compare employees by name, or suggest dismissal; the manager and HR make every decision.",
+      "reference_files": [
+        {
+          "name": "review-drafts_v1.0.md",
+          "content": "按员工代码编写的草稿。"
+        },
+        {
+          "name": "evidence-notes_v1.0.xlsx",
+          "content": "已整理的依据。"
+        }
+      ],
+      "first_prompt": "Read evidence-notes_v1.0.xlsx and review-rules_v1.0.md. Write a draft review in Simplified Chinese for the first employee code. Mark every sentence that has no evidence, then prepare an outline for the talk.",
+      "optional_routine": null
+    },
+    {
+      "name": "performance-development",
+      "topic": "学习计划、支持和跟进。",
+      "instructions": "Goal: turn each review into support that really happens. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Simplified Chinese that describes work and not character. Output: table with code, skill, action at work, support from the manager, date and sign of progress; short follow-up questions; summary of common needs in the team. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a promotion or raise, plan more than two actions per person, or share one employee's plan with others.",
+      "reference_files": [
+        {
+          "name": "development-plans_v1.0.xlsx",
+          "content": "行动、支持和日期。"
+        },
+        {
+          "name": "review-drafts_v1.0.md",
+          "content": "已面谈的评估。"
+        }
+      ],
+      "first_prompt": "Read review-drafts_v1.0.md. Suggest one or two actions per code in Simplified Chinese that can be done at work, and list the support the manager must give.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "开始时一次性确认等级和示例。",
+    "每月记录依据，不要堆到最后。",
+    "每次对话只处理一个员工代码。",
+    "所有人使用相同的评估结构。",
+    "只要求修改薄弱的句子。"
+  ],
+  "handoff_flow": [
+    "core：已确认的规则附到 goals。",
+    "goals：已约定的目标作为 evidence 的依据。",
+    "evidence：充分的依据转到 review。",
+    "review：主管确定的评估转到 development。",
+    "development：共同需求和流程改进记录到 core。"
+  ]
+}

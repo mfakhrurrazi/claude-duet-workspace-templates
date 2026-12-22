@@ -1,0 +1,107 @@
+{
+  "group_name": "Onboarding: [posisi] - [nama perusahaan]",
+  "group_purpose": "Membuat [posisi] baru di [nama perusahaan] siap bekerja, mengenal tim, dan merasa diterima dalam [lama masa awal] pertama.",
+  "target_user": "HRD, atasan, atau pemilik usaha",
+  "channels": [
+    {
+      "name": "onboarding-inti",
+      "topic": "Tujuan masa awal, peran, dan kebijakan resmi.",
+      "instructions": "Goal: agree on what the new [posisi] should know and do after [lama masa awal]. Audience: a new [posisi], the direct manager and a buddy in the team. Tone: warm, clear Indonesian that does not assume insider knowledge. Output: one-page basis with goals per period, manager and buddy tasks, official policies supplied by [nama perusahaan], open questions and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent policy, benefits or pay, store personal data of the new employee, or repeat notes from the selection process.",
+      "reference_files": [
+        {
+          "name": "dasar-onboarding_v1.0.md",
+          "content": "Tujuan, peran, dan kebijakan."
+        },
+        {
+          "name": "masukan-karyawan-baru_v1.0.md",
+          "content": "Masukan karyawan baru sebelumnya."
+        }
+      ],
+      "first_prompt": "A new [posisi] joins [nama perusahaan]. Ask me up to seven questions, then write dasar-onboarding_v1.0.md in Indonesian with clear goals for the first [lama masa awal].",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-persiapan",
+      "topic": "Akun, alat, ruang kerja, dan pesan sambutan.",
+      "instructions": "Goal: have everything ready before the first day. Audience: a new [posisi], the direct manager and a buddy in the team. Tone: warm, clear Indonesian that does not assume insider knowledge. Output: checklist with task, owner, date and status; welcome message with place, time and what to bring; schedule of the first day with breaks and people to meet. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send messages without approval, ask for passwords, or request more personal documents than the company needs.",
+      "reference_files": [
+        {
+          "name": "persiapan-hari-pertama_v1.0.xlsx",
+          "content": "Tugas, penanggung jawab, dan status."
+        },
+        {
+          "name": "dasar-onboarding_v1.0.md",
+          "content": "Peran atasan dan pendamping."
+        }
+      ],
+      "first_prompt": "Read dasar-onboarding_v1.0.md. Write a preparation checklist in Indonesian from two weeks before to the first day, then a warm welcome message and the first-day schedule.",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-panduan",
+      "topic": "Cara kerja, istilah, orang penting, dan tanya jawab.",
+      "instructions": "Goal: answer the questions every new employee is shy to ask. Audience: a new [posisi], the direct manager and a buddy in the team. Tone: warm, clear Indonesian that does not assume insider knowledge. Output: guide of at most four pages with how the company works, who to ask, tools, working hours and leave as written in official policy, terms, and 15 short answers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not fill a policy gap with a guess, include jokes about colleagues, or copy confidential documents.",
+      "reference_files": [
+        {
+          "name": "panduan-karyawan-baru_v1.0.md",
+          "content": "Isi panduan dan tanya jawab."
+        },
+        {
+          "name": "dasar-onboarding_v1.0.md",
+          "content": "Kebijakan resmi yang boleh dipakai."
+        }
+      ],
+      "first_prompt": "Read dasar-onboarding_v1.0.md. Write the new employee guide in Indonesian. Mark each part where I must supply an official policy, and add 15 questions new people usually ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-belajar-kerja",
+      "topic": "Tugas bertahap dan kemampuan yang dibutuhkan.",
+      "instructions": "Goal: move the new [posisi] from watching to working alone in small steps. Audience: a new [posisi], the direct manager and a buddy in the team. Tone: warm, clear Indonesian that does not assume insider knowledge. Output: weekly table with task, what to learn, who shows it, practice, sign of success and time; first small success in week one. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not plan full workload from the first day, set secret tests, or leave a week without contact with the manager.",
+      "reference_files": [
+        {
+          "name": "rencana-belajar-kerja_v1.0.xlsx",
+          "content": "Tugas, latihan, dan tanda berhasil."
+        },
+        {
+          "name": "panduan-karyawan-baru_v1.0.md",
+          "content": "Alat dan cara kerja."
+        }
+      ],
+      "first_prompt": "Read dasar-onboarding_v1.0.md. I will list the main duties of a [posisi]. Make a weekly learning plan in Indonesian for the first [lama masa awal], starting with one small success.",
+      "optional_routine": null
+    },
+    {
+      "name": "onboarding-masukan",
+      "topic": "Percakapan berkala dan perbaikan proses.",
+      "instructions": "Goal: notice problems early and improve the process for the next person. Audience: a new [posisi], the direct manager and a buddy in the team. Tone: warm, clear Indonesian that does not assume insider knowledge. Output: questions for week one, month one and the end of the period; table of findings without names; support needed now; three process improvements. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not decide whether an employee passes probation, share private remarks, or turn a friendly talk into an assessment.",
+      "reference_files": [
+        {
+          "name": "masukan-karyawan-baru_v1.0.md",
+          "content": "Pertanyaan, temuan, dan perbaikan."
+        },
+        {
+          "name": "rencana-belajar-kerja_v1.0.xlsx",
+          "content": "Kemajuan belajar."
+        }
+      ],
+      "first_prompt": "Read rencana-belajar-kerja_v1.0.xlsx. Write short questions in Indonesian for talks in week one, month one and at the end. After I paste answers without names, suggest three improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Buat satu dasar yang bisa dipakai untuk banyak posisi.",
+    "Simpan panduan umum, lalu ubah bagian posisinya saja.",
+    "Tempel kebijakan yang dibutuhkan saja.",
+    "Minta rencana per minggu, bukan per jam.",
+    "Kumpulkan masukan, lalu perbaiki sekali per angkatan."
+  ],
+  "handoff_flow": [
+    "inti: tujuan dan peran diteruskan ke persiapan dan panduan.",
+    "persiapan: jadwal hari pertama dibagikan setelah disetujui atasan.",
+    "panduan: panduan dilampirkan ke belajar-kerja.",
+    "belajar-kerja: kemajuan mingguan menjadi bahan masukan.",
+    "masukan: perbaikan yang disetujui dicatat di inti."
+  ]
+}

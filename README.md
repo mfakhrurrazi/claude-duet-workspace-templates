@@ -2,7 +2,7 @@
 
 **Bahasa Indonesia** | [English](README.en.md) | [简体中文](README.cn.md)
 
-Sembilan puluh satu template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
+Seratus sembilan template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
 
 Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](templates-en), dan Cina di [templates-cn](templates-cn). Di dalamnya, template dikelompokkan menurut jenis pekerjaan. Nomor dan susunannya sama di ketiga bahasa.
 
@@ -83,6 +83,24 @@ Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 |---:|---|---|---|
 | 5 | [Rekrutmen HRD](templates-id/sdm-karier/5-rekrutmen-hrd_v1.0.json) | Tim HRD | inti, lowongan, seleksi, wawancara, onboarding |
 | 16 | [Lamaran Kerja dan Karier](templates-id/sdm-karier/16-lamaran-kerja-karier_v1.0.json) | Pencari kerja, lulusan baru, atau karyawan yang ingin pindah karier | inti, lowongan, cv-surat, wawancara, pengembangan-diri |
+| 91 | [Penilaian Kinerja Karyawan](templates-id/sdm-karier/91-penilaian-kinerja_v1.0.json) | HRD, atasan, atau pemilik usaha yang punya karyawan | inti, sasaran, bukti, penilaian, pengembangan |
+| 92 | [Onboarding Karyawan Baru](templates-id/sdm-karier/92-onboarding-karyawan_v1.0.json) | HRD, atasan, atau pemilik usaha | inti, persiapan, panduan, belajar-kerja, masukan |
+| 93 | [Struktur Gaji dan Tunjangan](templates-id/sdm-karier/93-gaji-tunjangan_v1.0.json) | HRD, pemilik usaha, atau manajer keuangan | inti, jabatan, pembanding, struktur, komunikasi |
+| 94 | [Keterlibatan dan Retensi Karyawan](templates-id/sdm-karier/94-retensi-karyawan_v1.0.json) | HRD, pemimpin tim, atau pemilik usaha | inti, survei, temuan, perbaikan, kabar |
+| 95 | [Peraturan Perusahaan dan Kebijakan HR](templates-id/sdm-karier/95-peraturan-kebijakan-hr_v1.0.json) | HRD, bagian legal, atau pemilik usaha | inti, sumber, naskah, tinjauan, sosialisasi |
+| 96 | [Layanan dan Komunikasi Karyawan](templates-id/sdm-karier/96-layanan-komunikasi-karyawan_v1.0.json) | Staf HR, administrasi, atau komunikasi internal | inti, jawaban, pertanyaan, pengumuman, evaluasi |
+| 97 | [Perencanaan Tenaga Kerja dan Jalur Karier](templates-id/sdm-karier/97-perencanaan-talenta_v1.0.json) | HRD, pimpinan, atau kepala bagian | inti, keahlian, kebutuhan, jalur-karier, penerus |
+| 98 | [Kesejahteraan Karyawan](templates-id/sdm-karier/98-kesejahteraan-karyawan_v1.0.json) | HRD, pemimpin tim, atau panitia kesejahteraan | inti, kebutuhan, program, dukungan, evaluasi |
+| 99 | [Tim Jarak Jauh dan Hybrid](templates-id/sdm-karier/99-tim-jarak-jauh-hybrid_v1.0.json) | Pemimpin tim, HRD, atau pengelola proyek | inti, rencana, rapat, pengetahuan, evaluasi |
+| 100 | [Negosiasi Gaji dan Promosi](templates-id/sdm-karier/100-negosiasi-gaji-promosi_v1.0.json) | Karyawan yang ingin membahas gaji atau jabatan | inti, bukti, pembanding, bicara, tindak-lanjut |
+| 101 | [Kerja Pertama untuk Lulusan Baru](templates-id/sdm-karier/101-kerja-pertama-lulusan-baru_v1.0.json) | Lulusan SMK, diploma, atau universitas yang belum berpengalaman | inti, pilihan, bukti, lamaran, siap-kerja |
+| 102 | [Mencari dan Menjalani Magang](templates-id/sdm-karier/102-magang_v1.0.json) | Mahasiswa, siswa SMK, atau lulusan baru | inti, pencarian, jurnal, laporan, hasil |
+| 103 | [Persiapan CPNS](templates-id/sdm-karier/103-persiapan-cpns_v1.0.json) | Pelamar CPNS atau seleksi pegawai negeri | inti, formasi, dokumen, latihan, tahap-lanjut |
+| 104 | [Kerja di Luar Negeri](templates-id/sdm-karier/104-kerja-luar-negeri_v1.0.json) | Calon pekerja migran atau tenaga profesional yang ingin bekerja di luar negeri | inti, jalur, kontrak, dokumen-biaya, siap-tinggal |
+| 105 | [Bangkit Setelah PHK](templates-id/sdm-karier/105-bangkit-setelah-phk_v1.0.json) | Pekerja yang baru kehilangan pekerjaan dan keluarganya | inti, hak, uang, kerja, jaga-diri |
+| 106 | [Ganti Karier](templates-id/sdm-karier/106-ganti-karier_v1.0.json) | Pekerja yang mempertimbangkan bidang baru | inti, keahlian, percobaan, rencana, cerita |
+| 107 | [Administrasi Karyawan dan Penggajian](templates-id/sdm-karier/107-administrasi-karyawan_v1.0.json) | Staf personalia, admin kantor, atau pemilik usaha kecil | inti, data-karyawan, absensi-cuti, gaji, surat |
+| 108 | [Karyawan Keluar dan Serah Terima](templates-id/sdm-karier/108-karyawan-keluar_v1.0.json) | HRD, atasan, atau pemilik usaha | inti, pekerjaan, akses-aset, pesan, pelajaran |
 
 ### [Keuangan](templates-id/keuangan)
 

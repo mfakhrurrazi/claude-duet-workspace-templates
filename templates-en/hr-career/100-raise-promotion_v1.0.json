@@ -1,0 +1,110 @@
+{
+  "group_name": "Raise: [your name] - [year]",
+  "group_purpose": "Help [your name] ask for a raise or promotion to [target position or pay] with evidence and a good conversation.",
+  "target_user": "Employees who want to discuss pay or position",
+  "channels": [
+    {
+      "name": "raise-core",
+      "topic": "Goal, reasons, timing and other choices.",
+      "instructions": "Goal: decide what [your name] asks for, why now and what else would be acceptable. Audience: [your name], and the manager who will hear the request. Tone: calm, confident English that stays respectful. Output: one-page goal with request, reasons, best time, person who decides, lowest acceptable result, choices besides money and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store salary slips or identity data, encourage threats to resign, or promise success.",
+      "reference_files": [
+        {
+          "name": "negotiation-goal_v1.0.md",
+          "content": "Request, reasons and timing."
+        },
+        {
+          "name": "follow-up-notes_v1.0.md",
+          "content": "Earlier talks."
+        }
+      ],
+      "first_prompt": "I want to ask my manager about [target position or pay]. Ask me up to seven questions, then write negotiation-goal_v1.0.md in English and tell me honestly whether my timing is good.",
+      "optional_routine": null
+    },
+    {
+      "name": "raise-evidence",
+      "topic": "Work results, impact and recorded praise.",
+      "instructions": "Goal: turn daily work into evidence a manager can check. Audience: [your name], and the manager who will hear the request. Tone: calm, confident English that stays respectful. Output: table with result, my part, effect in numbers, proof and date; five strongest points in one sentence each; gaps to fill before the talk. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent or inflate results, claim the team's work as mine alone, or include confidential company data.",
+      "reference_files": [
+        {
+          "name": "results-evidence_v1.0.xlsx",
+          "content": "Results, impact and proof."
+        },
+        {
+          "name": "negotiation-goal_v1.0.md",
+          "content": "Reasons for the request."
+        }
+      ],
+      "first_prompt": "Read negotiation-goal_v1.0.md. I will list my work of the last year. Turn it into evidence in English, ask about numbers, and choose the five strongest points.",
+      "optional_routine": null
+    },
+    {
+      "name": "raise-comparison",
+      "topic": "Pay range and duties of the position.",
+      "instructions": "Goal: ask for an amount that can be explained. Audience: [your name], and the manager who will hear the request. Tone: calm, confident English that stays respectful. Output: table with source, date, job, area and range; quality of each source; comparison of present and target duties; suggested range with reasoning. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent salary figures, use one advertisement as proof, or ask colleagues' pay without their consent.",
+      "reference_files": [
+        {
+          "name": "pay-comparison_v1.0.xlsx",
+          "content": "Sources and ranges."
+        },
+        {
+          "name": "negotiation-goal_v1.0.md",
+          "content": "Desired target."
+        }
+      ],
+      "first_prompt": "Read negotiation-goal_v1.0.md. I will paste pay data I found. Judge each source in English, then suggest a range to ask for and how to explain it in two sentences.",
+      "optional_routine": null
+    },
+    {
+      "name": "raise-talk",
+      "topic": "Invitation, short script and practice answers.",
+      "instructions": "Goal: prepare a talk of ten minutes that feels natural. Audience: [your name], and the manager who will hear the request. Tone: calm, confident English that stays respectful. Output: message to request a meeting, two-minute opening, answers to eight likely objections, questions to ask, closing sentence; practice with one question at a time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use pressure, compare with a named colleague, or send the message for me.",
+      "reference_files": [
+        {
+          "name": "talk-script_v1.0.md",
+          "content": "Opening and answers."
+        },
+        {
+          "name": "results-evidence_v1.0.xlsx",
+          "content": "Five strongest points."
+        }
+      ],
+      "first_prompt": "Read results-evidence_v1.0.xlsx and pay-comparison_v1.0.xlsx. Write my two-minute opening in English, then play my manager and practise eight objections with me, one at a time.",
+      "optional_routine": null
+    },
+    {
+      "name": "raise-follow-up",
+      "topic": "Result of the talk, promises and next steps.",
+      "instructions": "Goal: turn the answer into clear next steps, whatever it is. Audience: [your name], and the manager who will hear the request. Tone: calm, confident English that stays respectful. Output: thank-you message with a summary, table of promises with dates, plan for a yes, a later or a no, and date of the next talk. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not treat a spoken promise as final, react in anger, or advise resigning without a plan.",
+      "reference_files": [
+        {
+          "name": "follow-up-notes_v1.0.md",
+          "content": "Results, promises and dates."
+        },
+        {
+          "name": "negotiation-goal_v1.0.md",
+          "content": "Other acceptable choices."
+        }
+      ],
+      "first_prompt": "Read negotiation-goal_v1.0.md. I will tell you how the talk went. Write a polite summary message in English, then a plan for the next three months.",
+      "optional_routine": {
+        "frequency": "At the end of each month",
+        "prompt": "Read the latest follow-up-notes and results-evidence files. List in English the promises that are due, new results to add as evidence, and one step for next month."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Collect evidence all year.",
+    "Choose only the five strongest results.",
+    "Practise one objection at a time.",
+    "Use two or three clear pay sources.",
+    "Ask for a short script, then use your own words."
+  ],
+  "handoff_flow": [
+    "core: goal and reasons go to evidence and comparison.",
+    "evidence: the five strongest points are attached to talk.",
+    "comparison: the sensible range is used in talk.",
+    "talk: the result of the talk is recorded in follow-up.",
+    "follow-up: lessons and new targets go back to core."
+  ]
+}

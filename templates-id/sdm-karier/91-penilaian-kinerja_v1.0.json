@@ -1,0 +1,110 @@
+{
+  "group_name": "Kinerja: [nama tim atau bagian] - [periode penilaian]",
+  "group_purpose": "Membantu [nama perusahaan] menilai kinerja [nama tim atau bagian] pada [periode penilaian] secara adil, berdasarkan bukti, dan berguna bagi karyawan.",
+  "target_user": "HRD, atasan, atau pemilik usaha yang punya karyawan",
+  "channels": [
+    {
+      "name": "kinerja-inti",
+      "topic": "Tujuan, skala, jadwal, dan aturan kerahasiaan.",
+      "instructions": "Goal: agree on a review process that every employee can understand. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Indonesian that describes work and not character. Output: two-page guide with purpose, scale with an example for each level, schedule, who decides, how to object, who may see the results and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent company policy, use criteria such as age, gender, religion, ethnicity, marital status or disability, or set pay consequences.",
+      "reference_files": [
+        {
+          "name": "aturan-penilaian_v1.0.md",
+          "content": "Skala, jadwal, dan kerahasiaan."
+        },
+        {
+          "name": "sasaran-kerja_v1.0.xlsx",
+          "content": "Sasaran yang sudah ada."
+        }
+      ],
+      "first_prompt": "[nama perusahaan] will review [nama tim atau bagian] for [periode penilaian]. Ask me up to seven questions, then write aturan-penilaian_v1.0.md in Indonesian with a clear example for every level of the scale.",
+      "optional_routine": null
+    },
+    {
+      "name": "kinerja-sasaran",
+      "topic": "Sasaran kerja, ukuran, dan kesepakatan awal.",
+      "instructions": "Goal: make goals that an employee can influence and a manager can check. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Indonesian that describes work and not character. Output: table by role code with three to five goals, measure, target, source of data and date; note on goals that depend on other people. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not set targets for the team without a discussion, use a measure nobody records, or write more than five goals per role.",
+      "reference_files": [
+        {
+          "name": "sasaran-kerja_v1.0.xlsx",
+          "content": "Sasaran, ukuran, dan sumber data."
+        },
+        {
+          "name": "aturan-penilaian_v1.0.md",
+          "content": "Skala penilaian."
+        }
+      ],
+      "first_prompt": "Read aturan-penilaian_v1.0.md. I will paste the main duties of each role. Write three to five goals per role in Indonesian, with a measure and where the data comes from.",
+      "optional_routine": null
+    },
+    {
+      "name": "kinerja-bukti",
+      "topic": "Catatan hasil kerja sepanjang periode.",
+      "instructions": "Goal: collect facts during the whole period, not only the last weeks. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Indonesian that describes work and not character. Output: table with employee code, date, situation, action, result and source; balance of strengths and problems; gaps where there is not enough evidence. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use employee names, gossip or private messages, record health or family matters, or guess a motive.",
+      "reference_files": [
+        {
+          "name": "catatan-bukti_v1.0.xlsx",
+          "content": "Kode, situasi, dan hasil."
+        },
+        {
+          "name": "sasaran-kerja_v1.0.xlsx",
+          "content": "Sasaran yang disepakati."
+        }
+      ],
+      "first_prompt": "Use the columns of catatan-bukti_v1.0.xlsx. I will paste my notes with codes. Tidy them into facts in Indonesian, separate opinions, and show which goals have no evidence yet.",
+      "optional_routine": {
+        "frequency": "Setiap akhir bulan",
+        "prompt": "Read the latest catatan-bukti and sasaran-kerja files. List in Indonesian the goals without new evidence and three questions the manager can ask this month. Do not judge anyone."
+      }
+    },
+    {
+      "name": "kinerja-penilaian",
+      "topic": "Konsep penilaian dan persiapan percakapan.",
+      "instructions": "Goal: help the manager write a fair review and prepare a calm conversation. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Indonesian that describes work and not character. Output: per employee code: results against goals, two strengths, one or two points to improve with examples, questions for the employee; check for vague or biased words; talk outline. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not decide a rating, compare employees by name, or suggest dismissal; the manager and HR make every decision.",
+      "reference_files": [
+        {
+          "name": "konsep-penilaian_v1.0.md",
+          "content": "Konsep per kode karyawan."
+        },
+        {
+          "name": "catatan-bukti_v1.0.xlsx",
+          "content": "Bukti yang sudah dirapikan."
+        }
+      ],
+      "first_prompt": "Read catatan-bukti_v1.0.xlsx and aturan-penilaian_v1.0.md. Write a draft review in Indonesian for the first employee code. Mark every sentence that has no evidence, then prepare an outline for the talk.",
+      "optional_routine": null
+    },
+    {
+      "name": "kinerja-pengembangan",
+      "topic": "Rencana belajar, dukungan, dan tindak lanjut.",
+      "instructions": "Goal: turn each review into support that really happens. Audience: managers who write reviews and the employees who receive them. Tone: respectful, specific Indonesian that describes work and not character. Output: table with code, skill, action at work, support from the manager, date and sign of progress; short follow-up questions; summary of common needs in the team. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise a promotion or raise, plan more than two actions per person, or share one employee's plan with others.",
+      "reference_files": [
+        {
+          "name": "rencana-pengembangan_v1.0.xlsx",
+          "content": "Tindakan, dukungan, dan tanggal."
+        },
+        {
+          "name": "konsep-penilaian_v1.0.md",
+          "content": "Penilaian yang sudah dibicarakan."
+        }
+      ],
+      "first_prompt": "Read konsep-penilaian_v1.0.md. Suggest one or two actions per code in Indonesian that can be done at work, and list the support the manager must give.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui skala dan contoh sekali di awal.",
+    "Catat bukti sebulan sekali, bukan menumpuk di akhir.",
+    "Kerjakan satu kode karyawan dalam satu percakapan.",
+    "Pakai susunan penilaian yang sama untuk semua.",
+    "Minta perbaikan pada kalimat yang lemah saja."
+  ],
+  "handoff_flow": [
+    "inti: aturan yang disetujui dilampirkan ke sasaran.",
+    "sasaran: sasaran yang disepakati menjadi dasar bukti.",
+    "bukti: bukti yang cukup diteruskan ke penilaian.",
+    "penilaian: penilaian yang diputuskan atasan masuk ke pengembangan.",
+    "pengembangan: kebutuhan bersama dan perbaikan proses dicatat di inti."
+  ]
+}

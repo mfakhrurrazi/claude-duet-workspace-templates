@@ -1,0 +1,110 @@
+{
+  "group_name": "Hybrid Team: [team name] - [company name]",
+  "group_purpose": "Help [team name] at [company name] work from different places with clear rules, fewer meetings and good teamwork.",
+  "target_user": "Team leaders, HR staff or project managers",
+  "channels": [
+    {
+      "name": "hybrid-core",
+      "topic": "Agreement on hours, response times and presence.",
+      "instructions": "Goal: agree on how the team works so that nobody has to guess. Audience: members of [team name] at home, in the office and in other time zones. Tone: friendly, precise English that works in writing. Output: one-page agreement with shared hours, response time per channel, office days, use of [work tools], quiet time, data safety, company policy supplied by [company name] and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent company policy, plan hidden monitoring, or favour people who are in the office.",
+      "reference_files": [
+        {
+          "name": "team-agreement_v1.0.md",
+          "content": "Hours, response and tool rules."
+        },
+        {
+          "name": "teamwork-review_v1.0.md",
+          "content": "Problems the team feels."
+        }
+      ],
+      "first_prompt": "[team name] works from different places with [work tools]. Ask me up to seven questions, then write team-agreement_v1.0.md in English on one page for the team to discuss.",
+      "optional_routine": null
+    },
+    {
+      "name": "hybrid-planning",
+      "topic": "This week's priorities and division of tasks.",
+      "instructions": "Goal: let everyone see who does what without asking. Audience: members of [team name] at home, in the office and in other time zones. Tone: friendly, precise English that works in writing. Output: table with task, owner, result expected, date, status and blocker; three team priorities; tasks that wait for a decision. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give a task without the owner's agreement, plan more than people can do, or measure work by hours online.",
+      "reference_files": [
+        {
+          "name": "weekly-plan_v1.0.xlsx",
+          "content": "Tasks, owners and status."
+        },
+        {
+          "name": "team-agreement_v1.0.md",
+          "content": "Shared hours and response rules."
+        }
+      ],
+      "first_prompt": "I will paste updates from the team. Put them into weekly-plan_v1.0.xlsx in English, choose three priorities to propose, and list blockers with the person who can solve each.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest weekly-plan file. Write a short weekly brief in English: three priorities, blockers and decisions needed. Leave it as a draft for the team leader."
+      }
+    },
+    {
+      "name": "hybrid-meetings",
+      "topic": "Agendas, notes and meetings that can be written instead.",
+      "instructions": "Goal: hold fewer meetings and get a clear result from each. Audience: members of [team name] at home, in the office and in other time zones. Tone: friendly, precise English that works in writing. Output: check whether a meeting is needed; agenda with aim, time and preparation; notes with decisions, owners and dates; message for people who were not there. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not record a decision that was not made, quote a person on a sensitive matter, or plan meetings outside the agreed hours.",
+      "reference_files": [
+        {
+          "name": "meeting-notes_v1.0.md",
+          "content": "Decisions and tasks."
+        },
+        {
+          "name": "weekly-plan_v1.0.xlsx",
+          "content": "Tasks discussed."
+        }
+      ],
+      "first_prompt": "I will paste a meeting plan or rough notes. Tell me in English whether it could be a written update, then write the agenda or tidy notes with owners and dates.",
+      "optional_routine": null
+    },
+    {
+      "name": "hybrid-knowledge",
+      "topic": "Ways of working, decisions and answers easy to find.",
+      "instructions": "Goal: write down what people would otherwise ask again and again. Audience: members of [team name] at home, in the office and in other time zones. Tone: friendly, precise English that works in writing. Output: short notes with title as a question, answer, steps, owner, date and link; list of old notes to check. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store passwords or personal data, write long documents nobody reads, or keep two versions of the same rule.",
+      "reference_files": [
+        {
+          "name": "knowledge-notes_v1.0.md",
+          "content": "Questions and answers."
+        },
+        {
+          "name": "meeting-notes_v1.0.md",
+          "content": "Decisions to record."
+        }
+      ],
+      "first_prompt": "Read meeting-notes_v1.0.md. Pick what should be written down for later, and turn it into short notes in English with a question as the title.",
+      "optional_routine": null
+    },
+    {
+      "name": "hybrid-review",
+      "topic": "Teamwork, workload and monthly improvement.",
+      "instructions": "Goal: improve one habit of the team each month. Audience: members of [team name] at home, in the office and in other time zones. Tone: friendly, precise English that works in writing. Output: five anonymous questions; summary of what works and what hurts; difference between office and remote members; one experiment with date and measure. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not compare people by activity data, reveal who answered, or start several experiments at once.",
+      "reference_files": [
+        {
+          "name": "teamwork-review_v1.0.md",
+          "content": "Findings and experiments."
+        },
+        {
+          "name": "team-agreement_v1.0.md",
+          "content": "Present agreement."
+        }
+      ],
+      "first_prompt": "Read team-agreement_v1.0.md. Write five anonymous questions in English about our way of working. After I paste the answers, suggest one experiment for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Send a written update first and meet only if needed.",
+    "Use one weekly update format for everyone.",
+    "Paste rough notes, not the full transcript.",
+    "Keep answers people often look for.",
+    "Change one habit each month."
+  ],
+  "handoff_flow": [
+    "core: the team agreement goes to planning and meetings.",
+    "planning: blockers that need a decision go to meetings.",
+    "meetings: meeting decisions are recorded in knowledge and planning.",
+    "knowledge: repeated questions feed the review.",
+    "review: new habits that work are recorded in core."
+  ]
+}

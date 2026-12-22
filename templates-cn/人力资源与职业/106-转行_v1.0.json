@@ -1,0 +1,110 @@
+{
+  "group_name": "转行：[您的姓名] - [目标领域]",
+  "group_purpose": "帮助[您的姓名]从[目前职业]逐步转向[目标领域]，避免不必要的风险。",
+  "target_user": "考虑转换领域的在职人员",
+  "channels": [
+    {
+      "name": "careerchange-core",
+      "topic": "转行原因、价值观和风险限度。",
+      "instructions": "Goal: find out whether the field, the company or the way of working is the real problem. Audience: [您的姓名], and the people whose life is affected by the change. Tone: thoughtful, direct Simplified Chinese that shows both sides. Output: one-page reasons with what to leave, what to keep, values, money needed, time available, risk limit, choice of staying and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not push [您的姓名] to resign, promise a better life, or decide from one bad week.",
+      "reference_files": [
+        {
+          "name": "change-reasons_v1.0.md",
+          "content": "原因、价值观和限度。"
+        },
+        {
+          "name": "small-tests_v1.0.md",
+          "content": "以往的尝试。"
+        }
+      ],
+      "first_prompt": "I work as [目前职业] and think about [目标领域]. Ask me up to eight questions, then write change-reasons_v1.0.md in Simplified Chinese and include the case for staying.",
+      "optional_routine": null
+    },
+    {
+      "name": "careerchange-skills",
+      "topic": "可迁移技能和需学习技能。",
+      "instructions": "Goal: show what already counts in the new field. Audience: [您的姓名], and the people whose life is affected by the change. Tone: thoughtful, direct Simplified Chinese that shows both sides. Output: table with present skill, proof, use in [目标领域], gap, way to learn, time and cost to check; three gaps that matter most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call skills equal without proof, recommend an expensive course first, or invent job requirements. Ask for real vacancies.",
+      "reference_files": [
+        {
+          "name": "skills-bridge_v1.0.xlsx",
+          "content": "技能、证明和差距。"
+        },
+        {
+          "name": "change-reasons_v1.0.md",
+          "content": "希望保留的方面。"
+        }
+      ],
+      "first_prompt": "Read change-reasons_v1.0.md. I will paste five vacancies in [目标领域]. Compare them with my work as [目前职业] in Simplified Chinese, and show the three gaps to close first.",
+      "optional_routine": null
+    },
+    {
+      "name": "careerchange-tests",
+      "topic": "与从业者交流和试做项目。",
+      "instructions": "Goal: test the new field cheaply before a big decision. Audience: [您的姓名], and the people whose life is affected by the change. Tone: thoughtful, direct Simplified Chinese that shows both sides. Output: people to talk to by role, ten questions, message to ask for 20 minutes, two small trial projects, and signs that say continue or stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not contact people for me, use the present employer's data or time, or treat one talk as proof.",
+      "reference_files": [
+        {
+          "name": "small-tests_v1.0.md",
+          "content": "尝试和结果。"
+        },
+        {
+          "name": "skills-bridge_v1.0.xlsx",
+          "content": "主要差距。"
+        }
+      ],
+      "first_prompt": "Read skills-bridge_v1.0.xlsx. Plan two small tests in Simplified Chinese for the next month, write a message asking someone in [目标领域] for a talk, and ten good questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "careerchange-transition",
+      "topic": "转行步骤、资金和离职时机。",
+      "instructions": "Goal: move in steps that can be reversed for as long as possible. Audience: [您的姓名], and the people whose life is affected by the change. Tone: thoughtful, direct Simplified Chinese that shows both sides. Output: plan with stages, condition for each next stage, savings needed, learning time, family agreement, contract duties to check, and a way back. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise resigning without income or savings, ignore the present contract, or hide the drop in income.",
+      "reference_files": [
+        {
+          "name": "transition-plan_v1.0.xlsx",
+          "content": "阶段、条件和资金。"
+        },
+        {
+          "name": "small-tests_v1.0.md",
+          "content": "尝试结果。"
+        }
+      ],
+      "first_prompt": "Read small-tests_v1.0.md and change-reasons_v1.0.md. Write a transition plan in Simplified Chinese with three stages, a condition for each, and the lowest savings I need before leaving.",
+      "optional_routine": {
+        "frequency": "每月月底",
+        "prompt": "Read the latest transition-plan and small-tests files. Write in Simplified Chinese what was done, whether the condition for the next stage is met, and one step for next month."
+      }
+    },
+    {
+      "name": "careerchange-story",
+      "topic": "转行简历、简短故事和应答。",
+      "instructions": "Goal: explain the change so that it sounds logical and true. Audience: [您的姓名], and the people whose life is affected by the change. Tone: thoughtful, direct Simplified Chinese that shows both sides. Output: 60-second story, CV with skills and projects first, letter, answers to six doubts such as age, lower position or lack of experience. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide the old career, invent projects, or promise things that are not certain.",
+      "reference_files": [
+        {
+          "name": "career-story_v1.0.md",
+          "content": "故事、简历和应答。"
+        },
+        {
+          "name": "skills-bridge_v1.0.xlsx",
+          "content": "技能证明。"
+        }
+      ],
+      "first_prompt": "Read skills-bridge_v1.0.xlsx and small-tests_v1.0.md. Write my 60-second story in Simplified Chinese about moving from [目前职业] to [目标领域], then practise six doubts an employer may have.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "付费学习前先尝试新领域。",
+    "粘贴五个真实职位，不要泛泛清单。",
+    "先补上三个主要差距。",
+    "一次只做一项尝试。",
+    "每月检视一次计划。"
+  ],
+  "handoff_flow": [
+    "core：原因和风险限度转到 skills。",
+    "skills：主要差距在 tests 中验证。",
+    "tests：有说服力的结果转到 transition。",
+    "transition：证明和项目附到 story。",
+    "story：继续或停止的决定记录到 core。"
+  ]
+}

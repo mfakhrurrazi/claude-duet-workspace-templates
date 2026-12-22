@@ -1,0 +1,110 @@
+{
+  "group_name": "First Job: [your name] - [target field]",
+  "group_purpose": "Help [your name], a graduate of [school or university], find direction and a first job in [target field].",
+  "target_user": "Vocational, diploma or university graduates without experience",
+  "channels": [
+    {
+      "name": "graduate-core",
+      "topic": "Strengths, interests and needs of [your name].",
+      "instructions": "Goal: find what [your name] can already offer from school, projects, family work and volunteering. Audience: [your name], who may feel unsure or tired of rejection. Tone: encouraging, honest English with small steps. Output: one-page profile with strengths and evidence, interests, limits such as place and hours, minimum income needed, two directions to try and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent experience, judge by grades alone, or store identity numbers and full address.",
+      "reference_files": [
+        {
+          "name": "graduate-profile_v1.0.md",
+          "content": "Strengths, interests and directions."
+        },
+        {
+          "name": "ready-for-work_v1.0.md",
+          "content": "Readiness so far."
+        }
+      ],
+      "first_prompt": "I graduated from [school or university] and have no work experience. Ask me up to eight questions about what I have done, then write graduate-profile_v1.0.md in English with two directions.",
+      "optional_routine": null
+    },
+    {
+      "name": "graduate-options",
+      "topic": "Entry-level jobs and their real requirements.",
+      "instructions": "Goal: choose three kinds of jobs that fit and can really be reached. Audience: [your name], who may feel unsure or tired of rejection. Tone: encouraging, honest English with small steps. Output: table with job, daily tasks, usual requirements taken from pasted vacancies, match, skill to learn and first step; warning signs of fake vacancies. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent vacancies or salaries, recommend an employer that asks for payment, or limit choices by gender.",
+      "reference_files": [
+        {
+          "name": "job-options_v1.0.xlsx",
+          "content": "Jobs, requirements and match."
+        },
+        {
+          "name": "graduate-profile_v1.0.md",
+          "content": "Strengths and limits."
+        }
+      ],
+      "first_prompt": "Read graduate-profile_v1.0.md. I will paste ten entry-level vacancies in [target field]. Find the common requirements in English and show the three kinds of jobs that fit me best.",
+      "optional_routine": null
+    },
+    {
+      "name": "graduate-proof",
+      "topic": "Small projects that show skill.",
+      "instructions": "Goal: replace missing experience with work people can see. Audience: [your name], who may feel unsure or tired of rejection. Tone: encouraging, honest English with small steps. Output: two or three small projects of at most two weeks with goal, steps, result to show and skill proven; short description of each finished project; person to ask for a reference. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not do the project and present it as mine, copy others' work, or suggest unpaid work for a company without limits.",
+      "reference_files": [
+        {
+          "name": "proof-of-skills_v1.0.md",
+          "content": "Projects and descriptions."
+        },
+        {
+          "name": "job-options_v1.0.xlsx",
+          "content": "Skills needed."
+        }
+      ],
+      "first_prompt": "Read job-options_v1.0.xlsx. Suggest three small projects in English I can finish in two weeks each, and explain which requirement each one proves.",
+      "optional_routine": null
+    },
+    {
+      "name": "graduate-applications",
+      "topic": "One-page CV, short letter and status.",
+      "instructions": "Goal: send fewer but better applications every week. Audience: [your name], who may feel unsure or tired of rejection. Tone: encouraging, honest English with small steps. Output: one-page CV for beginners with projects first, short letter per vacancy, table with company, date, status and next step, follow-up message. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add skills I do not have, send applications for me, or copy vacancy text word for word.",
+      "reference_files": [
+        {
+          "name": "application-list_v1.0.xlsx",
+          "content": "Company, status and next step."
+        },
+        {
+          "name": "proof-of-skills_v1.0.md",
+          "content": "Proof to show."
+        }
+      ],
+      "first_prompt": "Read graduate-profile_v1.0.md and proof-of-skills_v1.0.md. Write a one-page CV in English for a beginner, then a short letter for the vacancy I will paste.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest application-list file. List in English follow-ups due this week, three things learned from last week and a realistic target for new applications."
+      }
+    },
+    {
+      "name": "graduate-ready",
+      "topic": "First interview, contract and first week.",
+      "instructions": "Goal: walk into the first interview and the first week prepared. Audience: [your name], who may feel unsure or tired of rejection. Tone: encouraging, honest English with small steps. Output: practice with ten questions for beginners, honest answers about having no experience, questions to ask, points to read in a contract, checklist for week one. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not teach me to lie, give live help during a real interview, or give final legal advice on a contract. Suggest the official labour office for doubts.",
+      "reference_files": [
+        {
+          "name": "ready-for-work_v1.0.md",
+          "content": "Answers, contract and checklist."
+        },
+        {
+          "name": "graduate-profile_v1.0.md",
+          "content": "Stories and strengths."
+        }
+      ],
+      "first_prompt": "Read graduate-profile_v1.0.md. Practise an interview with me in English, one question at a time. Start with \"tell me about yourself\" and give feedback after each answer.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Choose only two directions to avoid confusion.",
+    "Paste vacancies you really want.",
+    "Make one basic CV and adjust it a little per vacancy.",
+    "Finish one project before starting another.",
+    "Practise five questions a day, not all of them."
+  ],
+  "handoff_flow": [
+    "core: strengths and two directions go to options.",
+    "options: missing requirements become projects in proof.",
+    "proof: finished projects are attached to applications.",
+    "applications: interview invitations go to ready.",
+    "ready: rejections and lessons update core."
+  ]
+}
