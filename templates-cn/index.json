@@ -1,164 +1,222 @@
 {
+  "categories": [
+    {
+      "folder": "pemasaran-digital",
+      "title": "数字营销"
+    },
+    {
+      "folder": "bisnis-online",
+      "title": "线上商业与销售"
+    },
+    {
+      "folder": "konten-kreatif",
+      "title": "内容与创意"
+    },
+    {
+      "folder": "sdm-karier",
+      "title": "人力资源与职业发展"
+    },
+    {
+      "folder": "keuangan",
+      "title": "财务"
+    },
+    {
+      "folder": "pendidikan-pelatihan",
+      "title": "教育与培训"
+    },
+    {
+      "folder": "teknologi",
+      "title": "技术"
+    },
+    {
+      "folder": "operasional-event",
+      "title": "运营与活动"
+    },
+    {
+      "folder": "pribadi-kesehatan",
+      "title": "个人生活与健康"
+    }
+  ],
   "templates": [
     {
       "number": 0,
       "slug": "knowledge-product",
       "title": "知识产品",
-      "file": "0-knowledge-product_v1.0.json",
+      "file": "konten-kreatif/0-knowledge-product_v1.0.json",
       "version": "1.0",
-      "prefix": "product"
+      "prefix": "product",
+      "category": "konten-kreatif"
     },
     {
       "number": 1,
       "slug": "client-project",
       "title": "客户项目（企业培训）",
-      "file": "1-client-project_v1.0.json",
+      "file": "pendidikan-pelatihan/1-client-project_v1.0.json",
       "version": "1.0",
-      "prefix": "client"
+      "prefix": "client",
+      "category": "pendidikan-pelatihan"
     },
     {
       "number": 2,
       "slug": "small-business-online-shop",
       "title": "小微商家网店",
-      "file": "2-small-business-online-shop_v1.0.json",
+      "file": "bisnis-online/2-small-business-online-shop_v1.0.json",
       "version": "1.0",
-      "prefix": "shop"
+      "prefix": "shop",
+      "category": "bisnis-online"
     },
     {
       "number": 3,
       "slug": "research-thesis",
       "title": "学生研究 / 毕业论文",
-      "file": "3-research-thesis_v1.0.json",
+      "file": "pendidikan-pelatihan/3-research-thesis_v1.0.json",
       "version": "1.0",
-      "prefix": "research"
+      "prefix": "research",
+      "category": "pendidikan-pelatihan"
     },
     {
       "number": 4,
       "slug": "household-project",
       "title": "家庭事务（搬家 / 装修）",
-      "file": "4-household-project_v1.0.json",
+      "file": "pribadi-kesehatan/4-household-project_v1.0.json",
       "version": "1.0",
-      "prefix": "home"
+      "prefix": "home",
+      "category": "pribadi-kesehatan"
     },
     {
       "number": 5,
       "slug": "hr-recruitment",
       "title": "人力资源招聘",
-      "file": "5-hr-recruitment_v1.0.json",
+      "file": "sdm-karier/5-hr-recruitment_v1.0.json",
       "version": "1.0",
-      "prefix": "hiring"
+      "prefix": "hiring",
+      "category": "sdm-karier"
     },
     {
       "number": 6,
       "slug": "event-webinar",
       "title": "活动 / 研讨会 / 线上讲座",
-      "file": "6-event-webinar_v1.0.json",
+      "file": "operasional-event/6-event-webinar_v1.0.json",
       "version": "1.0",
-      "prefix": "event"
+      "prefix": "event",
+      "category": "operasional-event"
     },
     {
       "number": 7,
       "slug": "content-creator",
       "title": "内容创作者",
-      "file": "7-content-creator_v1.0.json",
+      "file": "konten-kreatif/7-content-creator_v1.0.json",
       "version": "1.0",
-      "prefix": "creator"
+      "prefix": "creator",
+      "category": "konten-kreatif"
     },
     {
       "number": 8,
       "slug": "personal-productivity",
       "title": "个人效率",
-      "file": "8-personal-productivity_v1.0.json",
+      "file": "pribadi-kesehatan/8-personal-productivity_v1.0.json",
       "version": "1.0",
-      "prefix": "personal"
+      "prefix": "personal",
+      "category": "pribadi-kesehatan"
     },
     {
       "number": 9,
       "slug": "operations-sop",
       "title": "企业运营与 SOP",
-      "file": "9-operations-sop_v1.0.json",
+      "file": "operasional-event/9-operations-sop_v1.0.json",
       "version": "1.0",
-      "prefix": "operations"
+      "prefix": "operations",
+      "category": "operasional-event"
     },
     {
       "number": 10,
       "slug": "study-exam-preparation",
       "title": "学习与备考",
-      "file": "10-study-exam-preparation_v1.0.json",
+      "file": "pendidikan-pelatihan/10-study-exam-preparation_v1.0.json",
       "version": "1.0",
-      "prefix": "study"
+      "prefix": "study",
+      "category": "pendidikan-pelatihan"
     },
     {
       "number": 11,
       "slug": "teacher-teaching-materials",
       "title": "教师与教学资料",
-      "file": "11-teacher-teaching-materials_v1.0.json",
+      "file": "pendidikan-pelatihan/11-teacher-teaching-materials_v1.0.json",
       "version": "1.0",
-      "prefix": "teacher"
+      "prefix": "teacher",
+      "category": "pendidikan-pelatihan"
     },
     {
       "number": 12,
       "slug": "app-website",
       "title": "应用与网站开发",
-      "file": "12-app-website_v1.0.json",
+      "file": "teknologi/12-app-website_v1.0.json",
       "version": "1.0",
-      "prefix": "app"
+      "prefix": "app",
+      "category": "teknologi"
     },
     {
       "number": 13,
       "slug": "marketing-campaign",
       "title": "营销活动",
-      "file": "13-marketing-campaign_v1.0.json",
+      "file": "pemasaran-digital/13-marketing-campaign_v1.0.json",
       "version": "1.0",
-      "prefix": "campaign"
+      "prefix": "campaign",
+      "category": "pemasaran-digital"
     },
     {
       "number": 14,
       "slug": "family-finance",
       "title": "个人与家庭财务",
-      "file": "14-family-finance_v1.0.json",
+      "file": "keuangan/14-family-finance_v1.0.json",
       "version": "1.0",
-      "prefix": "finance"
+      "prefix": "finance",
+      "category": "keuangan"
     },
     {
       "number": 15,
       "slug": "sales-customers",
       "title": "销售与客户数据",
-      "file": "15-sales-customers_v1.0.json",
+      "file": "bisnis-online/15-sales-customers_v1.0.json",
       "version": "1.0",
-      "prefix": "sales"
+      "prefix": "sales",
+      "category": "bisnis-online"
     },
     {
       "number": 16,
       "slug": "job-application-career",
       "title": "求职与职业发展",
-      "file": "16-job-application-career_v1.0.json",
+      "file": "sdm-karier/16-job-application-career_v1.0.json",
       "version": "1.0",
-      "prefix": "career"
+      "prefix": "career",
+      "category": "sdm-karier"
     },
     {
       "number": 17,
       "slug": "business-bookkeeping",
       "title": "企业财务与记账",
-      "file": "17-business-bookkeeping_v1.0.json",
+      "file": "keuangan/17-business-bookkeeping_v1.0.json",
       "version": "1.0",
-      "prefix": "bookkeeping"
+      "prefix": "bookkeeping",
+      "category": "keuangan"
     },
     {
       "number": 18,
       "slug": "starting-a-business",
       "title": "新创业项目",
-      "file": "18-starting-a-business_v1.0.json",
+      "file": "bisnis-online/18-starting-a-business_v1.0.json",
       "version": "1.0",
-      "prefix": "startup"
+      "prefix": "startup",
+      "category": "bisnis-online"
     },
     {
       "number": 19,
       "slug": "health-fitness",
       "title": "健康与健身",
-      "file": "19-health-fitness_v1.0.json",
+      "file": "pribadi-kesehatan/19-health-fitness_v1.0.json",
       "version": "1.0",
-      "prefix": "health"
+      "prefix": "health",
+      "category": "pribadi-kesehatan"
     }
   ]
 }

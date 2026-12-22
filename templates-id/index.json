@@ -1,164 +1,222 @@
 {
+  "categories": [
+    {
+      "folder": "pemasaran-digital",
+      "title": "Pemasaran Digital"
+    },
+    {
+      "folder": "bisnis-online",
+      "title": "Bisnis dan Penjualan Online"
+    },
+    {
+      "folder": "konten-kreatif",
+      "title": "Konten dan Kreatif"
+    },
+    {
+      "folder": "sdm-karier",
+      "title": "SDM dan Karier"
+    },
+    {
+      "folder": "keuangan",
+      "title": "Keuangan"
+    },
+    {
+      "folder": "pendidikan-pelatihan",
+      "title": "Pendidikan dan Pelatihan"
+    },
+    {
+      "folder": "teknologi",
+      "title": "Teknologi"
+    },
+    {
+      "folder": "operasional-event",
+      "title": "Operasional dan Event"
+    },
+    {
+      "folder": "pribadi-kesehatan",
+      "title": "Pribadi dan Kesehatan"
+    }
+  ],
   "templates": [
     {
       "number": 0,
       "slug": "produk-pengetahuan",
       "title": "Produk Pengetahuan",
-      "file": "0-produk-pengetahuan_v1.0.json",
+      "file": "konten-kreatif/0-produk-pengetahuan_v1.0.json",
       "version": "1.0",
-      "prefix": "produk"
+      "prefix": "produk",
+      "category": "konten-kreatif"
     },
     {
       "number": 1,
       "slug": "proyek-klien",
       "title": "Proyek Klien (Training Perusahaan)",
-      "file": "1-proyek-klien_v1.0.json",
+      "file": "pendidikan-pelatihan/1-proyek-klien_v1.0.json",
       "version": "1.0",
-      "prefix": "klien"
+      "prefix": "klien",
+      "category": "pendidikan-pelatihan"
     },
     {
       "number": 2,
       "slug": "umkm-jualan-online",
       "title": "UMKM Jualan Online",
-      "file": "2-umkm-jualan-online_v1.0.json",
+      "file": "bisnis-online/2-umkm-jualan-online_v1.0.json",
       "version": "1.0",
-      "prefix": "umkm"
+      "prefix": "umkm",
+      "category": "bisnis-online"
     },
     {
       "number": 3,
       "slug": "riset-skripsi",
       "title": "Riset / Skripsi Mahasiswa",
-      "file": "3-riset-skripsi_v1.0.json",
+      "file": "pendidikan-pelatihan/3-riset-skripsi_v1.0.json",
       "version": "1.0",
-      "prefix": "riset"
+      "prefix": "riset",
+      "category": "pendidikan-pelatihan"
     },
     {
       "number": 4,
       "slug": "rumah-tangga",
       "title": "Rumah Tangga (Pindahan / Renovasi)",
-      "file": "4-rumah-tangga_v1.0.json",
+      "file": "pribadi-kesehatan/4-rumah-tangga_v1.0.json",
       "version": "1.0",
-      "prefix": "rumah"
+      "prefix": "rumah",
+      "category": "pribadi-kesehatan"
     },
     {
       "number": 5,
       "slug": "rekrutmen-hrd",
       "title": "Rekrutmen HRD",
-      "file": "5-rekrutmen-hrd_v1.0.json",
+      "file": "sdm-karier/5-rekrutmen-hrd_v1.0.json",
       "version": "1.0",
-      "prefix": "rekrutmen"
+      "prefix": "rekrutmen",
+      "category": "sdm-karier"
     },
     {
       "number": 6,
       "slug": "event-webinar",
       "title": "Event / Seminar / Webinar",
-      "file": "6-event-webinar_v1.0.json",
+      "file": "operasional-event/6-event-webinar_v1.0.json",
       "version": "1.0",
-      "prefix": "event"
+      "prefix": "event",
+      "category": "operasional-event"
     },
     {
       "number": 7,
       "slug": "konten-kreator",
       "title": "Konten Kreator",
-      "file": "7-konten-kreator_v1.0.json",
+      "file": "konten-kreatif/7-konten-kreator_v1.0.json",
       "version": "1.0",
-      "prefix": "kreator"
+      "prefix": "kreator",
+      "category": "konten-kreatif"
     },
     {
       "number": 8,
       "slug": "produktivitas-pribadi",
       "title": "Produktivitas Pribadi",
-      "file": "8-produktivitas-pribadi_v1.0.json",
+      "file": "pribadi-kesehatan/8-produktivitas-pribadi_v1.0.json",
       "version": "1.0",
-      "prefix": "pribadi"
+      "prefix": "pribadi",
+      "category": "pribadi-kesehatan"
     },
     {
       "number": 9,
       "slug": "operasional-sop",
       "title": "Operasional dan SOP Usaha",
-      "file": "9-operasional-sop_v1.0.json",
+      "file": "operasional-event/9-operasional-sop_v1.0.json",
       "version": "1.0",
-      "prefix": "operasional"
+      "prefix": "operasional",
+      "category": "operasional-event"
     },
     {
       "number": 10,
       "slug": "belajar-persiapan-ujian",
       "title": "Belajar dan Persiapan Ujian",
-      "file": "10-belajar-persiapan-ujian_v1.0.json",
+      "file": "pendidikan-pelatihan/10-belajar-persiapan-ujian_v1.0.json",
       "version": "1.0",
-      "prefix": "belajar"
+      "prefix": "belajar",
+      "category": "pendidikan-pelatihan"
     },
     {
       "number": 11,
       "slug": "guru-bahan-ajar",
       "title": "Guru dan Bahan Ajar",
-      "file": "11-guru-bahan-ajar_v1.0.json",
+      "file": "pendidikan-pelatihan/11-guru-bahan-ajar_v1.0.json",
       "version": "1.0",
-      "prefix": "guru"
+      "prefix": "guru",
+      "category": "pendidikan-pelatihan"
     },
     {
       "number": 12,
       "slug": "aplikasi-website",
       "title": "Pembuatan Aplikasi dan Website",
-      "file": "12-aplikasi-website_v1.0.json",
+      "file": "teknologi/12-aplikasi-website_v1.0.json",
       "version": "1.0",
-      "prefix": "aplikasi"
+      "prefix": "aplikasi",
+      "category": "teknologi"
     },
     {
       "number": 13,
       "slug": "kampanye-pemasaran",
       "title": "Kampanye Pemasaran",
-      "file": "13-kampanye-pemasaran_v1.0.json",
+      "file": "pemasaran-digital/13-kampanye-pemasaran_v1.0.json",
       "version": "1.0",
-      "prefix": "kampanye"
+      "prefix": "kampanye",
+      "category": "pemasaran-digital"
     },
     {
       "number": 14,
       "slug": "keuangan-keluarga",
       "title": "Keuangan Pribadi dan Keluarga",
-      "file": "14-keuangan-keluarga_v1.0.json",
+      "file": "keuangan/14-keuangan-keluarga_v1.0.json",
       "version": "1.0",
-      "prefix": "keuangan"
+      "prefix": "keuangan",
+      "category": "keuangan"
     },
     {
       "number": 15,
       "slug": "penjualan-pelanggan",
       "title": "Penjualan dan Data Pelanggan",
-      "file": "15-penjualan-pelanggan_v1.0.json",
+      "file": "bisnis-online/15-penjualan-pelanggan_v1.0.json",
       "version": "1.0",
-      "prefix": "penjualan"
+      "prefix": "penjualan",
+      "category": "bisnis-online"
     },
     {
       "number": 16,
       "slug": "lamaran-kerja-karier",
       "title": "Lamaran Kerja dan Karier",
-      "file": "16-lamaran-kerja-karier_v1.0.json",
+      "file": "sdm-karier/16-lamaran-kerja-karier_v1.0.json",
       "version": "1.0",
-      "prefix": "karier"
+      "prefix": "karier",
+      "category": "sdm-karier"
     },
     {
       "number": 17,
       "slug": "pembukuan-usaha",
       "title": "Keuangan dan Pembukuan Usaha",
-      "file": "17-pembukuan-usaha_v1.0.json",
+      "file": "keuangan/17-pembukuan-usaha_v1.0.json",
       "version": "1.0",
-      "prefix": "pembukuan"
+      "prefix": "pembukuan",
+      "category": "keuangan"
     },
     {
       "number": 18,
       "slug": "merintis-usaha",
       "title": "Merintis Usaha Baru",
-      "file": "18-merintis-usaha_v1.0.json",
+      "file": "bisnis-online/18-merintis-usaha_v1.0.json",
       "version": "1.0",
-      "prefix": "rintisan"
+      "prefix": "rintisan",
+      "category": "bisnis-online"
     },
     {
       "number": 19,
       "slug": "kesehatan-kebugaran",
       "title": "Kesehatan dan Kebugaran",
-      "file": "19-kesehatan-kebugaran_v1.0.json",
+      "file": "pribadi-kesehatan/19-kesehatan-kebugaran_v1.0.json",
       "version": "1.0",
-      "prefix": "sehat"
+      "prefix": "sehat",
+      "category": "pribadi-kesehatan"
     }
   ]
 }
