@@ -1,0 +1,110 @@
+{
+  "group_name": "Event: [nama event] - [tanggal event]",
+  "group_purpose": "Menyiapkan dan menjalankan [nama event] pada [tanggal event], dari konsep sampai laporan pasca-event.",
+  "target_user": "Panitia event",
+  "channels": [
+    {
+      "name": "event-inti",
+      "topic": "Konsep, target peserta, dan anggaran [nama event].",
+      "instructions": "Goal: define the concept, target participants and budget of [nama event], and record the committee's decisions. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: one-page concept, budget table with income and cost, and a dated decision log with the person in charge. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent sponsors, participant numbers or prices, approve spending, or email anyone outside the committee without leaving a draft first.",
+      "reference_files": [
+        {
+          "name": "konsep-event_v1.0.md",
+          "content": "Tujuan, format, target peserta, dan pesan utama."
+        },
+        {
+          "name": "anggaran_v1.0.xlsx",
+          "content": "Pemasukan, biaya, dan sisa dana."
+        }
+      ],
+      "first_prompt": "We are organising [nama event] on [tanggal event]. Ask me up to six questions about the goal, format, participants and budget, then write konsep-event_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "event-pembicara",
+      "topic": "Undangan, profil, dan materi pembicara [nama event].",
+      "instructions": "Goal: manage speaker invitations, profiles and materials for [nama event]. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: invitation email as a Gmail draft; status table with topic, confirmation and material deadline; speaker profile of at most 80 words. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send any email to a speaker, since every message stays a draft until approved; invent a speaker's title or achievements; or promise a fee.",
+      "reference_files": [
+        {
+          "name": "daftar-pembicara_v1.0.md",
+          "content": "Nama, topik, status, dan kebutuhan pembicara."
+        },
+        {
+          "name": "konsep-event_v1.0.md",
+          "content": "Tema dan tujuan acara untuk isi undangan."
+        }
+      ],
+      "first_prompt": "Read konsep-event_v1.0.md. Draft an invitation email in Indonesian to [nama pembicara] about the topic [topik pembicara]. Keep it as a draft and show me the text first.",
+      "optional_routine": null
+    },
+    {
+      "name": "event-promosi",
+      "topic": "Prompt poster, caption, dan email blast [nama event].",
+      "instructions": "Goal: create five promotion pieces that bring the right participants to [nama event]. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: one English poster prompt, three captions and one email text, each with date, registration link and call to action; posting schedule table. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not post or send anything yourself, send the email blast before its draft is approved, invent a speaker, quota or discount, or use logos without permission.",
+      "reference_files": [
+        {
+          "name": "materi-promosi_v1.0.md",
+          "content": "Lima materi promosi beserta jadwal tayangnya."
+        },
+        {
+          "name": "daftar-pembicara_v1.0.md",
+          "content": "Pembicara yang sudah pasti hadir."
+        }
+      ],
+      "first_prompt": "Read konsep-event_v1.0.md and daftar-pembicara_v1.0.md. Write the five promotion pieces for [nama event] in Indonesian, using [tautan pendaftaran] as the link. Mention confirmed speakers only.",
+      "optional_routine": null
+    },
+    {
+      "name": "event-pendaftaran",
+      "topic": "Formulir, konfirmasi, dan pengingat peserta [nama event].",
+      "instructions": "Goal: prepare the registration form, confirmation and reminder messages, and participant recap for [nama event]. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: question list for Google Forms; confirmation and reminder emails as drafts; recap table in Google Sheets with totals per category. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not email participants without approval, ask for personal data the event does not need, or share the participant list outside the committee.",
+      "reference_files": [
+        {
+          "name": "isi-formulir_v1.0.md",
+          "content": "Pertanyaan pendaftaran dan pilihan jawabannya."
+        },
+        {
+          "name": "template-email-peserta_v1.0.md",
+          "content": "Teks konfirmasi, pengingat, dan ucapan terima kasih."
+        }
+      ],
+      "first_prompt": "Draft the registration form questions for [nama event] in Indonesian, with as little personal data as possible, then the confirmation email and two reminder emails as drafts.",
+      "optional_routine": {
+        "frequency": "Setiap hari pukul 08.00, mulai dua minggu sebelum event",
+        "prompt": "Read the registration sheet in Google Sheets. Report in Indonesian the total, the new registrations since yesterday, and any incomplete entry. Do not list personal data and do not send email."
+      }
+    },
+    {
+      "name": "event-hari-h",
+      "topic": "Rundown, naskah MC, dan evaluasi [nama event].",
+      "instructions": "Goal: prepare everything the committee needs to run [nama event] on the day and evaluate it afterwards. Audience: the committee, speakers and participants. Tone: semi-formal Indonesian. Output: run-down table with time, activity, person in charge and backup plan; MC script per segment; evaluation questions; post-event report. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change the run-down on the day without the committee's approval, invent evaluation results, or send thank-you emails without leaving a draft first.",
+      "reference_files": [
+        {
+          "name": "rundown_v1.0.md",
+          "content": "Jam, kegiatan, penanggung jawab, dan rencana cadangan."
+        },
+        {
+          "name": "naskah-mc_v1.0.md",
+          "content": "Kalimat MC untuk tiap bagian acara."
+        }
+      ],
+      "first_prompt": "Read konsep-event_v1.0.md and daftar-pembicara_v1.0.md. Build a minute-by-minute run-down for [nama event] in Indonesian, with a backup plan for a late speaker and a technical problem.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pastikan konsep dan nama pembicara dulu, supaya materi promosi tidak dibuat ulang.",
+    "Minta lima materi promosi sekaligus dari satu pesan utama.",
+    "Buat satu template email, lalu ganti tanggal dan nama saja.",
+    "Aktifkan rekap pendaftar hanya dua minggu terakhir, lalu matikan setelah event.",
+    "Buat naskah MC setelah rundown final, bukan bersamaan."
+  ],
+  "handoff_flow": [
+    "inti: konsep dan anggaran disetujui, lalu dilampirkan ke pembicara.",
+    "pembicara: pembicara yang sudah pasti dilampirkan ke promosi dan hari-h.",
+    "promosi: materi tayang dan mengarahkan peserta ke pendaftaran.",
+    "pendaftaran: rekap jumlah peserta dilampirkan ke hari-h.",
+    "hari-h: evaluasi dan laporan pasca-event dicatat kembali di inti."
+  ]
+}

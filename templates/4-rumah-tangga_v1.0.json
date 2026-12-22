@@ -1,0 +1,110 @@
+{
+  "group_name": "Rumah: [nama proyek rumah]",
+  "group_purpose": "Mengatur keputusan, anggaran, tukang, belanja, dan jadwal untuk [nama proyek rumah].",
+  "target_user": "Keluarga yang sedang renovasi atau pindahan rumah",
+  "channels": [
+    {
+      "name": "rumah-inti",
+      "topic": "Tujuan, tanggal penting, dan keputusan keluarga untuk [nama proyek rumah].",
+      "instructions": "Goal: keep the goal, key dates and family decisions for [nama proyek rumah] in one place that the other channels follow. Audience: family members. Tone: everyday Indonesian, short and clear. Output: one-page summary with goal, limits and dates, plus a decision list with date and reason. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not decide for the family, guess sizes, dates or costs, pay for anything, or share the home address outside this group.",
+      "reference_files": [
+        {
+          "name": "ringkasan-proyek_v1.0.md",
+          "content": "Tujuan, batasan, dan tanggal penting."
+        },
+        {
+          "name": "keputusan_v1.0.md",
+          "content": "Keputusan keluarga beserta tanggal dan alasannya."
+        }
+      ],
+      "first_prompt": "We are planning [nama proyek rumah] and want to finish by [tanggal target]. Ask us up to six simple questions, then write ringkasan-proyek_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "rumah-anggaran",
+      "topic": "RAB, catatan pembayaran, dan sisa dana [nama proyek rumah].",
+      "instructions": "Goal: plan the budget for [nama proyek rumah] and track what has been paid and what is left. Audience: family members. Tone: everyday Indonesian, short and clear. Output: Google Sheets table with item, estimate, actual cost, payment date and remaining funds, plus a three-line summary in chat. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not make or schedule payments, because only the homeowner pays, store bank details, share the home address, or present an estimated price as a confirmed one.",
+      "reference_files": [
+        {
+          "name": "rab_v1.0.xlsx",
+          "content": "Rincian biaya, perkiraan, dan realisasi."
+        },
+        {
+          "name": "catatan-pembayaran_v1.0.md",
+          "content": "Tanggal, penerima, dan jumlah yang sudah dibayar."
+        }
+      ],
+      "first_prompt": "Our total budget is [total anggaran]. Read ringkasan-proyek_v1.0.md and build a first budget table for [nama proyek rumah] in Indonesian. Mark every number that is only an estimate.",
+      "optional_routine": null
+    },
+    {
+      "name": "rumah-tukang",
+      "topic": "Kontak, penawaran, dan progres kerja tukang.",
+      "instructions": "Goal: compare offers from workers or movers for [nama proyek rumah] and track the progress of the work. Audience: family members. Tone: everyday Indonesian, short and clear. Output: comparison table with scope, price, duration and guarantee; weekly progress list; ready-to-paste questions for the worker. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not agree to a price or hire anyone, pay a deposit, share the home address before the family approves it, or invent reviews of a worker.",
+      "reference_files": [
+        {
+          "name": "penawaran-tukang_v1.0.md",
+          "content": "Lingkup kerja, harga, dan garansi tiap penawaran."
+        },
+        {
+          "name": "progres-kerja_v1.0.md",
+          "content": "Pekerjaan selesai, berjalan, dan tertunda."
+        }
+      ],
+      "first_prompt": "Here are the offers we received: [isi penawaran]. Compare them in an Indonesian table, point out what is missing from each, and list the questions we should ask before choosing.",
+      "optional_routine": null
+    },
+    {
+      "name": "rumah-belanja",
+      "topic": "Daftar bahan, perbandingan harga, dan toko untuk [nama proyek rumah].",
+      "instructions": "Goal: prepare the shopping list for [nama proyek rumah] and compare prices before the family buys. Audience: family members. Tone: everyday Indonesian, short and clear. Output: table with item, amount, specification, price per shop, link, date checked and best choice; total compared with the budget. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not buy or order anything, because the homeowner pays; give a price without its source and date; or enter the home address in any shop.",
+      "reference_files": [
+        {
+          "name": "daftar-belanja_v1.0.md",
+          "content": "Bahan, jumlah, dan spesifikasi."
+        },
+        {
+          "name": "perbandingan-harga_v1.0.md",
+          "content": "Harga tiap toko beserta tanggal cek."
+        }
+      ],
+      "first_prompt": "Read ringkasan-proyek_v1.0.md. Draft the shopping list for [nama proyek rumah] in Indonesian, grouped by work stage. Ask me about sizes before you calculate amounts.",
+      "optional_routine": null
+    },
+    {
+      "name": "rumah-jadwal",
+      "topic": "Timeline mingguan dan pengingat [nama proyek rumah].",
+      "instructions": "Goal: build a realistic weekly timeline for [nama proyek rumah] and remind the family of what comes next. Audience: family members. Tone: everyday Indonesian, short and clear. Output: weekly table with task, person in charge, deadline and dependency; Google Calendar entries after the family approves. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not move an agreed date without asking, write the home address in shared calendar entries, or promise that a worker will be on time.",
+      "reference_files": [
+        {
+          "name": "timeline_v1.0.md",
+          "content": "Tugas mingguan, penanggung jawab, dan tenggat."
+        },
+        {
+          "name": "progres-kerja_v1.0.md",
+          "content": "Kemajuan terbaru dari channel tukang."
+        }
+      ],
+      "first_prompt": "Read ringkasan-proyek_v1.0.md and progres-kerja_v1.0.md. Make a weekly timeline that ends on [tanggal target], in Indonesian, and show which tasks must wait for others.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu pukul 19.00",
+        "prompt": "Read the latest timeline file and Google Calendar. List in Indonesian next week's tasks, who does each one, and anything that is late. Do not change dates."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tetapkan ukuran ruangan dan batas dana dulu, supaya RAB dan daftar belanja tidak dihitung ulang.",
+    "Catat pembayaran seminggu sekali dalam satu pesan.",
+    "Bandingkan paling banyak tiga penawaran tukang sekaligus.",
+    "Cek harga hanya untuk barang mahal, sisanya pakai perkiraan.",
+    "Kirim progres sebagai teks singkat, foto hanya bila ada masalah."
+  ],
+  "handoff_flow": [
+    "inti: tujuan, tanggal, dan batas dana disepakati, lalu dilampirkan ke anggaran.",
+    "anggaran: RAB awal dilampirkan ke tukang dan belanja.",
+    "tukang: penawaran yang dipilih keluarga dikirim ke anggaran, belanja, dan jadwal.",
+    "belanja: harga yang dibayar pemilik rumah dicatat kembali di anggaran.",
+    "jadwal: keterlambatan dan keputusan baru dilaporkan ke inti."
+  ]
+}

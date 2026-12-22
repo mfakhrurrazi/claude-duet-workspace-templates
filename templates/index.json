@@ -1,0 +1,68 @@
+{
+  "templates": [
+    {
+      "number": 0,
+      "slug": "produk-pengetahuan",
+      "title": "Produk Pengetahuan",
+      "file": "0-produk-pengetahuan_v1.0.json",
+      "version": "1.0",
+      "prefix": "produk"
+    },
+    {
+      "number": 1,
+      "slug": "proyek-klien",
+      "title": "Proyek Klien (Training Perusahaan)",
+      "file": "1-proyek-klien_v1.0.json",
+      "version": "1.0",
+      "prefix": "klien"
+    },
+    {
+      "number": 2,
+      "slug": "umkm-jualan-online",
+      "title": "UMKM Jualan Online",
+      "file": "2-umkm-jualan-online_v1.0.json",
+      "version": "1.0",
+      "prefix": "umkm"
+    },
+    {
+      "number": 3,
+      "slug": "riset-skripsi",
+      "title": "Riset / Skripsi Mahasiswa",
+      "file": "3-riset-skripsi_v1.0.json",
+      "version": "1.0",
+      "prefix": "riset"
+    },
+    {
+      "number": 4,
+      "slug": "rumah-tangga",
+      "title": "Rumah Tangga (Pindahan / Renovasi)",
+      "file": "4-rumah-tangga_v1.0.json",
+      "version": "1.0",
+      "prefix": "rumah"
+    },
+    {
+      "number": 5,
+      "slug": "rekrutmen-hrd",
+      "title": "Rekrutmen HRD",
+      "file": "5-rekrutmen-hrd_v1.0.json",
+      "version": "1.0",
+      "prefix": "rekrutmen"
+    },
+    {
+      "number": 6,
+      "slug": "event-webinar",
+      "title": "Event / Seminar / Webinar",
+      "file": "6-event-webinar_v1.0.json",
+      "version": "1.0",
+      "prefix": "event"
+    },
+    {
+      "number": 7,
+      "slug": "konten-kreator",
+      "title": "Konten Kreator",
+      "file": "7-konten-kreator_v1.0.json",
+      "version": "1.0",
+      "prefix": "kreator"
+    }
+  ]
+}

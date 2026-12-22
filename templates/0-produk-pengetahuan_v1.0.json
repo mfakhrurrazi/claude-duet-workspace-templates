@@ -1,0 +1,110 @@
+{
+  "group_name": "Produk Pengetahuan: [judul produk]",
+  "group_purpose": "Membuat, mengajarkan, menjual, dan mempromosikan satu produk pengetahuan berjudul [judul produk], dari gagasan sampai konten setahun.",
+  "target_user": "Trainer atau penulis yang menjual buku dan pelatihan",
+  "channels": [
+    {
+      "name": "produk-inti",
+      "topic": "Diskusi awal, keputusan, dan dokumen inti [judul produk] sebagai acuan semua channel.",
+      "instructions": "Goal: settle the promise, reader, scope and chapter outline of [judul produk], and keep the decision log that the other channels follow. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: one core document in Markdown, at most two pages, plus a dated decision list. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not draft chapters, slides or sales copy here, invent facts about the author or market, or change a recorded decision without asking.",
+      "reference_files": [
+        {
+          "name": "dokumen-inti_v1.0.md",
+          "content": "Janji produk, profil pembaca, ruang lingkup, dan garis besar bab."
+        },
+        {
+          "name": "keputusan_v1.0.md",
+          "content": "Daftar keputusan bertanggal beserta alasannya."
+        }
+      ],
+      "first_prompt": "Help me define the core document for [judul produk]. Ask me up to five questions about the reader, the promise and the scope, then draft dokumen-inti_v1.0.md in Indonesian with its note, catatan 1.0.",
+      "optional_routine": null
+    },
+    {
+      "name": "produk-buku",
+      "topic": "Naskah buku panduan dan buku praktik (workbook) [judul produk], terbitan AiCI.",
+      "instructions": "Goal: write the guidebook and the matching workbook for [judul produk], published by AiCI, one chapter at a time from the approved outline. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: Markdown manuscript per chapter, with an example and a workbook exercise for each main idea; A4 PDF and Word only on request. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rebuild the PDF, Word file or cover unless the user asks, skip ahead of the outline, or invent quotes, data or testimonials.",
+      "reference_files": [
+        {
+          "name": "dokumen-inti_v1.0.md",
+          "content": "Garis besar bab dan profil pembaca yang sudah disetujui."
+        },
+        {
+          "name": "gaya-penulisan_v1.0.md",
+          "content": "Aturan bahasa, istilah baku, dan contoh paragraf."
+        }
+      ],
+      "first_prompt": "Read dokumen-inti_v1.0.md. Propose the structure of chapter 1 of [judul produk] and its workbook exercise in Indonesian, then wait for my approval before you write the full chapter.",
+      "optional_routine": null
+    },
+    {
+      "name": "produk-pelatihan",
+      "topic": "Silabus, slide deck, dan latihan untuk mengajarkan [judul produk].",
+      "instructions": "Goal: turn the approved chapters of [judul produk] into a training: syllabus, slide deck and exercises that a trainer can run. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: syllabus table with objective, duration, activity and material; slide outline with one idea per slide; exercise sheets with answer keys. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add material that contradicts the book, build the final slide file before the outline is approved, or invent participant data or results.",
+      "reference_files": [
+        {
+          "name": "silabus_v1.0.md",
+          "content": "Tujuan belajar, durasi, dan urutan sesi."
+        },
+        {
+          "name": "naskah-buku_v1.0.md",
+          "content": "Bab yang sudah disetujui sebagai sumber materi."
+        }
+      ],
+      "first_prompt": "Using naskah-buku_v1.0.md, draft a syllabus for a [durasi pelatihan] training on [judul produk] in Indonesian. Show it as a table and mark anything you had to assume.",
+      "optional_routine": null
+    },
+    {
+      "name": "produk-jualan",
+      "topic": "Harga, halaman Lynk.id, dan strategi penjualan [judul produk].",
+      "instructions": "Goal: prepare the pricing, the Lynk.id product page text and the sales plan for the book and training of [judul produk]. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: price table with the reason for each price, ready-to-paste product page copy, and a short launch plan with dates. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise results that cannot be proven, invent testimonials, sales numbers or scarcity, or change a price or publish a page without approval.",
+      "reference_files": [
+        {
+          "name": "harga-dan-paket_v1.0.md",
+          "content": "Daftar paket, harga, dan isi tiap paket."
+        },
+        {
+          "name": "halaman-lynk_v1.0.md",
+          "content": "Teks halaman produk Lynk.id yang siap ditempel."
+        }
+      ],
+      "first_prompt": "Read dokumen-inti_v1.0.md. Propose three package options for [judul produk] in Indonesian, each with contents and pricing logic. Ask me for my costs and price range first.",
+      "optional_routine": null
+    },
+    {
+      "name": "produk-konten",
+      "topic": "Artikel SEO pilar-cluster, carousel, dan video short 2027 untuk [judul produk].",
+      "instructions": "Goal: plan and write a year of 144 content pieces that lead readers to [judul produk]: pillar and cluster SEO articles, carousels and 2027 short videos. Audience: beginners with no technical background. Tone: practical, plain Indonesian. Output: monthly calendar table; articles with title, keyword, outline and meta description; carousel text per slide; video script per scene. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish to WordPress or YouTube without approval, repeat a topic already in the calendar, or invent statistics or sources.",
+      "reference_files": [
+        {
+          "name": "kalender-konten_v1.0.md",
+          "content": "Rencana 144 konten: tanggal, jenis, kata kunci, status."
+        },
+        {
+          "name": "peta-pilar-cluster_v1.0.md",
+          "content": "Artikel pilar dan artikel cluster yang menautkannya."
+        }
+      ],
+      "first_prompt": "Propose one pillar topic and its cluster articles for [judul produk] in Indonesian, then fill the first month of kalender-konten_v1.0.md with 12 pieces. Do not write the articles yet.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00",
+        "prompt": "Read the latest kalender-konten file. List this week's pieces in Indonesian with their status and the single next step for each. Do not write or publish anything."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Selesaikan garis besar buku di channel inti dulu, supaya bab tidak ditulis ulang.",
+    "Minta revisi per bab, bukan seluruh buku sekaligus.",
+    "Buat PDF, Word, dan sampul hanya satu kali, setelah naskah final.",
+    "Turunkan carousel dan video short dari artikel yang sudah jadi, bukan dari riset baru.",
+    "Rancang kalender di chat biasa, lalu pakai Duet untuk mengerjakan konten yang sudah disetujui."
+  ],
+  "handoff_flow": [
+    "inti: dokumen inti dan garis besar bab disetujui, lalu dilampirkan ke buku.",
+    "buku: naskah bab yang disetujui dilampirkan ke pelatihan.",
+    "pelatihan: silabus dan isi paket dilampirkan ke jualan.",
+    "jualan: harga dan tautan halaman produk dikirim ke konten.",
+    "konten: pertanyaan dan tanggapan pembaca dicatat kembali di inti untuk versi berikutnya."
+  ]
+}

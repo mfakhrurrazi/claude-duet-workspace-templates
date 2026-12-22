@@ -1,0 +1,110 @@
+{
+  "group_name": "UMKM: [nama usaha] - [nama produk]",
+  "group_purpose": "Menyiapkan katalog, konten, iklan, dan layanan pelanggan [nama usaha] untuk marketplace dan Instagram.",
+  "target_user": "Pemilik UMKM yang jualan di marketplace dan Instagram",
+  "channels": [
+    {
+      "name": "umkm-inti",
+      "topic": "Profil usaha, persona pembeli, dan harga [nama usaha].",
+      "instructions": "Goal: record the business profile, buyer persona and price list of [nama usaha] so that every channel uses the same facts. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: one-page profile, one persona table, and a price table with cost, selling price and margin. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess costs, stock or customer data, change a price without the owner's approval, or write captions and ads in this channel.",
+      "reference_files": [
+        {
+          "name": "profil-usaha_v1.0.md",
+          "content": "Cerita usaha, keunggulan, dan persona pembeli."
+        },
+        {
+          "name": "daftar-harga_v1.0.md",
+          "content": "Modal, harga jual, dan margin tiap produk."
+        }
+      ],
+      "first_prompt": "I sell [nama produk] under the name [nama usaha]. Interview me with up to seven short questions, then write profil-usaha_v1.0.md in Indonesian with one buyer persona.",
+      "optional_routine": null
+    },
+    {
+      "name": "umkm-produk",
+      "topic": "Katalog, deskripsi, dan prompt foto untuk [nama produk].",
+      "instructions": "Goal: write the catalogue entries, marketplace descriptions and photo prompts for [nama produk]. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: per product: title, short selling points, full description, size and material, and one English prompt for a product photo background or layout. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not claim benefits, certificates or materials the owner has not confirmed, or write photo prompts that make the product look different from the real item.",
+      "reference_files": [
+        {
+          "name": "katalog_v1.0.md",
+          "content": "Nama, varian, ukuran, bahan, dan stok produk."
+        },
+        {
+          "name": "daftar-harga_v1.0.md",
+          "content": "Harga jual yang berlaku."
+        }
+      ],
+      "first_prompt": "Read profil-usaha_v1.0.md and katalog_v1.0.md. Write a marketplace title and description for [nama produk] in Indonesian, plus one photo prompt. List any product detail that is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "umkm-konten",
+      "topic": "Kalender posting, caption, dan Reels [nama usaha] selama 30 hari.",
+      "instructions": "Goal: plan 30 days of Instagram content for [nama usaha] and write 10 captions and the Reels ideas from it. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: calendar table with date, format, topic and goal; captions with a hook, a call to action and hashtags; Reels as short scene lists. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not post anything yourself, invent testimonials or discounts, copy another shop's caption, or use music or images without rights.",
+      "reference_files": [
+        {
+          "name": "kalender-konten_v1.0.md",
+          "content": "Rencana posting 30 hari beserta statusnya."
+        },
+        {
+          "name": "profil-usaha_v1.0.md",
+          "content": "Persona dan gaya bicara merek."
+        }
+      ],
+      "first_prompt": "Read profil-usaha_v1.0.md. Make a 30-day content calendar for [nama usaha] in Indonesian as a table. After I approve it, write the first 10 captions.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00",
+        "prompt": "Read the latest kalender-konten file. List this week's posts in Indonesian and what the owner must prepare, such as photos or stock. Do not write new captions and do not post."
+      }
+    },
+    {
+      "name": "umkm-iklan",
+      "topic": "Rancangan Meta Ads, Google Ads, dan anggaran iklan [nama usaha].",
+      "instructions": "Goal: prepare three ad sets for [nama usaha] on Meta Ads or Google Ads, within the owner's budget. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: table per ad set with objective, audience, text, visual idea, daily budget and stop rule; a short guide to enter it by hand. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not launch, change or pay for any ad, because only the owner does that; promise sales figures; or use claims the product page does not support.",
+      "reference_files": [
+        {
+          "name": "rancangan-iklan_v1.0.md",
+          "content": "Tiga set iklan: sasaran, teks, dan anggaran."
+        },
+        {
+          "name": "hasil-iklan_v1.0.md",
+          "content": "Angka biaya, klik, dan pesanan yang diisi pemilik."
+        }
+      ],
+      "first_prompt": "My ad budget is [anggaran iklan per bulan]. Read profil-usaha_v1.0.md and katalog_v1.0.md, then prepare three ad sets for [nama produk] in Indonesian. I will publish and pay for them myself.",
+      "optional_routine": null
+    },
+    {
+      "name": "umkm-layanan-pelanggan",
+      "topic": "Template balasan, FAQ, dan penanganan komplain pembeli [nama usaha].",
+      "instructions": "Goal: write reply templates, an FAQ and complaint handling steps that [nama usaha] can paste into chat. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed Indonesian, friendly to buyers. Output: FAQ table with question and answer; replies of at most four sentences; complaint steps from apology to solution. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise refunds, replacements or delivery dates the owner has not approved, send replies to buyers yourself, or store buyers' phone numbers and addresses here.",
+      "reference_files": [
+        {
+          "name": "faq_v1.0.md",
+          "content": "Pertanyaan yang sering diajukan dan jawabannya."
+        },
+        {
+          "name": "kebijakan-toko_v1.0.md",
+          "content": "Aturan pengiriman, retur, dan garansi dari pemilik."
+        }
+      ],
+      "first_prompt": "Read katalog_v1.0.md and kebijakan-toko_v1.0.md. Draft an FAQ of 10 questions for [nama usaha] in Indonesian and three replies for late delivery, wrong item and damaged item.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Isi profil usaha dan daftar harga sekali di channel inti, lalu lampirkan, jangan diketik ulang.",
+    "Minta 10 caption dalam satu perintah, bukan satu per satu.",
+    "Pakai ulang deskripsi produk sebagai bahan caption dan teks iklan.",
+    "Tempel ringkasan angka iklan mingguan, bukan tangkapan layar semua laporan.",
+    "Balas pembeli dengan template FAQ dulu, tanya Claude hanya untuk kasus baru."
+  ],
+  "handoff_flow": [
+    "inti: profil usaha dan harga disetujui, lalu dilampirkan ke produk.",
+    "produk: katalog dan deskripsi dilampirkan ke konten, iklan, dan layanan-pelanggan.",
+    "konten: posting yang paling diminati diteruskan ke iklan sebagai bahan.",
+    "iklan: pemilik menayangkan dan membayar iklan, lalu mencatat hasilnya.",
+    "layanan-pelanggan: pertanyaan dan komplain yang berulang dicatat kembali di inti dan produk."
+  ]
+}
