@@ -388,6 +388,168 @@
       "version": "1.0",
       "prefix": "merek",
       "category": "pemasaran-digital"
+    },
+    {
+      "number": 39,
+      "slug": "desain-grafis",
+      "title": "Desain Grafis",
+      "file": "konten-kreatif/39-desain-grafis_v1.0.json",
+      "version": "1.0",
+      "prefix": "desain",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 40,
+      "slug": "editing-video",
+      "title": "Editing Video",
+      "file": "konten-kreatif/40-editing-video_v1.0.json",
+      "version": "1.0",
+      "prefix": "editvideo",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 41,
+      "slug": "desain-presentasi",
+      "title": "Desain Presentasi",
+      "file": "konten-kreatif/41-desain-presentasi_v1.0.json",
+      "version": "1.0",
+      "prefix": "presentasi",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 42,
+      "slug": "produksi-video",
+      "title": "Produksi Video",
+      "file": "konten-kreatif/42-produksi-video_v1.0.json",
+      "version": "1.0",
+      "prefix": "syuting",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 43,
+      "slug": "fotografi-edit-foto",
+      "title": "Fotografi dan Edit Foto",
+      "file": "konten-kreatif/43-fotografi-edit-foto_v1.0.json",
+      "version": "1.0",
+      "prefix": "foto",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 44,
+      "slug": "desain-produk-kemasan",
+      "title": "Desain Produk dan Kemasan",
+      "file": "konten-kreatif/44-desain-produk-kemasan_v1.0.json",
+      "version": "1.0",
+      "prefix": "kemasan",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 45,
+      "slug": "animasi-motion-graphic",
+      "title": "Animasi dan Motion Graphic",
+      "file": "konten-kreatif/45-animasi-motion-graphic_v1.0.json",
+      "version": "1.0",
+      "prefix": "animasi",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 46,
+      "slug": "desain-logo",
+      "title": "Desain Logo",
+      "file": "konten-kreatif/46-desain-logo_v1.0.json",
+      "version": "1.0",
+      "prefix": "logo",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 47,
+      "slug": "ilustrasi-komik",
+      "title": "Ilustrasi dan Komik",
+      "file": "konten-kreatif/47-ilustrasi-komik_v1.0.json",
+      "version": "1.0",
+      "prefix": "ilustrasi",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 48,
+      "slug": "gambar-video-ai",
+      "title": "Gambar dan Video AI",
+      "file": "konten-kreatif/48-gambar-video-ai_v1.0.json",
+      "version": "1.0",
+      "prefix": "visualai",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 49,
+      "slug": "voice-over-audio",
+      "title": "Voice Over dan Audio",
+      "file": "konten-kreatif/49-voice-over-audio_v1.0.json",
+      "version": "1.0",
+      "prefix": "suara",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 50,
+      "slug": "penulis-lepas-artikel",
+      "title": "Penulis Lepas dan Artikel Pesanan",
+      "file": "konten-kreatif/50-penulis-lepas-artikel_v1.0.json",
+      "version": "1.0",
+      "prefix": "penulis",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 51,
+      "slug": "penerjemahan-penyuntingan",
+      "title": "Penerjemahan dan Penyuntingan",
+      "file": "konten-kreatif/51-penerjemahan-penyuntingan_v1.0.json",
+      "version": "1.0",
+      "prefix": "terjemah",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 52,
+      "slug": "desain-fesyen-koleksi",
+      "title": "Desain Fesyen dan Koleksi Busana",
+      "file": "konten-kreatif/52-desain-fesyen-koleksi_v1.0.json",
+      "version": "1.0",
+      "prefix": "fesyen",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 53,
+      "slug": "kuliner-resep-menu",
+      "title": "Kuliner: Resep dan Menu",
+      "file": "konten-kreatif/53-kuliner-resep-menu_v1.0.json",
+      "version": "1.0",
+      "prefix": "kuliner",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 54,
+      "slug": "kriya-kerajinan",
+      "title": "Kriya dan Kerajinan Tangan",
+      "file": "konten-kreatif/54-kriya-kerajinan_v1.0.json",
+      "version": "1.0",
+      "prefix": "kriya",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 55,
+      "slug": "podcast",
+      "title": "Podcast",
+      "file": "konten-kreatif/55-podcast_v1.0.json",
+      "version": "1.0",
+      "prefix": "podcast",
+      "category": "konten-kreatif"
+    },
+    {
+      "number": 56,
+      "slug": "novel-cerita-fiksi",
+      "title": "Novel dan Cerita Fiksi",
+      "file": "konten-kreatif/56-novel-cerita-fiksi_v1.0.json",
+      "version": "1.0",
+      "prefix": "novel",
+      "category": "konten-kreatif"
     }
   ]
 }

@@ -2,7 +2,7 @@
 
 **Bahasa Indonesia** | [English](README.en.md) | [简体中文](README.cn.md)
 
-Tiga puluh sembilan template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
+Lima puluh tujuh template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
 
 Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](templates-en), dan Cina di [templates-cn](templates-cn). Di dalamnya, template dikelompokkan menurut jenis pekerjaan. Nomor dan susunannya sama di ketiga bahasa.
 
@@ -58,6 +58,24 @@ Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 |---:|---|---|---|
 | 0 | [Produk Pengetahuan](templates-id/konten-kreatif/0-produk-pengetahuan_v1.0.json) | Trainer atau penulis yang menjual buku dan pelatihan | inti, buku, pelatihan, jualan, konten |
 | 7 | [Konten Kreator](templates-id/konten-kreatif/7-konten-kreator_v1.0.json) | Kreator YouTube, TikTok, atau Instagram | inti, ide, naskah, produksi, jadwal |
+| 39 | [Desain Grafis](templates-id/konten-kreatif/39-desain-grafis_v1.0.json) | Desainer grafis lepas, studio kecil, atau tim desain perusahaan | inti, konsep, produksi, revisi, serah-terima |
+| 40 | [Editing Video](templates-id/konten-kreatif/40-editing-video_v1.0.json) | Editor video lepas atau tim yang menerima rekaman dari orang lain | inti, bahan, potongan, revisi, ekspor |
+| 41 | [Desain Presentasi](templates-id/konten-kreatif/41-desain-presentasi_v1.0.json) | Karyawan, pembicara, pengajar, atau desainer yang membuat slide | inti, alur, isi, tampilan, latihan |
+| 42 | [Produksi Video](templates-id/konten-kreatif/42-produksi-video_v1.0.json) | Rumah produksi kecil, videografer, atau tim internal yang membuat video profil, iklan, atau dokumentasi | inti, naskah, persiapan, hari-syuting, pascaproduksi |
+| 43 | [Fotografi dan Edit Foto](templates-id/konten-kreatif/43-fotografi-edit-foto_v1.0.json) | Fotografer lepas, studio foto, atau pemilik usaha yang memotret produknya sendiri | inti, konsep, pemotretan, edit, serah-terima |
+| 44 | [Desain Produk dan Kemasan](templates-id/konten-kreatif/44-desain-produk-kemasan_v1.0.json) | Pemilik usaha kecil, desainer produk, atau desainer kemasan | inti, riset, konsep, label, produksi |
+| 45 | [Animasi dan Motion Graphic](templates-id/konten-kreatif/45-animasi-motion-graphic_v1.0.json) | Animator lepas, desainer gerak, atau studio kecil | inti, naskah, storyboard, produksi, finalisasi |
+| 46 | [Desain Logo](templates-id/konten-kreatif/46-desain-logo_v1.0.json) | Desainer logo atau pemilik usaha yang sedang membuat logo | inti, riset, konsep, uji, serah-terima |
+| 47 | [Ilustrasi dan Komik](templates-id/konten-kreatif/47-ilustrasi-komik_v1.0.json) | Ilustrator, komikus, atau penulis buku cerita anak | inti, tokoh, naskah, gambar, penerbitan |
+| 48 | [Gambar dan Video AI](templates-id/konten-kreatif/48-gambar-video-ai_v1.0.json) | Kreator, desainer, atau pemilik usaha yang memakai alat gambar dan video AI | inti, gaya, gambar, video, pemeriksaan |
+| 49 | [Voice Over dan Audio](templates-id/konten-kreatif/49-voice-over-audio_v1.0.json) | Pengisi suara, narator buku audio, atau penyunting audio | inti, naskah, rekaman, penyuntingan, serah-terima |
+| 50 | [Penulis Lepas dan Artikel Pesanan](templates-id/konten-kreatif/50-penulis-lepas-artikel_v1.0.json) | Penulis lepas, penulis konten, atau wartawan lepas | inti, riset, draf, sunting, klien |
+| 51 | [Penerjemahan dan Penyuntingan](templates-id/konten-kreatif/51-penerjemahan-penyuntingan_v1.0.json) | Penerjemah, penyunting naskah, atau penulis takarir | inti, istilah, terjemahan, pemeriksaan, serah-terima |
+| 52 | [Desain Fesyen dan Koleksi Busana](templates-id/konten-kreatif/52-desain-fesyen-koleksi_v1.0.json) | Perancang busana, pemilik merek pakaian, atau penjahit | inti, riset-gaya, desain, produksi, lookbook |
+| 53 | [Kuliner: Resep dan Menu](templates-id/konten-kreatif/53-kuliner-resep-menu_v1.0.json) | Juru masak, pemilik usaha makanan, atau penulis resep | inti, resep, uji-rasa, buku-menu, foto-cerita |
+| 54 | [Kriya dan Kerajinan Tangan](templates-id/konten-kreatif/54-kriya-kerajinan_v1.0.json) | Perajin, seniman kriya, atau kelompok usaha kerajinan | inti, rancangan, pembuatan, harga, pameran |
+| 55 | [Podcast](templates-id/konten-kreatif/55-podcast_v1.0.json) | Pembawa acara, tim podcast, atau organisasi yang ingin punya podcast | inti, episode, narasumber, produksi, rilis |
+| 56 | [Novel dan Cerita Fiksi](templates-id/konten-kreatif/56-novel-cerita-fiksi_v1.0.json) | Penulis novel, cerpen, atau cerita bersambung | inti, tokoh, alur, naskah, revisi |
 
 ### [SDM dan Karier](templates-id/sdm-karier)
 

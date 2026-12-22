@@ -1,0 +1,110 @@
+{
+  "group_name": "Tulisan: [judul tulisan] - [nama klien atau media]",
+  "group_purpose": "Mengerjakan tulisan pesanan [judul tulisan] untuk [nama klien atau media] dengan riset, naskah, dan revisi yang tertata.",
+  "target_user": "Penulis lepas, penulis konten, atau wartawan lepas",
+  "channels": [
+    {
+      "name": "penulis-inti",
+      "topic": "Brief, sudut pandang, pembaca, dan tenggat.",
+      "instructions": "Goal: make the assignment clear before research and writing begin. Audience: the readers of [nama klien atau media]. Tone: clear, lively Indonesian that follows the client's style. Output: one-page brief with purpose, reader, angle, [jumlah kata] words, style, required points, sources, due date, revision limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess what the client wants, promise a due date for the writer, or start the article here.",
+      "reference_files": [
+        {
+          "name": "brief-tulisan_v1.0.md",
+          "content": "Tujuan, pembaca, sudut pandang, dan syarat."
+        },
+        {
+          "name": "daftar-pesanan_v1.0.xlsx",
+          "content": "Tenggat pesanan lain."
+        }
+      ],
+      "first_prompt": "[nama klien atau media] ordered [judul tulisan], [jumlah kata] words, due [tenggat]. Here is their message. List what is unclear, then write brief-tulisan_v1.0.md in Indonesian from my answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "penulis-riset",
+      "topic": "Sumber, fakta, kutipan, dan narasumber.",
+      "instructions": "Goal: collect reliable facts and useful voices for [judul tulisan]. Audience: the readers of [nama klien atau media]. Tone: clear, lively Indonesian that follows the client's style. Output: table with fact, source link, date and reliability; interview questions; facts that disagree; gaps that still need a source. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent facts, sources, quotes or links, treat an advertisement as neutral evidence, or publish a private person's details.",
+      "reference_files": [
+        {
+          "name": "catatan-riset_v1.0.md",
+          "content": "Fakta, tautan, tanggal, dan kutipan."
+        },
+        {
+          "name": "brief-tulisan_v1.0.md",
+          "content": "Sudut pandang dan pembaca."
+        }
+      ],
+      "first_prompt": "Read brief-tulisan_v1.0.md. Research [judul tulisan] and give me the ten most useful facts in Indonesian with links and dates. Say which ones I should check again.",
+      "optional_routine": null
+    },
+    {
+      "name": "penulis-draf",
+      "topic": "Kerangka, pembuka, dan isi tulisan.",
+      "instructions": "Goal: write a well-built draft that sounds like the writer, not like a machine. Audience: the readers of [nama klien atau media]. Tone: clear, lively Indonesian that follows the client's style. Output: outline first; three opening options; then the draft in sections with source marks and a word count; questions where the writer's own experience is needed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state unsupported facts, imitate another author, pad the text to reach [jumlah kata], or hide that a passage needs checking.",
+      "reference_files": [
+        {
+          "name": "naskah_v1.0.md",
+          "content": "Kerangka, isi, dan tanda sumber."
+        },
+        {
+          "name": "catatan-riset_v1.0.md",
+          "content": "Fakta yang sudah dipilih."
+        }
+      ],
+      "first_prompt": "Read brief-tulisan_v1.0.md and catatan-riset_v1.0.md. Write an outline and three openings for [judul tulisan] in Indonesian. After I choose, write the first section.",
+      "optional_routine": null
+    },
+    {
+      "name": "penulis-sunting",
+      "topic": "Kejelasan, ejaan, fakta, dan gaya klien.",
+      "instructions": "Goal: improve the draft without losing the writer's voice. Audience: the readers of [nama klien atau media]. Tone: clear, lively Indonesian that follows the client's style. Output: list of changes with reason, most important first; fact check against sources; repeated words and long sentences; clean version; headline options. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rewrite the whole text without being asked, change facts or quotes, or say a text is free of plagiarism without a proper check.",
+      "reference_files": [
+        {
+          "name": "daftar-periksa-naskah_v1.0.md",
+          "content": "Fakta, ejaan, gaya, dan judul."
+        },
+        {
+          "name": "naskah_v1.0.md",
+          "content": "Naskah yang akan disunting."
+        }
+      ],
+      "first_prompt": "Read naskah_v1.0.md, catatan-riset_v1.0.md and brief-tulisan_v1.0.md. Check the draft in Indonesian: first structure, then facts, then sentences. Show the ten most important changes.",
+      "optional_routine": null
+    },
+    {
+      "name": "penulis-klien",
+      "topic": "Tawaran, revisi, tagihan, dan pesanan berikutnya.",
+      "instructions": "Goal: keep client communication polite and every job, revision and invoice recorded. Audience: the readers of [nama klien atau media]. Tone: clear, lively Indonesian that follows the client's style. Output: messages for pitch, delivery, revision and payment reminder; job table with client, piece, due date, status, agreed fee and payment. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send messages, invent the writer's experience or rates, accept a rights transfer without pointing it out, or store bank details here.",
+      "reference_files": [
+        {
+          "name": "daftar-pesanan_v1.0.xlsx",
+          "content": "Klien, tenggat, status, dan pembayaran."
+        },
+        {
+          "name": "brief-tulisan_v1.0.md",
+          "content": "Batas revisi dan syarat."
+        }
+      ],
+      "first_prompt": "Read brief-tulisan_v1.0.md. Write a short delivery message for [judul tulisan] to [nama klien atau media] in Indonesian, then update daftar-pesanan_v1.0.xlsx and tell me which payment to follow up.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00",
+        "prompt": "Read the latest daftar-pesanan file. List in Indonesian this week's due dates, unanswered pitches and unpaid invoices. Do not contact any client."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Perjelas brief dulu, supaya naskah tidak ditulis ulang.",
+    "Pilih pembuka dan kerangka sebelum meminta isi.",
+    "Lampirkan satu contoh tulisan klien sebagai acuan gaya.",
+    "Sunting per bagian, jangan mengirim naskah utuh berulang kali.",
+    "Simpan pesan klien yang sering dipakai sebagai pola."
+  ],
+  "handoff_flow": [
+    "inti: brief disetujui klien, lalu dilampirkan ke riset.",
+    "riset: fakta terpilih diteruskan ke draf.",
+    "draf: naskah lengkap dilampirkan ke sunting.",
+    "sunting: penulis mengirim naskah bersih, lalu statusnya dicatat di klien.",
+    "klien: masukan dan gaya klien dicatat di inti."
+  ]
+}

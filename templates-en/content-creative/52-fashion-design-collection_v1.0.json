@@ -1,0 +1,110 @@
+{
+  "group_name": "Collection: [collection name] - [brand name]",
+  "group_purpose": "Design the collection [collection name] by [brand name], from idea to clothes ready to show and sell.",
+  "target_user": "Fashion designers, clothing brand owners or tailors",
+  "channels": [
+    {
+      "name": "fashion-core",
+      "topic": "Theme, wearer, number of designs and price range.",
+      "instructions": "Goal: agree on a theme, a wearer and a realistic size for the collection. Audience: [intended wearer], and the people who sew and sell the collection. Tone: vivid but precise English. Output: one-page concept with theme, wearer, occasion, [number of designs] designs by type, price range set by the owner, launch date, limits of the workshop and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess production cost or capacity, set prices, or claim cultural meaning without a reliable source.",
+      "reference_files": [
+        {
+          "name": "collection-concept_v1.0.md",
+          "content": "Theme, wearer, collection plan and limits."
+        },
+        {
+          "name": "production-plan_v1.0.xlsx",
+          "content": "Current production capacity."
+        }
+      ],
+      "first_prompt": "[brand name] is planning [collection name] with [number of designs] designs for [intended wearer]. Ask me up to eight questions, then write collection-concept_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "fashion-style-research",
+      "topic": "Wearer's needs, silhouettes, colours and fabrics.",
+      "instructions": "Goal: find a style direction based on real wearers and sources. Audience: [intended wearer], and the people who sew and sell the collection. Tone: vivid but precise English. Output: wearer's needs and complaints with evidence; mood in words with source links; palette; fabric options with feel, care and questions for the supplier; what to avoid. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call something a trend without a source, copy another designer's work, or use traditional motifs without checking their origin and meaning.",
+      "reference_files": [
+        {
+          "name": "style-research_v1.0.md",
+          "content": "Needs, colours, fabrics and sources."
+        },
+        {
+          "name": "collection-concept_v1.0.md",
+          "content": "Approved theme."
+        }
+      ],
+      "first_prompt": "Read collection-concept_v1.0.md. Suggest a style direction for [collection name] in English with colours, silhouettes and fabrics, add source links, and list what I should ask [intended wearer].",
+      "optional_routine": null
+    },
+    {
+      "name": "fashion-design",
+      "topic": "Design descriptions, details and sketch prompts.",
+      "instructions": "Goal: develop designs that work alone and as one collection. Audience: [intended wearer], and the people who sew and sell the collection. Tone: vivid but precise English. Output: per design: name, silhouette, fabric, colour, details, size range and notes for the pattern maker; sketch prompt in English; table that shows how pieces combine. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present an AI image as a sewing pattern, invent body measurements, or add details the workshop cannot make without saying so.",
+      "reference_files": [
+        {
+          "name": "design-sheets_v1.0.md",
+          "content": "Silhouette, fabric, details and sizes per design."
+        },
+        {
+          "name": "style-research_v1.0.md",
+          "content": "Chosen style direction."
+        }
+      ],
+      "first_prompt": "Read collection-concept_v1.0.md and style-research_v1.0.md. Describe the first four designs of [collection name] in English with one sketch prompt each, and show how they can be worn together.",
+      "optional_routine": null
+    },
+    {
+      "name": "fashion-production",
+      "topic": "Samples, fabrics, costs and schedule.",
+      "instructions": "Goal: turn approved designs into samples and a production plan without surprises. Audience: [intended wearer], and the people who sew and sell the collection. Tone: vivid but precise English. Output: technical sheet per design; table with fabric need, cost from real quotes, tailor, due date and status; fitting notes; quality checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent fabric needs, costs or measurements, order materials, or approve a sample for the designer.",
+      "reference_files": [
+        {
+          "name": "production-plan_v1.0.xlsx",
+          "content": "Fabrics, costs, tailors, due dates and status."
+        },
+        {
+          "name": "design-sheets_v1.0.md",
+          "content": "Approved designs."
+        }
+      ],
+      "first_prompt": "Read design-sheets_v1.0.md. Make a technical sheet and a sample checklist in English for the first design, then a production table where I can enter real quotes.",
+      "optional_routine": {
+        "frequency": "Every Monday at 09:00, during production",
+        "prompt": "Read the latest production-plan file. List in English the designs that are late, fabrics not yet available and decisions needed this week. Do not order anything."
+      }
+    },
+    {
+      "name": "fashion-lookbook",
+      "topic": "Collection story, photos and description of each design.",
+      "instructions": "Goal: present the collection so that people understand and want to wear it. Audience: [intended wearer], and the people who sew and sell the collection. Tone: vivid but precise English. Output: short collection story; photo plan by outfit; description per design with fabric, fit and care confirmed by the team; size guide text; order of the lookbook pages. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim a material or origin that is not confirmed, invent prices, use photos without the model's consent, or promise one size fits everyone.",
+      "reference_files": [
+        {
+          "name": "lookbook-material_v1.0.md",
+          "content": "Story, photo order and design descriptions."
+        },
+        {
+          "name": "collection-concept_v1.0.md",
+          "content": "Theme and wearer of the collection."
+        }
+      ],
+      "first_prompt": "Read collection-concept_v1.0.md and design-sheets_v1.0.md. Write the collection story and descriptions in English, plus a photo plan for [number of designs] designs. Mark facts I must confirm.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Limit the number of designs from the start.",
+    "Finish one design up to a sample before adding more.",
+    "Use one technical sheet format for all designs.",
+    "Write fitting notes in short points.",
+    "Take product descriptions from the existing design sheets."
+  ],
+  "handoff_flow": [
+    "core: the collection concept is approved, then attached to style-research.",
+    "style-research: the chosen style direction goes to design.",
+    "design: approved designs are attached to production.",
+    "production: clothes that pass the check are photographed for lookbook.",
+    "lookbook: wearers' feedback and lessons are recorded in core."
+  ]
+}

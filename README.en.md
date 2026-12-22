@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | **English** | [简体中文](README.cn.md)
 
-Thirty-nine Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
+Fifty-seven Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). Inside each folder, the templates are grouped by type of work. The numbering and structure are the same in all three languages.
 
@@ -58,6 +58,24 @@ Your entries are stored only in the browser you use, separately for each languag
 |---:|---|---|---|
 | 0 | [Knowledge Product](templates-en/content-creative/0-knowledge-product_v1.0.json) | Trainers or authors who sell books and training | core, book, training, sales, content |
 | 7 | [Content Creator](templates-en/content-creative/7-content-creator_v1.0.json) | YouTube, TikTok or Instagram creators | core, ideas, scripts, production, schedule |
+| 39 | [Graphic Design](templates-en/content-creative/39-graphic-design_v1.0.json) | Freelance graphic designers, small studios or in-house design teams | core, concept, production, revisions, handover |
+| 40 | [Video Editing](templates-en/content-creative/40-video-editing_v1.0.json) | Freelance video editors or teams who receive footage from others | core, footage, cut, revisions, export |
+| 41 | [Presentation Design](templates-en/content-creative/41-presentation-design_v1.0.json) | Employees, speakers, teachers or designers who make slides | core, storyline, content, visuals, rehearsal |
+| 42 | [Video Production](templates-en/content-creative/42-video-production_v1.0.json) | Small production houses, videographers or in-house teams who make profile, advertising or documentary videos | core, script, preparation, shoot-day, post-production |
+| 43 | [Photography and Photo Editing](templates-en/content-creative/43-photography-photo-editing_v1.0.json) | Freelance photographers, photo studios or business owners who photograph their own products | core, concept, shooting, editing, handover |
+| 44 | [Product and Packaging Design](templates-en/content-creative/44-product-packaging-design_v1.0.json) | Small business owners, product designers or packaging designers | core, research, concept, label, production |
+| 45 | [Animation and Motion Graphics](templates-en/content-creative/45-animation-motion-graphics_v1.0.json) | Freelance animators, motion designers or small studios | core, script, storyboard, production, finishing |
+| 46 | [Logo Design](templates-en/content-creative/46-logo-design_v1.0.json) | Logo designers or business owners who are creating a logo | core, research, concept, testing, handover |
+| 47 | [Illustration and Comics](templates-en/content-creative/47-illustration-comics_v1.0.json) | Illustrators, comic artists or children's book authors | core, characters, script, artwork, publishing |
+| 48 | [AI Images and Video](templates-en/content-creative/48-ai-images-video_v1.0.json) | Creators, designers or business owners who use AI image and video tools | core, style, images, video, checking |
+| 49 | [Voice Over and Audio](templates-en/content-creative/49-voice-over-audio_v1.0.json) | Voice artists, audiobook narrators or audio editors | core, script, recording, editing, handover |
+| 50 | [Freelance Writing and Commissioned Articles](templates-en/content-creative/50-freelance-writing_v1.0.json) | Freelance writers, content writers or freelance journalists | core, research, draft, editing, client |
+| 51 | [Translation and Editing](templates-en/content-creative/51-translation-editing_v1.0.json) | Translators, text editors or subtitle writers | core, glossary, translate, review, handover |
+| 52 | [Fashion Design and Clothing Collection](templates-en/content-creative/52-fashion-design-collection_v1.0.json) | Fashion designers, clothing brand owners or tailors | core, style-research, design, production, lookbook |
+| 53 | [Culinary: Recipes and Menu](templates-en/content-creative/53-culinary-recipes-menu_v1.0.json) | Cooks, food business owners or recipe writers | core, recipes, tasting, menu-book, photo-story |
+| 54 | [Crafts and Handmade Goods](templates-en/content-creative/54-crafts-handmade_v1.0.json) | Artisans, craft artists or craft groups | core, design, making, pricing, exhibition |
+| 55 | [Podcast](templates-en/content-creative/55-podcast_v1.0.json) | Hosts, podcast teams or organisations that want a podcast | core, episodes, guests, production, release |
+| 56 | [Novel and Fiction Writing](templates-en/content-creative/56-novel-fiction-writing_v1.0.json) | Writers of novels, short stories or serial fiction | core, characters, plot, draft, revision |
 
 ### [HR and Career](templates-en/hr-career)
 

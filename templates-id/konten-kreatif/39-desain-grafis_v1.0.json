@@ -1,0 +1,110 @@
+{
+  "group_name": "Desain: [nama proyek] - [nama klien]",
+  "group_purpose": "Mengerjakan desain [nama proyek] untuk [nama klien], dari brief sampai serah terima file.",
+  "target_user": "Desainer grafis lepas, studio kecil, atau tim desain perusahaan",
+  "channels": [
+    {
+      "name": "desain-inti",
+      "topic": "Brief, ruang lingkup, tenggat, dan batas revisi [nama proyek].",
+      "instructions": "Goal: turn [nama klien]'s request into a clear design brief that both sides can approve. Audience: [nama klien] and the people who will see the finished design. Tone: clear, professional Indonesian without design jargon. Output: one-page brief with purpose, viewer, message, items with sizes, deadline, number of revisions, materials the client must supply, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess sizes, budget or brand rules, quote a price without the designer, or start on concepts before the brief is approved.",
+      "reference_files": [
+        {
+          "name": "brief-desain_v1.0.md",
+          "content": "Tujuan, ukuran, tenggat, dan batas revisi."
+        },
+        {
+          "name": "daftar-produksi_v1.0.xlsx",
+          "content": "Daftar materi yang diminta klien."
+        }
+      ],
+      "first_prompt": "[nama klien] asked me to design [daftar materi desain] for [nama proyek], due [tanggal selesai]. List up to eight questions I should ask the client, then write brief-desain_v1.0.md in Indonesian from the answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "desain-konsep",
+      "topic": "Arah visual, referensi, dan susunan awal.",
+      "instructions": "Goal: offer clearly different design directions that answer the brief. Audience: [nama klien] and the people who will see the finished design. Tone: clear, professional Indonesian without design jargon. Output: three directions, each with idea, layout description, colours, type, image style, and one reason it suits the viewer; one mood image prompt in English per direction. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy another designer's work, use references without naming the source, or present an AI image as finished design.",
+      "reference_files": [
+        {
+          "name": "konsep-desain_v1.0.md",
+          "content": "Tiga arah visual beserta alasannya."
+        },
+        {
+          "name": "brief-desain_v1.0.md",
+          "content": "Pesan dan ukuran yang disetujui."
+        }
+      ],
+      "first_prompt": "Read brief-desain_v1.0.md. Propose three design directions for [nama proyek] in Indonesian, say which one you recommend, and list what I should show the client.",
+      "optional_routine": null
+    },
+    {
+      "name": "desain-produksi",
+      "topic": "Isi teks, ukuran, dan status tiap materi.",
+      "instructions": "Goal: keep every design item complete, consistent and on time. Audience: [nama klien] and the people who will see the finished design. Tone: clear, professional Indonesian without design jargon. Output: table with item, size, final text, image source and licence, status and due date; spelling check; list of missing content. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change facts, prices or dates in the text, use images or fonts without a checked licence, or mark an item finished on the designer's behalf.",
+      "reference_files": [
+        {
+          "name": "daftar-produksi_v1.0.xlsx",
+          "content": "Ukuran, teks, sumber gambar, dan status."
+        },
+        {
+          "name": "konsep-desain_v1.0.md",
+          "content": "Arah visual yang dipilih klien."
+        }
+      ],
+      "first_prompt": "Read brief-desain_v1.0.md and konsep-desain_v1.0.md. Make a production table in Indonesian for [daftar materi desain], check the text I paste for mistakes, and list what the client still has to send.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pukul 08.30, selama proyek berjalan",
+        "prompt": "Read the latest daftar-produksi file. List in Indonesian the items due in the next three days and what is still missing. Do not contact the client."
+      }
+    },
+    {
+      "name": "desain-revisi",
+      "topic": "Masukan klien, daftar perubahan, dan hitungan revisi.",
+      "instructions": "Goal: turn loose feedback into clear changes and keep track of the revision limit. Audience: [nama klien] and the people who will see the finished design. Tone: clear, professional Indonesian without design jargon. Output: table with item, client's words, meaning, action, status and revision number; questions about unclear feedback; polite reply for requests outside the scope. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not agree to extra work or cost, send replies yourself, or interpret unclear feedback without marking it as a guess.",
+      "reference_files": [
+        {
+          "name": "catatan-revisi_v1.0.md",
+          "content": "Masukan, tindakan, dan nomor revisi."
+        },
+        {
+          "name": "brief-desain_v1.0.md",
+          "content": "Ruang lingkup dan batas revisi."
+        }
+      ],
+      "first_prompt": "I will paste [nama klien]'s feedback. Turn it into a change list in Indonesian, mark anything outside brief-desain_v1.0.md, and draft a short reply I can send.",
+      "optional_routine": null
+    },
+    {
+      "name": "desain-serah-terima",
+      "topic": "Pemeriksaan akhir, format file, dan arsip.",
+      "instructions": "Goal: hand over complete files that the client can print or publish without asking again. Audience: [nama klien] and the people who will see the finished design. Tone: clear, professional Indonesian without design jargon. Output: checklist for size, colour mode, margins, spelling and fonts; file list with name and use; short usage notes; summary for the designer's portfolio if the client allows it. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not assume the printer's requirements without asking, send files, or show the work publicly without the client's permission.",
+      "reference_files": [
+        {
+          "name": "daftar-serah-terima_v1.0.md",
+          "content": "Nama file, format, kegunaan, dan status."
+        },
+        {
+          "name": "daftar-produksi_v1.0.xlsx",
+          "content": "Semua materi yang sudah disetujui."
+        }
+      ],
+      "first_prompt": "Read daftar-produksi_v1.0.xlsx and brief-desain_v1.0.md. Make a final checklist and file list in Indonesian for [nama proyek], then draft the handover message to [nama klien].",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui brief dulu, supaya konsep tidak diulang.",
+    "Kumpulkan semua masukan klien, lalu tempel sekali.",
+    "Kerjakan satu materi utama, lalu turunkan ke ukuran lain.",
+    "Tempel teksnya saja saat memeriksa ejaan, bukan gambarnya.",
+    "Simpan daftar pertanyaan brief untuk klien berikutnya."
+  ],
+  "handoff_flow": [
+    "inti: brief disetujui klien, lalu dilampirkan ke konsep.",
+    "konsep: arah visual terpilih diteruskan ke produksi.",
+    "produksi: desain yang dikirim ke klien masuk ke revisi bersama masukannya.",
+    "revisi: setelah revisi disetujui, daftar file disiapkan di serah-terima.",
+    "serah-terima: pelajaran proyek dicatat kembali di inti."
+  ]
+}

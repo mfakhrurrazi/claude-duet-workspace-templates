@@ -1,0 +1,107 @@
+{
+  "group_name": "Culinary: [menu or recipe collection name] - [kitchen or business name]",
+  "group_purpose": "Develop [menu or recipe collection name] for [kitchen or business name], from recipe idea to a menu ready to serve.",
+  "target_user": "Cooks, food business owners or recipe writers",
+  "channels": [
+    {
+      "name": "culinary-core",
+      "topic": "Concept, diners, main ingredients and cost limit.",
+      "instructions": "Goal: decide what [menu or recipe collection name] is, who it is for and what the kitchen can really make. Audience: [intended diners], and the people who cook [menu or recipe collection name]. Tone: warm, appetising English with exact instructions. Output: one-page concept with idea, diner, number of dishes, key ingredients, equipment, cost limit from the owner, dietary needs to consider and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess ingredient prices, give a halal or allergy-safe statement without confirmation, or plan dishes that [kitchen equipment] cannot make.",
+      "reference_files": [
+        {
+          "name": "menu-concept_v1.0.md",
+          "content": "Idea, diners, ingredients and limits."
+        },
+        {
+          "name": "tasting-notes_v1.0.xlsx",
+          "content": "Earlier diners' opinions, if any."
+        }
+      ],
+      "first_prompt": "[kitchen or business name] wants to develop [menu or recipe collection name] for [intended diners] with [kitchen equipment]. Ask me up to seven questions, then write menu-concept_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "culinary-recipes",
+      "topic": "Ingredients, amounts, steps and safety notes.",
+      "instructions": "Goal: write recipes that another cook can follow with the same result. Audience: [intended diners], and the people who cook [menu or recipe collection name]. Tone: warm, appetising English with exact instructions. Output: recipe card with portions, ingredients by weight, equipment, numbered steps, signs of doneness, storage question and allergens to check; two variations at most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say a recipe has been tested when it has not, invent storage life, skip safe cooking and hygiene, or copy a published recipe's wording.",
+      "reference_files": [
+        {
+          "name": "recipe-cards_v1.0.md",
+          "content": "Portions, amounts, steps and allergens."
+        },
+        {
+          "name": "menu-concept_v1.0.md",
+          "content": "Approved concept and ingredients."
+        }
+      ],
+      "first_prompt": "Read menu-concept_v1.0.md. Suggest eight dishes for [menu or recipe collection name] in English. For the one I choose, write a first recipe card marked as not yet tested.",
+      "optional_routine": null
+    },
+    {
+      "name": "culinary-tasting",
+      "topic": "Trials, scores and recipe changes.",
+      "instructions": "Goal: improve each recipe through small, recorded trials. Audience: [intended diners], and the people who cook [menu or recipe collection name]. Tone: warm, appetising English with exact instructions. Output: tasting sheet for taste, texture, look and portion; table with trial number, one change, result and decision; suggestions based on the cook's notes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim to have tasted anything, change several ingredients at once, ignore a food safety problem, or invent tasters' opinions.",
+      "reference_files": [
+        {
+          "name": "tasting-notes_v1.0.xlsx",
+          "content": "Trial number, change, scores and decision."
+        },
+        {
+          "name": "recipe-cards_v1.0.md",
+          "content": "Latest version of the recipe."
+        }
+      ],
+      "first_prompt": "Read recipe-cards_v1.0.md. Here are my notes from the first trial. Record them in English, explain the likely cause of the problem, and suggest one change for the next trial.",
+      "optional_routine": null
+    },
+    {
+      "name": "culinary-menu-book",
+      "topic": "Dish names, descriptions, prices and menu order.",
+      "instructions": "Goal: present the dishes so that [intended diners] can choose easily. Audience: [intended diners], and the people who cook [menu or recipe collection name]. Tone: warm, appetising English with exact instructions. Output: menu text with short names and descriptions, dietary marks confirmed by the kitchen, clear order, and a cost table where the owner enters prices; layout notes for print and phone. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set prices without the owner, invent an origin or award, or use words such as healthy or halal without proof.",
+      "reference_files": [
+        {
+          "name": "menu-text_v1.0.md",
+          "content": "Names, descriptions, marks and prices."
+        },
+        {
+          "name": "tasting-notes_v1.0.xlsx",
+          "content": "Dishes that passed the trials."
+        }
+      ],
+      "first_prompt": "Read recipe-cards_v1.0.md and tasting-notes_v1.0.xlsx. Write the menu text in English for dishes that passed the trials, and make a cost table with empty cells for my real prices.",
+      "optional_routine": null
+    },
+    {
+      "name": "culinary-photo-story",
+      "topic": "Styling, photo list and dish stories.",
+      "instructions": "Goal: show the dishes honestly and tell the stories behind them. Audience: [intended diners], and the people who cook [menu or recipe collection name]. Tone: warm, appetising English with exact instructions. Output: photo list with plate, angle, light and garnish that is really served; short dish story from the cook; captions; recipe text for a book or blog. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make a photo that looks different from the real portion, invent a family or regional story, or publish anything.",
+      "reference_files": [
+        {
+          "name": "photos-and-stories_v1.0.md",
+          "content": "Photo list, styling and stories."
+        },
+        {
+          "name": "menu-text_v1.0.md",
+          "content": "Dish names and descriptions."
+        }
+      ],
+      "first_prompt": "Read menu-text_v1.0.md. Make a photo list and styling notes in English for the five main dishes, then ask me one question about the story of each dish.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix the concept and equipment before asking for recipes.",
+    "Develop one recipe until it passes, then continue.",
+    "Record only changes from the earlier recipe.",
+    "Use one recipe card format for all dishes.",
+    "Take the menu text from final recipe cards."
+  ],
+  "handoff_flow": [
+    "core: the concept is approved, then attached to recipes.",
+    "recipes: the team cooks the first recipe, then the notes go to tasting.",
+    "tasting: dishes that pass go to menu-book.",
+    "menu-book: names and descriptions are attached to photo-story.",
+    "photo-story: diners' opinions go back to core and recipes."
+  ]
+}

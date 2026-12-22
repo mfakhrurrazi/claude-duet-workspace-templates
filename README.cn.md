@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md) | **简体中文**
 
-AiCI 制作的三十九个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
+AiCI 制作的五十七个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。各文件夹内的模板按工作类型分组。三个版本的编号和结构相同。
 
@@ -58,6 +58,24 @@ AiCI 制作的三十九个 Claude Duet 频道组模板，提供印尼语、英�
 |---:|---|---|---|
 | 0 | [知识产品](templates-cn/内容创意/0-知识产品_v1.0.json) | 销售图书和培训课程的讲师或作者 | core、book、training、sales、content |
 | 7 | [内容创作者](templates-cn/内容创意/7-内容创作者_v1.0.json) | YouTube、TikTok 或 Instagram 创作者 | core、ideas、scripts、production、schedule |
+| 39 | [平面设计](templates-cn/内容创意/39-平面设计_v1.0.json) | 自由平面设计师、小型工作室或企业设计团队 | core、concept、production、revisions、handover |
+| 40 | [视频剪辑](templates-cn/内容创意/40-视频剪辑_v1.0.json) | 接收他人素材的自由剪辑师或团队 | core、footage、cut、revisions、export |
+| 41 | [演示文稿设计](templates-cn/内容创意/41-演示文稿设计_v1.0.json) | 制作幻灯片的职场人士、演讲者、教师或设计师 | core、storyline、content、visuals、rehearsal |
+| 42 | [视频制作](templates-cn/内容创意/42-视频制作_v1.0.json) | 制作企业宣传片、广告或纪实视频的小型制作公司、摄像师或内部团队 | core、script、preparation、shoot-day、post-production |
+| 43 | [摄影与修图](templates-cn/内容创意/43-摄影与修图_v1.0.json) | 自由摄影师、照相馆或自行拍摄产品的企业主 | core、concept、shooting、editing、handover |
+| 44 | [产品与包装设计](templates-cn/内容创意/44-产品与包装设计_v1.0.json) | 小企业主、产品设计师或包装设计师 | core、research、concept、label、production |
+| 45 | [动画与动态图形](templates-cn/内容创意/45-动画与动态图形_v1.0.json) | 自由动画师、动态设计师或小型工作室 | core、script、storyboard、production、finishing |
+| 46 | [标志设计](templates-cn/内容创意/46-标志设计_v1.0.json) | 标志设计师或正在制作标志的企业主 | core、research、concept、testing、handover |
+| 47 | [插画与漫画](templates-cn/内容创意/47-插画与漫画_v1.0.json) | 插画师、漫画家或儿童绘本作者 | core、characters、script、artwork、publishing |
+| 48 | [AI 图片与视频](templates-cn/内容创意/48-AI图片与视频_v1.0.json) | 使用 AI 图片和视频工具的创作者、设计师或企业主 | core、style、images、video、checking |
+| 49 | [配音与音频](templates-cn/内容创意/49-配音与音频_v1.0.json) | 配音员、有声书旁白或音频编辑 | core、script、recording、editing、handover |
+| 50 | [自由撰稿与约稿](templates-cn/内容创意/50-自由撰稿_v1.0.json) | 自由撰稿人、内容写手或自由记者 | core、research、draft、editing、client |
+| 51 | [翻译与编辑](templates-cn/内容创意/51-翻译与编辑_v1.0.json) | 译者、文字编辑或字幕制作人员 | core、glossary、translate、review、handover |
+| 52 | [时装设计与服装系列](templates-cn/内容创意/52-时装设计与系列_v1.0.json) | 服装设计师、服装品牌主或裁缝 | core、style-research、design、production、lookbook |
+| 53 | [美食：食谱与菜单](templates-cn/内容创意/53-美食食谱与菜单_v1.0.json) | 厨师、餐饮经营者或食谱作者 | core、recipes、tasting、menu-book、photo-story |
+| 54 | [手工艺品](templates-cn/内容创意/54-手工艺品_v1.0.json) | 手工艺人、工艺美术师或手工艺团体 | core、design、making、pricing、exhibition |
+| 55 | [播客](templates-cn/内容创意/55-播客_v1.0.json) | 主持人、播客团队或希望制作播客的机构 | core、episodes、guests、production、release |
+| 56 | [小说与虚构故事](templates-cn/内容创意/56-小说与虚构故事_v1.0.json) | 小说、短篇或连载故事作者 | core、characters、plot、draft、revision |
 
 ### [人力资源与职业发展](templates-cn/人力资源与职业)
 

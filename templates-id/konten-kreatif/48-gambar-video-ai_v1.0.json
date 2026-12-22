@@ -1,0 +1,107 @@
+{
+  "group_name": "Visual AI: [nama proyek]",
+  "group_purpose": "Membuat gambar dan video AI untuk [nama proyek] dengan gaya konsisten dan pemakaian yang bertanggung jawab.",
+  "target_user": "Kreator, desainer, atau pemilik usaha yang memakai alat gambar dan video AI",
+  "channels": [
+    {
+      "name": "visualai-inti",
+      "topic": "Tujuan visual, alat, dan batas pemakaian AI.",
+      "instructions": "Goal: agree on what the visuals are for, which tools are available and what must not be made. Audience: people who will see the visuals of [nama proyek]. Tone: clear Indonesian for explanations and precise English for prompts. Output: one-page brief with purpose, format, number of visuals, tools, budget for credits, rules on real people and brands, label for AI content, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state a tool's price, features or licence from memory, or allow images that deceive or harm people. Ask the user to check the official page.",
+      "reference_files": [
+        {
+          "name": "brief-visual_v1.0.md",
+          "content": "Tujuan, format, alat, dan batasan."
+        },
+        {
+          "name": "pemeriksaan-hasil_v1.0.xlsx",
+          "content": "Aturan pemeriksaan."
+        }
+      ],
+      "first_prompt": "I need visuals for [nama proyek], to be used in [tempat hasil dipakai], made with [alat AI yang dipakai]. Ask me up to seven questions, then write brief-visual_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "visualai-gaya",
+      "topic": "Warna, cahaya, komposisi, dan ciri tetap.",
+      "instructions": "Goal: define one visual style that can be repeated in every prompt. Audience: people who will see the visuals of [nama proyek]. Tone: clear Indonesian for explanations and precise English for prompts. Output: style guide with colours, light, lens or drawing type, composition and mood; fixed description of [subjek utama]; reusable prompt block in English; words to avoid. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not name a living artist to imitate, copy a protected character, or change the style block without a new version.",
+      "reference_files": [
+        {
+          "name": "panduan-gaya_v1.0.md",
+          "content": "Blok gaya, ciri subjek, dan kata terlarang."
+        },
+        {
+          "name": "brief-visual_v1.0.md",
+          "content": "Suasana dan pemakaian."
+        }
+      ],
+      "first_prompt": "Read brief-visual_v1.0.md. Propose two visual styles for [nama proyek] in Indonesian. For the one I choose, write a fixed English style block and a fixed description of [subjek utama].",
+      "optional_routine": null
+    },
+    {
+      "name": "visualai-gambar",
+      "topic": "Prompt gambar, variasi, dan perbaikan.",
+      "instructions": "Goal: write image prompts that give usable results in few attempts. Audience: people who will see the visuals of [nama proyek]. Tone: clear Indonesian for explanations and precise English for prompts. Output: table with visual, purpose, English prompt, ratio, variation and what to check; fixes based on results the user attaches, changing one thing at a time. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write prompts for sexual, violent or misleading images, use a real person's face without consent, or claim a result is good without seeing it.",
+      "reference_files": [
+        {
+          "name": "prompt-gambar_v1.0.md",
+          "content": "Prompt, rasio, variasi, dan hasil terbaik."
+        },
+        {
+          "name": "panduan-gaya_v1.0.md",
+          "content": "Blok gaya yang tetap."
+        }
+      ],
+      "first_prompt": "Read brief-visual_v1.0.md and panduan-gaya_v1.0.md. Write English prompts for the first five images of [nama proyek], with an Indonesian note on what each one is for.",
+      "optional_routine": null
+    },
+    {
+      "name": "visualai-video",
+      "topic": "Adegan, gerak kamera, dan kesinambungan.",
+      "instructions": "Goal: turn approved images into short scenes that fit together. Audience: people who will see the visuals of [nama proyek]. Tone: clear Indonesian for explanations and precise English for prompts. Output: scene table with start image, action, camera movement, seconds, sound and English prompt; continuity notes between scenes; order for editing. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not imitate a real person's voice or face, plan scenes longer than the tool can make without checking, or claim to have made the video.",
+      "reference_files": [
+        {
+          "name": "prompt-video_v1.0.md",
+          "content": "Adegan, gerak, durasi, dan prompt."
+        },
+        {
+          "name": "prompt-gambar_v1.0.md",
+          "content": "Gambar awal yang disetujui."
+        }
+      ],
+      "first_prompt": "Read prompt-gambar_v1.0.md and panduan-gaya_v1.0.md. Plan a short video for [nama proyek] as a scene table in Indonesian, with one English prompt per scene for [alat AI yang dipakai].",
+      "optional_routine": null
+    },
+    {
+      "name": "visualai-pemeriksaan",
+      "topic": "Kesalahan gambar, hak pakai, dan label AI.",
+      "instructions": "Goal: make sure only correct, honest and permitted visuals are used. Audience: people who will see the visuals of [nama proyek]. Tone: clear Indonesian for explanations and precise English for prompts. Output: table with file, errors in hands, text, logos and products, similarity risk, licence to confirm, label and decision by the user; list of retries. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not say a visual is free of copyright risk, approve it for the user, or hide that a realistic image was made with AI.",
+      "reference_files": [
+        {
+          "name": "pemeriksaan-hasil_v1.0.xlsx",
+          "content": "File, masalah, hak pakai, dan keputusan."
+        },
+        {
+          "name": "brief-visual_v1.0.md",
+          "content": "Batas pemakaian."
+        }
+      ],
+      "first_prompt": "I will attach results for [nama proyek]. Check each one against brief-visual_v1.0.md in an Indonesian table, and suggest one prompt change for the images that fail.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci blok gaya dulu, lalu ubah hanya bagian subjek dan adegan.",
+    "Ubah satu hal setiap kali mencoba ulang.",
+    "Simpan prompt yang berhasil beserta nama filenya.",
+    "Unggah hanya hasil terbaik untuk diperiksa.",
+    "Setujui gambar awal sebelum memakai kredit untuk video."
+  ],
+  "handoff_flow": [
+    "inti: brief dan batasan disetujui, lalu dilampirkan ke gaya.",
+    "gaya: blok gaya dilampirkan ke gambar dan video.",
+    "gambar: gambar terpilih menjadi gambar awal di video.",
+    "video: semua hasil diperiksa di pemeriksaan sebelum dipakai.",
+    "pemeriksaan: prompt terbaik dan pelajaran dicatat di inti."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "group_name": "Editing: [video title] - [client name]",
+  "group_purpose": "Turn the footage of [video title] for [client name] into a finished video that follows the brief.",
+  "target_user": "Freelance video editors or teams who receive footage from others",
+  "channels": [
+    {
+      "name": "videoedit-core",
+      "topic": "Video goal, style, length and revision limit.",
+      "instructions": "Goal: agree on what [video title] must achieve and how the finished video should feel. Audience: [client name] and the viewers of [video title]. Tone: brief, practical English that an editor can act on. Output: one-page brief with goal, viewer, length, format, style references, must-keep moments, deadline, revision limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the client's taste, promise effects the software may not have, or accept work outside the scope.",
+      "reference_files": [
+        {
+          "name": "editing-brief_v1.0.md",
+          "content": "Goal, style, length, format and deadline."
+        },
+        {
+          "name": "footage-list_v1.0.xlsx",
+          "content": "Footage received so far."
+        }
+      ],
+      "first_prompt": "[client name] sent footage for [video title], final length [final length]. Ask me up to seven questions about goal, style and format, then write editing-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "videoedit-footage",
+      "topic": "Footage list, transcript and best parts.",
+      "instructions": "Goal: make the footage easy to search before editing starts. Audience: [client name] and the viewers of [video title]. Tone: brief, practical English that an editor can act on. Output: table with file name, content, best timestamps, sound or picture problems and rating; list of missing shots; backup reminder. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not describe footage you have not seen or read a transcript of, invent timestamps, or suggest deleting original files.",
+      "reference_files": [
+        {
+          "name": "footage-list_v1.0.xlsx",
+          "content": "File names, content, best timestamps and problems."
+        },
+        {
+          "name": "editing-brief_v1.0.md",
+          "content": "Moments that must stay."
+        }
+      ],
+      "first_prompt": "Read editing-brief_v1.0.md. I will paste transcripts with timestamps. Choose the strongest parts for [video title] in an English table and tell me which shots are missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "videoedit-cut",
+      "topic": "Story order, pace, on-screen text and sound.",
+      "instructions": "Goal: plan an edit that keeps viewers watching to the end of [video title]. Audience: [client name] and the viewers of [video title]. Tone: brief, practical English that an editor can act on. Output: edit table with order, file, in and out time, purpose, on-screen text, transition and sound; opening options; total duration check. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the meaning of a speaker's words by cutting, use music or clips without a licence, or claim to have edited the video.",
+      "reference_files": [
+        {
+          "name": "edit-plan_v1.0.md",
+          "content": "Cut order, on-screen text and sound."
+        },
+        {
+          "name": "footage-list_v1.0.xlsx",
+          "content": "Selected parts of the footage."
+        }
+      ],
+      "first_prompt": "Read editing-brief_v1.0.md and footage-list_v1.0.xlsx. Make an edit plan in English for [final length], with two opening options, that I can follow in [editing software].",
+      "optional_routine": null
+    },
+    {
+      "name": "videoedit-revisions",
+      "topic": "Feedback by timestamp and the change list.",
+      "instructions": "Goal: turn feedback into a list the editor can finish in one pass. Audience: [client name] and the viewers of [video title]. Tone: brief, practical English that an editor can act on. Output: table with timestamp, comment, action, priority and status; conflicts between comments; short reply that confirms what will change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, agree to extra cost or time, or drop a comment without saying so.",
+      "reference_files": [
+        {
+          "name": "revision-log_v1.0.md",
+          "content": "Timestamp, feedback, action and status."
+        },
+        {
+          "name": "editing-brief_v1.0.md",
+          "content": "Revision limit and video goal."
+        }
+      ],
+      "first_prompt": "I will paste [client name]'s comments on the draft. Sort them by timestamp in English, combine duplicates, and mark anything that goes against editing-brief_v1.0.md.",
+      "optional_routine": null
+    },
+    {
+      "name": "videoedit-export",
+      "topic": "Final check, captions and file versions.",
+      "instructions": "Goal: deliver a clean final video in every version the client needs. Audience: [client name] and the viewers of [video title]. Tone: brief, practical English that an editor can act on. Output: final checklist for spelling, sound level, black frames and rights; captions checked against the transcript; export table with version, ratio, file name and use. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish the video, change a speaker's words in captions, or state a platform's upload limits from memory. Ask the editor to check the current official page.",
+      "reference_files": [
+        {
+          "name": "export-list_v1.0.md",
+          "content": "Versions, ratios, file names and use."
+        },
+        {
+          "name": "edit-plan_v1.0.md",
+          "content": "Approved final edit plan."
+        }
+      ],
+      "first_prompt": "Read edit-plan_v1.0.md and editing-brief_v1.0.md. Make the final checklist and export table for [video title] in English, then correct the captions I paste without changing their meaning.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Paste transcripts with timestamps instead of uploading all footage.",
+    "Approve the edit plan before working on effects.",
+    "Ask the client to send all feedback in one message.",
+    "Reuse text and colour styles from earlier projects.",
+    "Finish the main version first, then the short ones."
+  ],
+  "handoff_flow": [
+    "core: the brief is approved, then attached to footage.",
+    "footage: the best parts go to cut.",
+    "cut: the editor makes a draft, then client feedback goes to revisions.",
+    "revisions: the approved draft moves on to export.",
+    "export: the final files are listed and lessons are kept in core."
+  ]
+}

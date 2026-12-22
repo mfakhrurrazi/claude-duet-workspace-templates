@@ -1,0 +1,107 @@
+{
+  "group_name": "Logo: [nama merek]",
+  "group_purpose": "Merancang logo [nama merek] yang mudah dikenali dan bisa dipakai di semua ukuran.",
+  "target_user": "Desainer logo atau pemilik usaha yang sedang membuat logo",
+  "channels": [
+    {
+      "name": "logo-inti",
+      "topic": "Karakter merek, pemakaian, dan batasan logo.",
+      "instructions": "Goal: agree on what the logo of [nama merek] must express and where it will be used. Audience: the owner of [nama merek] and its customers. Tone: clear, thoughtful Indonesian without design jargon. Output: one-page brief with brand meaning, three character words with explanation, uses, likes and dislikes, colours to avoid, approval steps and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent the brand's story, start drawing before the brief is approved, or promise that a logo alone will raise sales.",
+      "reference_files": [
+        {
+          "name": "brief-logo_v1.0.md",
+          "content": "Makna, karakter, pemakaian, dan batasan."
+        },
+        {
+          "name": "daftar-file-logo_v1.0.md",
+          "content": "Bentuk file yang dibutuhkan."
+        }
+      ],
+      "first_prompt": "[nama merek] works in [bidang usaha] and will use its logo on [tempat logo dipakai]. Ask me up to seven questions, then write brief-logo_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "logo-riset",
+      "topic": "Logo sejenis, simbol, dan makna warna.",
+      "instructions": "Goal: see what logos in [bidang usaha] look alike so that [nama merek] can be different. Audience: the owner of [nama merek] and its customers. Tone: clear, thoughtful Indonesian without design jargon. Output: comparison table of [merek sejenis] with shape, colour, type and source link; overused symbols to avoid; word map from the brand's meaning to possible shapes. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not describe a logo you have not seen, claim a colour always causes a feeling, or suggest a shape close to an existing logo.",
+      "reference_files": [
+        {
+          "name": "riset-logo_v1.0.md",
+          "content": "Perbandingan, simbol umum, dan peta kata."
+        },
+        {
+          "name": "brief-logo_v1.0.md",
+          "content": "Karakter merek yang disetujui."
+        }
+      ],
+      "first_prompt": "Read brief-logo_v1.0.md. I will share logos of [merek sejenis]. Compare them in an Indonesian table, list symbols that are used too often, and make a word map for [nama merek].",
+      "optional_routine": null
+    },
+    {
+      "name": "logo-konsep",
+      "topic": "Sketsa ide, bentuk, dan tipografi.",
+      "instructions": "Goal: develop logo ideas that are simple, meaningful and different from each other. Audience: the owner of [nama merek] and its customers. Tone: clear, thoughtful Indonesian without design jargon. Output: six ideas in words with symbol, shape, type style and meaning; the strongest three with sketch prompts in English; reasons for and against each. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present an AI image as a finished vector logo, imitate a known logo, or use a font without checking its licence.",
+      "reference_files": [
+        {
+          "name": "konsep-logo_v1.0.md",
+          "content": "Gagasan, bentuk, huruf, dan alasannya."
+        },
+        {
+          "name": "riset-logo_v1.0.md",
+          "content": "Simbol yang perlu dihindari."
+        }
+      ],
+      "first_prompt": "Read brief-logo_v1.0.md and riset-logo_v1.0.md. Describe six logo ideas for [nama merek] in Indonesian, choose the strongest three, and write a sketch prompt for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "logo-uji",
+      "topic": "Keterbacaan, ukuran kecil, dan kemiripan.",
+      "instructions": "Goal: test the chosen logo in real situations before it is final. Audience: the owner of [nama merek] and its customers. Tone: clear, thoughtful Indonesian without design jargon. Output: test table for very small size, one colour, dark background, [tempat logo dipakai] and reading from a distance; five neutral questions for respondents; similarity search steps. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not say a logo is legally safe, or invent respondents' answers. Ask the owner to check the trademark register or an expert.",
+      "reference_files": [
+        {
+          "name": "uji-logo_v1.0.md",
+          "content": "Hasil uji ukuran, warna, dan pendapat."
+        },
+        {
+          "name": "konsep-logo_v1.0.md",
+          "content": "Konsep yang akan diuji."
+        }
+      ],
+      "first_prompt": "Read konsep-logo_v1.0.md. Make a test sheet in Indonesian for the logo I attach, with questions for ten people and steps to look for similar logos.",
+      "optional_routine": null
+    },
+    {
+      "name": "logo-serah-terima",
+      "topic": "Versi logo, warna, dan aturan pakai singkat.",
+      "instructions": "Goal: deliver a complete logo set that the owner can use correctly. Audience: the owner of [nama merek] and its customers. Tone: clear, thoughtful Indonesian without design jargon. Output: file table with version, format, colour mode and use; colour codes from the designer; one-page rules for space, minimum size and wrong uses; handover message. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent colour codes, send files yourself, or promise ownership terms that are not in the agreement.",
+      "reference_files": [
+        {
+          "name": "daftar-file-logo_v1.0.md",
+          "content": "Versi, format, warna, dan kegunaan."
+        },
+        {
+          "name": "uji-logo_v1.0.md",
+          "content": "Ukuran terkecil yang masih terbaca."
+        }
+      ],
+      "first_prompt": "Read brief-logo_v1.0.md and uji-logo_v1.0.md. Make the logo file list and one-page usage rules for [nama merek] in Indonesian. Ask me for the colour codes.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Bahas ide dengan kata-kata dulu sebelum membuat gambar.",
+    "Pilih tiga ide terkuat, jangan mengembangkan semuanya.",
+    "Uji hitam putih dulu, warna belakangan.",
+    "Kumpulkan pendapat orang dalam satu tabel.",
+    "Rujuk brief yang sama saat klien ragu."
+  ],
+  "handoff_flow": [
+    "inti: brief disetujui, lalu dilampirkan ke riset.",
+    "riset: peta kata dan simbol diteruskan ke konsep.",
+    "konsep: desainer menggambar ide terpilih, lalu gambarnya masuk ke uji.",
+    "uji: logo yang lolos uji disiapkan di serah-terima.",
+    "serah-terima: keputusan akhir dicatat di inti."
+  ]
+}

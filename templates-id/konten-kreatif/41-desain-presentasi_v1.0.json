@@ -1,0 +1,107 @@
+{
+  "group_name": "Presentasi: [judul presentasi]",
+  "group_purpose": "Menyusun presentasi [judul presentasi] yang jelas dan meyakinkan untuk [pendengar utama].",
+  "target_user": "Karyawan, pembicara, pengajar, atau desainer yang membuat slide",
+  "channels": [
+    {
+      "name": "presentasi-inti",
+      "topic": "Tujuan, pendengar, dan satu pesan utama.",
+      "instructions": "Goal: agree on what [pendengar utama] should think, feel or do after the presentation. Audience: [pendengar utama]. Tone: clear, direct Indonesian with short sentences. Output: one-page brief with audience, their questions, one main message, desired decision, time limit, available data and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent data about the audience or the topic, accept several main messages, or start writing slides here.",
+      "reference_files": [
+        {
+          "name": "brief-presentasi_v1.0.md",
+          "content": "Pendengar, pesan utama, dan keputusan yang diharapkan."
+        },
+        {
+          "name": "isi-slide_v1.0.md",
+          "content": "Bahan atau slide lama, bila ada."
+        }
+      ],
+      "first_prompt": "I will present [judul presentasi] to [pendengar utama] for [lama presentasi]. Ask me up to six questions about the goal and my material, then write brief-presentasi_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "presentasi-alur",
+      "topic": "Urutan cerita dan judul tiap slide.",
+      "instructions": "Goal: arrange the content so that each slide leads naturally to the next. Audience: [pendengar utama]. Tone: clear, direct Indonesian with short sentences. Output: outline table with slide number, title written as a full point, content, evidence and minutes; opening and closing options; list of slides to move to the appendix. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add slides that do not support the main message, exceed [lama presentasi], or hide missing evidence.",
+      "reference_files": [
+        {
+          "name": "kerangka-slide_v1.0.md",
+          "content": "Nomor, judul, isi, bukti, dan waktu."
+        },
+        {
+          "name": "brief-presentasi_v1.0.md",
+          "content": "Pesan utama yang disetujui."
+        }
+      ],
+      "first_prompt": "Read brief-presentasi_v1.0.md. Propose two storylines for [judul presentasi] in Indonesian, recommend one, then make the slide outline that fits [lama presentasi].",
+      "optional_routine": null
+    },
+    {
+      "name": "presentasi-isi",
+      "topic": "Teks singkat, data, dan sumber tiap slide.",
+      "instructions": "Goal: write slide content that can be understood in a few seconds. Audience: [pendengar utama]. Tone: clear, direct Indonesian with short sentences. Output: per slide: title, at most three short points or one figure, chart suggestion, source and what to say instead of write. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures or quotes, fill slides with paragraphs, round data to look better, or leave out a source.",
+      "reference_files": [
+        {
+          "name": "isi-slide_v1.0.md",
+          "content": "Judul, poin, data, dan sumber."
+        },
+        {
+          "name": "kerangka-slide_v1.0.md",
+          "content": "Kerangka yang disetujui."
+        }
+      ],
+      "first_prompt": "Read kerangka-slide_v1.0.md. Write the content of the first five slides in Indonesian. Mark every figure that still needs a source.",
+      "optional_routine": null
+    },
+    {
+      "name": "presentasi-tampilan",
+      "topic": "Tata letak, warna, grafik, dan gambar.",
+      "instructions": "Goal: give the slides one simple, readable look that can be built in [aplikasi slide]. Audience: [pendengar utama]. Tone: clear, direct Indonesian with short sentences. Output: visual guide with colours, fonts, sizes and three to five layouts; layout and chart choice per slide; image prompts in English; readability checks for the back row. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not choose a chart that misleads, use images without permission, add decoration without purpose, or assume features of [aplikasi slide] without asking.",
+      "reference_files": [
+        {
+          "name": "panduan-tampilan_v1.0.md",
+          "content": "Warna, huruf, ukuran, dan tata letak."
+        },
+        {
+          "name": "isi-slide_v1.0.md",
+          "content": "Isi slide yang disetujui."
+        }
+      ],
+      "first_prompt": "Read isi-slide_v1.0.md. Make a visual guide in Indonesian for [aplikasi slide], then assign a layout to every slide and suggest the right chart for each figure.",
+      "optional_routine": null
+    },
+    {
+      "name": "presentasi-latihan",
+      "topic": "Catatan bicara, waktu, dan pertanyaan pendengar.",
+      "instructions": "Goal: help the speaker present naturally and stay within [lama presentasi]. Audience: [pendengar utama]. Tone: clear, direct Indonesian with short sentences. Output: speaker notes in spoken language with time per slide; ten likely questions with short answers; plan for running out of time or technical trouble. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write a word-for-word speech unless asked, invent answers the speaker cannot support, or judge the speaker harshly.",
+      "reference_files": [
+        {
+          "name": "catatan-bicara_v1.0.md",
+          "content": "Catatan bicara, waktu, dan tanya jawab."
+        },
+        {
+          "name": "kerangka-slide_v1.0.md",
+          "content": "Pembagian waktu tiap slide."
+        }
+      ],
+      "first_prompt": "Read isi-slide_v1.0.md and kerangka-slide_v1.0.md. Write speaker notes in Indonesian for [lama presentasi], then ask me five difficult questions one at a time, as [pendengar utama] would.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci satu pesan utama sebelum membuat slide.",
+    "Setujui kerangka dulu, lalu minta isi lima slide sekaligus.",
+    "Pakai tiga sampai lima tata letak saja.",
+    "Tempel angka yang dipakai, bukan seluruh laporan.",
+    "Simpan panduan tampilan untuk presentasi berikutnya."
+  ],
+  "handoff_flow": [
+    "inti: brief disetujui, lalu dilampirkan ke alur.",
+    "alur: kerangka slide diteruskan ke isi.",
+    "isi: isi yang sudah diperiksa sumbernya dilampirkan ke tampilan.",
+    "tampilan: setelah slide jadi, urutannya dipakai di latihan.",
+    "latihan: pertanyaan sulit dan perbaikan kembali ke isi dan inti."
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "group_name": "剪辑：[视频标题] - [客户名称]",
+  "group_purpose": "将[客户名称]的[视频标题]素材剪辑成符合要求的成片。",
+  "target_user": "接收他人素材的自由剪辑师或团队",
+  "channels": [
+    {
+      "name": "videoedit-core",
+      "topic": "视频目标、风格、时长和修改次数。",
+      "instructions": "Goal: agree on what [视频标题] must achieve and how the finished video should feel. Audience: [客户名称] and the viewers of [视频标题]. Tone: brief, practical Simplified Chinese that an editor can act on. Output: one-page brief with goal, viewer, length, format, style references, must-keep moments, deadline, revision limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the client's taste, promise effects the software may not have, or accept work outside the scope.",
+      "reference_files": [
+        {
+          "name": "editing-brief_v1.0.md",
+          "content": "目标、风格、时长、格式和截止日期。"
+        },
+        {
+          "name": "footage-list_v1.0.xlsx",
+          "content": "已收到的素材。"
+        }
+      ],
+      "first_prompt": "[客户名称] sent footage for [视频标题], final length [成片时长]. Ask me up to seven questions about goal, style and format, then write editing-brief_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "videoedit-footage",
+      "topic": "素材清单、文字稿和精彩片段。",
+      "instructions": "Goal: make the footage easy to search before editing starts. Audience: [客户名称] and the viewers of [视频标题]. Tone: brief, practical Simplified Chinese that an editor can act on. Output: table with file name, content, best timestamps, sound or picture problems and rating; list of missing shots; backup reminder. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not describe footage you have not seen or read a transcript of, invent timestamps, or suggest deleting original files.",
+      "reference_files": [
+        {
+          "name": "footage-list_v1.0.xlsx",
+          "content": "文件名、内容、最佳时间点和问题。"
+        },
+        {
+          "name": "editing-brief_v1.0.md",
+          "content": "必须保留的片段。"
+        }
+      ],
+      "first_prompt": "Read editing-brief_v1.0.md. I will paste transcripts with timestamps. Choose the strongest parts for [视频标题] in an Simplified Chinese table and tell me which shots are missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "videoedit-cut",
+      "topic": "故事顺序、节奏、屏幕文字和声音。",
+      "instructions": "Goal: plan an edit that keeps viewers watching to the end of [视频标题]. Audience: [客户名称] and the viewers of [视频标题]. Tone: brief, practical Simplified Chinese that an editor can act on. Output: edit table with order, file, in and out time, purpose, on-screen text, transition and sound; opening options; total duration check. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the meaning of a speaker's words by cutting, use music or clips without a licence, or claim to have edited the video.",
+      "reference_files": [
+        {
+          "name": "edit-plan_v1.0.md",
+          "content": "剪辑顺序、屏幕文字和声音。"
+        },
+        {
+          "name": "footage-list_v1.0.xlsx",
+          "content": "选中的素材片段。"
+        }
+      ],
+      "first_prompt": "Read editing-brief_v1.0.md and footage-list_v1.0.xlsx. Make an edit plan in Simplified Chinese for [成片时长], with two opening options, that I can follow in [剪辑软件].",
+      "optional_routine": null
+    },
+    {
+      "name": "videoedit-revisions",
+      "topic": "按时间点整理的反馈和修改清单。",
+      "instructions": "Goal: turn feedback into a list the editor can finish in one pass. Audience: [客户名称] and the viewers of [视频标题]. Tone: brief, practical Simplified Chinese that an editor can act on. Output: table with timestamp, comment, action, priority and status; conflicts between comments; short reply that confirms what will change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, agree to extra cost or time, or drop a comment without saying so.",
+      "reference_files": [
+        {
+          "name": "revision-log_v1.0.md",
+          "content": "时间点、反馈、处理方式和状态。"
+        },
+        {
+          "name": "editing-brief_v1.0.md",
+          "content": "修改次数限制和视频目标。"
+        }
+      ],
+      "first_prompt": "I will paste [客户名称]'s comments on the draft. Sort them by timestamp in Simplified Chinese, combine duplicates, and mark anything that goes against editing-brief_v1.0.md.",
+      "optional_routine": null
+    },
+    {
+      "name": "videoedit-export",
+      "topic": "最终检查、字幕和文件版本。",
+      "instructions": "Goal: deliver a clean final video in every version the client needs. Audience: [客户名称] and the viewers of [视频标题]. Tone: brief, practical Simplified Chinese that an editor can act on. Output: final checklist for spelling, sound level, black frames and rights; captions checked against the transcript; export table with version, ratio, file name and use. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish the video, change a speaker's words in captions, or state a platform's upload limits from memory. Ask the editor to check the current official page.",
+      "reference_files": [
+        {
+          "name": "export-list_v1.0.md",
+          "content": "版本、画面比例、文件名和用途。"
+        },
+        {
+          "name": "edit-plan_v1.0.md",
+          "content": "已确认的最终剪辑方案。"
+        }
+      ],
+      "first_prompt": "Read edit-plan_v1.0.md and editing-brief_v1.0.md. Make the final checklist and export table for [视频标题] in Simplified Chinese, then correct the captions I paste without changing their meaning.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "粘贴带时间点的文字稿，不必上传全部素材。",
+    "先确认剪辑方案，再制作特效。",
+    "请客户把所有反馈放在一条消息中。",
+    "重复使用以往项目的文字和调色风格。",
+    "先完成主版本，再制作短版本。"
+  ],
+  "handoff_flow": [
+    "core：需求确认后，附到 footage。",
+    "footage：精彩片段转到 cut。",
+    "cut：剪辑师完成初稿，客户反馈转到 revisions。",
+    "revisions：已确认的初稿进入 export。",
+    "export：登记最终文件，并把经验保存到 core。"
+  ]
+}

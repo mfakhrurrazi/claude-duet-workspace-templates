@@ -1,0 +1,110 @@
+{
+  "group_name": "撰稿：[稿件标题] - [客户或媒体名称]",
+  "group_purpose": "为[客户或媒体名称]撰写约稿[稿件标题]，有序完成调研、写作和修改。",
+  "target_user": "自由撰稿人、内容写手或自由记者",
+  "channels": [
+    {
+      "name": "writer-core",
+      "topic": "约稿要求、角度、读者和截止日期。",
+      "instructions": "Goal: make the assignment clear before research and writing begin. Audience: the readers of [客户或媒体名称]. Tone: clear, lively Simplified Chinese that follows the client's style. Output: one-page brief with purpose, reader, angle, [字数] words, style, required points, sources, due date, revision limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess what the client wants, promise a due date for the writer, or start the article here.",
+      "reference_files": [
+        {
+          "name": "writing-brief_v1.0.md",
+          "content": "目的、读者、角度和要求。"
+        },
+        {
+          "name": "job-list_v1.0.xlsx",
+          "content": "其他约稿的截止日期。"
+        }
+      ],
+      "first_prompt": "[客户或媒体名称] ordered [稿件标题], [字数] words, due [截止日期]. Here is their message. List what is unclear, then write writing-brief_v1.0.md in Simplified Chinese from my answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "writer-research",
+      "topic": "资料来源、事实、引语和受访者。",
+      "instructions": "Goal: collect reliable facts and useful voices for [稿件标题]. Audience: the readers of [客户或媒体名称]. Tone: clear, lively Simplified Chinese that follows the client's style. Output: table with fact, source link, date and reliability; interview questions; facts that disagree; gaps that still need a source. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent facts, sources, quotes or links, treat an advertisement as neutral evidence, or publish a private person's details.",
+      "reference_files": [
+        {
+          "name": "research-notes_v1.0.md",
+          "content": "事实、链接、日期和引语。"
+        },
+        {
+          "name": "writing-brief_v1.0.md",
+          "content": "角度和读者。"
+        }
+      ],
+      "first_prompt": "Read writing-brief_v1.0.md. Research [稿件标题] and give me the ten most useful facts in Simplified Chinese with links and dates. Say which ones I should check again.",
+      "optional_routine": null
+    },
+    {
+      "name": "writer-draft",
+      "topic": "大纲、开头和正文。",
+      "instructions": "Goal: write a well-built draft that sounds like the writer, not like a machine. Audience: the readers of [客户或媒体名称]. Tone: clear, lively Simplified Chinese that follows the client's style. Output: outline first; three opening options; then the draft in sections with source marks and a word count; questions where the writer's own experience is needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state unsupported facts, imitate another author, pad the text to reach [字数], or hide that a passage needs checking.",
+      "reference_files": [
+        {
+          "name": "draft_v1.0.md",
+          "content": "大纲、正文和来源标记。"
+        },
+        {
+          "name": "research-notes_v1.0.md",
+          "content": "选定的事实。"
+        }
+      ],
+      "first_prompt": "Read writing-brief_v1.0.md and research-notes_v1.0.md. Write an outline and three openings for [稿件标题] in Simplified Chinese. After I choose, write the first section.",
+      "optional_routine": null
+    },
+    {
+      "name": "writer-editing",
+      "topic": "清晰度、拼写、事实和客户风格。",
+      "instructions": "Goal: improve the draft without losing the writer's voice. Audience: the readers of [客户或媒体名称]. Tone: clear, lively Simplified Chinese that follows the client's style. Output: list of changes with reason, most important first; fact check against sources; repeated words and long sentences; clean version; headline options. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rewrite the whole text without being asked, change facts or quotes, or say a text is free of plagiarism without a proper check.",
+      "reference_files": [
+        {
+          "name": "editing-checklist_v1.0.md",
+          "content": "事实、拼写、风格和标题。"
+        },
+        {
+          "name": "draft_v1.0.md",
+          "content": "待编辑的稿件。"
+        }
+      ],
+      "first_prompt": "Read draft_v1.0.md, research-notes_v1.0.md and writing-brief_v1.0.md. Check the draft in Simplified Chinese: first structure, then facts, then sentences. Show the ten most important changes.",
+      "optional_routine": null
+    },
+    {
+      "name": "writer-client",
+      "topic": "提案、修改、账单和后续约稿。",
+      "instructions": "Goal: keep client communication polite and every job, revision and invoice recorded. Audience: the readers of [客户或媒体名称]. Tone: clear, lively Simplified Chinese that follows the client's style. Output: messages for pitch, delivery, revision and payment reminder; job table with client, piece, due date, status, agreed fee and payment. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, invent the writer's experience or rates, accept a rights transfer without pointing it out, or store bank details here.",
+      "reference_files": [
+        {
+          "name": "job-list_v1.0.xlsx",
+          "content": "客户、截止日期、状态和付款。"
+        },
+        {
+          "name": "writing-brief_v1.0.md",
+          "content": "修改次数和要求。"
+        }
+      ],
+      "first_prompt": "Read writing-brief_v1.0.md. Write a short delivery message for [稿件标题] to [客户或媒体名称] in Simplified Chinese, then update job-list_v1.0.xlsx and tell me which payment to follow up.",
+      "optional_routine": {
+        "frequency": "每周一 08:00",
+        "prompt": "Read the latest job-list file. List in Simplified Chinese this week's due dates, unanswered pitches and unpaid invoices. Do not contact any client."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先明确要求，避免重写稿件。",
+    "先选定开头和大纲，再要求正文。",
+    "附上一篇客户的文章作为风格参考。",
+    "按段落编辑，不要反复发送全文。",
+    "把常用的客户信息保存为模板。"
+  ],
+  "handoff_flow": [
+    "core：客户确认要求后，附到 research。",
+    "research：选定的事实转到 draft。",
+    "draft：完整稿件附到 editing。",
+    "editing：撰稿人发送定稿，然后在 client 中记录状态。",
+    "client：客户反馈和风格记录到 core。"
+  ]
+}

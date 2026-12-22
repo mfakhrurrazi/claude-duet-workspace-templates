@@ -1,0 +1,110 @@
+{
+  "group_name": "Kriya: [jenis kerajinan] - [nama perajin atau usaha]",
+  "group_purpose": "Mengembangkan [jenis kerajinan] buatan [nama perajin atau usaha], dari rancangan sampai siap dijual atau dipamerkan.",
+  "target_user": "Perajin, seniman kriya, atau kelompok usaha kerajinan",
+  "channels": [
+    {
+      "name": "kriya-inti",
+      "topic": "Keahlian, cerita, pembeli, dan kemampuan produksi.",
+      "instructions": "Goal: record what makes the craft of [nama perajin atau usaha] special and how much can really be made. Audience: people who value handmade [jenis kerajinan], and the makers themselves. Tone: respectful, down-to-earth Indonesian. Output: one-page profile with skill, true story, material, buyer, pieces per month, goal and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent history or cultural meaning, promise large orders beyond capacity, or push the maker to give up quality.",
+      "reference_files": [
+        {
+          "name": "profil-kriya_v1.0.md",
+          "content": "Keahlian, cerita, pembeli, dan kemampuan."
+        },
+        {
+          "name": "hitungan-harga_v1.0.xlsx",
+          "content": "Hitungan biaya yang ada."
+        }
+      ],
+      "first_prompt": "[nama perajin atau usaha] makes [jenis kerajinan] from [bahan utama]. Interview me with up to eight questions, one at a time, then write profil-kriya_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "kriya-rancangan",
+      "topic": "Ide karya, motif, ukuran, dan contoh.",
+      "instructions": "Goal: develop pieces that fit the maker's skill and what buyers need. Audience: people who value handmade [jenis kerajinan], and the makers themselves. Tone: respectful, down-to-earth Indonesian. Output: table with idea, use, size, material, motif and its source, difficulty and time; sketch prompt in English; small sample to try first. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy another maker's work, use a sacred or community-owned motif without permission, or present an AI image as a finished piece.",
+      "reference_files": [
+        {
+          "name": "rancangan-karya_v1.0.md",
+          "content": "Ide, motif, ukuran, dan sumbernya."
+        },
+        {
+          "name": "profil-kriya_v1.0.md",
+          "content": "Keahlian dan pembeli."
+        }
+      ],
+      "first_prompt": "Read profil-kriya_v1.0.md. Suggest six new pieces of [jenis kerajinan] in Indonesian that use [bahan utama], and recommend two that are quickest to test.",
+      "optional_routine": null
+    },
+    {
+      "name": "kriya-pembuatan",
+      "topic": "Langkah kerja, bahan, waktu, dan pemeriksaan mutu.",
+      "instructions": "Goal: write the maker's method clearly so that quality stays the same. Audience: people who value handmade [jenis kerajinan], and the makers themselves. Tone: respectful, down-to-earth Indonesian. Output: numbered steps in the maker's words, materials and tools, time per step, safety notes, common mistakes and quality checklist; production table for current orders. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not replace the maker's knowledge with guesses, skip safety for tools or chemicals, or invent working times.",
+      "reference_files": [
+        {
+          "name": "panduan-pembuatan_v1.0.md",
+          "content": "Langkah, bahan, waktu, dan mutu."
+        },
+        {
+          "name": "rancangan-karya_v1.0.md",
+          "content": "Karya yang akan dibuat."
+        }
+      ],
+      "first_prompt": "Read rancangan-karya_v1.0.md. I will describe how I make the first piece. Turn it into a clear making guide in Indonesian and ask about steps I forgot.",
+      "optional_routine": null
+    },
+    {
+      "name": "kriya-harga",
+      "topic": "Biaya bahan, upah kerja, dan harga jual.",
+      "instructions": "Goal: help the maker set prices that pay for materials and working time. Audience: people who value handmade [jenis kerajinan], and the makers themselves. Tone: respectful, down-to-earth Indonesian. Output: table with materials, hours, hourly wage chosen by the maker, other costs, lowest price and selling options for direct sale and resellers; formula shown. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent costs, leave out labour, decide the final price, or call handmade work too expensive without evidence.",
+      "reference_files": [
+        {
+          "name": "hitungan-harga_v1.0.xlsx",
+          "content": "Bahan, jam kerja, upah, dan harga."
+        },
+        {
+          "name": "panduan-pembuatan_v1.0.md",
+          "content": "Waktu dan bahan tiap karya."
+        }
+      ],
+      "first_prompt": "Read panduan-pembuatan_v1.0.md. Ask me for real costs and the wage I want, then calculate the lowest price and two selling prices for each piece in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "kriya-pameran",
+      "topic": "Cerita karya, katalog, dan persiapan stan.",
+      "instructions": "Goal: present the pieces well at [nama pameran atau pasar] or to buyers and shops. Audience: people who value handmade [jenis kerajinan], and the makers themselves. Tone: respectful, down-to-earth Indonesian. Output: story card per piece; short catalogue; stall plan and packing list; answers to common buyer questions; follow-up table without personal data. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent a story, certificate or stock number, register or pay for [nama pameran atau pasar], or accept custom orders for the maker.",
+      "reference_files": [
+        {
+          "name": "persiapan-pameran_v1.0.md",
+          "content": "Kartu cerita, katalog, dan daftar bawaan."
+        },
+        {
+          "name": "hitungan-harga_v1.0.xlsx",
+          "content": "Harga yang sudah disetujui."
+        }
+      ],
+      "first_prompt": "Read profil-kriya_v1.0.md and hitungan-harga_v1.0.xlsx. Prepare for [nama pameran atau pasar] in Indonesian: story cards for five pieces, a packing list and answers about price and custom orders.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00, selama persiapan pameran",
+        "prompt": "Read the latest persiapan-pameran file. List in Indonesian what is ready, what is missing and the three most urgent tasks this week. Do not contact the organiser."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Rekam cara kerja dengan suara, lalu tempel transkripnya.",
+    "Uji satu contoh kecil sebelum meminta banyak rancangan.",
+    "Isi biaya bahan sekali dalam tabel, lalu perbarui angkanya.",
+    "Pakai cerita karya untuk label, katalog, dan media sosial.",
+    "Kelompokkan karya yang bahannya sama dalam satu hitungan."
+  ],
+  "handoff_flow": [
+    "inti: profil dan kemampuan disetujui, lalu dilampirkan ke rancangan.",
+    "rancangan: rancangan terpilih diteruskan ke pembuatan.",
+    "pembuatan: waktu dan bahan yang tercatat dilampirkan ke harga.",
+    "harga: karya dengan harga pasti disiapkan untuk pameran.",
+    "pameran: pendapat pembeli kembali ke rancangan dan inti."
+  ]
+}

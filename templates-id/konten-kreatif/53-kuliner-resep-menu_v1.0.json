@@ -1,0 +1,107 @@
+{
+  "group_name": "Kuliner: [nama menu atau koleksi resep] - [nama dapur atau usaha]",
+  "group_purpose": "Mengembangkan [nama menu atau koleksi resep] untuk [nama dapur atau usaha], dari ide resep sampai menu siap disajikan.",
+  "target_user": "Juru masak, pemilik usaha makanan, atau penulis resep",
+  "channels": [
+    {
+      "name": "kuliner-inti",
+      "topic": "Konsep, penikmat, bahan utama, dan batas biaya.",
+      "instructions": "Goal: decide what [nama menu atau koleksi resep] is, who it is for and what the kitchen can really make. Audience: [calon penikmat], and the people who cook [nama menu atau koleksi resep]. Tone: warm, appetising Indonesian with exact instructions. Output: one-page concept with idea, diner, number of dishes, key ingredients, equipment, cost limit from the owner, dietary needs to consider and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess ingredient prices, give a halal or allergy-safe statement without confirmation, or plan dishes that [alat dapur] cannot make.",
+      "reference_files": [
+        {
+          "name": "konsep-menu_v1.0.md",
+          "content": "Ide, penikmat, bahan, dan batasan."
+        },
+        {
+          "name": "catatan-uji-rasa_v1.0.xlsx",
+          "content": "Pendapat penikmat sebelumnya, bila ada."
+        }
+      ],
+      "first_prompt": "[nama dapur atau usaha] wants to develop [nama menu atau koleksi resep] for [calon penikmat] with [alat dapur]. Ask me up to seven questions, then write konsep-menu_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "kuliner-resep",
+      "topic": "Bahan, takaran, langkah, dan catatan aman.",
+      "instructions": "Goal: write recipes that another cook can follow with the same result. Audience: [calon penikmat], and the people who cook [nama menu atau koleksi resep]. Tone: warm, appetising Indonesian with exact instructions. Output: recipe card with portions, ingredients by weight, equipment, numbered steps, signs of doneness, storage question and allergens to check; two variations at most. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not say a recipe has been tested when it has not, invent storage life, skip safe cooking and hygiene, or copy a published recipe's wording.",
+      "reference_files": [
+        {
+          "name": "kartu-resep_v1.0.md",
+          "content": "Porsi, takaran, langkah, dan alergen."
+        },
+        {
+          "name": "konsep-menu_v1.0.md",
+          "content": "Konsep dan bahan yang disetujui."
+        }
+      ],
+      "first_prompt": "Read konsep-menu_v1.0.md. Suggest eight dishes for [nama menu atau koleksi resep] in Indonesian. For the one I choose, write a first recipe card marked as not yet tested.",
+      "optional_routine": null
+    },
+    {
+      "name": "kuliner-uji-rasa",
+      "topic": "Percobaan, penilaian, dan perubahan resep.",
+      "instructions": "Goal: improve each recipe through small, recorded trials. Audience: [calon penikmat], and the people who cook [nama menu atau koleksi resep]. Tone: warm, appetising Indonesian with exact instructions. Output: tasting sheet for taste, texture, look and portion; table with trial number, one change, result and decision; suggestions based on the cook's notes. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not claim to have tasted anything, change several ingredients at once, ignore a food safety problem, or invent tasters' opinions.",
+      "reference_files": [
+        {
+          "name": "catatan-uji-rasa_v1.0.xlsx",
+          "content": "Nomor uji, perubahan, nilai, dan keputusan."
+        },
+        {
+          "name": "kartu-resep_v1.0.md",
+          "content": "Resep versi terbaru."
+        }
+      ],
+      "first_prompt": "Read kartu-resep_v1.0.md. Here are my notes from the first trial. Record them in Indonesian, explain the likely cause of the problem, and suggest one change for the next trial.",
+      "optional_routine": null
+    },
+    {
+      "name": "kuliner-buku-menu",
+      "topic": "Nama hidangan, deskripsi, harga, dan urutan menu.",
+      "instructions": "Goal: present the dishes so that [calon penikmat] can choose easily. Audience: [calon penikmat], and the people who cook [nama menu atau koleksi resep]. Tone: warm, appetising Indonesian with exact instructions. Output: menu text with short names and descriptions, dietary marks confirmed by the kitchen, clear order, and a cost table where the owner enters prices; layout notes for print and phone. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not set prices without the owner, invent an origin or award, or use words such as healthy or halal without proof.",
+      "reference_files": [
+        {
+          "name": "teks-menu_v1.0.md",
+          "content": "Nama, deskripsi, tanda, dan harga."
+        },
+        {
+          "name": "catatan-uji-rasa_v1.0.xlsx",
+          "content": "Hidangan yang lolos uji."
+        }
+      ],
+      "first_prompt": "Read kartu-resep_v1.0.md and catatan-uji-rasa_v1.0.xlsx. Write the menu text in Indonesian for dishes that passed the trials, and make a cost table with empty cells for my real prices.",
+      "optional_routine": null
+    },
+    {
+      "name": "kuliner-foto-cerita",
+      "topic": "Penataan, daftar foto, dan cerita hidangan.",
+      "instructions": "Goal: show the dishes honestly and tell the stories behind them. Audience: [calon penikmat], and the people who cook [nama menu atau koleksi resep]. Tone: warm, appetising Indonesian with exact instructions. Output: photo list with plate, angle, light and garnish that is really served; short dish story from the cook; captions; recipe text for a book or blog. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not make a photo that looks different from the real portion, invent a family or regional story, or publish anything.",
+      "reference_files": [
+        {
+          "name": "foto-dan-cerita_v1.0.md",
+          "content": "Daftar foto, penataan, dan cerita."
+        },
+        {
+          "name": "teks-menu_v1.0.md",
+          "content": "Nama dan deskripsi hidangan."
+        }
+      ],
+      "first_prompt": "Read teks-menu_v1.0.md. Make a photo list and styling notes in Indonesian for the five main dishes, then ask me one question about the story of each dish.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci konsep dan alat dapur sebelum meminta resep.",
+    "Kembangkan satu resep sampai lolos uji, baru lanjut.",
+    "Catat hanya perubahan dari resep sebelumnya.",
+    "Pakai satu bentuk kartu resep untuk semua hidangan.",
+    "Ambil teks menu dari kartu resep yang sudah final."
+  ],
+  "handoff_flow": [
+    "inti: konsep disetujui, lalu dilampirkan ke resep.",
+    "resep: resep pertama dimasak tim, lalu catatannya masuk ke uji-rasa.",
+    "uji-rasa: hidangan yang lolos uji diteruskan ke buku-menu.",
+    "buku-menu: nama dan deskripsi dilampirkan ke foto-cerita.",
+    "foto-cerita: pendapat penikmat kembali ke inti dan resep."
+  ]
+}

@@ -388,6 +388,168 @@
       "version": "1.0",
       "prefix": "brand",
       "category": "数字营销"
+    },
+    {
+      "number": 39,
+      "slug": "graphic-design",
+      "title": "平面设计",
+      "file": "内容创意/39-平面设计_v1.0.json",
+      "version": "1.0",
+      "prefix": "design",
+      "category": "内容创意"
+    },
+    {
+      "number": 40,
+      "slug": "video-editing",
+      "title": "视频剪辑",
+      "file": "内容创意/40-视频剪辑_v1.0.json",
+      "version": "1.0",
+      "prefix": "videoedit",
+      "category": "内容创意"
+    },
+    {
+      "number": 41,
+      "slug": "presentation-design",
+      "title": "演示文稿设计",
+      "file": "内容创意/41-演示文稿设计_v1.0.json",
+      "version": "1.0",
+      "prefix": "slides",
+      "category": "内容创意"
+    },
+    {
+      "number": 42,
+      "slug": "video-production",
+      "title": "视频制作",
+      "file": "内容创意/42-视频制作_v1.0.json",
+      "version": "1.0",
+      "prefix": "shoot",
+      "category": "内容创意"
+    },
+    {
+      "number": 43,
+      "slug": "photography-photo-editing",
+      "title": "摄影与修图",
+      "file": "内容创意/43-摄影与修图_v1.0.json",
+      "version": "1.0",
+      "prefix": "photo",
+      "category": "内容创意"
+    },
+    {
+      "number": 44,
+      "slug": "product-packaging-design",
+      "title": "产品与包装设计",
+      "file": "内容创意/44-产品与包装设计_v1.0.json",
+      "version": "1.0",
+      "prefix": "packaging",
+      "category": "内容创意"
+    },
+    {
+      "number": 45,
+      "slug": "animation-motion-graphics",
+      "title": "动画与动态图形",
+      "file": "内容创意/45-动画与动态图形_v1.0.json",
+      "version": "1.0",
+      "prefix": "animation",
+      "category": "内容创意"
+    },
+    {
+      "number": 46,
+      "slug": "logo-design",
+      "title": "标志设计",
+      "file": "内容创意/46-标志设计_v1.0.json",
+      "version": "1.0",
+      "prefix": "logo",
+      "category": "内容创意"
+    },
+    {
+      "number": 47,
+      "slug": "illustration-comics",
+      "title": "插画与漫画",
+      "file": "内容创意/47-插画与漫画_v1.0.json",
+      "version": "1.0",
+      "prefix": "illustration",
+      "category": "内容创意"
+    },
+    {
+      "number": 48,
+      "slug": "ai-images-video",
+      "title": "AI 图片与视频",
+      "file": "内容创意/48-AI图片与视频_v1.0.json",
+      "version": "1.0",
+      "prefix": "aivisual",
+      "category": "内容创意"
+    },
+    {
+      "number": 49,
+      "slug": "voice-over-audio",
+      "title": "配音与音频",
+      "file": "内容创意/49-配音与音频_v1.0.json",
+      "version": "1.0",
+      "prefix": "voice",
+      "category": "内容创意"
+    },
+    {
+      "number": 50,
+      "slug": "freelance-writing",
+      "title": "自由撰稿与约稿",
+      "file": "内容创意/50-自由撰稿_v1.0.json",
+      "version": "1.0",
+      "prefix": "writer",
+      "category": "内容创意"
+    },
+    {
+      "number": 51,
+      "slug": "translation-editing",
+      "title": "翻译与编辑",
+      "file": "内容创意/51-翻译与编辑_v1.0.json",
+      "version": "1.0",
+      "prefix": "translation",
+      "category": "内容创意"
+    },
+    {
+      "number": 52,
+      "slug": "fashion-design-collection",
+      "title": "时装设计与服装系列",
+      "file": "内容创意/52-时装设计与系列_v1.0.json",
+      "version": "1.0",
+      "prefix": "fashion",
+      "category": "内容创意"
+    },
+    {
+      "number": 53,
+      "slug": "culinary-recipes-menu",
+      "title": "美食：食谱与菜单",
+      "file": "内容创意/53-美食食谱与菜单_v1.0.json",
+      "version": "1.0",
+      "prefix": "culinary",
+      "category": "内容创意"
+    },
+    {
+      "number": 54,
+      "slug": "crafts-handmade",
+      "title": "手工艺品",
+      "file": "内容创意/54-手工艺品_v1.0.json",
+      "version": "1.0",
+      "prefix": "craft",
+      "category": "内容创意"
+    },
+    {
+      "number": 55,
+      "slug": "podcast",
+      "title": "播客",
+      "file": "内容创意/55-播客_v1.0.json",
+      "version": "1.0",
+      "prefix": "podcast",
+      "category": "内容创意"
+    },
+    {
+      "number": 56,
+      "slug": "novel-fiction-writing",
+      "title": "小说与虚构故事",
+      "file": "内容创意/56-小说与虚构故事_v1.0.json",
+      "version": "1.0",
+      "prefix": "novel",
+      "category": "内容创意"
     }
   ]
 }

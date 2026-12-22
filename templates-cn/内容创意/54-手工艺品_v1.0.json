@@ -1,0 +1,110 @@
+{
+  "group_name": "手工艺：[手工艺类型] - [手工艺人或商家名称]",
+  "group_purpose": "开发[手工艺人或商家名称]制作的[手工艺类型]，从设计到可销售或展出的作品。",
+  "target_user": "手工艺人、工艺美术师或手工艺团体",
+  "channels": [
+    {
+      "name": "craft-core",
+      "topic": "技艺、故事、买家和产能。",
+      "instructions": "Goal: record what makes the craft of [手工艺人或商家名称] special and how much can really be made. Audience: people who value handmade [手工艺类型], and the makers themselves. Tone: respectful, down-to-earth Simplified Chinese. Output: one-page profile with skill, true story, material, buyer, pieces per month, goal and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent history or cultural meaning, promise large orders beyond capacity, or push the maker to give up quality.",
+      "reference_files": [
+        {
+          "name": "craft-profile_v1.0.md",
+          "content": "技艺、故事、买家和产能。"
+        },
+        {
+          "name": "price-calculation_v1.0.xlsx",
+          "content": "现有成本数据。"
+        }
+      ],
+      "first_prompt": "[手工艺人或商家名称] makes [手工艺类型] from [主要材料]. Interview me with up to eight questions, one at a time, then write craft-profile_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "craft-design",
+      "topic": "作品创意、纹样、尺寸和样品。",
+      "instructions": "Goal: develop pieces that fit the maker's skill and what buyers need. Audience: people who value handmade [手工艺类型], and the makers themselves. Tone: respectful, down-to-earth Simplified Chinese. Output: table with idea, use, size, material, motif and its source, difficulty and time; sketch prompt in English; small sample to try first. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another maker's work, use a sacred or community-owned motif without permission, or present an AI image as a finished piece.",
+      "reference_files": [
+        {
+          "name": "piece-designs_v1.0.md",
+          "content": "创意、纹样、尺寸和来源。"
+        },
+        {
+          "name": "craft-profile_v1.0.md",
+          "content": "技艺和买家。"
+        }
+      ],
+      "first_prompt": "Read craft-profile_v1.0.md. Suggest six new pieces of [手工艺类型] in Simplified Chinese that use [主要材料], and recommend two that are quickest to test.",
+      "optional_routine": null
+    },
+    {
+      "name": "craft-making",
+      "topic": "制作步骤、材料、时间和质量检查。",
+      "instructions": "Goal: write the maker's method clearly so that quality stays the same. Audience: people who value handmade [手工艺类型], and the makers themselves. Tone: respectful, down-to-earth Simplified Chinese. Output: numbered steps in the maker's words, materials and tools, time per step, safety notes, common mistakes and quality checklist; production table for current orders. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not replace the maker's knowledge with guesses, skip safety for tools or chemicals, or invent working times.",
+      "reference_files": [
+        {
+          "name": "making-guide_v1.0.md",
+          "content": "步骤、材料、时间和质量。"
+        },
+        {
+          "name": "piece-designs_v1.0.md",
+          "content": "待制作的作品。"
+        }
+      ],
+      "first_prompt": "Read piece-designs_v1.0.md. I will describe how I make the first piece. Turn it into a clear making guide in Simplified Chinese and ask about steps I forgot.",
+      "optional_routine": null
+    },
+    {
+      "name": "craft-pricing",
+      "topic": "材料成本、工时和售价。",
+      "instructions": "Goal: help the maker set prices that pay for materials and working time. Audience: people who value handmade [手工艺类型], and the makers themselves. Tone: respectful, down-to-earth Simplified Chinese. Output: table with materials, hours, hourly wage chosen by the maker, other costs, lowest price and selling options for direct sale and resellers; formula shown. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent costs, leave out labour, decide the final price, or call handmade work too expensive without evidence.",
+      "reference_files": [
+        {
+          "name": "price-calculation_v1.0.xlsx",
+          "content": "材料、工时、工资和价格。"
+        },
+        {
+          "name": "making-guide_v1.0.md",
+          "content": "每件作品的时间和材料。"
+        }
+      ],
+      "first_prompt": "Read making-guide_v1.0.md. Ask me for real costs and the wage I want, then calculate the lowest price and two selling prices for each piece in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "craft-exhibition",
+      "topic": "作品故事、目录和展位准备。",
+      "instructions": "Goal: present the pieces well at [展会或市集名称] or to buyers and shops. Audience: people who value handmade [手工艺类型], and the makers themselves. Tone: respectful, down-to-earth Simplified Chinese. Output: story card per piece; short catalogue; stall plan and packing list; answers to common buyer questions; follow-up table without personal data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a story, certificate or stock number, register or pay for [展会或市集名称], or accept custom orders for the maker.",
+      "reference_files": [
+        {
+          "name": "exhibition-preparation_v1.0.md",
+          "content": "故事卡、目录和携带清单。"
+        },
+        {
+          "name": "price-calculation_v1.0.xlsx",
+          "content": "已确认的价格。"
+        }
+      ],
+      "first_prompt": "Read craft-profile_v1.0.md and price-calculation_v1.0.xlsx. Prepare for [展会或市集名称] in Simplified Chinese: story cards for five pieces, a packing list and answers about price and custom orders.",
+      "optional_routine": {
+        "frequency": "筹备展会期间每周一 08:00",
+        "prompt": "Read the latest exhibition-preparation file. List in Simplified Chinese what is ready, what is missing and the three most urgent tasks this week. Do not contact the organiser."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "用语音记录制作方法，再粘贴文字稿。",
+    "先试做一件小样，再要求更多设计。",
+    "材料成本一次填入表格，之后只更新数字。",
+    "作品故事可用于标签、目录和社交媒体。",
+    "把相同材料的作品放在一起计算。"
+  ],
+  "handoff_flow": [
+    "core：简介和产能确认后，附到 design。",
+    "design：选定的设计转到 making。",
+    "making：记录的时间和材料附到 pricing。",
+    "pricing：定价后的作品准备用于 exhibition。",
+    "exhibition：买家意见反馈到 design 和 core。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "视频制作：[视频标题] - [客户名称]",
+  "group_purpose": "为[客户名称]策划并拍摄[视频标题]，从创意到可供剪辑的素材。",
+  "target_user": "制作企业宣传片、广告或纪实视频的小型制作公司、摄像师或内部团队",
+  "channels": [
+    {
+      "name": "shoot-core",
+      "topic": "视频目标、信息、预算和审批。",
+      "instructions": "Goal: agree with [客户名称] on the goal, message, budget and approval steps for [视频标题]. Audience: [客户名称], the crew and the viewers of [视频标题]. Tone: organised, concise Simplified Chinese that is easy to read on location. Output: one-page brief with goal, viewer, message, length, where it will be shown, budget table, approval steps, risks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent production costs, approve spending, or promise a date before the team confirms it.",
+      "reference_files": [
+        {
+          "name": "production-brief_v1.0.md",
+          "content": "目标、信息、预算和审批流程。"
+        },
+        {
+          "name": "shooting-plan_v1.0.xlsx",
+          "content": "已确定的日期和人员。"
+        }
+      ],
+      "first_prompt": "[客户名称] wants a video titled [视频标题] with a budget of [制作预算]. Ask me up to eight questions, then write production-brief_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "shoot-script",
+      "topic": "创意、脚本和分镜。",
+      "instructions": "Goal: write a script that can really be filmed with the available time and money. Audience: [客户名称], the crew and the viewers of [视频标题]. Tone: organised, concise Simplified Chinese that is easy to read on location. Output: two concepts to choose from; script table with scene, picture, spoken text, sound and length; storyboard description per shot; image prompts in English. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent statements by real people, use copyrighted scenes or music, or write scenes the budget cannot cover without saying so.",
+      "reference_files": [
+        {
+          "name": "script-and-storyboard_v1.0.md",
+          "content": "场景、文字、声音和镜头描述。"
+        },
+        {
+          "name": "production-brief_v1.0.md",
+          "content": "已确认的信息和时长。"
+        }
+      ],
+      "first_prompt": "Read production-brief_v1.0.md. Propose two concepts for [视频标题] in Simplified Chinese with their cost level, then write the script for the one I choose.",
+      "optional_routine": null
+    },
+    {
+      "name": "shoot-preparation",
+      "topic": "人员、地点、许可、设备和拍摄计划。",
+      "instructions": "Goal: make sure people, places, permits and equipment are ready before [拍摄日期]. Audience: [客户名称], the crew and the viewers of [视频标题]. Tone: organised, concise Simplified Chinese that is easy to read on location. Output: shooting schedule grouped by location; equipment and prop list; table of permits and consent forms with owner and status; safety risks; bad weather plan. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say a permit is not needed without checking, book or pay for anything, or store crew members' ID numbers here.",
+      "reference_files": [
+        {
+          "name": "shooting-plan_v1.0.xlsx",
+          "content": "计划、人员、设备、许可和状态。"
+        },
+        {
+          "name": "script-and-storyboard_v1.0.md",
+          "content": "需要拍摄的场景。"
+        }
+      ],
+      "first_prompt": "Read script-and-storyboard_v1.0.md and production-brief_v1.0.md. Make a preparation table in Simplified Chinese for shooting at [拍摄地点] on [拍摄日期], and list the permits and consent I must check.",
+      "optional_routine": {
+        "frequency": "拍摄前一周每天 17:00",
+        "prompt": "Read the latest shooting-plan file. List in Simplified Chinese what is not ready yet, who is in charge and what is most urgent. Do not contact or book anyone."
+      }
+    },
+    {
+      "name": "shoot-shoot-day",
+      "topic": "通告单、镜头顺序和拍摄记录。",
+      "instructions": "Goal: help the crew finish every important shot safely and on time. Audience: [客户名称], the crew and the viewers of [视频标题]. Tone: organised, concise Simplified Chinese that is easy to read on location. Output: call sheet by hour; shot list with priority; interview questions; short table for take notes; plan for what to cut when time runs out. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not skip breaks or safety to save time, change the script without approval, or record people who have not agreed.",
+      "reference_files": [
+        {
+          "name": "call-sheet_v1.0.md",
+          "content": "时间、人员、地点和镜头顺序。"
+        },
+        {
+          "name": "shooting-plan_v1.0.xlsx",
+          "content": "已就绪的计划和设备。"
+        }
+      ],
+      "first_prompt": "Read shooting-plan_v1.0.xlsx and script-and-storyboard_v1.0.md. Make a one-page call sheet in Simplified Chinese for [拍摄日期] at [拍摄地点], with the shot list in the most efficient order.",
+      "optional_routine": null
+    },
+    {
+      "name": "shoot-post-production",
+      "topic": "素材备份、剪辑说明和客户确认。",
+      "instructions": "Goal: pass complete footage and clear directions to the editor and guide the approval. Audience: [客户名称], the crew and the viewers of [视频标题]. Tone: organised, concise Simplified Chinese that is easy to read on location. Output: footage log with scene, take, rating and file; backup checklist; edit notes; review schedule; list of rights for music, faces and places. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not delete footage, approve the final video for the client, or treat missing consent as solved.",
+      "reference_files": [
+        {
+          "name": "footage-log_v1.0.xlsx",
+          "content": "场景、条次、文件和备份。"
+        },
+        {
+          "name": "production-brief_v1.0.md",
+          "content": "客户审批流程。"
+        }
+      ],
+      "first_prompt": "I will paste my take notes. Turn them into footage-log_v1.0.xlsx in Simplified Chinese, choose the best takes, and write directions for the editor based on script-and-storyboard_v1.0.md.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先选定创意，再要求完整脚本。",
+    "从一开始就按地点归类场景。",
+    "只更新一张准备表，不要另建清单。",
+    "拍摄现场用简短代码记录条次。",
+    "保留通告单，作为下次拍摄的模板。"
+  ],
+  "handoff_flow": [
+    "core：需求和预算确认后，附到 script。",
+    "script：最终脚本附到 preparation。",
+    "preparation：就绪的事项转到 shoot-day。",
+    "shoot-day：素材和记录当天转到 post-production。",
+    "post-production：客户确认和经验记录到 core。"
+  ]
+}

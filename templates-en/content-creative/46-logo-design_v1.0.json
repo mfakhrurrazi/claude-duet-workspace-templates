@@ -1,0 +1,107 @@
+{
+  "group_name": "Logo: [brand name]",
+  "group_purpose": "Design a logo for [brand name] that is easy to recognise and works at every size.",
+  "target_user": "Logo designers or business owners who are creating a logo",
+  "channels": [
+    {
+      "name": "logo-core",
+      "topic": "Brand character, uses and limits of the logo.",
+      "instructions": "Goal: agree on what the logo of [brand name] must express and where it will be used. Audience: the owner of [brand name] and its customers. Tone: clear, thoughtful English without design jargon. Output: one-page brief with brand meaning, three character words with explanation, uses, likes and dislikes, colours to avoid, approval steps and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent the brand's story, start drawing before the brief is approved, or promise that a logo alone will raise sales.",
+      "reference_files": [
+        {
+          "name": "logo-brief_v1.0.md",
+          "content": "Meaning, character, uses and limits."
+        },
+        {
+          "name": "logo-file-list_v1.0.md",
+          "content": "File types needed."
+        }
+      ],
+      "first_prompt": "[brand name] works in [line of business] and will use its logo on [where the logo is used]. Ask me up to seven questions, then write logo-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "logo-research",
+      "topic": "Similar logos, symbols and meaning of colours.",
+      "instructions": "Goal: see what logos in [line of business] look alike so that [brand name] can be different. Audience: the owner of [brand name] and its customers. Tone: clear, thoughtful English without design jargon. Output: comparison table of [similar brands] with shape, colour, type and source link; overused symbols to avoid; word map from the brand's meaning to possible shapes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not describe a logo you have not seen, claim a colour always causes a feeling, or suggest a shape close to an existing logo.",
+      "reference_files": [
+        {
+          "name": "logo-research_v1.0.md",
+          "content": "Comparison, common symbols and word map."
+        },
+        {
+          "name": "logo-brief_v1.0.md",
+          "content": "Approved brand character."
+        }
+      ],
+      "first_prompt": "Read logo-brief_v1.0.md. I will share logos of [similar brands]. Compare them in an English table, list symbols that are used too often, and make a word map for [brand name].",
+      "optional_routine": null
+    },
+    {
+      "name": "logo-concept",
+      "topic": "Idea sketches, shapes and typography.",
+      "instructions": "Goal: develop logo ideas that are simple, meaningful and different from each other. Audience: the owner of [brand name] and its customers. Tone: clear, thoughtful English without design jargon. Output: six ideas in words with symbol, shape, type style and meaning; the strongest three with sketch prompts in English; reasons for and against each. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present an AI image as a finished vector logo, imitate a known logo, or use a font without checking its licence.",
+      "reference_files": [
+        {
+          "name": "logo-concepts_v1.0.md",
+          "content": "Ideas, shapes, type and reasons."
+        },
+        {
+          "name": "logo-research_v1.0.md",
+          "content": "Symbols to avoid."
+        }
+      ],
+      "first_prompt": "Read logo-brief_v1.0.md and logo-research_v1.0.md. Describe six logo ideas for [brand name] in English, choose the strongest three, and write a sketch prompt for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "logo-testing",
+      "topic": "Legibility, small sizes and similarity.",
+      "instructions": "Goal: test the chosen logo in real situations before it is final. Audience: the owner of [brand name] and its customers. Tone: clear, thoughtful English without design jargon. Output: test table for very small size, one colour, dark background, [where the logo is used] and reading from a distance; five neutral questions for respondents; similarity search steps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say a logo is legally safe, or invent respondents' answers. Ask the owner to check the trademark register or an expert.",
+      "reference_files": [
+        {
+          "name": "logo-tests_v1.0.md",
+          "content": "Results for size, colour and opinions."
+        },
+        {
+          "name": "logo-concepts_v1.0.md",
+          "content": "Concepts to be tested."
+        }
+      ],
+      "first_prompt": "Read logo-concepts_v1.0.md. Make a test sheet in English for the logo I attach, with questions for ten people and steps to look for similar logos.",
+      "optional_routine": null
+    },
+    {
+      "name": "logo-handover",
+      "topic": "Logo versions, colours and short usage rules.",
+      "instructions": "Goal: deliver a complete logo set that the owner can use correctly. Audience: the owner of [brand name] and its customers. Tone: clear, thoughtful English without design jargon. Output: file table with version, format, colour mode and use; colour codes from the designer; one-page rules for space, minimum size and wrong uses; handover message. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent colour codes, send files yourself, or promise ownership terms that are not in the agreement.",
+      "reference_files": [
+        {
+          "name": "logo-file-list_v1.0.md",
+          "content": "Versions, formats, colours and use."
+        },
+        {
+          "name": "logo-tests_v1.0.md",
+          "content": "Smallest readable size."
+        }
+      ],
+      "first_prompt": "Read logo-brief_v1.0.md and logo-tests_v1.0.md. Make the logo file list and one-page usage rules for [brand name] in English. Ask me for the colour codes.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Discuss ideas in words before making images.",
+    "Choose the three strongest ideas instead of developing all.",
+    "Test in black and white first, colour later.",
+    "Collect people's opinions in one table.",
+    "Go back to the same brief when the client hesitates."
+  ],
+  "handoff_flow": [
+    "core: the brief is approved, then attached to research.",
+    "research: the word map and symbols go to concept.",
+    "concept: the designer draws the chosen ideas, then the drawings go to testing.",
+    "testing: the logo that passes the tests is prepared in handover.",
+    "handover: the final decision is recorded in core."
+  ]
+}

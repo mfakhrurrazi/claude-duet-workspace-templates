@@ -1,0 +1,107 @@
+{
+  "group_name": "Kemasan: [nama produk] - [nama merek]",
+  "group_purpose": "Merancang bentuk, kemasan, dan label [nama produk] dari [nama merek] sampai siap diproduksi.",
+  "target_user": "Pemilik usaha kecil, desainer produk, atau desainer kemasan",
+  "channels": [
+    {
+      "name": "kemasan-inti",
+      "topic": "Kebutuhan produk, pembeli, biaya, dan batasan.",
+      "instructions": "Goal: record what the product and packaging must do before anyone draws. Audience: [pembeli utama], and the people who make and sell [nama produk]. Tone: practical, precise Indonesian. Output: one-page brief with product facts, buyer, how it is used, sold, stored and sent, target cost, size, sustainability wishes and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess materials, sizes or costs, promise durability without a test, or choose for the owner.",
+      "reference_files": [
+        {
+          "name": "brief-kemasan_v1.0.md",
+          "content": "Fakta produk, pembeli, ukuran, dan target biaya."
+        },
+        {
+          "name": "rencana-produksi_v1.0.xlsx",
+          "content": "Batas biaya dan jumlah produksi."
+        }
+      ],
+      "first_prompt": "We need packaging for [nama produk] by [nama merek], first run [jumlah produksi pertama]. Ask me up to eight questions about use, storage, delivery and cost, then write brief-kemasan_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "kemasan-riset",
+      "topic": "Kebiasaan pembeli dan kemasan pembanding.",
+      "instructions": "Goal: learn how [pembeli utama] chooses, opens, uses and throws away the product. Audience: [pembeli utama], and the people who make and sell [nama produk]. Tone: practical, precise Indonesian. Output: comparison table from photos or links supplied by the team; five observations with evidence; buyer questions to ask; opportunities to be easier or clearer. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent buyer opinions, claim something about another product without a source, or suggest copying its look.",
+      "reference_files": [
+        {
+          "name": "riset-kemasan_v1.0.md",
+          "content": "Pengamatan, perbandingan, dan sumbernya."
+        },
+        {
+          "name": "brief-kemasan_v1.0.md",
+          "content": "Pembeli dan cara pemakaian."
+        }
+      ],
+      "first_prompt": "Read brief-kemasan_v1.0.md. Make an observation sheet in Indonesian for five comparable products, then list the questions I should ask [pembeli utama] in person.",
+      "optional_routine": null
+    },
+    {
+      "name": "kemasan-konsep",
+      "topic": "Bentuk, bahan, cara buka, dan arah visual.",
+      "instructions": "Goal: offer packaging ideas that protect the product and are easy to recognise. Audience: [pembeli utama], and the people who make and sell [nama produk]. Tone: practical, precise Indonesian. Output: three concepts with form, material options, opening, visual idea, strengths, risks and cost level; sketch prompts in English; simple test for a paper mock-up. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present an AI image as a production drawing, claim a material is food-safe or eco-friendly without proof, or copy a protected shape.",
+      "reference_files": [
+        {
+          "name": "konsep-kemasan_v1.0.md",
+          "content": "Bentuk, bahan, kelebihan, dan risiko."
+        },
+        {
+          "name": "riset-kemasan_v1.0.md",
+          "content": "Peluang dari pengamatan."
+        }
+      ],
+      "first_prompt": "Read brief-kemasan_v1.0.md and riset-kemasan_v1.0.md. Propose three packaging concepts for [nama produk] in Indonesian, and explain how I can test each one with a simple mock-up.",
+      "optional_routine": null
+    },
+    {
+      "name": "kemasan-label",
+      "topic": "Teks label, informasi wajib, dan urutan baca.",
+      "instructions": "Goal: write label content that is honest, complete and easy to read at a small size. Audience: [pembeli utama], and the people who make and sell [nama produk]. Tone: practical, precise Indonesian. Output: label text by panel in reading order; table of information to confirm with source and status; legibility checks; list of claims that need proof. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not decide which rules or permits apply from memory, or invent ingredients, dates, certificates or health claims. Ask the owner to check with the responsible authority.",
+      "reference_files": [
+        {
+          "name": "isi-label_v1.0.md",
+          "content": "Teks tiap sisi, sumber, dan status."
+        },
+        {
+          "name": "konsep-kemasan_v1.0.md",
+          "content": "Ukuran dan sisi kemasan terpilih."
+        }
+      ],
+      "first_prompt": "Read brief-kemasan_v1.0.md and konsep-kemasan_v1.0.md. Draft the label text for [nama produk] in Indonesian, and list the information and permits I must confirm before printing.",
+      "optional_routine": null
+    },
+    {
+      "name": "kemasan-produksi",
+      "topic": "Contoh fisik, penawaran pembuat, dan pemeriksaan mutu.",
+      "instructions": "Goal: move from an approved design to a sample and a safe first order. Audience: [pembeli utama], and the people who make and sell [nama produk]. Tone: practical, precise Indonesian. Output: specification sheet; questions for suppliers; comparison table from real quotes; sample test checklist; steps before approving [jumlah produksi pertama]. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices or delivery times, place an order, approve a sample for the owner, or skip a trial before mass production.",
+      "reference_files": [
+        {
+          "name": "rencana-produksi_v1.0.xlsx",
+          "content": "Spesifikasi, penawaran, contoh, dan jadwal."
+        },
+        {
+          "name": "isi-label_v1.0.md",
+          "content": "Teks label yang sudah diperiksa."
+        }
+      ],
+      "first_prompt": "Read konsep-kemasan_v1.0.md and isi-label_v1.0.md. Write a specification sheet and supplier questions in Indonesian for [jumlah produksi pertama], then make a checklist to test the first sample.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci ukuran dan target biaya sebelum membuat konsep.",
+    "Uji dengan contoh kertas dulu, lalu ceritakan hasilnya.",
+    "Simpan fakta label di satu file untuk semua ukuran.",
+    "Bandingkan penawaran dalam satu tabel, jangan satu per satu.",
+    "Revisi satu konsep terpilih saja."
+  ],
+  "handoff_flow": [
+    "inti: brief disetujui, lalu dilampirkan ke riset.",
+    "riset: temuan pembeli diteruskan ke konsep.",
+    "konsep: konsep terpilih dilampirkan ke label.",
+    "label: teks yang sudah dikonfirmasi pemilik diteruskan ke produksi.",
+    "produksi: hasil uji contoh kembali ke konsep dan dicatat di inti."
+  ]
+}

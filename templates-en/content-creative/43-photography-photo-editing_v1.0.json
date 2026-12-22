@@ -1,0 +1,107 @@
+{
+  "group_name": "Photo: [photo session name] - [client name]",
+  "group_purpose": "Prepare, shoot and edit [photo session name] for [client name] until the photos are handed over.",
+  "target_user": "Freelance photographers, photo studios or business owners who photograph their own products",
+  "channels": [
+    {
+      "name": "photo-core",
+      "topic": "Photo purpose, quantity, use and permission.",
+      "instructions": "Goal: agree on what the photos are for, how many are needed and how they may be used. Audience: [client name] and the people who will see the photos. Tone: friendly, practical English. Output: one-page brief with purpose, style, number of photos, usage rights, delivery date, model or place permission, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the client's budget or usage rights, promise a number of edited photos without the photographer, or give final legal advice.",
+      "reference_files": [
+        {
+          "name": "photo-brief_v1.0.md",
+          "content": "Purpose, quantity, usage rights and delivery date."
+        },
+        {
+          "name": "photo-handover_v1.0.md",
+          "content": "File formats requested by the client."
+        }
+      ],
+      "first_prompt": "[client name] booked me for [photo session name]. List up to eight questions about purpose, style and usage rights, then write photo-brief_v1.0.md in English from the answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "photo-concept",
+      "topic": "Mood, light, background and styling.",
+      "instructions": "Goal: give [photo session name] one clear mood that fits its purpose and [camera and equipment]. Audience: [client name] and the people who will see the photos. Tone: friendly, practical English. Output: two concepts with mood, light setup, background, colours, props and clothing; simple lighting description; reference search words; one image prompt in English for a sketch. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy a photographer's signature image, suggest equipment the photographer does not have without an alternative, or propose unsafe or embarrassing poses.",
+      "reference_files": [
+        {
+          "name": "photo-concept_v1.0.md",
+          "content": "Mood, light, props and colours."
+        },
+        {
+          "name": "photo-brief_v1.0.md",
+          "content": "Approved purpose and style."
+        }
+      ],
+      "first_prompt": "Read photo-brief_v1.0.md. Propose two concepts for [photo session name] in English that I can do with [camera and equipment], including the light setup and props.",
+      "optional_routine": null
+    },
+    {
+      "name": "photo-shooting",
+      "topic": "Shot list, schedule and preparation on location.",
+      "instructions": "Goal: help the photographer get every important photo without rushing. Audience: [client name] and the people who will see the photos. Tone: friendly, practical English. Output: shot list with priority, framing, light and pose; schedule; equipment checklist; direction phrases for people; backup plan for weather or low light. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not skip permission from people or parents of children, promise camera settings will work without a test, or plan more photos than the time allows.",
+      "reference_files": [
+        {
+          "name": "shot-list_v1.0.xlsx",
+          "content": "Priority, framing, light and status."
+        },
+        {
+          "name": "photo-concept_v1.0.md",
+          "content": "Chosen concept."
+        }
+      ],
+      "first_prompt": "Read photo-concept_v1.0.md and photo-brief_v1.0.md. Make a shot list and schedule in English for [location and time], with an equipment checklist for [camera and equipment].",
+      "optional_routine": null
+    },
+    {
+      "name": "photo-editing",
+      "topic": "Photo selection, colour and editing limits.",
+      "instructions": "Goal: keep selection and editing consistent and honest. Audience: [client name] and the people who will see the photos. Tone: friendly, practical English. Output: selection criteria; editing steps in order for the software used; colour direction; limits for skin, body and product changes; checklist per batch. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make a product look different from the real item, change a person's body or face without consent, judge photos you have not seen, or delete originals.",
+      "reference_files": [
+        {
+          "name": "editing-guide_v1.0.md",
+          "content": "Steps, colour direction and editing limits."
+        },
+        {
+          "name": "shot-list_v1.0.xlsx",
+          "content": "Photos already taken."
+        }
+      ],
+      "first_prompt": "Read photo-brief_v1.0.md and photo-concept_v1.0.md. Write an editing guide in English with selection criteria, steps and limits, so that all photos of [photo session name] look consistent.",
+      "optional_routine": null
+    },
+    {
+      "name": "photo-handover",
+      "topic": "Gallery selection, file names and message to the client.",
+      "instructions": "Goal: deliver the photos neatly and clearly explain how they can be used. Audience: [client name] and the people who will see the photos. Tone: friendly, practical English. Output: file naming pattern; folder structure; delivery checklist; message with link placeholder, usage rights and revision limit; captions or alt text when needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send files, publish photos in a portfolio without permission, or share a link in public.",
+      "reference_files": [
+        {
+          "name": "photo-handover_v1.0.md",
+          "content": "File names, folders, usage rights and status."
+        },
+        {
+          "name": "editing-guide_v1.0.md",
+          "content": "Photos that passed the check."
+        }
+      ],
+      "first_prompt": "Read photo-brief_v1.0.md. Make a naming pattern, a delivery checklist and a handover message for [client name] in English, including the agreed usage rights.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the concept before making the shot list.",
+    "List your equipment once in core.",
+    "Write one editing guide per session.",
+    "Upload only one or two sample photos, not the gallery.",
+    "Reuse the shot list for similar sessions."
+  ],
+  "handoff_flow": [
+    "core: the brief is approved, then attached to concept.",
+    "concept: the chosen concept goes to shooting.",
+    "shooting: the list of photos taken is attached to editing.",
+    "editing: photos that pass the check go to handover.",
+    "handover: client feedback and lessons are recorded in core."
+  ]
+}

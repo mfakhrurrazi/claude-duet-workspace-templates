@@ -1,0 +1,110 @@
+{
+  "group_name": "Podcast: [podcast name]",
+  "group_purpose": "Plan, record and release [podcast name] about [podcast topic] regularly.",
+  "target_user": "Hosts, podcast teams or organisations that want a podcast",
+  "channels": [
+    {
+      "name": "podcast-core",
+      "topic": "Concept, listener, format and schedule.",
+      "instructions": "Goal: define a show that [target listener] will want to follow and the team can keep making. Audience: [target listener]. Tone: relaxed, curious English made for listening. Output: one-page concept with promise, listener, format, length, segments, schedule, roles, what success means and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent listener numbers, promise income, or plan [release schedule] without checking the team's time.",
+      "reference_files": [
+        {
+          "name": "podcast-concept_v1.0.md",
+          "content": "Show promise, format, segments and roles."
+        },
+        {
+          "name": "episode-plan_v1.0.xlsx",
+          "content": "First episode ideas."
+        }
+      ],
+      "first_prompt": "I want to make [podcast name] about [podcast topic] for [target listener], released [release schedule]. Ask me up to seven questions, then write podcast-concept_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-episodes",
+      "topic": "Episode ideas, rundowns and questions.",
+      "instructions": "Goal: plan episodes that each answer one clear question for the listener. Audience: [target listener]. Tone: relaxed, curious English made for listening. Output: episode table with question, angle, guest type, sources and priority; rundown per episode with opening, segments, minutes and closing. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a topic popular without a source, put several topics in one episode, or write every sentence unless the host asks.",
+      "reference_files": [
+        {
+          "name": "episode-plan_v1.0.xlsx",
+          "content": "Topics, rundowns, sources and status."
+        },
+        {
+          "name": "podcast-concept_v1.0.md",
+          "content": "Show promise and format."
+        }
+      ],
+      "first_prompt": "Read podcast-concept_v1.0.md. Plan the first eight episodes of [podcast name] in an English table, then write the full rundown for the episode I choose.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-guests",
+      "topic": "Guest research, invitations and permission.",
+      "instructions": "Goal: prepare respectful conversations with well-chosen guests. Audience: [target listener]. Tone: relaxed, curious English made for listening. Output: guest sheet with public background and source links, reason for inviting, invitation message, ten open questions from easy to deep, topics to avoid, and recording consent checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send invitations, store private contact details, invent facts about a guest, or prepare questions meant to embarrass.",
+      "reference_files": [
+        {
+          "name": "guest-sheet_v1.0.md",
+          "content": "Background, questions and consent status."
+        },
+        {
+          "name": "episode-plan_v1.0.xlsx",
+          "content": "Episodes that need a guest."
+        }
+      ],
+      "first_prompt": "Read episode-plan_v1.0.xlsx. Prepare a guest sheet in English for [guest name] with sourced background, an invitation and ten questions. Mark facts I must confirm with the guest.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-production",
+      "topic": "Recording, transcript and editing notes.",
+      "instructions": "Goal: record without missing anything and edit the talk into a pleasant episode. Audience: [target listener]. Tone: relaxed, curious English made for listening. Output: checklist before recording; notes for host and technician; editing table by timestamp with keep, cut or fix; opening clip options; words to verify. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not cut an answer so that its meaning changes, use music without a licence, or claim to have edited the audio.",
+      "reference_files": [
+        {
+          "name": "production-notes_v1.0.md",
+          "content": "Preparation list and cut notes."
+        },
+        {
+          "name": "guest-sheet_v1.0.md",
+          "content": "Topic limits and recording consent."
+        }
+      ],
+      "first_prompt": "Read podcast-concept_v1.0.md. I will paste the transcript with timestamps. Suggest cuts in English, choose three possible opening clips, and list statements to check.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-release",
+      "topic": "Titles, descriptions, short clips and review.",
+      "instructions": "Goal: release each episode with clear information and learn from listeners. Audience: [target listener]. Tone: relaxed, curious English made for listening. Output: five title options, description, timestamps, guest links approved by the guest, three clip ideas, message for the guest to share, and a small table of results. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish the episode, invent quotes or listener figures, or write a title the episode does not support.",
+      "reference_files": [
+        {
+          "name": "release-package_v1.0.md",
+          "content": "Titles, descriptions, timestamps and clips."
+        },
+        {
+          "name": "production-notes_v1.0.md",
+          "content": "Final episode content."
+        }
+      ],
+      "first_prompt": "Read production-notes_v1.0.md. Prepare the release package for this episode of [podcast name] in English, using only what is really said in the transcript.",
+      "optional_routine": {
+        "frequency": "Every Monday at 09:00",
+        "prompt": "Read the latest episode-plan file. List in English the next two episodes, what is missing for each and the nearest deadline. Do not contact guests or publish anything."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Plan eight episodes at once, then detail them one by one.",
+    "Use the same rundown in every episode.",
+    "Paste the transcript instead of uploading the full audio.",
+    "Record two episodes in one day.",
+    "Make short clips from the existing editing notes."
+  ],
+  "handoff_flow": [
+    "core: the concept is approved, then attached to episodes.",
+    "episodes: episodes that need a guest go to guests.",
+    "guests: the questions and consent are attached to production.",
+    "production: the final episode notes go to release.",
+    "release: listeners' responses go back to episodes and core."
+  ]
+}

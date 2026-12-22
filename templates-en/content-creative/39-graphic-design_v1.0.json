@@ -1,0 +1,110 @@
+{
+  "group_name": "Design: [project name] - [client name]",
+  "group_purpose": "Carry out the design of [project name] for [client name], from brief to file handover.",
+  "target_user": "Freelance graphic designers, small studios or in-house design teams",
+  "channels": [
+    {
+      "name": "design-core",
+      "topic": "Brief, scope, deadline and revision limit for [project name].",
+      "instructions": "Goal: turn [client name]'s request into a clear design brief that both sides can approve. Audience: [client name] and the people who will see the finished design. Tone: clear, professional English without design jargon. Output: one-page brief with purpose, viewer, message, items with sizes, deadline, number of revisions, materials the client must supply, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess sizes, budget or brand rules, quote a price without the designer, or start on concepts before the brief is approved.",
+      "reference_files": [
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "Purpose, sizes, deadline and revision limit."
+        },
+        {
+          "name": "production-list_v1.0.xlsx",
+          "content": "Items requested by the client."
+        }
+      ],
+      "first_prompt": "[client name] asked me to design [list of design items] for [project name], due [deadline]. List up to eight questions I should ask the client, then write design-brief_v1.0.md in English from the answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "design-concept",
+      "topic": "Visual directions, references and first layouts.",
+      "instructions": "Goal: offer clearly different design directions that answer the brief. Audience: [client name] and the people who will see the finished design. Tone: clear, professional English without design jargon. Output: three directions, each with idea, layout description, colours, type, image style, and one reason it suits the viewer; one mood image prompt in English per direction. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another designer's work, use references without naming the source, or present an AI image as finished design.",
+      "reference_files": [
+        {
+          "name": "design-concepts_v1.0.md",
+          "content": "Three visual directions with reasons."
+        },
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "Approved message and sizes."
+        }
+      ],
+      "first_prompt": "Read design-brief_v1.0.md. Propose three design directions for [project name] in English, say which one you recommend, and list what I should show the client.",
+      "optional_routine": null
+    },
+    {
+      "name": "design-production",
+      "topic": "Text, sizes and status of each item.",
+      "instructions": "Goal: keep every design item complete, consistent and on time. Audience: [client name] and the people who will see the finished design. Tone: clear, professional English without design jargon. Output: table with item, size, final text, image source and licence, status and due date; spelling check; list of missing content. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change facts, prices or dates in the text, use images or fonts without a checked licence, or mark an item finished on the designer's behalf.",
+      "reference_files": [
+        {
+          "name": "production-list_v1.0.xlsx",
+          "content": "Sizes, text, image sources and status."
+        },
+        {
+          "name": "design-concepts_v1.0.md",
+          "content": "Direction chosen by the client."
+        }
+      ],
+      "first_prompt": "Read design-brief_v1.0.md and design-concepts_v1.0.md. Make a production table in English for [list of design items], check the text I paste for mistakes, and list what the client still has to send.",
+      "optional_routine": {
+        "frequency": "Every working day at 08:30, during the project",
+        "prompt": "Read the latest production-list file. List in English the items due in the next three days and what is still missing. Do not contact the client."
+      }
+    },
+    {
+      "name": "design-revisions",
+      "topic": "Client feedback, change list and revision count.",
+      "instructions": "Goal: turn loose feedback into clear changes and keep track of the revision limit. Audience: [client name] and the people who will see the finished design. Tone: clear, professional English without design jargon. Output: table with item, client's words, meaning, action, status and revision number; questions about unclear feedback; polite reply for requests outside the scope. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not agree to extra work or cost, send replies yourself, or interpret unclear feedback without marking it as a guess.",
+      "reference_files": [
+        {
+          "name": "revision-log_v1.0.md",
+          "content": "Feedback, actions and revision number."
+        },
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "Scope and revision limit."
+        }
+      ],
+      "first_prompt": "I will paste [client name]'s feedback. Turn it into a change list in English, mark anything outside design-brief_v1.0.md, and draft a short reply I can send.",
+      "optional_routine": null
+    },
+    {
+      "name": "design-handover",
+      "topic": "Final check, file formats and archive.",
+      "instructions": "Goal: hand over complete files that the client can print or publish without asking again. Audience: [client name] and the people who will see the finished design. Tone: clear, professional English without design jargon. Output: checklist for size, colour mode, margins, spelling and fonts; file list with name and use; short usage notes; summary for the designer's portfolio if the client allows it. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume the printer's requirements without asking, send files, or show the work publicly without the client's permission.",
+      "reference_files": [
+        {
+          "name": "handover-list_v1.0.md",
+          "content": "File names, formats, use and status."
+        },
+        {
+          "name": "production-list_v1.0.xlsx",
+          "content": "All approved items."
+        }
+      ],
+      "first_prompt": "Read production-list_v1.0.xlsx and design-brief_v1.0.md. Make a final checklist and file list in English for [project name], then draft the handover message to [client name].",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the brief first, so that concepts are not redone.",
+    "Collect all client feedback, then paste it once.",
+    "Finish one main item, then adapt it to other sizes.",
+    "Paste only the text for spelling checks, not the image.",
+    "Save the brief questions for the next client."
+  ],
+  "handoff_flow": [
+    "core: the client approves the brief, then it is attached to concept.",
+    "concept: the chosen direction goes to production.",
+    "production: designs sent to the client go to revisions with the feedback.",
+    "revisions: once revisions are approved, the file list is prepared in handover.",
+    "handover: project lessons are recorded back in core."
+  ]
+}

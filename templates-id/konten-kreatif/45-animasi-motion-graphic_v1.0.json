@@ -1,0 +1,110 @@
+{
+  "group_name": "Animasi: [judul animasi] - [nama klien]",
+  "group_purpose": "Membuat animasi [judul animasi] untuk [nama klien], dari naskah sampai file akhir.",
+  "target_user": "Animator lepas, desainer gerak, atau studio kecil",
+  "channels": [
+    {
+      "name": "animasi-inti",
+      "topic": "Tujuan, gaya, durasi, dan tahap persetujuan.",
+      "instructions": "Goal: agree on goal, style, length and approval stages before any drawing starts. Audience: [nama klien] and the viewers of [judul animasi]. Tone: simple, vivid Indonesian. Output: one-page brief with goal, viewer, message, 2D or 3D, style references, length, format, stages that need approval, revision limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not underestimate the work to please the client, quote a price without the animator, or skip an approval stage.",
+      "reference_files": [
+        {
+          "name": "brief-animasi_v1.0.md",
+          "content": "Tujuan, gaya, durasi, dan tahap persetujuan."
+        },
+        {
+          "name": "daftar-adegan_v1.0.xlsx",
+          "content": "Perkiraan jumlah adegan."
+        }
+      ],
+      "first_prompt": "[nama klien] wants an animation called [judul animasi], [durasi] long. Ask me up to seven questions, then write brief-animasi_v1.0.md in Indonesian with clear approval stages.",
+      "optional_routine": null
+    },
+    {
+      "name": "animasi-naskah",
+      "topic": "Narasi, teks layar, dan hitungan waktu.",
+      "instructions": "Goal: write narration that fits [durasi] and can be shown in pictures. Audience: [nama klien] and the viewers of [judul animasi]. Tone: simple, vivid Indonesian. Output: table with scene, narration, on-screen text, seconds and visual idea; word count and reading time; two opening options. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not put too many ideas in one scene, invent facts about the client, or exceed [durasi].",
+      "reference_files": [
+        {
+          "name": "naskah-suara_v1.0.md",
+          "content": "Narasi, teks layar, dan waktu tiap adegan."
+        },
+        {
+          "name": "brief-animasi_v1.0.md",
+          "content": "Pesan yang disetujui."
+        }
+      ],
+      "first_prompt": "Read brief-animasi_v1.0.md. Write the narration for [judul animasi] in Indonesian as a scene table, count the reading time, and show me which sentence to cut if it is too long.",
+      "optional_routine": null
+    },
+    {
+      "name": "animasi-storyboard",
+      "topic": "Gambaran adegan, gerak, dan gaya visual.",
+      "instructions": "Goal: describe every scene clearly enough to draw and animate. Audience: [nama klien] and the viewers of [judul animasi]. Tone: simple, vivid Indonesian. Output: per scene: composition, characters or objects, movement, transition, sound and one consistent image prompt in English; style guide with colours and line; list of reusable assets. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not imitate a living artist or a protected character, change the approved narration, or add scenes that raise the cost without saying so.",
+      "reference_files": [
+        {
+          "name": "storyboard_v1.0.md",
+          "content": "Komposisi, gerak, transisi, dan suara."
+        },
+        {
+          "name": "naskah-suara_v1.0.md",
+          "content": "Narasi yang disetujui."
+        }
+      ],
+      "first_prompt": "Read naskah-suara_v1.0.md. Write a storyboard for [judul animasi] in Indonesian, with one English image prompt per scene in the same style, and list the assets I can reuse.",
+      "optional_routine": null
+    },
+    {
+      "name": "animasi-produksi",
+      "topic": "Aset, adegan, jadwal, dan status pengerjaan.",
+      "instructions": "Goal: keep assets, scenes and deadlines under control while the animator works. Audience: [nama klien] and the viewers of [judul animasi]. Tone: simple, vivid Indonesian. Output: table with scene, assets, difficulty, animator, estimated hours from the team, due date and status; order of work; problems and simpler alternatives in [aplikasi animasi]. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not claim to have animated or rendered a scene, invent working hours, or assume plugins the team does not have.",
+      "reference_files": [
+        {
+          "name": "daftar-adegan_v1.0.xlsx",
+          "content": "Aset, animator, tenggat, dan status."
+        },
+        {
+          "name": "storyboard_v1.0.md",
+          "content": "Storyboard yang disetujui."
+        }
+      ],
+      "first_prompt": "Read storyboard_v1.0.md. Make a scene list in Indonesian with assets and order of work for [aplikasi animasi]. Ask me for the hours, then show where the schedule is at risk.",
+      "optional_routine": {
+        "frequency": "Setiap Senin dan Kamis pukul 09.00",
+        "prompt": "Read the latest daftar-adegan file. List in Indonesian the scenes that are late, due this week or waiting for approval. Do not contact the client."
+      }
+    },
+    {
+      "name": "animasi-finalisasi",
+      "topic": "Suara, sinkronisasi, revisi, dan ekspor.",
+      "instructions": "Goal: finish the animation without small mistakes and deliver the right files. Audience: [nama klien] and the viewers of [judul animasi]. Tone: simple, vivid Indonesian. Output: checklist for sound, timing, spelling, colour and flicker; feedback table by timestamp; licence list for music, voice and fonts; export table with version and use. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use music or voices without a licence, send files yourself, or agree to extra scenes at this stage without a change note.",
+      "reference_files": [
+        {
+          "name": "pemeriksaan-akhir_v1.0.md",
+          "content": "Pemeriksaan, lisensi, dan versi ekspor."
+        },
+        {
+          "name": "daftar-adegan_v1.0.xlsx",
+          "content": "Adegan yang sudah selesai."
+        }
+      ],
+      "first_prompt": "I will paste the client's comments with timestamps. Turn them into a fix list in Indonesian, then make a final checklist and export table based on brief-animasi_v1.0.md.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci naskah sebelum storyboard, karena perubahan setelahnya mahal.",
+    "Tulis panduan gaya sekali, lalu pakai di semua prompt gambar.",
+    "Pakai ulang aset dan latar di beberapa adegan.",
+    "Bahas adegan sulit saja, tidak perlu semua adegan.",
+    "Tempel masukan menurut waktu dalam satu pesan."
+  ],
+  "handoff_flow": [
+    "inti: brief disetujui, lalu dilampirkan ke naskah.",
+    "naskah: narasi final diteruskan ke storyboard.",
+    "storyboard: storyboard yang disetujui klien dilampirkan ke produksi.",
+    "produksi: adegan yang selesai masuk ke finalisasi.",
+    "finalisasi: file akhir, aset, dan pelajaran dicatat di inti."
+  ]
+}

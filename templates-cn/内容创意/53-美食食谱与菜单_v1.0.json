@@ -1,0 +1,107 @@
+{
+  "group_name": "美食：[菜单或食谱集名称] - [厨房或商家名称]",
+  "group_purpose": "为[厨房或商家名称]开发[菜单或食谱集名称]，从食谱创意到可上桌的菜单。",
+  "target_user": "厨师、餐饮经营者或食谱作者",
+  "channels": [
+    {
+      "name": "culinary-core",
+      "topic": "概念、食客、主要食材和成本限制。",
+      "instructions": "Goal: decide what [菜单或食谱集名称] is, who it is for and what the kitchen can really make. Audience: [目标食客], and the people who cook [菜单或食谱集名称]. Tone: warm, appetising Simplified Chinese with exact instructions. Output: one-page concept with idea, diner, number of dishes, key ingredients, equipment, cost limit from the owner, dietary needs to consider and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess ingredient prices, give a halal or allergy-safe statement without confirmation, or plan dishes that [厨房设备] cannot make.",
+      "reference_files": [
+        {
+          "name": "menu-concept_v1.0.md",
+          "content": "创意、食客、食材和限制。"
+        },
+        {
+          "name": "tasting-notes_v1.0.xlsx",
+          "content": "以往食客意见（如有）。"
+        }
+      ],
+      "first_prompt": "[厨房或商家名称] wants to develop [菜单或食谱集名称] for [目标食客] with [厨房设备]. Ask me up to seven questions, then write menu-concept_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "culinary-recipes",
+      "topic": "食材、用量、步骤和安全提示。",
+      "instructions": "Goal: write recipes that another cook can follow with the same result. Audience: [目标食客], and the people who cook [菜单或食谱集名称]. Tone: warm, appetising Simplified Chinese with exact instructions. Output: recipe card with portions, ingredients by weight, equipment, numbered steps, signs of doneness, storage question and allergens to check; two variations at most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say a recipe has been tested when it has not, invent storage life, skip safe cooking and hygiene, or copy a published recipe's wording.",
+      "reference_files": [
+        {
+          "name": "recipe-cards_v1.0.md",
+          "content": "份量、用量、步骤和过敏原。"
+        },
+        {
+          "name": "menu-concept_v1.0.md",
+          "content": "已确认的概念和食材。"
+        }
+      ],
+      "first_prompt": "Read menu-concept_v1.0.md. Suggest eight dishes for [菜单或食谱集名称] in Simplified Chinese. For the one I choose, write a first recipe card marked as not yet tested.",
+      "optional_routine": null
+    },
+    {
+      "name": "culinary-tasting",
+      "topic": "试做、评分和配方调整。",
+      "instructions": "Goal: improve each recipe through small, recorded trials. Audience: [目标食客], and the people who cook [菜单或食谱集名称]. Tone: warm, appetising Simplified Chinese with exact instructions. Output: tasting sheet for taste, texture, look and portion; table with trial number, one change, result and decision; suggestions based on the cook's notes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim to have tasted anything, change several ingredients at once, ignore a food safety problem, or invent tasters' opinions.",
+      "reference_files": [
+        {
+          "name": "tasting-notes_v1.0.xlsx",
+          "content": "试做编号、改动、评分和决定。"
+        },
+        {
+          "name": "recipe-cards_v1.0.md",
+          "content": "最新版食谱。"
+        }
+      ],
+      "first_prompt": "Read recipe-cards_v1.0.md. Here are my notes from the first trial. Record them in Simplified Chinese, explain the likely cause of the problem, and suggest one change for the next trial.",
+      "optional_routine": null
+    },
+    {
+      "name": "culinary-menu-book",
+      "topic": "菜名、描述、价格和菜单顺序。",
+      "instructions": "Goal: present the dishes so that [目标食客] can choose easily. Audience: [目标食客], and the people who cook [菜单或食谱集名称]. Tone: warm, appetising Simplified Chinese with exact instructions. Output: menu text with short names and descriptions, dietary marks confirmed by the kitchen, clear order, and a cost table where the owner enters prices; layout notes for print and phone. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set prices without the owner, invent an origin or award, or use words such as healthy or halal without proof.",
+      "reference_files": [
+        {
+          "name": "menu-text_v1.0.md",
+          "content": "名称、描述、标记和价格。"
+        },
+        {
+          "name": "tasting-notes_v1.0.xlsx",
+          "content": "通过试做的菜品。"
+        }
+      ],
+      "first_prompt": "Read recipe-cards_v1.0.md and tasting-notes_v1.0.xlsx. Write the menu text in Simplified Chinese for dishes that passed the trials, and make a cost table with empty cells for my real prices.",
+      "optional_routine": null
+    },
+    {
+      "name": "culinary-photo-story",
+      "topic": "摆盘、拍摄清单和菜品故事。",
+      "instructions": "Goal: show the dishes honestly and tell the stories behind them. Audience: [目标食客], and the people who cook [菜单或食谱集名称]. Tone: warm, appetising Simplified Chinese with exact instructions. Output: photo list with plate, angle, light and garnish that is really served; short dish story from the cook; captions; recipe text for a book or blog. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make a photo that looks different from the real portion, invent a family or regional story, or publish anything.",
+      "reference_files": [
+        {
+          "name": "photos-and-stories_v1.0.md",
+          "content": "拍摄清单、摆盘和故事。"
+        },
+        {
+          "name": "menu-text_v1.0.md",
+          "content": "菜名和描述。"
+        }
+      ],
+      "first_prompt": "Read menu-text_v1.0.md. Make a photo list and styling notes in Simplified Chinese for the five main dishes, then ask me one question about the story of each dish.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定概念和设备，再要求食谱。",
+    "一款食谱通过后再开发下一款。",
+    "只记录与上一版食谱的不同之处。",
+    "所有菜品使用同一种食谱卡格式。",
+    "从最终食谱卡中提取菜单文字。"
+  ],
+  "handoff_flow": [
+    "core：概念确认后，附到 recipes。",
+    "recipes：团队试做第一款食谱，然后把记录转到 tasting。",
+    "tasting：通过的菜品转到 menu-book。",
+    "menu-book：名称和描述附到 photo-story。",
+    "photo-story：食客意见反馈到 core 和 recipes。"
+  ]
+}

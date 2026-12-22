@@ -1,0 +1,107 @@
+{
+  "group_name": "摄影：[拍摄项目名称] - [客户名称]",
+  "group_purpose": "为[客户名称]筹备、拍摄并修饰[拍摄项目名称]，直至交付照片。",
+  "target_user": "自由摄影师、照相馆或自行拍摄产品的企业主",
+  "channels": [
+    {
+      "name": "photo-core",
+      "topic": "照片用途、数量、使用范围和授权。",
+      "instructions": "Goal: agree on what the photos are for, how many are needed and how they may be used. Audience: [客户名称] and the people who will see the photos. Tone: friendly, practical Simplified Chinese. Output: one-page brief with purpose, style, number of photos, usage rights, delivery date, model or place permission, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the client's budget or usage rights, promise a number of edited photos without the photographer, or give final legal advice.",
+      "reference_files": [
+        {
+          "name": "photo-brief_v1.0.md",
+          "content": "用途、数量、使用权和交付日期。"
+        },
+        {
+          "name": "photo-handover_v1.0.md",
+          "content": "客户要求的文件格式。"
+        }
+      ],
+      "first_prompt": "[客户名称] booked me for [拍摄项目名称]. List up to eight questions about purpose, style and usage rights, then write photo-brief_v1.0.md in Simplified Chinese from the answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "photo-concept",
+      "topic": "氛围、光线、背景和造型。",
+      "instructions": "Goal: give [拍摄项目名称] one clear mood that fits its purpose and [相机和设备]. Audience: [客户名称] and the people who will see the photos. Tone: friendly, practical Simplified Chinese. Output: two concepts with mood, light setup, background, colours, props and clothing; simple lighting description; reference search words; one image prompt in English for a sketch. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy a photographer's signature image, suggest equipment the photographer does not have without an alternative, or propose unsafe or embarrassing poses.",
+      "reference_files": [
+        {
+          "name": "photo-concept_v1.0.md",
+          "content": "氛围、光线、道具和颜色。"
+        },
+        {
+          "name": "photo-brief_v1.0.md",
+          "content": "已确认的用途和风格。"
+        }
+      ],
+      "first_prompt": "Read photo-brief_v1.0.md. Propose two concepts for [拍摄项目名称] in Simplified Chinese that I can do with [相机和设备], including the light setup and props.",
+      "optional_routine": null
+    },
+    {
+      "name": "photo-shooting",
+      "topic": "拍摄清单、时间安排和现场准备。",
+      "instructions": "Goal: help the photographer get every important photo without rushing. Audience: [客户名称] and the people who will see the photos. Tone: friendly, practical Simplified Chinese. Output: shot list with priority, framing, light and pose; schedule; equipment checklist; direction phrases for people; backup plan for weather or low light. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not skip permission from people or parents of children, promise camera settings will work without a test, or plan more photos than the time allows.",
+      "reference_files": [
+        {
+          "name": "shot-list_v1.0.xlsx",
+          "content": "优先级、构图、光线和状态。"
+        },
+        {
+          "name": "photo-concept_v1.0.md",
+          "content": "选定的概念。"
+        }
+      ],
+      "first_prompt": "Read photo-concept_v1.0.md and photo-brief_v1.0.md. Make a shot list and schedule in Simplified Chinese for [地点和时间], with an equipment checklist for [相机和设备].",
+      "optional_routine": null
+    },
+    {
+      "name": "photo-editing",
+      "topic": "选片、调色和修图界限。",
+      "instructions": "Goal: keep selection and editing consistent and honest. Audience: [客户名称] and the people who will see the photos. Tone: friendly, practical Simplified Chinese. Output: selection criteria; editing steps in order for the software used; colour direction; limits for skin, body and product changes; checklist per batch. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make a product look different from the real item, change a person's body or face without consent, judge photos you have not seen, or delete originals.",
+      "reference_files": [
+        {
+          "name": "editing-guide_v1.0.md",
+          "content": "步骤、调色方向和修图界限。"
+        },
+        {
+          "name": "shot-list_v1.0.xlsx",
+          "content": "已拍摄的照片。"
+        }
+      ],
+      "first_prompt": "Read photo-brief_v1.0.md and photo-concept_v1.0.md. Write an editing guide in Simplified Chinese with selection criteria, steps and limits, so that all photos of [拍摄项目名称] look consistent.",
+      "optional_routine": null
+    },
+    {
+      "name": "photo-handover",
+      "topic": "选片图库、文件名和客户信息。",
+      "instructions": "Goal: deliver the photos neatly and clearly explain how they can be used. Audience: [客户名称] and the people who will see the photos. Tone: friendly, practical Simplified Chinese. Output: file naming pattern; folder structure; delivery checklist; message with link placeholder, usage rights and revision limit; captions or alt text when needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send files, publish photos in a portfolio without permission, or share a link in public.",
+      "reference_files": [
+        {
+          "name": "photo-handover_v1.0.md",
+          "content": "文件名、文件夹、使用权和状态。"
+        },
+        {
+          "name": "editing-guide_v1.0.md",
+          "content": "通过检查的照片。"
+        }
+      ],
+      "first_prompt": "Read photo-brief_v1.0.md. Make a naming pattern, a delivery checklist and a handover message for [客户名称] in Simplified Chinese, including the agreed usage rights.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确认概念，再制定拍摄清单。",
+    "在 core 中一次性列出设备。",
+    "每次拍摄只写一份修图指南。",
+    "只上传一两张示例照片，不要上传整个图库。",
+    "同类拍摄可重复使用拍摄清单。"
+  ],
+  "handoff_flow": [
+    "core：需求确认后，附到 concept。",
+    "concept：选定的概念转到 shooting。",
+    "shooting：已拍照片清单附到 editing。",
+    "editing：通过检查的照片转到 handover。",
+    "handover：客户反馈和经验记录到 core。"
+  ]
+}

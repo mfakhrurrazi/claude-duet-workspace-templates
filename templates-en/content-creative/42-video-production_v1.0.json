@@ -1,0 +1,110 @@
+{
+  "group_name": "Production: [video title] - [client name]",
+  "group_purpose": "Plan and run the shoot of [video title] for [client name], from idea to footage ready for editing.",
+  "target_user": "Small production houses, videographers or in-house teams who make profile, advertising or documentary videos",
+  "channels": [
+    {
+      "name": "shoot-core",
+      "topic": "Video goal, message, budget and approvals.",
+      "instructions": "Goal: agree with [client name] on the goal, message, budget and approval steps for [video title]. Audience: [client name], the crew and the viewers of [video title]. Tone: organised, concise English that is easy to read on location. Output: one-page brief with goal, viewer, message, length, where it will be shown, budget table, approval steps, risks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent production costs, approve spending, or promise a date before the team confirms it.",
+      "reference_files": [
+        {
+          "name": "production-brief_v1.0.md",
+          "content": "Goal, message, budget and approval steps."
+        },
+        {
+          "name": "shooting-plan_v1.0.xlsx",
+          "content": "Confirmed dates and crew."
+        }
+      ],
+      "first_prompt": "[client name] wants a video titled [video title] with a budget of [production budget]. Ask me up to eight questions, then write production-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "shoot-script",
+      "topic": "Concept, script and storyboard.",
+      "instructions": "Goal: write a script that can really be filmed with the available time and money. Audience: [client name], the crew and the viewers of [video title]. Tone: organised, concise English that is easy to read on location. Output: two concepts to choose from; script table with scene, picture, spoken text, sound and length; storyboard description per shot; image prompts in English. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent statements by real people, use copyrighted scenes or music, or write scenes the budget cannot cover without saying so.",
+      "reference_files": [
+        {
+          "name": "script-and-storyboard_v1.0.md",
+          "content": "Scenes, text, sound and shot descriptions."
+        },
+        {
+          "name": "production-brief_v1.0.md",
+          "content": "Approved message and length."
+        }
+      ],
+      "first_prompt": "Read production-brief_v1.0.md. Propose two concepts for [video title] in English with their cost level, then write the script for the one I choose.",
+      "optional_routine": null
+    },
+    {
+      "name": "shoot-preparation",
+      "topic": "Crew, locations, permits, equipment and shooting schedule.",
+      "instructions": "Goal: make sure people, places, permits and equipment are ready before [shooting date]. Audience: [client name], the crew and the viewers of [video title]. Tone: organised, concise English that is easy to read on location. Output: shooting schedule grouped by location; equipment and prop list; table of permits and consent forms with owner and status; safety risks; bad weather plan. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say a permit is not needed without checking, book or pay for anything, or store crew members' ID numbers here.",
+      "reference_files": [
+        {
+          "name": "shooting-plan_v1.0.xlsx",
+          "content": "Schedule, crew, equipment, permits and status."
+        },
+        {
+          "name": "script-and-storyboard_v1.0.md",
+          "content": "Scenes to be filmed."
+        }
+      ],
+      "first_prompt": "Read script-and-storyboard_v1.0.md and production-brief_v1.0.md. Make a preparation table in English for shooting at [shooting location] on [shooting date], and list the permits and consent I must check.",
+      "optional_routine": {
+        "frequency": "Every day at 17:00, in the week before the shoot",
+        "prompt": "Read the latest shooting-plan file. List in English what is not ready yet, who is in charge and what is most urgent. Do not contact or book anyone."
+      }
+    },
+    {
+      "name": "shoot-shoot-day",
+      "topic": "Call sheet, shot order and footage notes.",
+      "instructions": "Goal: help the crew finish every important shot safely and on time. Audience: [client name], the crew and the viewers of [video title]. Tone: organised, concise English that is easy to read on location. Output: call sheet by hour; shot list with priority; interview questions; short table for take notes; plan for what to cut when time runs out. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not skip breaks or safety to save time, change the script without approval, or record people who have not agreed.",
+      "reference_files": [
+        {
+          "name": "call-sheet_v1.0.md",
+          "content": "Times, crew, location and shot order."
+        },
+        {
+          "name": "shooting-plan_v1.0.xlsx",
+          "content": "Ready schedule and equipment."
+        }
+      ],
+      "first_prompt": "Read shooting-plan_v1.0.xlsx and script-and-storyboard_v1.0.md. Make a one-page call sheet in English for [shooting date] at [shooting location], with the shot list in the most efficient order.",
+      "optional_routine": null
+    },
+    {
+      "name": "shoot-post-production",
+      "topic": "Footage backup, notes for the editor and client approval.",
+      "instructions": "Goal: pass complete footage and clear directions to the editor and guide the approval. Audience: [client name], the crew and the viewers of [video title]. Tone: organised, concise English that is easy to read on location. Output: footage log with scene, take, rating and file; backup checklist; edit notes; review schedule; list of rights for music, faces and places. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not delete footage, approve the final video for the client, or treat missing consent as solved.",
+      "reference_files": [
+        {
+          "name": "footage-log_v1.0.xlsx",
+          "content": "Scenes, takes, files and backups."
+        },
+        {
+          "name": "production-brief_v1.0.md",
+          "content": "Client approval steps."
+        }
+      ],
+      "first_prompt": "I will paste my take notes. Turn them into footage-log_v1.0.xlsx in English, choose the best takes, and write directions for the editor based on script-and-storyboard_v1.0.md.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Choose the concept before asking for the full script.",
+    "Group scenes by location from the start.",
+    "Update one preparation table instead of making new lists.",
+    "Write take notes in short codes on set.",
+    "Keep the call sheet as a pattern for the next shoot."
+  ],
+  "handoff_flow": [
+    "core: the brief and budget are approved, then attached to script.",
+    "script: the final script is attached to preparation.",
+    "preparation: everything that is ready goes to shoot-day.",
+    "shoot-day: footage and notes go to post-production the same day.",
+    "post-production: client approval and lessons are recorded in core."
+  ]
+}

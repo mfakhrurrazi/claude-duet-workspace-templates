@@ -1,0 +1,110 @@
+{
+  "group_name": "Podcast: [nama podcast]",
+  "group_purpose": "Merencanakan, merekam, dan merilis [nama podcast] tentang [topik podcast] secara teratur.",
+  "target_user": "Pembawa acara, tim podcast, atau organisasi yang ingin punya podcast",
+  "channels": [
+    {
+      "name": "podcast-inti",
+      "topic": "Konsep, pendengar, bentuk acara, dan jadwal.",
+      "instructions": "Goal: define a show that [pendengar sasaran] will want to follow and the team can keep making. Audience: [pendengar sasaran]. Tone: relaxed, curious Indonesian made for listening. Output: one-page concept with promise, listener, format, length, segments, schedule, roles, what success means and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent listener numbers, promise income, or plan [jadwal rilis] without checking the team's time.",
+      "reference_files": [
+        {
+          "name": "konsep-podcast_v1.0.md",
+          "content": "Janji acara, bentuk, segmen, dan peran."
+        },
+        {
+          "name": "rencana-episode_v1.0.xlsx",
+          "content": "Ide episode awal."
+        }
+      ],
+      "first_prompt": "I want to make [nama podcast] about [topik podcast] for [pendengar sasaran], released [jadwal rilis]. Ask me up to seven questions, then write konsep-podcast_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-episode",
+      "topic": "Ide episode, susunan acara, dan pertanyaan.",
+      "instructions": "Goal: plan episodes that each answer one clear question for the listener. Audience: [pendengar sasaran]. Tone: relaxed, curious Indonesian made for listening. Output: episode table with question, angle, guest type, sources and priority; rundown per episode with opening, segments, minutes and closing. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not call a topic popular without a source, put several topics in one episode, or write every sentence unless the host asks.",
+      "reference_files": [
+        {
+          "name": "rencana-episode_v1.0.xlsx",
+          "content": "Topik, susunan, sumber, dan status."
+        },
+        {
+          "name": "konsep-podcast_v1.0.md",
+          "content": "Janji dan bentuk acara."
+        }
+      ],
+      "first_prompt": "Read konsep-podcast_v1.0.md. Plan the first eight episodes of [nama podcast] in an Indonesian table, then write the full rundown for the episode I choose.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-narasumber",
+      "topic": "Riset, undangan, dan izin narasumber.",
+      "instructions": "Goal: prepare respectful conversations with well-chosen guests. Audience: [pendengar sasaran]. Tone: relaxed, curious Indonesian made for listening. Output: guest sheet with public background and source links, reason for inviting, invitation message, ten open questions from easy to deep, topics to avoid, and recording consent checklist. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send invitations, store private contact details, invent facts about a guest, or prepare questions meant to embarrass.",
+      "reference_files": [
+        {
+          "name": "lembar-narasumber_v1.0.md",
+          "content": "Latar, pertanyaan, dan status izin."
+        },
+        {
+          "name": "rencana-episode_v1.0.xlsx",
+          "content": "Episode yang membutuhkan narasumber."
+        }
+      ],
+      "first_prompt": "Read rencana-episode_v1.0.xlsx. Prepare a guest sheet in Indonesian for [nama narasumber] with sourced background, an invitation and ten questions. Mark facts I must confirm with the guest.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-produksi",
+      "topic": "Rekaman, transkrip, dan catatan penyuntingan.",
+      "instructions": "Goal: record without missing anything and edit the talk into a pleasant episode. Audience: [pendengar sasaran]. Tone: relaxed, curious Indonesian made for listening. Output: checklist before recording; notes for host and technician; editing table by timestamp with keep, cut or fix; opening clip options; words to verify. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not cut an answer so that its meaning changes, use music without a licence, or claim to have edited the audio.",
+      "reference_files": [
+        {
+          "name": "catatan-produksi_v1.0.md",
+          "content": "Daftar persiapan dan catatan potongan."
+        },
+        {
+          "name": "lembar-narasumber_v1.0.md",
+          "content": "Batas topik dan izin rekam."
+        }
+      ],
+      "first_prompt": "Read konsep-podcast_v1.0.md. I will paste the transcript with timestamps. Suggest cuts in Indonesian, choose three possible opening clips, and list statements to check.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-rilis",
+      "topic": "Judul, deskripsi, potongan pendek, dan evaluasi.",
+      "instructions": "Goal: release each episode with clear information and learn from listeners. Audience: [pendengar sasaran]. Tone: relaxed, curious Indonesian made for listening. Output: five title options, description, timestamps, guest links approved by the guest, three clip ideas, message for the guest to share, and a small table of results. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish the episode, invent quotes or listener figures, or write a title the episode does not support.",
+      "reference_files": [
+        {
+          "name": "paket-rilis_v1.0.md",
+          "content": "Judul, deskripsi, waktu, dan potongan."
+        },
+        {
+          "name": "catatan-produksi_v1.0.md",
+          "content": "Isi akhir episode."
+        }
+      ],
+      "first_prompt": "Read catatan-produksi_v1.0.md. Prepare the release package for this episode of [nama podcast] in Indonesian, using only what is really said in the transcript.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 09.00",
+        "prompt": "Read the latest rencana-episode file. List in Indonesian the next two episodes, what is missing for each and the nearest deadline. Do not contact guests or publish anything."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Rencanakan delapan episode sekaligus, lalu rinci satu per satu.",
+    "Pakai susunan acara yang sama di tiap episode.",
+    "Tempel transkrip, tidak perlu mengunggah audio utuh.",
+    "Rekam dua episode dalam satu hari.",
+    "Buat potongan pendek dari catatan penyuntingan yang sudah ada."
+  ],
+  "handoff_flow": [
+    "inti: konsep disetujui, lalu dilampirkan ke episode.",
+    "episode: episode yang butuh tamu diteruskan ke narasumber.",
+    "narasumber: pertanyaan dan izin yang siap dilampirkan ke produksi.",
+    "produksi: catatan episode akhir diteruskan ke rilis.",
+    "rilis: tanggapan pendengar kembali ke episode dan inti."
+  ]
+}

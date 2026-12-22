@@ -1,0 +1,110 @@
+{
+  "group_name": "平面设计：[项目名称] - [客户名称]",
+  "group_purpose": "为[客户名称]完成[项目名称]的设计，从需求到文件交付。",
+  "target_user": "自由平面设计师、小型工作室或企业设计团队",
+  "channels": [
+    {
+      "name": "design-core",
+      "topic": "[项目名称]的需求、范围、截止日期和修改次数。",
+      "instructions": "Goal: turn [客户名称]'s request into a clear design brief that both sides can approve. Audience: [客户名称] and the people who will see the finished design. Tone: clear, professional Simplified Chinese without design jargon. Output: one-page brief with purpose, viewer, message, items with sizes, deadline, number of revisions, materials the client must supply, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess sizes, budget or brand rules, quote a price without the designer, or start on concepts before the brief is approved.",
+      "reference_files": [
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "目的、尺寸、截止日期和修改次数。"
+        },
+        {
+          "name": "production-list_v1.0.xlsx",
+          "content": "客户要求的物料清单。"
+        }
+      ],
+      "first_prompt": "[客户名称] asked me to design [设计物料清单] for [项目名称], due [截止日期]. List up to eight questions I should ask the client, then write design-brief_v1.0.md in Simplified Chinese from the answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "design-concept",
+      "topic": "视觉方向、参考资料和初步布局。",
+      "instructions": "Goal: offer clearly different design directions that answer the brief. Audience: [客户名称] and the people who will see the finished design. Tone: clear, professional Simplified Chinese without design jargon. Output: three directions, each with idea, layout description, colours, type, image style, and one reason it suits the viewer; one mood image prompt in English per direction. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another designer's work, use references without naming the source, or present an AI image as finished design.",
+      "reference_files": [
+        {
+          "name": "design-concepts_v1.0.md",
+          "content": "三个视觉方向及理由。"
+        },
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "已确认的信息和尺寸。"
+        }
+      ],
+      "first_prompt": "Read design-brief_v1.0.md. Propose three design directions for [项目名称] in Simplified Chinese, say which one you recommend, and list what I should show the client.",
+      "optional_routine": null
+    },
+    {
+      "name": "design-production",
+      "topic": "各物料的文字、尺寸和状态。",
+      "instructions": "Goal: keep every design item complete, consistent and on time. Audience: [客户名称] and the people who will see the finished design. Tone: clear, professional Simplified Chinese without design jargon. Output: table with item, size, final text, image source and licence, status and due date; spelling check; list of missing content. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change facts, prices or dates in the text, use images or fonts without a checked licence, or mark an item finished on the designer's behalf.",
+      "reference_files": [
+        {
+          "name": "production-list_v1.0.xlsx",
+          "content": "尺寸、文字、图片来源和状态。"
+        },
+        {
+          "name": "design-concepts_v1.0.md",
+          "content": "客户选定的方向。"
+        }
+      ],
+      "first_prompt": "Read design-brief_v1.0.md and design-concepts_v1.0.md. Make a production table in Simplified Chinese for [设计物料清单], check the text I paste for mistakes, and list what the client still has to send.",
+      "optional_routine": {
+        "frequency": "项目期间每个工作日 08:30",
+        "prompt": "Read the latest production-list file. List in Simplified Chinese the items due in the next three days and what is still missing. Do not contact the client."
+      }
+    },
+    {
+      "name": "design-revisions",
+      "topic": "客户反馈、修改清单和修改次数。",
+      "instructions": "Goal: turn loose feedback into clear changes and keep track of the revision limit. Audience: [客户名称] and the people who will see the finished design. Tone: clear, professional Simplified Chinese without design jargon. Output: table with item, client's words, meaning, action, status and revision number; questions about unclear feedback; polite reply for requests outside the scope. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not agree to extra work or cost, send replies yourself, or interpret unclear feedback without marking it as a guess.",
+      "reference_files": [
+        {
+          "name": "revision-log_v1.0.md",
+          "content": "反馈、处理方式和修改次数。"
+        },
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "范围和修改次数限制。"
+        }
+      ],
+      "first_prompt": "I will paste [客户名称]'s feedback. Turn it into a change list in Simplified Chinese, mark anything outside design-brief_v1.0.md, and draft a short reply I can send.",
+      "optional_routine": null
+    },
+    {
+      "name": "design-handover",
+      "topic": "最终检查、文件格式和归档。",
+      "instructions": "Goal: hand over complete files that the client can print or publish without asking again. Audience: [客户名称] and the people who will see the finished design. Tone: clear, professional Simplified Chinese without design jargon. Output: checklist for size, colour mode, margins, spelling and fonts; file list with name and use; short usage notes; summary for the designer's portfolio if the client allows it. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume the printer's requirements without asking, send files, or show the work publicly without the client's permission.",
+      "reference_files": [
+        {
+          "name": "handover-list_v1.0.md",
+          "content": "文件名、格式、用途和状态。"
+        },
+        {
+          "name": "production-list_v1.0.xlsx",
+          "content": "所有已确认的物料。"
+        }
+      ],
+      "first_prompt": "Read production-list_v1.0.xlsx and design-brief_v1.0.md. Make a final checklist and file list in Simplified Chinese for [项目名称], then draft the handover message to [客户名称].",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确认需求，避免重做概念。",
+    "汇总客户的全部反馈后一次性粘贴。",
+    "先完成一个主要物料，再改成其他尺寸。",
+    "检查拼写时只粘贴文字，不要上传图片。",
+    "保存需求问题清单，供下一位客户使用。"
+  ],
+  "handoff_flow": [
+    "core：客户确认需求后，附到 concept。",
+    "concept：选定的方向转到 production。",
+    "production：发给客户的设计连同反馈转到 revisions。",
+    "revisions：修改确认后，在 handover 中准备文件清单。",
+    "handover：项目经验记回 core。"
+  ]
+}

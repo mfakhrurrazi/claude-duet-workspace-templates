@@ -1,0 +1,110 @@
+{
+  "group_name": "Koleksi: [nama koleksi] - [nama merek]",
+  "group_purpose": "Merancang koleksi [nama koleksi] dari [nama merek], dari gagasan sampai busana siap dipamerkan dan dijual.",
+  "target_user": "Perancang busana, pemilik merek pakaian, atau penjahit",
+  "channels": [
+    {
+      "name": "fesyen-inti",
+      "topic": "Tema, pemakai, jumlah model, dan kisaran harga.",
+      "instructions": "Goal: agree on a theme, a wearer and a realistic size for the collection. Audience: [calon pemakai], and the people who sew and sell the collection. Tone: vivid but precise Indonesian. Output: one-page concept with theme, wearer, occasion, [jumlah model busana] designs by type, price range set by the owner, launch date, limits of the workshop and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess production cost or capacity, set prices, or claim cultural meaning without a reliable source.",
+      "reference_files": [
+        {
+          "name": "konsep-koleksi_v1.0.md",
+          "content": "Tema, pemakai, susunan koleksi, dan batasan."
+        },
+        {
+          "name": "rencana-produksi_v1.0.xlsx",
+          "content": "Kemampuan produksi saat ini."
+        }
+      ],
+      "first_prompt": "[nama merek] is planning [nama koleksi] with [jumlah model busana] designs for [calon pemakai]. Ask me up to eight questions, then write konsep-koleksi_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "fesyen-riset-gaya",
+      "topic": "Kebutuhan pemakai, siluet, warna, dan bahan.",
+      "instructions": "Goal: find a style direction based on real wearers and sources. Audience: [calon pemakai], and the people who sew and sell the collection. Tone: vivid but precise Indonesian. Output: wearer's needs and complaints with evidence; mood in words with source links; palette; fabric options with feel, care and questions for the supplier; what to avoid. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not call something a trend without a source, copy another designer's work, or use traditional motifs without checking their origin and meaning.",
+      "reference_files": [
+        {
+          "name": "riset-gaya_v1.0.md",
+          "content": "Kebutuhan, warna, bahan, dan sumber."
+        },
+        {
+          "name": "konsep-koleksi_v1.0.md",
+          "content": "Tema yang disetujui."
+        }
+      ],
+      "first_prompt": "Read konsep-koleksi_v1.0.md. Suggest a style direction for [nama koleksi] in Indonesian with colours, silhouettes and fabrics, add source links, and list what I should ask [calon pemakai].",
+      "optional_routine": null
+    },
+    {
+      "name": "fesyen-desain",
+      "topic": "Deskripsi model, detail, dan prompt sketsa.",
+      "instructions": "Goal: develop designs that work alone and as one collection. Audience: [calon pemakai], and the people who sew and sell the collection. Tone: vivid but precise Indonesian. Output: per design: name, silhouette, fabric, colour, details, size range and notes for the pattern maker; sketch prompt in English; table that shows how pieces combine. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present an AI image as a sewing pattern, invent body measurements, or add details the workshop cannot make without saying so.",
+      "reference_files": [
+        {
+          "name": "lembar-desain_v1.0.md",
+          "content": "Siluet, bahan, detail, dan ukuran tiap model."
+        },
+        {
+          "name": "riset-gaya_v1.0.md",
+          "content": "Arah gaya terpilih."
+        }
+      ],
+      "first_prompt": "Read konsep-koleksi_v1.0.md and riset-gaya_v1.0.md. Describe the first four designs of [nama koleksi] in Indonesian with one sketch prompt each, and show how they can be worn together.",
+      "optional_routine": null
+    },
+    {
+      "name": "fesyen-produksi",
+      "topic": "Contoh jahitan, bahan, biaya, dan jadwal.",
+      "instructions": "Goal: turn approved designs into samples and a production plan without surprises. Audience: [calon pemakai], and the people who sew and sell the collection. Tone: vivid but precise Indonesian. Output: technical sheet per design; table with fabric need, cost from real quotes, tailor, due date and status; fitting notes; quality checklist. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent fabric needs, costs or measurements, order materials, or approve a sample for the designer.",
+      "reference_files": [
+        {
+          "name": "rencana-produksi_v1.0.xlsx",
+          "content": "Bahan, biaya, penjahit, tenggat, dan status."
+        },
+        {
+          "name": "lembar-desain_v1.0.md",
+          "content": "Model yang disetujui."
+        }
+      ],
+      "first_prompt": "Read lembar-desain_v1.0.md. Make a technical sheet and a sample checklist in Indonesian for the first design, then a production table where I can enter real quotes.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 09.00, selama masa produksi",
+        "prompt": "Read the latest rencana-produksi file. List in Indonesian the designs that are late, fabrics not yet available and decisions needed this week. Do not order anything."
+      }
+    },
+    {
+      "name": "fesyen-lookbook",
+      "topic": "Cerita koleksi, foto, dan keterangan tiap model.",
+      "instructions": "Goal: present the collection so that people understand and want to wear it. Audience: [calon pemakai], and the people who sew and sell the collection. Tone: vivid but precise Indonesian. Output: short collection story; photo plan by outfit; description per design with fabric, fit and care confirmed by the team; size guide text; order of the lookbook pages. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not claim a material or origin that is not confirmed, invent prices, use photos without the model's consent, or promise one size fits everyone.",
+      "reference_files": [
+        {
+          "name": "materi-lookbook_v1.0.md",
+          "content": "Cerita, urutan foto, dan keterangan model."
+        },
+        {
+          "name": "konsep-koleksi_v1.0.md",
+          "content": "Tema dan pemakai koleksi."
+        }
+      ],
+      "first_prompt": "Read konsep-koleksi_v1.0.md and lembar-desain_v1.0.md. Write the collection story and descriptions in Indonesian, plus a photo plan for [jumlah model busana] designs. Mark facts I must confirm.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Batasi jumlah model sejak awal.",
+    "Selesaikan satu model sampai contoh jadi sebelum memperbanyak.",
+    "Pakai satu bentuk lembar teknis untuk semua model.",
+    "Tulis catatan pengepasan dalam poin pendek.",
+    "Ambil keterangan produk dari lembar desain yang sudah ada."
+  ],
+  "handoff_flow": [
+    "inti: konsep koleksi disetujui, lalu dilampirkan ke riset-gaya.",
+    "riset-gaya: arah gaya terpilih diteruskan ke desain.",
+    "desain: model yang disetujui dilampirkan ke produksi.",
+    "produksi: busana yang lolos pemeriksaan difoto untuk lookbook.",
+    "lookbook: masukan pemakai dan pelajaran dicatat di inti."
+  ]
+}

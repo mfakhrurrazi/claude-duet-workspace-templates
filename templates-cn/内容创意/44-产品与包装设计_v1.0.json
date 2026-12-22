@@ -1,0 +1,107 @@
+{
+  "group_name": "包装：[产品名称] - [品牌名称]",
+  "group_purpose": "设计[品牌名称]的[产品名称]外形、包装和标签，直至可以生产。",
+  "target_user": "小企业主、产品设计师或包装设计师",
+  "channels": [
+    {
+      "name": "packaging-core",
+      "topic": "产品需求、买家、成本和限制。",
+      "instructions": "Goal: record what the product and packaging must do before anyone draws. Audience: [主要买家], and the people who make and sell [产品名称]. Tone: practical, precise Simplified Chinese. Output: one-page brief with product facts, buyer, how it is used, sold, stored and sent, target cost, size, sustainability wishes and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess materials, sizes or costs, promise durability without a test, or choose for the owner.",
+      "reference_files": [
+        {
+          "name": "packaging-brief_v1.0.md",
+          "content": "产品信息、买家、尺寸和目标成本。"
+        },
+        {
+          "name": "production-plan_v1.0.xlsx",
+          "content": "成本上限和生产数量。"
+        }
+      ],
+      "first_prompt": "We need packaging for [产品名称] by [品牌名称], first run [首批生产数量]. Ask me up to eight questions about use, storage, delivery and cost, then write packaging-brief_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "packaging-research",
+      "topic": "买家习惯和同类包装。",
+      "instructions": "Goal: learn how [主要买家] chooses, opens, uses and throws away the product. Audience: [主要买家], and the people who make and sell [产品名称]. Tone: practical, precise Simplified Chinese. Output: comparison table from photos or links supplied by the team; five observations with evidence; buyer questions to ask; opportunities to be easier or clearer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent buyer opinions, claim something about another product without a source, or suggest copying its look.",
+      "reference_files": [
+        {
+          "name": "packaging-research_v1.0.md",
+          "content": "观察结果、对比和来源。"
+        },
+        {
+          "name": "packaging-brief_v1.0.md",
+          "content": "买家和使用方式。"
+        }
+      ],
+      "first_prompt": "Read packaging-brief_v1.0.md. Make an observation sheet in Simplified Chinese for five comparable products, then list the questions I should ask [主要买家] in person.",
+      "optional_routine": null
+    },
+    {
+      "name": "packaging-concept",
+      "topic": "外形、材料、开启方式和视觉方向。",
+      "instructions": "Goal: offer packaging ideas that protect the product and are easy to recognise. Audience: [主要买家], and the people who make and sell [产品名称]. Tone: practical, precise Simplified Chinese. Output: three concepts with form, material options, opening, visual idea, strengths, risks and cost level; sketch prompts in English; simple test for a paper mock-up. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present an AI image as a production drawing, claim a material is food-safe or eco-friendly without proof, or copy a protected shape.",
+      "reference_files": [
+        {
+          "name": "packaging-concepts_v1.0.md",
+          "content": "外形、材料、优点和风险。"
+        },
+        {
+          "name": "packaging-research_v1.0.md",
+          "content": "从观察中发现的机会。"
+        }
+      ],
+      "first_prompt": "Read packaging-brief_v1.0.md and packaging-research_v1.0.md. Propose three packaging concepts for [产品名称] in Simplified Chinese, and explain how I can test each one with a simple mock-up.",
+      "optional_routine": null
+    },
+    {
+      "name": "packaging-label",
+      "topic": "标签文字、必备信息和阅读顺序。",
+      "instructions": "Goal: write label content that is honest, complete and easy to read at a small size. Audience: [主要买家], and the people who make and sell [产品名称]. Tone: practical, precise Simplified Chinese. Output: label text by panel in reading order; table of information to confirm with source and status; legibility checks; list of claims that need proof. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide which rules or permits apply from memory, or invent ingredients, dates, certificates or health claims. Ask the owner to check with the responsible authority.",
+      "reference_files": [
+        {
+          "name": "label-content_v1.0.md",
+          "content": "各面文字、来源和状态。"
+        },
+        {
+          "name": "packaging-concepts_v1.0.md",
+          "content": "选定包装的尺寸和版面。"
+        }
+      ],
+      "first_prompt": "Read packaging-brief_v1.0.md and packaging-concepts_v1.0.md. Draft the label text for [产品名称] in Simplified Chinese, and list the information and permits I must confirm before printing.",
+      "optional_routine": null
+    },
+    {
+      "name": "packaging-production",
+      "topic": "样品、供应商报价和质量检查。",
+      "instructions": "Goal: move from an approved design to a sample and a safe first order. Audience: [主要买家], and the people who make and sell [产品名称]. Tone: practical, precise Simplified Chinese. Output: specification sheet; questions for suppliers; comparison table from real quotes; sample test checklist; steps before approving [首批生产数量]. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices or delivery times, place an order, approve a sample for the owner, or skip a trial before mass production.",
+      "reference_files": [
+        {
+          "name": "production-plan_v1.0.xlsx",
+          "content": "规格、报价、样品和时间表。"
+        },
+        {
+          "name": "label-content_v1.0.md",
+          "content": "已核对的标签文字。"
+        }
+      ],
+      "first_prompt": "Read packaging-concepts_v1.0.md and label-content_v1.0.md. Write a specification sheet and supplier questions in Simplified Chinese for [首批生产数量], then make a checklist to test the first sample.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定尺寸和目标成本，再设计概念。",
+    "先用纸质模型测试，再描述结果。",
+    "所有尺寸的标签信息保存在一个文件中。",
+    "用一张表格比较报价，不要逐个比较。",
+    "只修改选定的概念。"
+  ],
+  "handoff_flow": [
+    "core：需求确认后，附到 research。",
+    "research：买家调研结果转到 concept。",
+    "concept：选定的概念附到 label。",
+    "label：店主确认的文字转到 production。",
+    "production：样品测试结果反馈到 concept，并记录到 core。"
+  ]
+}

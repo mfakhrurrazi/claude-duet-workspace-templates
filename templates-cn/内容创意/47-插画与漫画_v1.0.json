@@ -1,0 +1,110 @@
+{
+  "group_name": "插画：[作品名称]",
+  "group_purpose": "为[目标读者]创作角色和风格统一的插画或漫画[作品名称]。",
+  "target_user": "插画师、漫画家或儿童绘本作者",
+  "channels": [
+    {
+      "name": "illustration-core",
+      "topic": "[作品名称]的创意、读者、形式和风格。",
+      "instructions": "Goal: settle the idea, reader, format and drawing style before pages are drawn. Audience: [目标读者]. Tone: warm, imaginative Simplified Chinese suited to the readers' age. Output: one-page concept with one-sentence idea, reader, theme, format, number of pages, style notes, content limits for the age group and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another artist's style or characters, decide the story for the artist, or suggest content unsuitable for [目标读者].",
+      "reference_files": [
+        {
+          "name": "work-concept_v1.0.md",
+          "content": "创意、读者、形式和内容界限。"
+        },
+        {
+          "name": "page-status_v1.0.xlsx",
+          "content": "页数目标。"
+        }
+      ],
+      "first_prompt": "I want to make [作品名称] for [目标读者], about [页数] pages, in this style: [自己的绘画风格]. Ask me up to seven questions, then write work-concept_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "illustration-characters",
+      "topic": "角色设定、场景和重要物品。",
+      "instructions": "Goal: describe characters and places so that they look the same on every page. Audience: [目标读者]. Tone: warm, imaginative Simplified Chinese suited to the readers' age. Output: per character: role, personality, shape, clothes, colours, expressions and what never changes; setting notes; reference prompts in English for sketches. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use a real person's likeness without permission, rely on stereotypes, or change an approved character without noting it.",
+      "reference_files": [
+        {
+          "name": "character-sheet_v1.0.md",
+          "content": "外形、颜色、表情和固定特征。"
+        },
+        {
+          "name": "work-concept_v1.0.md",
+          "content": "已确认的创意和风格。"
+        }
+      ],
+      "first_prompt": "Read work-concept_v1.0.md. Help me write character sheets in Simplified Chinese for the main characters. Ask about one character at a time.",
+      "optional_routine": null
+    },
+    {
+      "name": "illustration-script",
+      "topic": "情节、分页、分格和对白。",
+      "instructions": "Goal: divide the story into pages and panels that are pleasant to read. Audience: [目标读者]. Tone: warm, imaginative Simplified Chinese suited to the readers' age. Output: page table with number of panels, picture, movement, dialogue and sound words; page-turn moments; check that text fits the space. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write long dialogue that hides the picture, change the ending without asking, or draw the final pages.",
+      "reference_files": [
+        {
+          "name": "panel-script_v1.0.md",
+          "content": "页面、分格、画面和对白。"
+        },
+        {
+          "name": "character-sheet_v1.0.md",
+          "content": "性格和说话方式。"
+        }
+      ],
+      "first_prompt": "Read work-concept_v1.0.md and character-sheet_v1.0.md. Divide the story into [页数] pages in Simplified Chinese, then write the panel script for the first four pages.",
+      "optional_routine": null
+    },
+    {
+      "name": "illustration-artwork",
+      "topic": "工作顺序、一致性和页面状态。",
+      "instructions": "Goal: help the artist finish pages steadily and notice inconsistencies early. Audience: [目标读者]. Tone: warm, imaginative Simplified Chinese suited to the readers' age. Output: page table with sketch, line, colour, lettering and check; weekly target based on the artist's real time; specific notes on composition and consistency from attached pages. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim to have drawn a page, use the artist's images for another purpose, or give comments without a concrete suggestion.",
+      "reference_files": [
+        {
+          "name": "page-status_v1.0.xlsx",
+          "content": "各页面的阶段和截止日期。"
+        },
+        {
+          "name": "panel-script_v1.0.md",
+          "content": "需要绘制的分格。"
+        }
+      ],
+      "first_prompt": "Read panel-script_v1.0.md. I can work [可用小时数] a week. Make a realistic page schedule in Simplified Chinese, starting with the pages that set the style.",
+      "optional_routine": {
+        "frequency": "每周五 16:00",
+        "prompt": "Read the latest page-status file. Summarise in Simplified Chinese the pages finished this week, the pages that are late and a realistic target for next week. Do not change the schedule."
+      }
+    },
+    {
+      "name": "illustration-publishing",
+      "topic": "出版方式、简介文字和最终文件。",
+      "instructions": "Goal: prepare the finished work for printing, digital release or a publisher. Audience: [目标读者]. Tone: warm, imaginative Simplified Chinese suited to the readers' age. Output: comparison of options with questions to check; synopsis; short artist biography from real facts; submission letter; final file checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a publisher's requirements or royalty rates, submit the work yourself, or advise signing a contract without a check.",
+      "reference_files": [
+        {
+          "name": "publishing-plan_v1.0.md",
+          "content": "方式、要求、文件和状态。"
+        },
+        {
+          "name": "work-concept_v1.0.md",
+          "content": "作品创意和读者。"
+        }
+      ],
+      "first_prompt": "Read work-concept_v1.0.md and panel-script_v1.0.md. Write a synopsis of [作品名称] in Simplified Chinese and compare printing it myself, a digital platform and a publisher. List what I must check for each.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先完成角色设定，避免重复描述。",
+    "每次要求四页脚本。",
+    "上传小尺寸图片进行检查。",
+    "先用一页测试风格，再完成全部。",
+    "汇报进度时只更新状态表。"
+  ],
+  "handoff_flow": [
+    "core：概念确认后，附到 characters。",
+    "characters：角色设定附到 script 和 artwork。",
+    "script：已确认的分格脚本转到 artwork。",
+    "artwork：完成的页面汇总到 publishing。",
+    "publishing：读者反馈和经验记录到 core。"
+  ]
+}

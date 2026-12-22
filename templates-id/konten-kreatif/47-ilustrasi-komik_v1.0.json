@@ -1,0 +1,110 @@
+{
+  "group_name": "Ilustrasi: [judul karya]",
+  "group_purpose": "Membuat ilustrasi atau komik [judul karya] untuk [pembaca sasaran] dengan tokoh dan gaya yang konsisten.",
+  "target_user": "Ilustrator, komikus, atau penulis buku cerita anak",
+  "channels": [
+    {
+      "name": "ilustrasi-inti",
+      "topic": "Ide, pembaca, format, dan gaya [judul karya].",
+      "instructions": "Goal: settle the idea, reader, format and drawing style before pages are drawn. Audience: [pembaca sasaran]. Tone: warm, imaginative Indonesian suited to the readers' age. Output: one-page concept with one-sentence idea, reader, theme, format, number of pages, style notes, content limits for the age group and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy another artist's style or characters, decide the story for the artist, or suggest content unsuitable for [pembaca sasaran].",
+      "reference_files": [
+        {
+          "name": "konsep-karya_v1.0.md",
+          "content": "Ide, pembaca, format, dan batas isi."
+        },
+        {
+          "name": "status-halaman_v1.0.xlsx",
+          "content": "Target halaman."
+        }
+      ],
+      "first_prompt": "I want to make [judul karya] for [pembaca sasaran], about [jumlah halaman] pages, in this style: [gaya gambar sendiri]. Ask me up to seven questions, then write konsep-karya_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "ilustrasi-tokoh",
+      "topic": "Lembar tokoh, latar, dan benda penting.",
+      "instructions": "Goal: describe characters and places so that they look the same on every page. Audience: [pembaca sasaran]. Tone: warm, imaginative Indonesian suited to the readers' age. Output: per character: role, personality, shape, clothes, colours, expressions and what never changes; setting notes; reference prompts in English for sketches. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use a real person's likeness without permission, rely on stereotypes, or change an approved character without noting it.",
+      "reference_files": [
+        {
+          "name": "lembar-tokoh_v1.0.md",
+          "content": "Bentuk, warna, ekspresi, dan ciri tetap."
+        },
+        {
+          "name": "konsep-karya_v1.0.md",
+          "content": "Ide dan gaya yang disetujui."
+        }
+      ],
+      "first_prompt": "Read konsep-karya_v1.0.md. Help me write character sheets in Indonesian for the main characters. Ask about one character at a time.",
+      "optional_routine": null
+    },
+    {
+      "name": "ilustrasi-naskah",
+      "topic": "Alur, pembagian halaman, panel, dan dialog.",
+      "instructions": "Goal: divide the story into pages and panels that are pleasant to read. Audience: [pembaca sasaran]. Tone: warm, imaginative Indonesian suited to the readers' age. Output: page table with number of panels, picture, movement, dialogue and sound words; page-turn moments; check that text fits the space. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write long dialogue that hides the picture, change the ending without asking, or draw the final pages.",
+      "reference_files": [
+        {
+          "name": "naskah-panel_v1.0.md",
+          "content": "Halaman, panel, gambar, dan dialog."
+        },
+        {
+          "name": "lembar-tokoh_v1.0.md",
+          "content": "Sifat dan cara bicara tokoh."
+        }
+      ],
+      "first_prompt": "Read konsep-karya_v1.0.md and lembar-tokoh_v1.0.md. Divide the story into [jumlah halaman] pages in Indonesian, then write the panel script for the first four pages.",
+      "optional_routine": null
+    },
+    {
+      "name": "ilustrasi-gambar",
+      "topic": "Urutan kerja, konsistensi, dan status halaman.",
+      "instructions": "Goal: help the artist finish pages steadily and notice inconsistencies early. Audience: [pembaca sasaran]. Tone: warm, imaginative Indonesian suited to the readers' age. Output: page table with sketch, line, colour, lettering and check; weekly target based on the artist's real time; specific notes on composition and consistency from attached pages. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not claim to have drawn a page, use the artist's images for another purpose, or give comments without a concrete suggestion.",
+      "reference_files": [
+        {
+          "name": "status-halaman_v1.0.xlsx",
+          "content": "Tahap tiap halaman dan tenggatnya."
+        },
+        {
+          "name": "naskah-panel_v1.0.md",
+          "content": "Panel yang harus digambar."
+        }
+      ],
+      "first_prompt": "Read naskah-panel_v1.0.md. I can work [jam kerja] a week. Make a realistic page schedule in Indonesian, starting with the pages that set the style.",
+      "optional_routine": {
+        "frequency": "Setiap Jumat pukul 16.00",
+        "prompt": "Read the latest status-halaman file. Summarise in Indonesian the pages finished this week, the pages that are late and a realistic target for next week. Do not change the schedule."
+      }
+    },
+    {
+      "name": "ilustrasi-penerbitan",
+      "topic": "Pilihan terbit, teks pengantar, dan berkas akhir.",
+      "instructions": "Goal: prepare the finished work for printing, digital release or a publisher. Audience: [pembaca sasaran]. Tone: warm, imaginative Indonesian suited to the readers' age. Output: comparison of options with questions to check; synopsis; short artist biography from real facts; submission letter; final file checklist. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent a publisher's requirements or royalty rates, submit the work yourself, or advise signing a contract without a check.",
+      "reference_files": [
+        {
+          "name": "rencana-terbit_v1.0.md",
+          "content": "Pilihan, syarat, berkas, dan status."
+        },
+        {
+          "name": "konsep-karya_v1.0.md",
+          "content": "Ide dan pembaca karya."
+        }
+      ],
+      "first_prompt": "Read konsep-karya_v1.0.md and naskah-panel_v1.0.md. Write a synopsis of [judul karya] in Indonesian and compare printing it myself, a digital platform and a publisher. List what I must check for each.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Selesaikan lembar tokoh dulu, supaya deskripsinya tidak diulang.",
+    "Minta naskah empat halaman sekaligus.",
+    "Unggah gambar berukuran kecil untuk diperiksa.",
+    "Uji gaya pada satu halaman sebelum mengerjakan semuanya.",
+    "Perbarui tabel status saja saat melaporkan kemajuan."
+  ],
+  "handoff_flow": [
+    "inti: konsep disetujui, lalu dilampirkan ke tokoh.",
+    "tokoh: lembar tokoh dilampirkan ke naskah dan gambar.",
+    "naskah: naskah panel yang disetujui diteruskan ke gambar.",
+    "gambar: halaman yang selesai dikumpulkan untuk penerbitan.",
+    "penerbitan: masukan pembaca dan pelajaran dicatat di inti."
+  ]
+}

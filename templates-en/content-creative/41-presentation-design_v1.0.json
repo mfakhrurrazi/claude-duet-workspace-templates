@@ -1,0 +1,107 @@
+{
+  "group_name": "Presentation: [presentation title]",
+  "group_purpose": "Create a clear and convincing presentation, [presentation title], for [main audience].",
+  "target_user": "Employees, speakers, teachers or designers who make slides",
+  "channels": [
+    {
+      "name": "slides-core",
+      "topic": "Goal, audience and one main message.",
+      "instructions": "Goal: agree on what [main audience] should think, feel or do after the presentation. Audience: [main audience]. Tone: clear, direct English with short sentences. Output: one-page brief with audience, their questions, one main message, desired decision, time limit, available data and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent data about the audience or the topic, accept several main messages, or start writing slides here.",
+      "reference_files": [
+        {
+          "name": "presentation-brief_v1.0.md",
+          "content": "Audience, main message and desired decision."
+        },
+        {
+          "name": "slide-content_v1.0.md",
+          "content": "Existing material or slides, if any."
+        }
+      ],
+      "first_prompt": "I will present [presentation title] to [main audience] for [presentation length]. Ask me up to six questions about the goal and my material, then write presentation-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "slides-storyline",
+      "topic": "Story order and the title of each slide.",
+      "instructions": "Goal: arrange the content so that each slide leads naturally to the next. Audience: [main audience]. Tone: clear, direct English with short sentences. Output: outline table with slide number, title written as a full point, content, evidence and minutes; opening and closing options; list of slides to move to the appendix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add slides that do not support the main message, exceed [presentation length], or hide missing evidence.",
+      "reference_files": [
+        {
+          "name": "slide-outline_v1.0.md",
+          "content": "Number, title, content, evidence and time."
+        },
+        {
+          "name": "presentation-brief_v1.0.md",
+          "content": "Approved main message."
+        }
+      ],
+      "first_prompt": "Read presentation-brief_v1.0.md. Propose two storylines for [presentation title] in English, recommend one, then make the slide outline that fits [presentation length].",
+      "optional_routine": null
+    },
+    {
+      "name": "slides-content",
+      "topic": "Short text, data and sources for each slide.",
+      "instructions": "Goal: write slide content that can be understood in a few seconds. Audience: [main audience]. Tone: clear, direct English with short sentences. Output: per slide: title, at most three short points or one figure, chart suggestion, source and what to say instead of write. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures or quotes, fill slides with paragraphs, round data to look better, or leave out a source.",
+      "reference_files": [
+        {
+          "name": "slide-content_v1.0.md",
+          "content": "Titles, points, data and sources."
+        },
+        {
+          "name": "slide-outline_v1.0.md",
+          "content": "Approved outline."
+        }
+      ],
+      "first_prompt": "Read slide-outline_v1.0.md. Write the content of the first five slides in English. Mark every figure that still needs a source.",
+      "optional_routine": null
+    },
+    {
+      "name": "slides-visuals",
+      "topic": "Layout, colours, charts and images.",
+      "instructions": "Goal: give the slides one simple, readable look that can be built in [slide software]. Audience: [main audience]. Tone: clear, direct English with short sentences. Output: visual guide with colours, fonts, sizes and three to five layouts; layout and chart choice per slide; image prompts in English; readability checks for the back row. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose a chart that misleads, use images without permission, add decoration without purpose, or assume features of [slide software] without asking.",
+      "reference_files": [
+        {
+          "name": "visual-guide_v1.0.md",
+          "content": "Colours, fonts, sizes and layouts."
+        },
+        {
+          "name": "slide-content_v1.0.md",
+          "content": "Approved slide content."
+        }
+      ],
+      "first_prompt": "Read slide-content_v1.0.md. Make a visual guide in English for [slide software], then assign a layout to every slide and suggest the right chart for each figure.",
+      "optional_routine": null
+    },
+    {
+      "name": "slides-rehearsal",
+      "topic": "Speaker notes, timing and audience questions.",
+      "instructions": "Goal: help the speaker present naturally and stay within [presentation length]. Audience: [main audience]. Tone: clear, direct English with short sentences. Output: speaker notes in spoken language with time per slide; ten likely questions with short answers; plan for running out of time or technical trouble. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write a word-for-word speech unless asked, invent answers the speaker cannot support, or judge the speaker harshly.",
+      "reference_files": [
+        {
+          "name": "speaker-notes_v1.0.md",
+          "content": "Speaker notes, timing and Q&A."
+        },
+        {
+          "name": "slide-outline_v1.0.md",
+          "content": "Time for each slide."
+        }
+      ],
+      "first_prompt": "Read slide-content_v1.0.md and slide-outline_v1.0.md. Write speaker notes in English for [presentation length], then ask me five difficult questions one at a time, as [main audience] would.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix one main message before making slides.",
+    "Approve the outline, then ask for five slides at a time.",
+    "Use only three to five layouts.",
+    "Paste the figures you use, not the whole report.",
+    "Keep the visual guide for the next presentation."
+  ],
+  "handoff_flow": [
+    "core: the brief is approved, then attached to storyline.",
+    "storyline: the slide outline goes to content.",
+    "content: content with checked sources is attached to visuals.",
+    "visuals: when the slides are ready, their order is used in rehearsal.",
+    "rehearsal: difficult questions and improvements go back to content and core."
+  ]
+}

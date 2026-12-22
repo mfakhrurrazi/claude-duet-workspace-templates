@@ -1,0 +1,110 @@
+{
+  "group_name": "Illustration: [title of the work]",
+  "group_purpose": "Create illustrations or a comic, [title of the work], for [target readers] with consistent characters and style.",
+  "target_user": "Illustrators, comic artists or children's book authors",
+  "channels": [
+    {
+      "name": "illustration-core",
+      "topic": "Idea, readers, format and style of [title of the work].",
+      "instructions": "Goal: settle the idea, reader, format and drawing style before pages are drawn. Audience: [target readers]. Tone: warm, imaginative English suited to the readers' age. Output: one-page concept with one-sentence idea, reader, theme, format, number of pages, style notes, content limits for the age group and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another artist's style or characters, decide the story for the artist, or suggest content unsuitable for [target readers].",
+      "reference_files": [
+        {
+          "name": "work-concept_v1.0.md",
+          "content": "Idea, readers, format and content limits."
+        },
+        {
+          "name": "page-status_v1.0.xlsx",
+          "content": "Page target."
+        }
+      ],
+      "first_prompt": "I want to make [title of the work] for [target readers], about [number of pages] pages, in this style: [your own drawing style]. Ask me up to seven questions, then write work-concept_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "illustration-characters",
+      "topic": "Character sheets, settings and key objects.",
+      "instructions": "Goal: describe characters and places so that they look the same on every page. Audience: [target readers]. Tone: warm, imaginative English suited to the readers' age. Output: per character: role, personality, shape, clothes, colours, expressions and what never changes; setting notes; reference prompts in English for sketches. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use a real person's likeness without permission, rely on stereotypes, or change an approved character without noting it.",
+      "reference_files": [
+        {
+          "name": "character-sheet_v1.0.md",
+          "content": "Shape, colours, expressions and fixed features."
+        },
+        {
+          "name": "work-concept_v1.0.md",
+          "content": "Approved idea and style."
+        }
+      ],
+      "first_prompt": "Read work-concept_v1.0.md. Help me write character sheets in English for the main characters. Ask about one character at a time.",
+      "optional_routine": null
+    },
+    {
+      "name": "illustration-script",
+      "topic": "Plot, page breakdown, panels and dialogue.",
+      "instructions": "Goal: divide the story into pages and panels that are pleasant to read. Audience: [target readers]. Tone: warm, imaginative English suited to the readers' age. Output: page table with number of panels, picture, movement, dialogue and sound words; page-turn moments; check that text fits the space. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write long dialogue that hides the picture, change the ending without asking, or draw the final pages.",
+      "reference_files": [
+        {
+          "name": "panel-script_v1.0.md",
+          "content": "Pages, panels, pictures and dialogue."
+        },
+        {
+          "name": "character-sheet_v1.0.md",
+          "content": "Personality and way of speaking."
+        }
+      ],
+      "first_prompt": "Read work-concept_v1.0.md and character-sheet_v1.0.md. Divide the story into [number of pages] pages in English, then write the panel script for the first four pages.",
+      "optional_routine": null
+    },
+    {
+      "name": "illustration-artwork",
+      "topic": "Work order, consistency and page status.",
+      "instructions": "Goal: help the artist finish pages steadily and notice inconsistencies early. Audience: [target readers]. Tone: warm, imaginative English suited to the readers' age. Output: page table with sketch, line, colour, lettering and check; weekly target based on the artist's real time; specific notes on composition and consistency from attached pages. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim to have drawn a page, use the artist's images for another purpose, or give comments without a concrete suggestion.",
+      "reference_files": [
+        {
+          "name": "page-status_v1.0.xlsx",
+          "content": "Stage and due date for each page."
+        },
+        {
+          "name": "panel-script_v1.0.md",
+          "content": "Panels to be drawn."
+        }
+      ],
+      "first_prompt": "Read panel-script_v1.0.md. I can work [hours available] a week. Make a realistic page schedule in English, starting with the pages that set the style.",
+      "optional_routine": {
+        "frequency": "Every Friday at 16:00",
+        "prompt": "Read the latest page-status file. Summarise in English the pages finished this week, the pages that are late and a realistic target for next week. Do not change the schedule."
+      }
+    },
+    {
+      "name": "illustration-publishing",
+      "topic": "Publishing options, introduction text and final files.",
+      "instructions": "Goal: prepare the finished work for printing, digital release or a publisher. Audience: [target readers]. Tone: warm, imaginative English suited to the readers' age. Output: comparison of options with questions to check; synopsis; short artist biography from real facts; submission letter; final file checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a publisher's requirements or royalty rates, submit the work yourself, or advise signing a contract without a check.",
+      "reference_files": [
+        {
+          "name": "publishing-plan_v1.0.md",
+          "content": "Options, requirements, files and status."
+        },
+        {
+          "name": "work-concept_v1.0.md",
+          "content": "Idea and readers of the work."
+        }
+      ],
+      "first_prompt": "Read work-concept_v1.0.md and panel-script_v1.0.md. Write a synopsis of [title of the work] in English and compare printing it myself, a digital platform and a publisher. List what I must check for each.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Finish the character sheets first, so that descriptions are not repeated.",
+    "Ask for the script four pages at a time.",
+    "Upload small images for checking.",
+    "Test the style on one page before doing all of them.",
+    "Update only the status table when reporting progress."
+  ],
+  "handoff_flow": [
+    "core: the concept is approved, then attached to characters.",
+    "characters: the character sheets are attached to script and artwork.",
+    "script: the approved panel script goes to artwork.",
+    "artwork: finished pages are collected for publishing.",
+    "publishing: readers' feedback and lessons are recorded in core."
+  ]
+}

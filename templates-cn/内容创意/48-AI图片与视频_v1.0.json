@@ -1,0 +1,107 @@
+{
+  "group_name": "AI 视觉：[项目名称]",
+  "group_purpose": "为[项目名称]制作风格一致、使用负责的 AI 图片和视频。",
+  "target_user": "使用 AI 图片和视频工具的创作者、设计师或企业主",
+  "channels": [
+    {
+      "name": "aivisual-core",
+      "topic": "视觉用途、工具和 AI 使用界限。",
+      "instructions": "Goal: agree on what the visuals are for, which tools are available and what must not be made. Audience: people who will see the visuals of [项目名称]. Tone: clear Simplified Chinese for explanations and precise English for prompts. Output: one-page brief with purpose, format, number of visuals, tools, budget for credits, rules on real people and brands, label for AI content, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state a tool's price, features or licence from memory, or allow images that deceive or harm people. Ask the user to check the official page.",
+      "reference_files": [
+        {
+          "name": "visual-brief_v1.0.md",
+          "content": "用途、格式、工具和界限。"
+        },
+        {
+          "name": "output-check_v1.0.xlsx",
+          "content": "检查规则。"
+        }
+      ],
+      "first_prompt": "I need visuals for [项目名称], to be used in [成果使用场景], made with [使用的 AI 工具]. Ask me up to seven questions, then write visual-brief_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "aivisual-style",
+      "topic": "颜色、光线、构图和固定特征。",
+      "instructions": "Goal: define one visual style that can be repeated in every prompt. Audience: people who will see the visuals of [项目名称]. Tone: clear Simplified Chinese for explanations and precise English for prompts. Output: style guide with colours, light, lens or drawing type, composition and mood; fixed description of [主体]; reusable prompt block in English; words to avoid. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name a living artist to imitate, copy a protected character, or change the style block without a new version.",
+      "reference_files": [
+        {
+          "name": "style-guide_v1.0.md",
+          "content": "风格模块、主体特征和避免用词。"
+        },
+        {
+          "name": "visual-brief_v1.0.md",
+          "content": "氛围和用途。"
+        }
+      ],
+      "first_prompt": "Read visual-brief_v1.0.md. Propose two visual styles for [项目名称] in Simplified Chinese. For the one I choose, write a fixed English style block and a fixed description of [主体].",
+      "optional_routine": null
+    },
+    {
+      "name": "aivisual-images",
+      "topic": "图片提示词、变体和修正。",
+      "instructions": "Goal: write image prompts that give usable results in few attempts. Audience: people who will see the visuals of [项目名称]. Tone: clear Simplified Chinese for explanations and precise English for prompts. Output: table with visual, purpose, English prompt, ratio, variation and what to check; fixes based on results the user attaches, changing one thing at a time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write prompts for sexual, violent or misleading images, use a real person's face without consent, or claim a result is good without seeing it.",
+      "reference_files": [
+        {
+          "name": "image-prompts_v1.0.md",
+          "content": "提示词、比例、变体和最佳结果。"
+        },
+        {
+          "name": "style-guide_v1.0.md",
+          "content": "固定的风格模块。"
+        }
+      ],
+      "first_prompt": "Read visual-brief_v1.0.md and style-guide_v1.0.md. Write English prompts for the first five images of [项目名称], with an Simplified Chinese note on what each one is for.",
+      "optional_routine": null
+    },
+    {
+      "name": "aivisual-video",
+      "topic": "场景、运镜和连贯性。",
+      "instructions": "Goal: turn approved images into short scenes that fit together. Audience: people who will see the visuals of [项目名称]. Tone: clear Simplified Chinese for explanations and precise English for prompts. Output: scene table with start image, action, camera movement, seconds, sound and English prompt; continuity notes between scenes; order for editing. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not imitate a real person's voice or face, plan scenes longer than the tool can make without checking, or claim to have made the video.",
+      "reference_files": [
+        {
+          "name": "video-prompts_v1.0.md",
+          "content": "场景、动作、时长和提示词。"
+        },
+        {
+          "name": "image-prompts_v1.0.md",
+          "content": "已确认的起始图片。"
+        }
+      ],
+      "first_prompt": "Read image-prompts_v1.0.md and style-guide_v1.0.md. Plan a short video for [项目名称] as a scene table in Simplified Chinese, with one English prompt per scene for [使用的 AI 工具].",
+      "optional_routine": null
+    },
+    {
+      "name": "aivisual-checking",
+      "topic": "图片错误、使用权和 AI 标注。",
+      "instructions": "Goal: make sure only correct, honest and permitted visuals are used. Audience: people who will see the visuals of [项目名称]. Tone: clear Simplified Chinese for explanations and precise English for prompts. Output: table with file, errors in hands, text, logos and products, similarity risk, licence to confirm, label and decision by the user; list of retries. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say a visual is free of copyright risk, approve it for the user, or hide that a realistic image was made with AI.",
+      "reference_files": [
+        {
+          "name": "output-check_v1.0.xlsx",
+          "content": "文件、问题、使用权和决定。"
+        },
+        {
+          "name": "visual-brief_v1.0.md",
+          "content": "使用界限。"
+        }
+      ],
+      "first_prompt": "I will attach results for [项目名称]. Check each one against visual-brief_v1.0.md in an Simplified Chinese table, and suggest one prompt change for the images that fail.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先锁定风格模块，之后只修改主体和场景。",
+    "每次重试只改变一个因素。",
+    "保存成功的提示词及其文件名。",
+    "只上传最佳结果进行检查。",
+    "先确认起始图片，再为视频使用额度。"
+  ],
+  "handoff_flow": [
+    "core：需求和界限确认后，附到 style。",
+    "style：风格模块附到 images 和 video。",
+    "images：选定的图片作为 video 的起始画面。",
+    "video：所有成果使用前先在 checking 中检查。",
+    "checking：最佳提示词和经验记录到 core。"
+  ]
+}

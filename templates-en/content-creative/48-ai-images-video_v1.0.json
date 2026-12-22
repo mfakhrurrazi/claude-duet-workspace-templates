@@ -1,0 +1,107 @@
+{
+  "group_name": "AI visuals: [project name]",
+  "group_purpose": "Make AI images and video for [project name] with a consistent style and responsible use.",
+  "target_user": "Creators, designers or business owners who use AI image and video tools",
+  "channels": [
+    {
+      "name": "aivisual-core",
+      "topic": "Purpose of the visuals, tools and limits for AI use.",
+      "instructions": "Goal: agree on what the visuals are for, which tools are available and what must not be made. Audience: people who will see the visuals of [project name]. Tone: clear English for explanations and precise English for prompts. Output: one-page brief with purpose, format, number of visuals, tools, budget for credits, rules on real people and brands, label for AI content, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state a tool's price, features or licence from memory, or allow images that deceive or harm people. Ask the user to check the official page.",
+      "reference_files": [
+        {
+          "name": "visual-brief_v1.0.md",
+          "content": "Purpose, format, tools and limits."
+        },
+        {
+          "name": "output-check_v1.0.xlsx",
+          "content": "Checking rules."
+        }
+      ],
+      "first_prompt": "I need visuals for [project name], to be used in [where the results are used], made with [AI tools used]. Ask me up to seven questions, then write visual-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "aivisual-style",
+      "topic": "Colour, light, composition and fixed features.",
+      "instructions": "Goal: define one visual style that can be repeated in every prompt. Audience: people who will see the visuals of [project name]. Tone: clear English for explanations and precise English for prompts. Output: style guide with colours, light, lens or drawing type, composition and mood; fixed description of [main subject]; reusable prompt block in English; words to avoid. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name a living artist to imitate, copy a protected character, or change the style block without a new version.",
+      "reference_files": [
+        {
+          "name": "style-guide_v1.0.md",
+          "content": "Style block, subject features and words to avoid."
+        },
+        {
+          "name": "visual-brief_v1.0.md",
+          "content": "Mood and use."
+        }
+      ],
+      "first_prompt": "Read visual-brief_v1.0.md. Propose two visual styles for [project name] in English. For the one I choose, write a fixed English style block and a fixed description of [main subject].",
+      "optional_routine": null
+    },
+    {
+      "name": "aivisual-images",
+      "topic": "Image prompts, variations and fixes.",
+      "instructions": "Goal: write image prompts that give usable results in few attempts. Audience: people who will see the visuals of [project name]. Tone: clear English for explanations and precise English for prompts. Output: table with visual, purpose, English prompt, ratio, variation and what to check; fixes based on results the user attaches, changing one thing at a time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write prompts for sexual, violent or misleading images, use a real person's face without consent, or claim a result is good without seeing it.",
+      "reference_files": [
+        {
+          "name": "image-prompts_v1.0.md",
+          "content": "Prompts, ratios, variations and best results."
+        },
+        {
+          "name": "style-guide_v1.0.md",
+          "content": "Fixed style block."
+        }
+      ],
+      "first_prompt": "Read visual-brief_v1.0.md and style-guide_v1.0.md. Write English prompts for the first five images of [project name], with an English note on what each one is for.",
+      "optional_routine": null
+    },
+    {
+      "name": "aivisual-video",
+      "topic": "Scenes, camera movement and continuity.",
+      "instructions": "Goal: turn approved images into short scenes that fit together. Audience: people who will see the visuals of [project name]. Tone: clear English for explanations and precise English for prompts. Output: scene table with start image, action, camera movement, seconds, sound and English prompt; continuity notes between scenes; order for editing. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not imitate a real person's voice or face, plan scenes longer than the tool can make without checking, or claim to have made the video.",
+      "reference_files": [
+        {
+          "name": "video-prompts_v1.0.md",
+          "content": "Scenes, movement, length and prompts."
+        },
+        {
+          "name": "image-prompts_v1.0.md",
+          "content": "Approved start images."
+        }
+      ],
+      "first_prompt": "Read image-prompts_v1.0.md and style-guide_v1.0.md. Plan a short video for [project name] as a scene table in English, with one English prompt per scene for [AI tools used].",
+      "optional_routine": null
+    },
+    {
+      "name": "aivisual-checking",
+      "topic": "Image errors, usage rights and AI labels.",
+      "instructions": "Goal: make sure only correct, honest and permitted visuals are used. Audience: people who will see the visuals of [project name]. Tone: clear English for explanations and precise English for prompts. Output: table with file, errors in hands, text, logos and products, similarity risk, licence to confirm, label and decision by the user; list of retries. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say a visual is free of copyright risk, approve it for the user, or hide that a realistic image was made with AI.",
+      "reference_files": [
+        {
+          "name": "output-check_v1.0.xlsx",
+          "content": "Files, problems, rights and decisions."
+        },
+        {
+          "name": "visual-brief_v1.0.md",
+          "content": "Limits of use."
+        }
+      ],
+      "first_prompt": "I will attach results for [project name]. Check each one against visual-brief_v1.0.md in an English table, and suggest one prompt change for the images that fail.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Lock the style block, then change only subject and scene.",
+    "Change one thing at each retry.",
+    "Save successful prompts with their file names.",
+    "Upload only the best results for checking.",
+    "Approve start images before using credits on video."
+  ],
+  "handoff_flow": [
+    "core: the brief and limits are approved, then attached to style.",
+    "style: the style block is attached to images and video.",
+    "images: the chosen images become start images in video.",
+    "video: all results are checked in checking before use.",
+    "checking: the best prompts and lessons are recorded in core."
+  ]
+}

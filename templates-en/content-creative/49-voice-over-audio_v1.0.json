@@ -1,0 +1,107 @@
+{
+  "group_name": "Voice over: [project name] - [client name]",
+  "group_purpose": "Prepare, record and deliver the voice recording of [project name] for [client name].",
+  "target_user": "Voice artists, audiobook narrators or audio editors",
+  "channels": [
+    {
+      "name": "voice-core",
+      "topic": "Voice character, use, length and usage rights.",
+      "instructions": "Goal: agree on the voice, pace, use and rights before recording. Audience: [client name] and the listeners of [project name]. Tone: natural English that sounds good when read aloud. Output: one-page brief with listener, voice character, pace, sample references, length, usage rights and period, file type, correction limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not quote a rate without the voice artist, agree to the voice being used to train or clone AI, or guess the usage rights.",
+      "reference_files": [
+        {
+          "name": "voice-brief_v1.0.md",
+          "content": "Character, pace, use and usage rights."
+        },
+        {
+          "name": "audio-handover_v1.0.md",
+          "content": "Requested file type."
+        }
+      ],
+      "first_prompt": "[client name] needs a voice over for [project name], about [recording length]. List the questions I should ask, including usage rights and AI use, then write voice-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "voice-script",
+      "topic": "Breath marks, pronunciation and emphasis.",
+      "instructions": "Goal: prepare the script so that it can be read smoothly in one sitting. Audience: [client name] and the listeners of [project name]. Tone: natural English that sounds good when read aloud. Output: script divided into numbered short sections with pauses, emphasis and reading time; pronunciation list for names and foreign words with a source or a question; suggested fixes for sentences hard to say. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the client's meaning or facts, guess the pronunciation of a name, or hide edits to the script.",
+      "reference_files": [
+        {
+          "name": "reading-script_v1.0.md",
+          "content": "Numbered sections, pauses and emphasis."
+        },
+        {
+          "name": "voice-brief_v1.0.md",
+          "content": "Pace and voice character."
+        }
+      ],
+      "first_prompt": "Read voice-brief_v1.0.md. I will paste the client's script. Mark pauses and emphasis in English, count the reading time, and list words whose pronunciation I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "voice-recording",
+      "topic": "Room setup, warm-up and take notes.",
+      "instructions": "Goal: help the voice artist record consistently with [microphone and software]. Audience: [client name] and the listeners of [project name]. Tone: natural English that sounds good when read aloud. Output: checklist for room, microphone distance, water and test recording; short warm-up; three ways to read the opening line; table for take notes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim to have heard a recording that was not attached, promise studio quality from any room, or give medical advice for voice problems.",
+      "reference_files": [
+        {
+          "name": "take-log_v1.0.xlsx",
+          "content": "Section, best take and problems."
+        },
+        {
+          "name": "reading-script_v1.0.md",
+          "content": "Ready-to-read script."
+        }
+      ],
+      "first_prompt": "Read reading-script_v1.0.md. Make a recording checklist for [microphone and software] and describe three ways to read the opening in English. Give me an empty take table to fill in.",
+      "optional_routine": null
+    },
+    {
+      "name": "voice-editing",
+      "topic": "Clean-up, pace and pick-up lines.",
+      "instructions": "Goal: plan clean, natural editing that keeps the voice alive. Audience: [client name] and the listeners of [project name]. Tone: natural English that sounds good when read aloud. Output: ordered editing steps for [microphone and software]; table with timestamp, problem and fix; list of lines to record again; checks for clicks, breaths and even volume. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not cut words that change the meaning, claim to have edited the audio, or guess the client's loudness target. Ask for the required specification.",
+      "reference_files": [
+        {
+          "name": "audio-edit-notes_v1.0.md",
+          "content": "Timestamps, problems and fixes."
+        },
+        {
+          "name": "take-log_v1.0.xlsx",
+          "content": "Best take of each section."
+        }
+      ],
+      "first_prompt": "Read take-log_v1.0.xlsx. Make an editing plan in English for [microphone and software] and a list of lines to record again, sorted by section number.",
+      "optional_routine": null
+    },
+    {
+      "name": "voice-handover",
+      "topic": "File versions, corrections and message to the client.",
+      "instructions": "Goal: deliver the right files and handle corrections fairly. Audience: [client name] and the listeners of [project name]. Tone: natural English that sounds good when read aloud. Output: file table with name, format, length and use; final listening checklist; handover message with usage rights and correction limit; table that separates reading mistakes from script changes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send files, accept unlimited corrections, or publish the recording as a sample without permission.",
+      "reference_files": [
+        {
+          "name": "audio-handover_v1.0.md",
+          "content": "File names, formats, rights and corrections."
+        },
+        {
+          "name": "audio-edit-notes_v1.0.md",
+          "content": "Checked recording."
+        }
+      ],
+      "first_prompt": "Read voice-brief_v1.0.md. Make a file list, a final listening checklist and a handover message for [client name] in English, with the agreed usage rights.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Get the client's final script before marking pauses.",
+    "Number each section, so that corrections are easy to refer to.",
+    "Keep the pronunciation list for the same client.",
+    "Note problems by timestamp instead of uploading all audio.",
+    "Use one setup checklist for every session."
+  ],
+  "handoff_flow": [
+    "core: the brief and usage rights are approved, then attached to script.",
+    "script: the ready-to-read script goes to recording.",
+    "recording: the take notes are attached to editing.",
+    "editing: the clean audio goes to handover.",
+    "handover: corrections and lessons are recorded in core."
+  ]
+}

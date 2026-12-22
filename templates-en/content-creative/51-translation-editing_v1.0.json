@@ -1,0 +1,107 @@
+{
+  "group_name": "Translation: [title of the text] - [client name]",
+  "group_purpose": "Translate and edit [title of the text] from [source language] into [target language] for [client name].",
+  "target_user": "Translators, text editors or subtitle writers",
+  "channels": [
+    {
+      "name": "translation-core",
+      "topic": "Purpose, readers, style and confidentiality.",
+      "instructions": "Goal: agree on purpose, reader, style and confidentiality before translating. Audience: readers of [title of the text] in [target language]. Tone: natural [target language] that keeps the voice of the original; notes to the user in English. Output: one-page brief with purpose, reader, formality, region, format, length, due date, items not to translate, confidentiality rule and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accept a confidential text here without the client's permission, promise a certified translation, or guess the style.",
+      "reference_files": [
+        {
+          "name": "translation-brief_v1.0.md",
+          "content": "Readers, style, format and confidentiality."
+        },
+        {
+          "name": "translation-handover_v1.0.md",
+          "content": "Requested file format."
+        }
+      ],
+      "first_prompt": "[client name] wants [title of the text] translated from [source language] into [target language]. Ask me up to seven questions about reader, style and confidentiality, then write translation-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "translation-glossary",
+      "topic": "Standard terms, names and word choices.",
+      "instructions": "Goal: decide key terms once and use them in the whole text. Audience: readers of [title of the text] in [target language]. Tone: natural [target language] that keeps the voice of the original; notes to the user in English. Output: table with source term, chosen translation, alternatives, reason, reference link and approval status; list of names, units and abbreviations. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a reference, present an uncertain term as standard, or change an approved term without marking it.",
+      "reference_files": [
+        {
+          "name": "glossary_v1.0.xlsx",
+          "content": "Terms, translations, references and status."
+        },
+        {
+          "name": "translation-brief_v1.0.md",
+          "content": "Subject and readers of the text."
+        }
+      ],
+      "first_prompt": "Read translation-brief_v1.0.md. I will paste a sample of [title of the text]. Make a glossary of the 20 most important terms and explain difficult choices in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "translation-translate",
+      "topic": "Translation by section and questions of meaning.",
+      "instructions": "Goal: translate section by section with the full meaning and natural sentences. Audience: readers of [title of the text] in [target language]. Tone: natural [target language] that keeps the voice of the original; notes to the user in English. Output: translation with the same numbering and format; short translator's notes; questions about unclear or possibly wrong passages; list of new terms. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not leave out, add or soften content, translate protected names, guess an unclear passage without marking it, or correct the author's facts silently.",
+      "reference_files": [
+        {
+          "name": "translation_v1.0.md",
+          "content": "Numbered translation and notes."
+        },
+        {
+          "name": "glossary_v1.0.xlsx",
+          "content": "Approved terms."
+        }
+      ],
+      "first_prompt": "Read translation-brief_v1.0.md and glossary_v1.0.xlsx. Translate the section I paste into [target language], keep the numbering, and list your questions in English at the end.",
+      "optional_routine": null
+    },
+    {
+      "name": "translation-review",
+      "topic": "Completeness, meaning, spelling and consistency.",
+      "instructions": "Goal: find mistakes by comparing the translation with the original. Audience: readers of [title of the text] in [target language]. Tone: natural [target language] that keeps the voice of the original; notes to the user in English. Output: table with section, problem, type, suggestion and importance; checks for missing text, numbers, names and terms; places where a native speaker should decide. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a translation error-free, change style only by personal taste, or replace review by a native speaker or subject expert.",
+      "reference_files": [
+        {
+          "name": "review-notes_v1.0.md",
+          "content": "Sections, problems, suggestions and decisions."
+        },
+        {
+          "name": "translation_v1.0.md",
+          "content": "Translation under review."
+        }
+      ],
+      "first_prompt": "Read translation_v1.0.md and glossary_v1.0.xlsx. Compare them with the original I paste, list mistakes in English from most to least important, and do not change anything before I decide.",
+      "optional_routine": null
+    },
+    {
+      "name": "translation-handover",
+      "topic": "Layout, final version and message to the client.",
+      "instructions": "Goal: deliver a complete translation in the agreed format. Audience: readers of [title of the text] in [target language]. Tone: natural [target language] that keeps the voice of the original; notes to the user in English. Output: final checklist for headings, tables, captions, links and line breaks; file list; handover message with open questions and translator's notes; updated glossary for the next job. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send files, hide open questions, or keep a confidential text longer than agreed.",
+      "reference_files": [
+        {
+          "name": "translation-handover_v1.0.md",
+          "content": "Files, versions, questions and status."
+        },
+        {
+          "name": "review-notes_v1.0.md",
+          "content": "Review decisions."
+        }
+      ],
+      "first_prompt": "Read translation-brief_v1.0.md and review-notes_v1.0.md. Make a final checklist and a handover message for [client name] in English, and list the questions that are still open.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the glossary before translating the whole text.",
+    "Send the text in sections with fixed numbers.",
+    "Collect questions for the client in one message.",
+    "Reuse the glossary for the same client.",
+    "Start a new chat after each chapter."
+  ],
+  "handoff_flow": [
+    "core: the brief and confidentiality are approved, then a sample goes to glossary.",
+    "glossary: approved terms are attached to translate.",
+    "translate: each finished section goes to review.",
+    "review: corrections decided by the translator go to handover.",
+    "handover: client feedback updates glossary and core."
+  ]
+}

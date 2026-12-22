@@ -388,6 +388,168 @@
       "version": "1.0",
       "prefix": "brand",
       "category": "digital-marketing"
+    },
+    {
+      "number": 39,
+      "slug": "graphic-design",
+      "title": "Graphic Design",
+      "file": "content-creative/39-graphic-design_v1.0.json",
+      "version": "1.0",
+      "prefix": "design",
+      "category": "content-creative"
+    },
+    {
+      "number": 40,
+      "slug": "video-editing",
+      "title": "Video Editing",
+      "file": "content-creative/40-video-editing_v1.0.json",
+      "version": "1.0",
+      "prefix": "videoedit",
+      "category": "content-creative"
+    },
+    {
+      "number": 41,
+      "slug": "presentation-design",
+      "title": "Presentation Design",
+      "file": "content-creative/41-presentation-design_v1.0.json",
+      "version": "1.0",
+      "prefix": "slides",
+      "category": "content-creative"
+    },
+    {
+      "number": 42,
+      "slug": "video-production",
+      "title": "Video Production",
+      "file": "content-creative/42-video-production_v1.0.json",
+      "version": "1.0",
+      "prefix": "shoot",
+      "category": "content-creative"
+    },
+    {
+      "number": 43,
+      "slug": "photography-photo-editing",
+      "title": "Photography and Photo Editing",
+      "file": "content-creative/43-photography-photo-editing_v1.0.json",
+      "version": "1.0",
+      "prefix": "photo",
+      "category": "content-creative"
+    },
+    {
+      "number": 44,
+      "slug": "product-packaging-design",
+      "title": "Product and Packaging Design",
+      "file": "content-creative/44-product-packaging-design_v1.0.json",
+      "version": "1.0",
+      "prefix": "packaging",
+      "category": "content-creative"
+    },
+    {
+      "number": 45,
+      "slug": "animation-motion-graphics",
+      "title": "Animation and Motion Graphics",
+      "file": "content-creative/45-animation-motion-graphics_v1.0.json",
+      "version": "1.0",
+      "prefix": "animation",
+      "category": "content-creative"
+    },
+    {
+      "number": 46,
+      "slug": "logo-design",
+      "title": "Logo Design",
+      "file": "content-creative/46-logo-design_v1.0.json",
+      "version": "1.0",
+      "prefix": "logo",
+      "category": "content-creative"
+    },
+    {
+      "number": 47,
+      "slug": "illustration-comics",
+      "title": "Illustration and Comics",
+      "file": "content-creative/47-illustration-comics_v1.0.json",
+      "version": "1.0",
+      "prefix": "illustration",
+      "category": "content-creative"
+    },
+    {
+      "number": 48,
+      "slug": "ai-images-video",
+      "title": "AI Images and Video",
+      "file": "content-creative/48-ai-images-video_v1.0.json",
+      "version": "1.0",
+      "prefix": "aivisual",
+      "category": "content-creative"
+    },
+    {
+      "number": 49,
+      "slug": "voice-over-audio",
+      "title": "Voice Over and Audio",
+      "file": "content-creative/49-voice-over-audio_v1.0.json",
+      "version": "1.0",
+      "prefix": "voice",
+      "category": "content-creative"
+    },
+    {
+      "number": 50,
+      "slug": "freelance-writing",
+      "title": "Freelance Writing and Commissioned Articles",
+      "file": "content-creative/50-freelance-writing_v1.0.json",
+      "version": "1.0",
+      "prefix": "writer",
+      "category": "content-creative"
+    },
+    {
+      "number": 51,
+      "slug": "translation-editing",
+      "title": "Translation and Editing",
+      "file": "content-creative/51-translation-editing_v1.0.json",
+      "version": "1.0",
+      "prefix": "translation",
+      "category": "content-creative"
+    },
+    {
+      "number": 52,
+      "slug": "fashion-design-collection",
+      "title": "Fashion Design and Clothing Collection",
+      "file": "content-creative/52-fashion-design-collection_v1.0.json",
+      "version": "1.0",
+      "prefix": "fashion",
+      "category": "content-creative"
+    },
+    {
+      "number": 53,
+      "slug": "culinary-recipes-menu",
+      "title": "Culinary: Recipes and Menu",
+      "file": "content-creative/53-culinary-recipes-menu_v1.0.json",
+      "version": "1.0",
+      "prefix": "culinary",
+      "category": "content-creative"
+    },
+    {
+      "number": 54,
+      "slug": "crafts-handmade",
+      "title": "Crafts and Handmade Goods",
+      "file": "content-creative/54-crafts-handmade_v1.0.json",
+      "version": "1.0",
+      "prefix": "craft",
+      "category": "content-creative"
+    },
+    {
+      "number": 55,
+      "slug": "podcast",
+      "title": "Podcast",
+      "file": "content-creative/55-podcast_v1.0.json",
+      "version": "1.0",
+      "prefix": "podcast",
+      "category": "content-creative"
+    },
+    {
+      "number": 56,
+      "slug": "novel-fiction-writing",
+      "title": "Novel and Fiction Writing",
+      "file": "content-creative/56-novel-fiction-writing_v1.0.json",
+      "version": "1.0",
+      "prefix": "novel",
+      "category": "content-creative"
     }
   ]
 }

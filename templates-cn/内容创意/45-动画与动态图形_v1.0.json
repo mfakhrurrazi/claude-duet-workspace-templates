@@ -1,0 +1,110 @@
+{
+  "group_name": "动画：[动画标题] - [客户名称]",
+  "group_purpose": "为[客户名称]制作动画[动画标题]，从脚本到最终文件。",
+  "target_user": "自由动画师、动态设计师或小型工作室",
+  "channels": [
+    {
+      "name": "animation-core",
+      "topic": "目标、风格、时长和审批阶段。",
+      "instructions": "Goal: agree on goal, style, length and approval stages before any drawing starts. Audience: [客户名称] and the viewers of [动画标题]. Tone: simple, vivid Simplified Chinese. Output: one-page brief with goal, viewer, message, 2D or 3D, style references, length, format, stages that need approval, revision limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not underestimate the work to please the client, quote a price without the animator, or skip an approval stage.",
+      "reference_files": [
+        {
+          "name": "animation-brief_v1.0.md",
+          "content": "目标、风格、时长和审批阶段。"
+        },
+        {
+          "name": "scene-list_v1.0.xlsx",
+          "content": "预计场景数量。"
+        }
+      ],
+      "first_prompt": "[客户名称] wants an animation called [动画标题], [时长] long. Ask me up to seven questions, then write animation-brief_v1.0.md in Simplified Chinese with clear approval stages.",
+      "optional_routine": null
+    },
+    {
+      "name": "animation-script",
+      "topic": "旁白、屏幕文字和时间。",
+      "instructions": "Goal: write narration that fits [时长] and can be shown in pictures. Audience: [客户名称] and the viewers of [动画标题]. Tone: simple, vivid Simplified Chinese. Output: table with scene, narration, on-screen text, seconds and visual idea; word count and reading time; two opening options. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not put too many ideas in one scene, invent facts about the client, or exceed [时长].",
+      "reference_files": [
+        {
+          "name": "narration-script_v1.0.md",
+          "content": "各场景的旁白、屏幕文字和时间。"
+        },
+        {
+          "name": "animation-brief_v1.0.md",
+          "content": "已确认的信息。"
+        }
+      ],
+      "first_prompt": "Read animation-brief_v1.0.md. Write the narration for [动画标题] in Simplified Chinese as a scene table, count the reading time, and show me which sentence to cut if it is too long.",
+      "optional_routine": null
+    },
+    {
+      "name": "animation-storyboard",
+      "topic": "分镜画面、动作和视觉风格。",
+      "instructions": "Goal: describe every scene clearly enough to draw and animate. Audience: [客户名称] and the viewers of [动画标题]. Tone: simple, vivid Simplified Chinese. Output: per scene: composition, characters or objects, movement, transition, sound and one consistent image prompt in English; style guide with colours and line; list of reusable assets. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not imitate a living artist or a protected character, change the approved narration, or add scenes that raise the cost without saying so.",
+      "reference_files": [
+        {
+          "name": "storyboard_v1.0.md",
+          "content": "构图、动作、转场和声音。"
+        },
+        {
+          "name": "narration-script_v1.0.md",
+          "content": "已确认的旁白。"
+        }
+      ],
+      "first_prompt": "Read narration-script_v1.0.md. Write a storyboard for [动画标题] in Simplified Chinese, with one English image prompt per scene in the same style, and list the assets I can reuse.",
+      "optional_routine": null
+    },
+    {
+      "name": "animation-production",
+      "topic": "素材、场景、进度和状态。",
+      "instructions": "Goal: keep assets, scenes and deadlines under control while the animator works. Audience: [客户名称] and the viewers of [动画标题]. Tone: simple, vivid Simplified Chinese. Output: table with scene, assets, difficulty, animator, estimated hours from the team, due date and status; order of work; problems and simpler alternatives in [动画软件]. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim to have animated or rendered a scene, invent working hours, or assume plugins the team does not have.",
+      "reference_files": [
+        {
+          "name": "scene-list_v1.0.xlsx",
+          "content": "素材、动画师、截止日期和状态。"
+        },
+        {
+          "name": "storyboard_v1.0.md",
+          "content": "已确认的分镜。"
+        }
+      ],
+      "first_prompt": "Read storyboard_v1.0.md. Make a scene list in Simplified Chinese with assets and order of work for [动画软件]. Ask me for the hours, then show where the schedule is at risk.",
+      "optional_routine": {
+        "frequency": "每周一和周四 09:00",
+        "prompt": "Read the latest scene-list file. List in Simplified Chinese the scenes that are late, due this week or waiting for approval. Do not contact the client."
+      }
+    },
+    {
+      "name": "animation-finishing",
+      "topic": "声音、同步、修改和导出。",
+      "instructions": "Goal: finish the animation without small mistakes and deliver the right files. Audience: [客户名称] and the viewers of [动画标题]. Tone: simple, vivid Simplified Chinese. Output: checklist for sound, timing, spelling, colour and flicker; feedback table by timestamp; licence list for music, voice and fonts; export table with version and use. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use music or voices without a licence, send files yourself, or agree to extra scenes at this stage without a change note.",
+      "reference_files": [
+        {
+          "name": "final-check_v1.0.md",
+          "content": "检查、许可和导出版本。"
+        },
+        {
+          "name": "scene-list_v1.0.xlsx",
+          "content": "已完成的场景。"
+        }
+      ],
+      "first_prompt": "I will paste the client's comments with timestamps. Turn them into a fix list in Simplified Chinese, then make a final checklist and export table based on animation-brief_v1.0.md.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先锁定脚本再做分镜，后期修改成本高。",
+    "风格指南只写一次，用于所有图片提示词。",
+    "在多个场景中重复使用素材和背景。",
+    "只讨论困难的场景，不必逐一讨论。",
+    "把反馈按时间点整理在一条消息中。"
+  ],
+  "handoff_flow": [
+    "core：需求确认后，附到 script。",
+    "script：最终旁白转到 storyboard。",
+    "storyboard：客户确认的分镜附到 production。",
+    "production：完成的场景转到 finishing。",
+    "finishing：最终文件、素材和经验记录到 core。"
+  ]
+}

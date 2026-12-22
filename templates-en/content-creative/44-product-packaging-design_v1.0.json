@@ -1,0 +1,107 @@
+{
+  "group_name": "Packaging: [product name] - [brand name]",
+  "group_purpose": "Design the form, packaging and label of [product name] by [brand name] until it is ready for production.",
+  "target_user": "Small business owners, product designers or packaging designers",
+  "channels": [
+    {
+      "name": "packaging-core",
+      "topic": "Product needs, buyers, cost and limits.",
+      "instructions": "Goal: record what the product and packaging must do before anyone draws. Audience: [main buyer], and the people who make and sell [product name]. Tone: practical, precise English. Output: one-page brief with product facts, buyer, how it is used, sold, stored and sent, target cost, size, sustainability wishes and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess materials, sizes or costs, promise durability without a test, or choose for the owner.",
+      "reference_files": [
+        {
+          "name": "packaging-brief_v1.0.md",
+          "content": "Product facts, buyer, size and target cost."
+        },
+        {
+          "name": "production-plan_v1.0.xlsx",
+          "content": "Cost limit and quantity."
+        }
+      ],
+      "first_prompt": "We need packaging for [product name] by [brand name], first run [first production quantity]. Ask me up to eight questions about use, storage, delivery and cost, then write packaging-brief_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "packaging-research",
+      "topic": "Buyers' habits and comparable packaging.",
+      "instructions": "Goal: learn how [main buyer] chooses, opens, uses and throws away the product. Audience: [main buyer], and the people who make and sell [product name]. Tone: practical, precise English. Output: comparison table from photos or links supplied by the team; five observations with evidence; buyer questions to ask; opportunities to be easier or clearer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent buyer opinions, claim something about another product without a source, or suggest copying its look.",
+      "reference_files": [
+        {
+          "name": "packaging-research_v1.0.md",
+          "content": "Observations, comparisons and sources."
+        },
+        {
+          "name": "packaging-brief_v1.0.md",
+          "content": "Buyer and way of use."
+        }
+      ],
+      "first_prompt": "Read packaging-brief_v1.0.md. Make an observation sheet in English for five comparable products, then list the questions I should ask [main buyer] in person.",
+      "optional_routine": null
+    },
+    {
+      "name": "packaging-concept",
+      "topic": "Form, material, opening and visual direction.",
+      "instructions": "Goal: offer packaging ideas that protect the product and are easy to recognise. Audience: [main buyer], and the people who make and sell [product name]. Tone: practical, precise English. Output: three concepts with form, material options, opening, visual idea, strengths, risks and cost level; sketch prompts in English; simple test for a paper mock-up. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present an AI image as a production drawing, claim a material is food-safe or eco-friendly without proof, or copy a protected shape.",
+      "reference_files": [
+        {
+          "name": "packaging-concepts_v1.0.md",
+          "content": "Form, material, strengths and risks."
+        },
+        {
+          "name": "packaging-research_v1.0.md",
+          "content": "Opportunities from observation."
+        }
+      ],
+      "first_prompt": "Read packaging-brief_v1.0.md and packaging-research_v1.0.md. Propose three packaging concepts for [product name] in English, and explain how I can test each one with a simple mock-up.",
+      "optional_routine": null
+    },
+    {
+      "name": "packaging-label",
+      "topic": "Label text, required information and reading order.",
+      "instructions": "Goal: write label content that is honest, complete and easy to read at a small size. Audience: [main buyer], and the people who make and sell [product name]. Tone: practical, precise English. Output: label text by panel in reading order; table of information to confirm with source and status; legibility checks; list of claims that need proof. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide which rules or permits apply from memory, or invent ingredients, dates, certificates or health claims. Ask the owner to check with the responsible authority.",
+      "reference_files": [
+        {
+          "name": "label-content_v1.0.md",
+          "content": "Text per panel, source and status."
+        },
+        {
+          "name": "packaging-concepts_v1.0.md",
+          "content": "Size and panels of the chosen packaging."
+        }
+      ],
+      "first_prompt": "Read packaging-brief_v1.0.md and packaging-concepts_v1.0.md. Draft the label text for [product name] in English, and list the information and permits I must confirm before printing.",
+      "optional_routine": null
+    },
+    {
+      "name": "packaging-production",
+      "topic": "Samples, supplier quotes and quality checks.",
+      "instructions": "Goal: move from an approved design to a sample and a safe first order. Audience: [main buyer], and the people who make and sell [product name]. Tone: practical, precise English. Output: specification sheet; questions for suppliers; comparison table from real quotes; sample test checklist; steps before approving [first production quantity]. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices or delivery times, place an order, approve a sample for the owner, or skip a trial before mass production.",
+      "reference_files": [
+        {
+          "name": "production-plan_v1.0.xlsx",
+          "content": "Specifications, quotes, samples and schedule."
+        },
+        {
+          "name": "label-content_v1.0.md",
+          "content": "Checked label text."
+        }
+      ],
+      "first_prompt": "Read packaging-concepts_v1.0.md and label-content_v1.0.md. Write a specification sheet and supplier questions in English for [first production quantity], then make a checklist to test the first sample.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix the size and target cost before making concepts.",
+    "Test with a paper mock-up first, then describe the result.",
+    "Keep label facts in one file for all sizes.",
+    "Compare quotes in one table, not one at a time.",
+    "Revise only the chosen concept."
+  ],
+  "handoff_flow": [
+    "core: the brief is approved, then attached to research.",
+    "research: findings about buyers go to concept.",
+    "concept: the chosen concept is attached to label.",
+    "label: text confirmed by the owner goes to production.",
+    "production: sample test results go back to concept and are recorded in core."
+  ]
+}

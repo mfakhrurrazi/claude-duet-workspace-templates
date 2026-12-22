@@ -1,0 +1,107 @@
+{
+  "group_name": "Terjemahan: [judul naskah] - [nama klien]",
+  "group_purpose": "Menerjemahkan dan menyunting [judul naskah] dari [bahasa asal] ke [bahasa tujuan] untuk [nama klien].",
+  "target_user": "Penerjemah, penyunting naskah, atau penulis takarir",
+  "channels": [
+    {
+      "name": "terjemah-inti",
+      "topic": "Tujuan, pembaca, gaya, dan kerahasiaan naskah.",
+      "instructions": "Goal: agree on purpose, reader, style and confidentiality before translating. Audience: readers of [judul naskah] in [bahasa tujuan]. Tone: natural [bahasa tujuan] that keeps the voice of the original; notes to the user in Indonesian. Output: one-page brief with purpose, reader, formality, region, format, length, due date, items not to translate, confidentiality rule and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not accept a confidential text here without the client's permission, promise a certified translation, or guess the style.",
+      "reference_files": [
+        {
+          "name": "brief-terjemahan_v1.0.md",
+          "content": "Pembaca, gaya, format, dan kerahasiaan."
+        },
+        {
+          "name": "serah-terima-terjemahan_v1.0.md",
+          "content": "Bentuk file yang diminta."
+        }
+      ],
+      "first_prompt": "[nama klien] wants [judul naskah] translated from [bahasa asal] into [bahasa tujuan]. Ask me up to seven questions about reader, style and confidentiality, then write brief-terjemahan_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "terjemah-istilah",
+      "topic": "Istilah baku, nama, dan pilihan kata.",
+      "instructions": "Goal: decide key terms once and use them in the whole text. Audience: readers of [judul naskah] in [bahasa tujuan]. Tone: natural [bahasa tujuan] that keeps the voice of the original; notes to the user in Indonesian. Output: table with source term, chosen translation, alternatives, reason, reference link and approval status; list of names, units and abbreviations. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent a reference, present an uncertain term as standard, or change an approved term without marking it.",
+      "reference_files": [
+        {
+          "name": "daftar-istilah_v1.0.xlsx",
+          "content": "Istilah, terjemahan, rujukan, dan status."
+        },
+        {
+          "name": "brief-terjemahan_v1.0.md",
+          "content": "Bidang dan pembaca naskah."
+        }
+      ],
+      "first_prompt": "Read brief-terjemahan_v1.0.md. I will paste a sample of [judul naskah]. Make a glossary of the 20 most important terms and explain difficult choices in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "terjemah-terjemahan",
+      "topic": "Terjemahan per bagian dan pertanyaan makna.",
+      "instructions": "Goal: translate section by section with the full meaning and natural sentences. Audience: readers of [judul naskah] in [bahasa tujuan]. Tone: natural [bahasa tujuan] that keeps the voice of the original; notes to the user in Indonesian. Output: translation with the same numbering and format; short translator's notes; questions about unclear or possibly wrong passages; list of new terms. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not leave out, add or soften content, translate protected names, guess an unclear passage without marking it, or correct the author's facts silently.",
+      "reference_files": [
+        {
+          "name": "terjemahan_v1.0.md",
+          "content": "Terjemahan bernomor dan catatannya."
+        },
+        {
+          "name": "daftar-istilah_v1.0.xlsx",
+          "content": "Istilah yang disetujui."
+        }
+      ],
+      "first_prompt": "Read brief-terjemahan_v1.0.md and daftar-istilah_v1.0.xlsx. Translate the section I paste into [bahasa tujuan], keep the numbering, and list your questions in Indonesian at the end.",
+      "optional_routine": null
+    },
+    {
+      "name": "terjemah-pemeriksaan",
+      "topic": "Kelengkapan, makna, ejaan, dan konsistensi.",
+      "instructions": "Goal: find mistakes by comparing the translation with the original. Audience: readers of [judul naskah] in [bahasa tujuan]. Tone: natural [bahasa tujuan] that keeps the voice of the original; notes to the user in Indonesian. Output: table with section, problem, type, suggestion and importance; checks for missing text, numbers, names and terms; places where a native speaker should decide. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not call a translation error-free, change style only by personal taste, or replace review by a native speaker or subject expert.",
+      "reference_files": [
+        {
+          "name": "catatan-pemeriksaan_v1.0.md",
+          "content": "Bagian, masalah, saran, dan keputusan."
+        },
+        {
+          "name": "terjemahan_v1.0.md",
+          "content": "Terjemahan yang diperiksa."
+        }
+      ],
+      "first_prompt": "Read terjemahan_v1.0.md and daftar-istilah_v1.0.xlsx. Compare them with the original I paste, list mistakes in Indonesian from most to least important, and do not change anything before I decide.",
+      "optional_routine": null
+    },
+    {
+      "name": "terjemah-serah-terima",
+      "topic": "Tata letak, versi akhir, dan pesan ke klien.",
+      "instructions": "Goal: deliver a complete translation in the agreed format. Audience: readers of [judul naskah] in [bahasa tujuan]. Tone: natural [bahasa tujuan] that keeps the voice of the original; notes to the user in Indonesian. Output: final checklist for headings, tables, captions, links and line breaks; file list; handover message with open questions and translator's notes; updated glossary for the next job. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send files, hide open questions, or keep a confidential text longer than agreed.",
+      "reference_files": [
+        {
+          "name": "serah-terima-terjemahan_v1.0.md",
+          "content": "File, versi, pertanyaan, dan status."
+        },
+        {
+          "name": "catatan-pemeriksaan_v1.0.md",
+          "content": "Keputusan pemeriksaan."
+        }
+      ],
+      "first_prompt": "Read brief-terjemahan_v1.0.md and catatan-pemeriksaan_v1.0.md. Make a final checklist and a handover message for [nama klien] in Indonesian, and list the questions that are still open.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui daftar istilah sebelum menerjemahkan seluruh naskah.",
+    "Kirim naskah per bagian dengan nomor yang tetap.",
+    "Kumpulkan pertanyaan untuk klien dalam satu pesan.",
+    "Pakai ulang daftar istilah untuk klien yang sama.",
+    "Buka obrolan baru setelah satu bab selesai."
+  ],
+  "handoff_flow": [
+    "inti: brief dan kerahasiaan disetujui, lalu contoh naskah masuk ke istilah.",
+    "istilah: istilah yang disetujui dilampirkan ke terjemahan.",
+    "terjemahan: tiap bagian yang selesai diteruskan ke pemeriksaan.",
+    "pemeriksaan: perbaikan yang diputuskan penerjemah masuk ke serah-terima.",
+    "serah-terima: masukan klien memperbarui istilah dan inti."
+  ]
+}

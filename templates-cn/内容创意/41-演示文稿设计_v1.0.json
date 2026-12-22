@@ -1,0 +1,107 @@
+{
+  "group_name": "演示文稿：[演示标题]",
+  "group_purpose": "为[主要听众]制作清晰有说服力的演示文稿[演示标题]。",
+  "target_user": "制作幻灯片的职场人士、演讲者、教师或设计师",
+  "channels": [
+    {
+      "name": "slides-core",
+      "topic": "目标、听众和一个核心信息。",
+      "instructions": "Goal: agree on what [主要听众] should think, feel or do after the presentation. Audience: [主要听众]. Tone: clear, direct Simplified Chinese with short sentences. Output: one-page brief with audience, their questions, one main message, desired decision, time limit, available data and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent data about the audience or the topic, accept several main messages, or start writing slides here.",
+      "reference_files": [
+        {
+          "name": "presentation-brief_v1.0.md",
+          "content": "听众、核心信息和期望的决定。"
+        },
+        {
+          "name": "slide-content_v1.0.md",
+          "content": "现有资料或幻灯片（如有）。"
+        }
+      ],
+      "first_prompt": "I will present [演示标题] to [主要听众] for [演示时长]. Ask me up to six questions about the goal and my material, then write presentation-brief_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "slides-storyline",
+      "topic": "故事顺序和每页标题。",
+      "instructions": "Goal: arrange the content so that each slide leads naturally to the next. Audience: [主要听众]. Tone: clear, direct Simplified Chinese with short sentences. Output: outline table with slide number, title written as a full point, content, evidence and minutes; opening and closing options; list of slides to move to the appendix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add slides that do not support the main message, exceed [演示时长], or hide missing evidence.",
+      "reference_files": [
+        {
+          "name": "slide-outline_v1.0.md",
+          "content": "编号、标题、内容、依据和时间。"
+        },
+        {
+          "name": "presentation-brief_v1.0.md",
+          "content": "已确认的核心信息。"
+        }
+      ],
+      "first_prompt": "Read presentation-brief_v1.0.md. Propose two storylines for [演示标题] in Simplified Chinese, recommend one, then make the slide outline that fits [演示时长].",
+      "optional_routine": null
+    },
+    {
+      "name": "slides-content",
+      "topic": "每页的简短文字、数据和来源。",
+      "instructions": "Goal: write slide content that can be understood in a few seconds. Audience: [主要听众]. Tone: clear, direct Simplified Chinese with short sentences. Output: per slide: title, at most three short points or one figure, chart suggestion, source and what to say instead of write. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures or quotes, fill slides with paragraphs, round data to look better, or leave out a source.",
+      "reference_files": [
+        {
+          "name": "slide-content_v1.0.md",
+          "content": "标题、要点、数据和来源。"
+        },
+        {
+          "name": "slide-outline_v1.0.md",
+          "content": "已确认的大纲。"
+        }
+      ],
+      "first_prompt": "Read slide-outline_v1.0.md. Write the content of the first five slides in Simplified Chinese. Mark every figure that still needs a source.",
+      "optional_routine": null
+    },
+    {
+      "name": "slides-visuals",
+      "topic": "版式、颜色、图表和图片。",
+      "instructions": "Goal: give the slides one simple, readable look that can be built in [幻灯片软件]. Audience: [主要听众]. Tone: clear, direct Simplified Chinese with short sentences. Output: visual guide with colours, fonts, sizes and three to five layouts; layout and chart choice per slide; image prompts in English; readability checks for the back row. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose a chart that misleads, use images without permission, add decoration without purpose, or assume features of [幻灯片软件] without asking.",
+      "reference_files": [
+        {
+          "name": "visual-guide_v1.0.md",
+          "content": "颜色、字体、字号和版式。"
+        },
+        {
+          "name": "slide-content_v1.0.md",
+          "content": "已确认的幻灯片内容。"
+        }
+      ],
+      "first_prompt": "Read slide-content_v1.0.md. Make a visual guide in Simplified Chinese for [幻灯片软件], then assign a layout to every slide and suggest the right chart for each figure.",
+      "optional_routine": null
+    },
+    {
+      "name": "slides-rehearsal",
+      "topic": "演讲备注、时间和听众提问。",
+      "instructions": "Goal: help the speaker present naturally and stay within [演示时长]. Audience: [主要听众]. Tone: clear, direct Simplified Chinese with short sentences. Output: speaker notes in spoken language with time per slide; ten likely questions with short answers; plan for running out of time or technical trouble. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write a word-for-word speech unless asked, invent answers the speaker cannot support, or judge the speaker harshly.",
+      "reference_files": [
+        {
+          "name": "speaker-notes_v1.0.md",
+          "content": "演讲备注、时间和问答。"
+        },
+        {
+          "name": "slide-outline_v1.0.md",
+          "content": "每页时间分配。"
+        }
+      ],
+      "first_prompt": "Read slide-content_v1.0.md and slide-outline_v1.0.md. Write speaker notes in Simplified Chinese for [演示时长], then ask me five difficult questions one at a time, as [主要听众] would.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定一个核心信息，再制作幻灯片。",
+    "先确认大纲，再每次要求五页内容。",
+    "只使用三到五种版式。",
+    "只粘贴要用的数据，不要粘贴整份报告。",
+    "保存视觉指南，供下次演示使用。"
+  ],
+  "handoff_flow": [
+    "core：简报确认后，附到 storyline。",
+    "storyline：幻灯片大纲转到 content。",
+    "content：已核对来源的内容附到 visuals。",
+    "visuals：幻灯片完成后，按其顺序进行 rehearsal。",
+    "rehearsal：难题和改进意见反馈到 content 和 core。"
+  ]
+}

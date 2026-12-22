@@ -1,0 +1,110 @@
+{
+  "group_name": "播客：[播客名称]",
+  "group_purpose": "定期策划、录制并发布关于[播客主题]的播客[播客名称]。",
+  "target_user": "主持人、播客团队或希望制作播客的机构",
+  "channels": [
+    {
+      "name": "podcast-core",
+      "topic": "概念、听众、形式和时间表。",
+      "instructions": "Goal: define a show that [目标听众] will want to follow and the team can keep making. Audience: [目标听众]. Tone: relaxed, curious Simplified Chinese made for listening. Output: one-page concept with promise, listener, format, length, segments, schedule, roles, what success means and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent listener numbers, promise income, or plan [发布频率] without checking the team's time.",
+      "reference_files": [
+        {
+          "name": "podcast-concept_v1.0.md",
+          "content": "节目承诺、形式、环节和分工。"
+        },
+        {
+          "name": "episode-plan_v1.0.xlsx",
+          "content": "初步单集创意。"
+        }
+      ],
+      "first_prompt": "I want to make [播客名称] about [播客主题] for [目标听众], released [发布频率]. Ask me up to seven questions, then write podcast-concept_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-episodes",
+      "topic": "单集创意、流程和问题。",
+      "instructions": "Goal: plan episodes that each answer one clear question for the listener. Audience: [目标听众]. Tone: relaxed, curious Simplified Chinese made for listening. Output: episode table with question, angle, guest type, sources and priority; rundown per episode with opening, segments, minutes and closing. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a topic popular without a source, put several topics in one episode, or write every sentence unless the host asks.",
+      "reference_files": [
+        {
+          "name": "episode-plan_v1.0.xlsx",
+          "content": "主题、流程、来源和状态。"
+        },
+        {
+          "name": "podcast-concept_v1.0.md",
+          "content": "节目承诺和形式。"
+        }
+      ],
+      "first_prompt": "Read podcast-concept_v1.0.md. Plan the first eight episodes of [播客名称] in an Simplified Chinese table, then write the full rundown for the episode I choose.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-guests",
+      "topic": "嘉宾调研、邀请和授权。",
+      "instructions": "Goal: prepare respectful conversations with well-chosen guests. Audience: [目标听众]. Tone: relaxed, curious Simplified Chinese made for listening. Output: guest sheet with public background and source links, reason for inviting, invitation message, ten open questions from easy to deep, topics to avoid, and recording consent checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send invitations, store private contact details, invent facts about a guest, or prepare questions meant to embarrass.",
+      "reference_files": [
+        {
+          "name": "guest-sheet_v1.0.md",
+          "content": "背景、问题和授权状态。"
+        },
+        {
+          "name": "episode-plan_v1.0.xlsx",
+          "content": "需要嘉宾的单集。"
+        }
+      ],
+      "first_prompt": "Read episode-plan_v1.0.xlsx. Prepare a guest sheet in Simplified Chinese for [嘉宾姓名] with sourced background, an invitation and ten questions. Mark facts I must confirm with the guest.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-production",
+      "topic": "录音、文字稿和剪辑笔记。",
+      "instructions": "Goal: record without missing anything and edit the talk into a pleasant episode. Audience: [目标听众]. Tone: relaxed, curious Simplified Chinese made for listening. Output: checklist before recording; notes for host and technician; editing table by timestamp with keep, cut or fix; opening clip options; words to verify. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not cut an answer so that its meaning changes, use music without a licence, or claim to have edited the audio.",
+      "reference_files": [
+        {
+          "name": "production-notes_v1.0.md",
+          "content": "准备清单和剪辑笔记。"
+        },
+        {
+          "name": "guest-sheet_v1.0.md",
+          "content": "话题界限和录音授权。"
+        }
+      ],
+      "first_prompt": "Read podcast-concept_v1.0.md. I will paste the transcript with timestamps. Suggest cuts in Simplified Chinese, choose three possible opening clips, and list statements to check.",
+      "optional_routine": null
+    },
+    {
+      "name": "podcast-release",
+      "topic": "标题、简介、短片段和回顾。",
+      "instructions": "Goal: release each episode with clear information and learn from listeners. Audience: [目标听众]. Tone: relaxed, curious Simplified Chinese made for listening. Output: five title options, description, timestamps, guest links approved by the guest, three clip ideas, message for the guest to share, and a small table of results. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish the episode, invent quotes or listener figures, or write a title the episode does not support.",
+      "reference_files": [
+        {
+          "name": "release-package_v1.0.md",
+          "content": "标题、简介、时间点和片段。"
+        },
+        {
+          "name": "production-notes_v1.0.md",
+          "content": "单集最终内容。"
+        }
+      ],
+      "first_prompt": "Read production-notes_v1.0.md. Prepare the release package for this episode of [播客名称] in Simplified Chinese, using only what is really said in the transcript.",
+      "optional_routine": {
+        "frequency": "每周一 09:00",
+        "prompt": "Read the latest episode-plan file. List in Simplified Chinese the next two episodes, what is missing for each and the nearest deadline. Do not contact guests or publish anything."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "一次规划八集，再逐集细化。",
+    "每集使用相同的流程。",
+    "粘贴文字稿，不必上传完整音频。",
+    "一天录制两集。",
+    "利用已有的剪辑笔记制作短片段。"
+  ],
+  "handoff_flow": [
+    "core：概念确认后，附到 episodes。",
+    "episodes：需要嘉宾的单集转到 guests。",
+    "guests：问题和授权就绪后，附到 production。",
+    "production：单集最终笔记转到 release。",
+    "release：听众反馈回到 episodes 和 core。"
+  ]
+}

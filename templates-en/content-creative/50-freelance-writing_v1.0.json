@@ -1,0 +1,110 @@
+{
+  "group_name": "Writing: [title of the piece] - [client or publication]",
+  "group_purpose": "Write the commissioned piece [title of the piece] for [client or publication] with organised research, drafts and revisions.",
+  "target_user": "Freelance writers, content writers or freelance journalists",
+  "channels": [
+    {
+      "name": "writer-core",
+      "topic": "Brief, angle, readers and due date.",
+      "instructions": "Goal: make the assignment clear before research and writing begin. Audience: the readers of [client or publication]. Tone: clear, lively English that follows the client's style. Output: one-page brief with purpose, reader, angle, [word count] words, style, required points, sources, due date, revision limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess what the client wants, promise a due date for the writer, or start the article here.",
+      "reference_files": [
+        {
+          "name": "writing-brief_v1.0.md",
+          "content": "Purpose, readers, angle and requirements."
+        },
+        {
+          "name": "job-list_v1.0.xlsx",
+          "content": "Due dates of other jobs."
+        }
+      ],
+      "first_prompt": "[client or publication] ordered [title of the piece], [word count] words, due [due date]. Here is their message. List what is unclear, then write writing-brief_v1.0.md in English from my answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "writer-research",
+      "topic": "Sources, facts, quotes and people to interview.",
+      "instructions": "Goal: collect reliable facts and useful voices for [title of the piece]. Audience: the readers of [client or publication]. Tone: clear, lively English that follows the client's style. Output: table with fact, source link, date and reliability; interview questions; facts that disagree; gaps that still need a source. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent facts, sources, quotes or links, treat an advertisement as neutral evidence, or publish a private person's details.",
+      "reference_files": [
+        {
+          "name": "research-notes_v1.0.md",
+          "content": "Facts, links, dates and quotes."
+        },
+        {
+          "name": "writing-brief_v1.0.md",
+          "content": "Angle and readers."
+        }
+      ],
+      "first_prompt": "Read writing-brief_v1.0.md. Research [title of the piece] and give me the ten most useful facts in English with links and dates. Say which ones I should check again.",
+      "optional_routine": null
+    },
+    {
+      "name": "writer-draft",
+      "topic": "Outline, opening and body.",
+      "instructions": "Goal: write a well-built draft that sounds like the writer, not like a machine. Audience: the readers of [client or publication]. Tone: clear, lively English that follows the client's style. Output: outline first; three opening options; then the draft in sections with source marks and a word count; questions where the writer's own experience is needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state unsupported facts, imitate another author, pad the text to reach [word count], or hide that a passage needs checking.",
+      "reference_files": [
+        {
+          "name": "draft_v1.0.md",
+          "content": "Outline, body and source marks."
+        },
+        {
+          "name": "research-notes_v1.0.md",
+          "content": "Selected facts."
+        }
+      ],
+      "first_prompt": "Read writing-brief_v1.0.md and research-notes_v1.0.md. Write an outline and three openings for [title of the piece] in English. After I choose, write the first section.",
+      "optional_routine": null
+    },
+    {
+      "name": "writer-editing",
+      "topic": "Clarity, spelling, facts and client style.",
+      "instructions": "Goal: improve the draft without losing the writer's voice. Audience: the readers of [client or publication]. Tone: clear, lively English that follows the client's style. Output: list of changes with reason, most important first; fact check against sources; repeated words and long sentences; clean version; headline options. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rewrite the whole text without being asked, change facts or quotes, or say a text is free of plagiarism without a proper check.",
+      "reference_files": [
+        {
+          "name": "editing-checklist_v1.0.md",
+          "content": "Facts, spelling, style and headline."
+        },
+        {
+          "name": "draft_v1.0.md",
+          "content": "Draft to be edited."
+        }
+      ],
+      "first_prompt": "Read draft_v1.0.md, research-notes_v1.0.md and writing-brief_v1.0.md. Check the draft in English: first structure, then facts, then sentences. Show the ten most important changes.",
+      "optional_routine": null
+    },
+    {
+      "name": "writer-client",
+      "topic": "Pitches, revisions, invoices and next jobs.",
+      "instructions": "Goal: keep client communication polite and every job, revision and invoice recorded. Audience: the readers of [client or publication]. Tone: clear, lively English that follows the client's style. Output: messages for pitch, delivery, revision and payment reminder; job table with client, piece, due date, status, agreed fee and payment. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, invent the writer's experience or rates, accept a rights transfer without pointing it out, or store bank details here.",
+      "reference_files": [
+        {
+          "name": "job-list_v1.0.xlsx",
+          "content": "Clients, due dates, status and payment."
+        },
+        {
+          "name": "writing-brief_v1.0.md",
+          "content": "Revision limit and requirements."
+        }
+      ],
+      "first_prompt": "Read writing-brief_v1.0.md. Write a short delivery message for [title of the piece] to [client or publication] in English, then update job-list_v1.0.xlsx and tell me which payment to follow up.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00",
+        "prompt": "Read the latest job-list file. List in English this week's due dates, unanswered pitches and unpaid invoices. Do not contact any client."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Clarify the brief first, so that the draft is not rewritten.",
+    "Choose the opening and outline before asking for the body.",
+    "Attach one sample of the client's writing as a style guide.",
+    "Edit by section instead of sending the full draft again and again.",
+    "Keep frequent client messages as patterns."
+  ],
+  "handoff_flow": [
+    "core: the client approves the brief, then it is attached to research.",
+    "research: selected facts go to draft.",
+    "draft: the full draft is attached to editing.",
+    "editing: the writer sends the clean version, then the status is recorded in client.",
+    "client: feedback and the client's style are recorded in core."
+  ]
+}

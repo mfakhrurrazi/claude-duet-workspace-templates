@@ -1,0 +1,107 @@
+{
+  "group_name": "Voice over: [nama proyek] - [nama klien]",
+  "group_purpose": "Menyiapkan, merekam, dan menyerahkan rekaman suara [nama proyek] untuk [nama klien].",
+  "target_user": "Pengisi suara, narator buku audio, atau penyunting audio",
+  "channels": [
+    {
+      "name": "suara-inti",
+      "topic": "Karakter suara, pemakaian, durasi, dan hak pakai.",
+      "instructions": "Goal: agree on the voice, pace, use and rights before recording. Audience: [nama klien] and the listeners of [nama proyek]. Tone: natural Indonesian that sounds good when read aloud. Output: one-page brief with listener, voice character, pace, sample references, length, usage rights and period, file type, correction limit and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not quote a rate without the voice artist, agree to the voice being used to train or clone AI, or guess the usage rights.",
+      "reference_files": [
+        {
+          "name": "brief-suara_v1.0.md",
+          "content": "Karakter, tempo, pemakaian, dan hak pakai."
+        },
+        {
+          "name": "serah-terima-audio_v1.0.md",
+          "content": "Bentuk file yang diminta."
+        }
+      ],
+      "first_prompt": "[nama klien] needs a voice over for [nama proyek], about [durasi rekaman]. List the questions I should ask, including usage rights and AI use, then write brief-suara_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "suara-naskah",
+      "topic": "Tanda baca napas, pengucapan, dan penekanan.",
+      "instructions": "Goal: prepare the script so that it can be read smoothly in one sitting. Audience: [nama klien] and the listeners of [nama proyek]. Tone: natural Indonesian that sounds good when read aloud. Output: script divided into numbered short sections with pauses, emphasis and reading time; pronunciation list for names and foreign words with a source or a question; suggested fixes for sentences hard to say. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change the client's meaning or facts, guess the pronunciation of a name, or hide edits to the script.",
+      "reference_files": [
+        {
+          "name": "naskah-siap-baca_v1.0.md",
+          "content": "Bagian bernomor, jeda, dan penekanan."
+        },
+        {
+          "name": "brief-suara_v1.0.md",
+          "content": "Tempo dan karakter suara."
+        }
+      ],
+      "first_prompt": "Read brief-suara_v1.0.md. I will paste the client's script. Mark pauses and emphasis in Indonesian, count the reading time, and list words whose pronunciation I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "suara-rekaman",
+      "topic": "Persiapan ruang, pemanasan, dan catatan take.",
+      "instructions": "Goal: help the voice artist record consistently with [mikrofon dan aplikasi]. Audience: [nama klien] and the listeners of [nama proyek]. Tone: natural Indonesian that sounds good when read aloud. Output: checklist for room, microphone distance, water and test recording; short warm-up; three ways to read the opening line; table for take notes. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not claim to have heard a recording that was not attached, promise studio quality from any room, or give medical advice for voice problems.",
+      "reference_files": [
+        {
+          "name": "catatan-take_v1.0.xlsx",
+          "content": "Bagian, take terbaik, dan masalah."
+        },
+        {
+          "name": "naskah-siap-baca_v1.0.md",
+          "content": "Naskah siap baca."
+        }
+      ],
+      "first_prompt": "Read naskah-siap-baca_v1.0.md. Make a recording checklist for [mikrofon dan aplikasi] and describe three ways to read the opening in Indonesian. Give me an empty take table to fill in.",
+      "optional_routine": null
+    },
+    {
+      "name": "suara-penyuntingan",
+      "topic": "Pembersihan suara, tempo, dan perbaikan bacaan.",
+      "instructions": "Goal: plan clean, natural editing that keeps the voice alive. Audience: [nama klien] and the listeners of [nama proyek]. Tone: natural Indonesian that sounds good when read aloud. Output: ordered editing steps for [mikrofon dan aplikasi]; table with timestamp, problem and fix; list of lines to record again; checks for clicks, breaths and even volume. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not cut words that change the meaning, claim to have edited the audio, or guess the client's loudness target. Ask for the required specification.",
+      "reference_files": [
+        {
+          "name": "catatan-edit-audio_v1.0.md",
+          "content": "Waktu, masalah, dan perbaikan."
+        },
+        {
+          "name": "catatan-take_v1.0.xlsx",
+          "content": "Take terbaik tiap bagian."
+        }
+      ],
+      "first_prompt": "Read catatan-take_v1.0.xlsx. Make an editing plan in Indonesian for [mikrofon dan aplikasi] and a list of lines to record again, sorted by section number.",
+      "optional_routine": null
+    },
+    {
+      "name": "suara-serah-terima",
+      "topic": "Versi file, koreksi, dan pesan ke klien.",
+      "instructions": "Goal: deliver the right files and handle corrections fairly. Audience: [nama klien] and the listeners of [nama proyek]. Tone: natural Indonesian that sounds good when read aloud. Output: file table with name, format, length and use; final listening checklist; handover message with usage rights and correction limit; table that separates reading mistakes from script changes. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send files, accept unlimited corrections, or publish the recording as a sample without permission.",
+      "reference_files": [
+        {
+          "name": "serah-terima-audio_v1.0.md",
+          "content": "Nama file, format, hak pakai, dan koreksi."
+        },
+        {
+          "name": "catatan-edit-audio_v1.0.md",
+          "content": "Rekaman yang sudah diperiksa."
+        }
+      ],
+      "first_prompt": "Read brief-suara_v1.0.md. Make a file list, a final listening checklist and a handover message for [nama klien] in Indonesian, with the agreed usage rights.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Minta naskah final dari klien sebelum menandai jeda.",
+    "Beri nomor tiap bagian, supaya koreksi mudah dirujuk.",
+    "Simpan daftar pengucapan untuk klien yang sama.",
+    "Tulis masalah menurut waktu, tidak perlu mengunggah semua audio.",
+    "Pakai satu daftar persiapan untuk semua sesi rekaman."
+  ],
+  "handoff_flow": [
+    "inti: brief dan hak pakai disetujui, lalu dilampirkan ke naskah.",
+    "naskah: naskah siap baca diteruskan ke rekaman.",
+    "rekaman: catatan take dilampirkan ke penyuntingan.",
+    "penyuntingan: audio yang sudah bersih masuk ke serah-terima.",
+    "serah-terima: koreksi dan pelajaran dicatat di inti."
+  ]
+}
