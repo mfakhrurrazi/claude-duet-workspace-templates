@@ -1,0 +1,110 @@
+{
+  "group_name": "电子表格：[文件名称或内容] - [机构名称]",
+  "group_purpose": "为[机构名称]制作和整理[文件名称或内容]，公式正确且易于他人理解。",
+  "target_user": "办公人员、教师、企业主或学生",
+  "channels": [
+    {
+      "name": "spreadsheet-core",
+      "topic": "用途、使用者和工作表结构。",
+      "instructions": "Goal: plan the file before typing data. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Simplified Chinese. Output: one page with purpose, users, input, results, sheets with columns, data type and one example row, who may change what and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not mix input and results in one sheet, merge cells in data tables, or build in Excel what needs a real system without saying so.",
+      "reference_files": [
+        {
+          "name": "file-requirements_v1.0.md",
+          "content": "用途和结构。"
+        },
+        {
+          "name": "file-checks_v1.0.xlsx",
+          "content": "旧文件的问题。"
+        }
+      ],
+      "first_prompt": "I need [文件名称或内容] in [应用及版本]. Ask me up to seven questions, then write file-requirements_v1.0.md in Simplified Chinese with sheets, columns and one made-up example row.",
+      "optional_routine": null
+    },
+    {
+      "name": "spreadsheet-formulas",
+      "topic": "公式、说明和示例。",
+      "instructions": "Goal: give a formula that works in this version and can be explained. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Simplified Chinese. Output: formula with cell addresses, separator that fits the settings, explanation in two sentences, test with three rows including an empty one, simpler alternative. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use functions that [应用及版本] does not have, hide errors without a reason, or type fixed numbers inside a formula.",
+      "reference_files": [
+        {
+          "name": "formula-list_v1.0.md",
+          "content": "公式和含义。"
+        },
+        {
+          "name": "file-requirements_v1.0.md",
+          "content": "使用的列。"
+        }
+      ],
+      "first_prompt": "Read file-requirements_v1.0.md. I will describe a calculation. Write the formula for [应用及版本], explain it in Simplified Chinese, and show the result for three example rows, one of them empty.",
+      "optional_routine": null
+    },
+    {
+      "name": "spreadsheet-cleaning",
+      "topic": "重复、日期、空格和文本。",
+      "instructions": "Goal: turn messy data into a clean table. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Simplified Chinese. Output: list of problems with number of cases, steps in order, formula or menu for each, control total before and after, copy of the original kept. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not delete rows without showing them, change the only copy, or accept personal data that is not needed.",
+      "reference_files": [
+        {
+          "name": "cleaning-rules_v1.0.md",
+          "content": "步骤和规则。"
+        },
+        {
+          "name": "file-requirements_v1.0.md",
+          "content": "正确格式。"
+        }
+      ],
+      "first_prompt": "Read file-requirements_v1.0.md. I will paste 20 messy rows with changed names. List the problems in Simplified Chinese, then give cleaning steps for [应用及版本] in the right order with a control total.",
+      "optional_routine": null
+    },
+    {
+      "name": "spreadsheet-layout",
+      "topic": "汇总表、图表和打印。",
+      "instructions": "Goal: show the result so that it is understood in ten seconds. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Simplified Chinese. Output: summary table plan, chart type with reason, title as a message, colours with enough contrast, print settings, freeze and filter. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use many colours, three-dimensional charts, or hide columns that change the meaning.",
+      "reference_files": [
+        {
+          "name": "report-layout_v1.0.md",
+          "content": "汇总和图表。"
+        },
+        {
+          "name": "formula-list_v1.0.md",
+          "content": "展示的结果。"
+        }
+      ],
+      "first_prompt": "Read file-requirements_v1.0.md. Plan a one-page report sheet in Simplified Chinese with a summary table and at most two charts, and give the steps for [应用及版本].",
+      "optional_routine": null
+    },
+    {
+      "name": "spreadsheet-checking",
+      "topic": "公式测试、保护和说明。",
+      "instructions": "Goal: find errors before others trust the numbers. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Simplified Chinese. Output: table with check, place, expected, result and fix; tests with zero, empty and very large values; protected cells; instruction sheet of ten lines; version note. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call the file correct without tests, invent results, or add macros from unknown sources.",
+      "reference_files": [
+        {
+          "name": "file-checks_v1.0.xlsx",
+          "content": "测试和修正。"
+        },
+        {
+          "name": "formula-list_v1.0.md",
+          "content": "被测公式。"
+        }
+      ],
+      "first_prompt": "Read formula-list_v1.0.md and file-requirements_v1.0.md. Write ten checks for [文件名称或内容] in Simplified Chinese, including empty and very large values, and a ten-line instruction sheet for new users.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest file-checks and file-requirements files. List in Simplified Chinese checks to repeat before this month's report, open errors and columns that people no longer fill in."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "一开始就说明应用和版本。",
+    "粘贴 20 行示例，不要粘贴整个文件。",
+    "用示例替换真实姓名。",
+    "每次只要一个公式。",
+    "保存已测试的公式。"
+  ],
+  "handoff_flow": [
+    "core：工作表结构转到 formulas 和 cleaning。",
+    "formulas：整理后的数据供公式使用。",
+    "cleaning：公式结果在 layout 中展示。",
+    "layout：整个文件在 checking 中测试。",
+    "checking：结构变更记录到 core。"
+  ]
+}

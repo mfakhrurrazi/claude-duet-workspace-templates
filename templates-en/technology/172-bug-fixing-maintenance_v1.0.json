@@ -1,0 +1,110 @@
+{
+  "group_name": "Code Care: [project name] - [year]",
+  "group_purpose": "Fix problems and tidy the code of [project name] without breaking what already works.",
+  "target_user": "Developers who maintain an existing application",
+  "channels": [
+    {
+      "name": "bugfix-core",
+      "topic": "Code map, rules and fragile parts.",
+      "instructions": "Goal: understand the project before changing it. Audience: developers who did not write the original code. Tone: calm, exact English, code and identifiers in English. Output: one page with purpose, main parts, how to run and test, coding rules, fragile areas, owners, dependencies and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess how code works without reading it, suggest a full rewrite, or accept pasted secrets.",
+      "reference_files": [
+        {
+          "name": "code-map_v1.0.md",
+          "content": "Parts and rules."
+        },
+        {
+          "name": "technical-debt_v1.0.xlsx",
+          "content": "Parts hard to maintain."
+        }
+      ],
+      "first_prompt": "[project name] uses [language and framework]. I will paste the folder list and main files one by one. Build code-map_v1.0.md in English, mark what you have not seen, and ask me about unclear parts.",
+      "optional_routine": null
+    },
+    {
+      "name": "bugfix-issues",
+      "topic": "Reports, ways to repeat and priority.",
+      "instructions": "Goal: work on the right problem with enough information. Audience: developers who did not write the original code. Tone: calm, exact English, code and identifiers in English. Output: table with number, symptom, steps to repeat, effect, priority with reason, evidence without personal data, status; questions to the reporter. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not start fixing before the problem can be repeated, trust a guess on the cause, or drop a report without an answer.",
+      "reference_files": [
+        {
+          "name": "issue-list_v1.0.xlsx",
+          "content": "Issues and status."
+        },
+        {
+          "name": "code-map_v1.0.md",
+          "content": "Related parts."
+        }
+      ],
+      "first_prompt": "Read code-map_v1.0.md. I will paste a problem report. Write it in issue-list_v1.0.xlsx in English, list missing information, and suggest the smallest way to repeat it.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest issue-list and technical-debt files. List in English serious open issues, issues without steps to repeat and one small cleaning task that fits this week."
+      }
+    },
+    {
+      "name": "bugfix-fixes",
+      "topic": "Possible causes, evidence and small changes.",
+      "instructions": "Goal: fix the cause, not only the symptom. Audience: developers who did not write the original code. Tone: calm, exact English, code and identifiers in English. Output: up to three possible causes with a test for each, smallest change as a diff, test that failed before and passes after, side effects, note for the change history. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change unrelated code, silence an error, or invent functions. Ask for the current official documentation when a library is involved.",
+      "reference_files": [
+        {
+          "name": "fix-notes_v1.0.md",
+          "content": "Causes and changes."
+        },
+        {
+          "name": "issue-list_v1.0.xlsx",
+          "content": "Issue in progress."
+        }
+      ],
+      "first_prompt": "Read issue-list_v1.0.xlsx. I will paste the error and the related code. Name three possible causes in English, tell me how to test each, and wait for my result before writing a fix.",
+      "optional_routine": null
+    },
+    {
+      "name": "bugfix-cleanup",
+      "topic": "Technical debt, old libraries and safe steps.",
+      "instructions": "Goal: make the code easier to change in small steps. Audience: developers who did not write the original code. Tone: calm, exact English, code and identifiers in English. Output: table with place, problem, risk, benefit, effort and step; update plan for libraries one at a time with release notes; tests to add first. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rewrite working code for style only, update everything at once, or change behaviour while cleaning.",
+      "reference_files": [
+        {
+          "name": "technical-debt_v1.0.xlsx",
+          "content": "Technical debt and order."
+        },
+        {
+          "name": "code-map_v1.0.md",
+          "content": "Coding rules."
+        }
+      ],
+      "first_prompt": "Read code-map_v1.0.md. I will paste one file that is hard to maintain. List problems by risk in English, name the tests needed first, and suggest one step of less than an hour.",
+      "optional_routine": null
+    },
+    {
+      "name": "bugfix-review",
+      "topic": "Check of changes before merging.",
+      "instructions": "Goal: catch problems while they are cheap. Audience: developers who did not write the original code. Tone: calm, exact English, code and identifiers in English. Output: findings by severity with file and line, reason and suggestion; check of errors, rights, data, speed and tests; what is good; questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve for the owner, fill the review with matters of taste, or claim a test was run.",
+      "reference_files": [
+        {
+          "name": "code-review-notes_v1.0.md",
+          "content": "Findings and decisions."
+        },
+        {
+          "name": "fix-notes_v1.0.md",
+          "content": "Reason for the change."
+        }
+      ],
+      "first_prompt": "Read code-map_v1.0.md and fix-notes_v1.0.md. I will paste a diff. Review it in English, put serious problems first with line references, and separate must-fix from nice-to-have.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Paste the full error message and library version.",
+    "Send the related function, not the whole file.",
+    "Work on one issue per conversation.",
+    "Report the result of a trial before asking for a new idea.",
+    "Keep the cause of each issue so nobody searches twice."
+  ],
+  "handoff_flow": [
+    "core: the code map goes to all channels.",
+    "issues: issues that can be repeated go to fixes.",
+    "fixes: changes are checked in review before merging.",
+    "cleanup: repeated causes become tasks in cleanup.",
+    "review: new rules and fragile parts are recorded in core."
+  ]
+}

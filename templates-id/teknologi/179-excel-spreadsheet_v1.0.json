@@ -1,0 +1,110 @@
+{
+  "group_name": "Spreadsheet: [nama atau isi berkas] - [nama lembaga]",
+  "group_purpose": "Membuat dan merapikan [nama atau isi berkas] untuk [nama lembaga] dengan rumus yang benar dan mudah dipahami orang lain.",
+  "target_user": "Staf kantor, guru, pemilik usaha, atau mahasiswa",
+  "channels": [
+    {
+      "name": "excel-inti",
+      "topic": "Tujuan berkas, pemakai, dan susunan lembar.",
+      "instructions": "Goal: plan the file before typing data. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Indonesian. Output: one page with purpose, users, input, results, sheets with columns, data type and one example row, who may change what and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not mix input and results in one sheet, merge cells in data tables, or build in Excel what needs a real system without saying so.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-berkas_v1.0.md",
+          "content": "Tujuan dan susunan."
+        },
+        {
+          "name": "pemeriksaan-berkas_v1.0.xlsx",
+          "content": "Masalah pada berkas lama."
+        }
+      ],
+      "first_prompt": "I need [nama atau isi berkas] in [aplikasi dan versinya]. Ask me up to seven questions, then write kebutuhan-berkas_v1.0.md in Indonesian with sheets, columns and one made-up example row.",
+      "optional_routine": null
+    },
+    {
+      "name": "excel-rumus",
+      "topic": "Rumus, penjelasan, dan contoh.",
+      "instructions": "Goal: give a formula that works in this version and can be explained. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Indonesian. Output: formula with cell addresses, separator that fits the settings, explanation in two sentences, test with three rows including an empty one, simpler alternative. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use functions that [aplikasi dan versinya] does not have, hide errors without a reason, or type fixed numbers inside a formula.",
+      "reference_files": [
+        {
+          "name": "daftar-rumus_v1.0.md",
+          "content": "Rumus dan arti."
+        },
+        {
+          "name": "kebutuhan-berkas_v1.0.md",
+          "content": "Kolom yang dipakai."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-berkas_v1.0.md. I will describe a calculation. Write the formula for [aplikasi dan versinya], explain it in Indonesian, and show the result for three example rows, one of them empty.",
+      "optional_routine": null
+    },
+    {
+      "name": "excel-kerapian",
+      "topic": "Data ganda, tanggal, spasi, dan teks.",
+      "instructions": "Goal: turn messy data into a clean table. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Indonesian. Output: list of problems with number of cases, steps in order, formula or menu for each, control total before and after, copy of the original kept. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not delete rows without showing them, change the only copy, or accept personal data that is not needed.",
+      "reference_files": [
+        {
+          "name": "aturan-merapikan_v1.0.md",
+          "content": "Langkah dan aturan."
+        },
+        {
+          "name": "kebutuhan-berkas_v1.0.md",
+          "content": "Format yang benar."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-berkas_v1.0.md. I will paste 20 messy rows with changed names. List the problems in Indonesian, then give cleaning steps for [aplikasi dan versinya] in the right order with a control total.",
+      "optional_routine": null
+    },
+    {
+      "name": "excel-tampilan",
+      "topic": "Tabel ringkas, grafik, dan cetak.",
+      "instructions": "Goal: show the result so that it is understood in ten seconds. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Indonesian. Output: summary table plan, chart type with reason, title as a message, colours with enough contrast, print settings, freeze and filter. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use many colours, three-dimensional charts, or hide columns that change the meaning.",
+      "reference_files": [
+        {
+          "name": "tampilan-laporan_v1.0.md",
+          "content": "Ringkasan dan grafik."
+        },
+        {
+          "name": "daftar-rumus_v1.0.md",
+          "content": "Hasil yang ditampilkan."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-berkas_v1.0.md. Plan a one-page report sheet in Indonesian with a summary table and at most two charts, and give the steps for [aplikasi dan versinya].",
+      "optional_routine": null
+    },
+    {
+      "name": "excel-pemeriksaan",
+      "topic": "Uji rumus, perlindungan, dan petunjuk.",
+      "instructions": "Goal: find errors before others trust the numbers. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step Indonesian. Output: table with check, place, expected, result and fix; tests with zero, empty and very large values; protected cells; instruction sheet of ten lines; version note. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not call the file correct without tests, invent results, or add macros from unknown sources.",
+      "reference_files": [
+        {
+          "name": "pemeriksaan-berkas_v1.0.xlsx",
+          "content": "Uji dan perbaikan."
+        },
+        {
+          "name": "daftar-rumus_v1.0.md",
+          "content": "Rumus yang diuji."
+        }
+      ],
+      "first_prompt": "Read daftar-rumus_v1.0.md and kebutuhan-berkas_v1.0.md. Write ten checks for [nama atau isi berkas] in Indonesian, including empty and very large values, and a ten-line instruction sheet for new users.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest pemeriksaan-berkas and kebutuhan-berkas files. List in Indonesian checks to repeat before this month's report, open errors and columns that people no longer fill in."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Sebut aplikasi dan versinya di awal.",
+    "Tempel 20 baris contoh, bukan seluruh berkas.",
+    "Ganti nama asli dengan contoh.",
+    "Minta satu rumus setiap kali.",
+    "Simpan rumus yang sudah diuji."
+  ],
+  "handoff_flow": [
+    "inti: susunan lembar diteruskan ke rumus dan kerapian.",
+    "rumus: data yang rapi dipakai oleh rumus.",
+    "kerapian: hasil rumus ditampilkan di tampilan.",
+    "tampilan: seluruh berkas diuji di pemeriksaan.",
+    "pemeriksaan: perubahan susunan dicatat di inti."
+  ]
+}

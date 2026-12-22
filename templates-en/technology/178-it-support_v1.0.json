@@ -1,0 +1,110 @@
+{
+  "group_name": "IT Support: [organisation name] - [year]",
+  "group_purpose": "Solve computer, network and application problems of staff at [organisation name] quickly and with a record.",
+  "target_user": "IT staff, school admins or the person in charge of office computers",
+  "channels": [
+    {
+      "name": "itsupport-core",
+      "topic": "Services, priorities and limits of support.",
+      "instructions": "Goal: make clear what IT helps with and how fast. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple English. Output: one page with services, ways to ask, priority by effect on work, target times set by [organisation name], matters to pass on, privacy rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise times the team cannot keep, look into private files, or ask for passwords.",
+      "reference_files": [
+        {
+          "name": "it-services_v1.0.md",
+          "content": "Services and priorities."
+        },
+        {
+          "name": "it-report_v1.0.md",
+          "content": "Frequent problems."
+        }
+      ],
+      "first_prompt": "[organisation name] uses [devices and applications]. Ask me up to seven questions, then write it-services_v1.0.md in English with four priority levels and an example for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "itsupport-tickets",
+      "topic": "Incoming reports, questions and status.",
+      "instructions": "Goal: let no request get lost. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple English. Output: table with number, date, unit, problem, effect, priority, owner, status and solution; at most three questions back; polite update text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write names with sensitive problems, close a ticket without confirmation, or judge a colleague's knowledge.",
+      "reference_files": [
+        {
+          "name": "it-tickets_v1.0.xlsx",
+          "content": "Tickets and status."
+        },
+        {
+          "name": "it-services_v1.0.md",
+          "content": "Priority rules."
+        }
+      ],
+      "first_prompt": "Read it-services_v1.0.md. I will paste messages from staff without names. Turn them into tickets in English, set the priority with a reason, and write the questions to send back.",
+      "optional_routine": {
+        "frequency": "Every weekday morning",
+        "prompt": "Read the latest it-tickets file. List in English urgent open tickets, tickets without an answer for two days and problems that appeared more than twice this week."
+      }
+    },
+    {
+      "name": "itsupport-solutions",
+      "topic": "Repair steps and self-help guides.",
+      "instructions": "Goal: solve a problem once and use the solution many times. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple English. Output: page with symptom, simple checks first, steps with expected result, when to stop, version for staff of at most eight steps, date tested. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest deleting data, editing system files or switching off protection without backup and approval, or give untested steps as certain.",
+      "reference_files": [
+        {
+          "name": "it-solutions_v1.0.md",
+          "content": "Problems and steps."
+        },
+        {
+          "name": "it-tickets_v1.0.xlsx",
+          "content": "Repeated problems."
+        }
+      ],
+      "first_prompt": "I will describe a problem. Give me the three safest checks in English, wait for the results, and when it is solved write a self-help page for it-solutions_v1.0.md.",
+      "optional_routine": null
+    },
+    {
+      "name": "itsupport-devices",
+      "topic": "New staff, leavers and equipment.",
+      "instructions": "Goal: give people the right tools and take access back on time. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple English. Output: checklist for first day, change of role and last day; table with device code, user role, condition, warranty and return date; installation list by role. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not keep access after someone leaves, write passwords down, or erase a device before data was handed over with approval.",
+      "reference_files": [
+        {
+          "name": "staff-devices_v1.0.xlsx",
+          "content": "Devices and access."
+        },
+        {
+          "name": "it-services_v1.0.md",
+          "content": "Applications per role."
+        }
+      ],
+      "first_prompt": "Read it-services_v1.0.md. Write three checklists in English for a new member of staff, a change of role and the last working day, and set up staff-devices_v1.0.xlsx with device codes.",
+      "optional_routine": null
+    },
+    {
+      "name": "itsupport-report",
+      "topic": "Number of tickets, causes and proposals.",
+      "instructions": "Goal: use tickets to prevent the next ones. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple English. Output: one page with number, time to solve, top five problems, cause, proposal with cost level and benefit, training needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rank staff by number of questions, invent figures, or ask for new equipment without a reason.",
+      "reference_files": [
+        {
+          "name": "it-report_v1.0.md",
+          "content": "Figures and proposals."
+        },
+        {
+          "name": "it-tickets_v1.0.xlsx",
+          "content": "Ticket data."
+        }
+      ],
+      "first_prompt": "Read it-tickets_v1.0.xlsx. Write a one-page monthly report in English: five most frequent problems, likely causes, and three proposals that would save the most time.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Ask for one screenshot and the error message.",
+    "Search the solution notes before asking Claude.",
+    "Group similar tickets.",
+    "Write the device code, not the user's name.",
+    "Write the report once a month."
+  ],
+  "handoff_flow": [
+    "core: priority rules go to tickets.",
+    "tickets: solved problems are written up in solutions.",
+    "solutions: device faults are recorded in devices.",
+    "devices: ticket data is attached to report.",
+    "report: approved proposals update core."
+  ]
+}

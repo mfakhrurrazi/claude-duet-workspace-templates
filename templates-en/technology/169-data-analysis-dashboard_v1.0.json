@@ -1,0 +1,110 @@
+{
+  "group_name": "Data Analysis: [main question] - [organisation name]",
+  "group_purpose": "Answer [main question] for [organisation name] with honest data and a dashboard that is easy to read.",
+  "target_user": "Analysts, students, researchers or managers",
+  "channels": [
+    {
+      "name": "data-core",
+      "topic": "Question, decision and data sources.",
+      "instructions": "Goal: turn a vague wish into a question that data can answer. Audience: decision makers who have five minutes and no statistics training. Tone: factual English that says clearly what is uncertain. Output: one page with question, decision it supports, who decides, data available with source and date, privacy limits, what the data cannot show and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not start with charts, use data without permission, or promise a cause from numbers alone.",
+      "reference_files": [
+        {
+          "name": "analysis-question_v1.0.md",
+          "content": "Question and decision."
+        },
+        {
+          "name": "key-findings_v1.0.md",
+          "content": "Earlier findings."
+        }
+      ],
+      "first_prompt": "[organisation name] wants to know: [main question]. Ask me up to seven questions, then write analysis-question_v1.0.md in English and say which part the data can and cannot answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "data-data",
+      "topic": "Columns, quality and cleaning.",
+      "instructions": "Goal: know what each number means before using it. Audience: decision makers who have five minutes and no statistics training. Tone: factual English that says clearly what is uncertain. Output: dictionary with column, meaning, unit, source, gaps and strange values; cleaning rules; number of rows before and after; doubtful cases. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill gaps silently, remove unusual values without a reason, or paste names or contact data.",
+      "reference_files": [
+        {
+          "name": "data-dictionary_v1.0.xlsx",
+          "content": "Meaning of columns and quality."
+        },
+        {
+          "name": "analysis-question_v1.0.md",
+          "content": "Data needed."
+        }
+      ],
+      "first_prompt": "Read analysis-question_v1.0.md. I will paste the column names and 30 rows without personal data. Build data-dictionary_v1.0.xlsx in English, list quality problems and suggest cleaning rules for [analysis tool].",
+      "optional_routine": null
+    },
+    {
+      "name": "data-analysis",
+      "topic": "Calculations, comparisons and checks.",
+      "instructions": "Goal: find an answer that survives a second look. Audience: decision makers who have five minutes and no statistics training. Tone: factual English that says clearly what is uncertain. Output: steps with formula or code for [analysis tool], result, check by another way, other explanations, size of the effect and uncertainty. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not search until something looks interesting, invent results, or confuse a link with a cause.",
+      "reference_files": [
+        {
+          "name": "analysis-notes_v1.0.md",
+          "content": "Steps and results."
+        },
+        {
+          "name": "data-dictionary_v1.0.xlsx",
+          "content": "Definitions of columns."
+        }
+      ],
+      "first_prompt": "Read analysis-question_v1.0.md and data-dictionary_v1.0.xlsx. Suggest the simplest analysis for the question in English, write the first step for [analysis tool], and tell me how to check the result another way.",
+      "optional_routine": null
+    },
+    {
+      "name": "data-dashboard",
+      "topic": "Measures, charts and layout.",
+      "instructions": "Goal: show the answer at a glance. Audience: decision makers who have five minutes and no statistics training. Tone: factual English that says clearly what is uncertain. Output: layout with at most six elements, chart type with reason, title that states the message, colours that colour-blind people can tell apart, filters, date of the data and notes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use three-dimensional or cut axes that mislead, show every number, or hide missing data.",
+      "reference_files": [
+        {
+          "name": "dashboard-design_v1.0.md",
+          "content": "Layout and charts."
+        },
+        {
+          "name": "analysis-notes_v1.0.md",
+          "content": "Results to show."
+        }
+      ],
+      "first_prompt": "Read analysis-notes_v1.0.md and analysis-question_v1.0.md. Design a dashboard in English with at most six elements, write the title of each chart as a message, and give build steps for [analysis tool].",
+      "optional_routine": null
+    },
+    {
+      "name": "data-findings",
+      "topic": "Conclusions, advice and limits.",
+      "instructions": "Goal: help people act on the result. Audience: decision makers who have five minutes and no statistics training. Tone: factual English that says clearly what is uncertain. Output: one page with answer first, three findings with figures, meaning for the decision, limits, next step; spoken version of two minutes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not leave out results that do not fit, exaggerate, or give advice that the data does not support.",
+      "reference_files": [
+        {
+          "name": "key-findings_v1.0.md",
+          "content": "Conclusions and advice."
+        },
+        {
+          "name": "dashboard-design_v1.0.md",
+          "content": "Supporting charts."
+        }
+      ],
+      "first_prompt": "Read analysis-notes_v1.0.md and analysis-question_v1.0.md. Write the findings in English on one page with the answer first, then a two-minute spoken version and three questions people will ask.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest dashboard-design and analysis-question files. Tell me in English which data must be refreshed, which measure needs an explanation and whether the original question still matters."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Write the question before opening the data.",
+    "Paste a sample of 30 rows, not all data.",
+    "Keep formulas and code that are correct.",
+    "Limit the dashboard to six elements.",
+    "Send calculated results for interpretation, not raw data."
+  ],
+  "handoff_flow": [
+    "core: question and sources go to data.",
+    "data: clean data is used in analysis.",
+    "analysis: checked results are shown in dashboard.",
+    "dashboard: charts and results are attached to findings.",
+    "findings: the decision taken is recorded in core."
+  ]
+}

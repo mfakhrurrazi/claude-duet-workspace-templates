@@ -1,0 +1,110 @@
+{
+  "group_name": "UI UX: [nama produk] - [tugas pengguna]",
+  "group_purpose": "Merancang [nama produk] supaya [pengguna utama] mudah menyelesaikan [tugas pengguna].",
+  "target_user": "Desainer, pengembang, atau manajer produk",
+  "channels": [
+    {
+      "name": "uiux-inti",
+      "topic": "Masalah, tujuan, dan batas desain.",
+      "instructions": "Goal: agree on the problem before drawing screens. Audience: [pengguna utama], including people with disabilities, and the developers who build it. Tone: plain Indonesian that explains each design choice. Output: one page with users, situation, [tugas pengguna], problem with evidence, measure of success, limits of time and technology and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not start with colours, treat an opinion as evidence, or copy a competitor's screens.",
+      "reference_files": [
+        {
+          "name": "ringkasan-desain_v1.0.md",
+          "content": "Masalah dan tujuan."
+        },
+        {
+          "name": "uji-kemudahan_v1.0.xlsx",
+          "content": "Hasil uji sebelumnya."
+        }
+      ],
+      "first_prompt": "We design [nama produk] for [pengguna utama]. Ask me up to seven questions about [tugas pengguna], then write ringkasan-desain_v1.0.md in Indonesian and separate facts from assumptions.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-riset",
+      "topic": "Wawancara, pola, dan kebutuhan.",
+      "instructions": "Goal: hear what users do, not only what they say. Audience: [pengguna utama], including people with disabilities, and the developers who build it. Tone: plain Indonesian that explains each design choice. Output: interview guide with eight open questions, consent text, table of findings by code, patterns with number of people, three needs with evidence. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent users or quotes, lead the answers, or store names and recordings here.",
+      "reference_files": [
+        {
+          "name": "temuan-pengguna_v1.0.md",
+          "content": "Temuan dengan kode."
+        },
+        {
+          "name": "ringkasan-desain_v1.0.md",
+          "content": "Asumsi yang diperiksa."
+        }
+      ],
+      "first_prompt": "Read ringkasan-desain_v1.0.md. Write an interview guide of 30 minutes in Indonesian. I will paste notes without names, and you group them into patterns with the evidence for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-kerangka",
+      "topic": "Alur, susunan layar, dan teks.",
+      "instructions": "Goal: solve the task with the fewest steps. Audience: [pengguna utama], including people with disabilities, and the developers who build it. Tone: plain Indonesian that explains each design choice. Output: flow by step, wireframe in words or simple text boxes, headings, buttons, errors and empty states; two alternatives with reasons. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use filler text, hide the way to cancel, or rely on colour alone to give meaning.",
+      "reference_files": [
+        {
+          "name": "alur-dan-kerangka_v1.0.md",
+          "content": "Alur dan susunan."
+        },
+        {
+          "name": "temuan-pengguna_v1.0.md",
+          "content": "Kebutuhan pengguna."
+        }
+      ],
+      "first_prompt": "Read ringkasan-desain_v1.0.md and temuan-pengguna_v1.0.md. Describe two alternatives for the flow of [tugas pengguna] in Indonesian as text wireframes with real button text, and compare the number of steps.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-sistem",
+      "topic": "Warna, huruf, komponen, dan akses.",
+      "instructions": "Goal: make all screens look and behave the same. Audience: [pengguna utama], including people with disabilities, and the developers who build it. Tone: plain Indonesian that explains each design choice. Output: tokens for colour, type and spacing; components with states and rules of use; contrast values calculated; notes for developers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess contrast, create a new component when one exists, or remove visible focus.",
+      "reference_files": [
+        {
+          "name": "sistem-desain_v1.0.md",
+          "content": "Aturan dan komponen."
+        },
+        {
+          "name": "alur-dan-kerangka_v1.0.md",
+          "content": "Layar yang memakai komponen."
+        }
+      ],
+      "first_prompt": "Read alur-dan-kerangka_v1.0.md. List the components needed in Indonesian with all states, suggest colour and type tokens, and calculate the contrast for text and buttons.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-uji",
+      "topic": "Skenario uji, hambatan, dan perbaikan.",
+      "instructions": "Goal: watch five people use it and fix the largest obstacles. Audience: [pengguna utama], including people with disabilities, and the developers who build it. Tone: plain Indonesian that explains each design choice. Output: three scenarios without hints, observation sheet, table with problem, number of people, severity and fix; summary on one page. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not help during the test, count opinions as success, or invent results.",
+      "reference_files": [
+        {
+          "name": "uji-kemudahan_v1.0.xlsx",
+          "content": "Masalah dan perbaikan."
+        },
+        {
+          "name": "alur-dan-kerangka_v1.0.md",
+          "content": "Rancangan yang diuji."
+        }
+      ],
+      "first_prompt": "Read alur-dan-kerangka_v1.0.md. Write three test scenarios and an observation sheet in Indonesian for five people. I will paste what happened, and you sort the problems by severity.",
+      "optional_routine": {
+        "frequency": "Setiap Jumat siang",
+        "prompt": "Read the latest uji-kemudahan and ringkasan-desain files. List in Indonesian open problems by severity, decisions waiting for the team and one assumption that still has no evidence."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Bahas satu tugas pengguna dalam satu percakapan.",
+    "Mulai dari kerangka teks sebelum gambar.",
+    "Kirim layar yang berubah saja.",
+    "Pakai kode untuk peserta riset.",
+    "Perbaiki tiga masalah terbesar dulu."
+  ],
+  "handoff_flow": [
+    "inti: asumsi dari inti diperiksa di riset.",
+    "riset: kebutuhan yang terbukti dipakai di kerangka.",
+    "kerangka: susunan yang dipilih diberi komponen di sistem.",
+    "sistem: rancangan diuji, lalu masalahnya kembali ke kerangka.",
+    "uji: rancangan akhir dan alasan dicatat di inti."
+  ]
+}

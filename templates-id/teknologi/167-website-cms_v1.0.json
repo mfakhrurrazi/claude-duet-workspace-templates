@@ -1,0 +1,110 @@
+{
+  "group_name": "Website: [nama website] - [CMS yang dipakai]",
+  "group_purpose": "Membuat dan merawat [nama website] dengan [CMS yang dipakai] tanpa harus banyak menulis kode.",
+  "target_user": "Pemilik usaha, sekolah, organisasi, atau admin website",
+  "channels": [
+    {
+      "name": "cms-inti",
+      "topic": "Tujuan, pengunjung, dan pemilik website.",
+      "instructions": "Goal: decide what a visitor should do on [nama website]. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step Indonesian. Output: one page with [tujuan utama website], visitors, three main actions, who updates what, budget, domain and hosting owner, dates and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest pages without a purpose, invent prices, or register accounts in somebody else's name.",
+      "reference_files": [
+        {
+          "name": "rencana-website_v1.0.md",
+          "content": "Tujuan dan pemilik."
+        },
+        {
+          "name": "rawat-website_v1.0.xlsx",
+          "content": "Keadaan website sekarang."
+        }
+      ],
+      "first_prompt": "We want [nama website] on [CMS yang dipakai] with the goal [tujuan utama website]. Ask me up to seven questions, then write rencana-website_v1.0.md in Indonesian with three main visitor actions.",
+      "optional_routine": null
+    },
+    {
+      "name": "cms-halaman",
+      "topic": "Peta halaman, menu, dan alamat.",
+      "instructions": "Goal: let visitors find everything within three clicks. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step Indonesian. Output: table with page, purpose, visitor's question, address, menu place, owner and status; redirects for old pages. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add more than seven menu items, change addresses without redirects, or create empty pages.",
+      "reference_files": [
+        {
+          "name": "peta-halaman_v1.0.xlsx",
+          "content": "Halaman dan status."
+        },
+        {
+          "name": "rencana-website_v1.0.md",
+          "content": "Tiga tindakan utama."
+        }
+      ],
+      "first_prompt": "Read rencana-website_v1.0.md. Suggest a page map in Indonesian with at most seven menu items, the question each page answers, and pages that can wait.",
+      "optional_routine": null
+    },
+    {
+      "name": "cms-isi",
+      "topic": "Teks, gambar, dan judul pencarian.",
+      "instructions": "Goal: answer the visitor's question at the top of the page. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step Indonesian. Output: page text with heading, short parts, action button, search title and description, picture list with alternative text and source, facts to confirm. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent facts, testimonials or awards, copy other sites, or use pictures without a licence.",
+      "reference_files": [
+        {
+          "name": "isi-halaman_v1.0.md",
+          "content": "Isi per halaman."
+        },
+        {
+          "name": "peta-halaman_v1.0.xlsx",
+          "content": "Tujuan halaman."
+        }
+      ],
+      "first_prompt": "Read peta-halaman_v1.0.xlsx and rencana-website_v1.0.md. Write the home page in Indonesian with a clear first sentence, three short parts and one button, and list facts I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "cms-pengaturan",
+      "topic": "Tema, plugin, formulir, dan akses.",
+      "instructions": "Goal: install only what is needed and know why. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step Indonesian. Output: steps in order with check after each, list of theme and plugins with purpose, last update to look up and alternative; roles; test copy before changes. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for passwords in the chat, install unofficial copies, or change the live site without a backup. Ask for the current official documentation when menus differ.",
+      "reference_files": [
+        {
+          "name": "catatan-pengaturan_v1.0.md",
+          "content": "Tema, plugin, dan alasan."
+        },
+        {
+          "name": "rencana-website_v1.0.md",
+          "content": "Anggaran dan pemilik."
+        }
+      ],
+      "first_prompt": "Read rencana-website_v1.0.md and peta-halaman_v1.0.xlsx. List the settings and plugins we really need for [CMS yang dipakai] in Indonesian, what to check before installing each, and guide me through the first step only.",
+      "optional_routine": null
+    },
+    {
+      "name": "cms-perawatan",
+      "topic": "Cadangan, pembaruan, kecepatan, dan keamanan.",
+      "instructions": "Goal: keep the site safe, fast and up to date. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step Indonesian. Output: monthly table with backup tested, updates, broken links, speed, forms, users who no longer need access, content to renew and person by role. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not update without a backup, ignore warnings, or promise that the site cannot be hacked.",
+      "reference_files": [
+        {
+          "name": "rawat-website_v1.0.xlsx",
+          "content": "Tugas bulanan."
+        },
+        {
+          "name": "catatan-pengaturan_v1.0.md",
+          "content": "Plugin yang dipakai."
+        }
+      ],
+      "first_prompt": "Read catatan-pengaturan_v1.0.md. Write a monthly maintenance list in Indonesian that takes one hour, and explain how to test that a backup can really be restored.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest rawat-website and peta-halaman files. List in Indonesian maintenance due this month, pages not updated for six months and access rights to review."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Selesaikan lima halaman penting dulu.",
+    "Tulis isi di dokumen sebelum masuk ke CMS.",
+    "Kirim teks halaman yang diubah saja.",
+    "Batasi plugin sesuai kebutuhan.",
+    "Sebut versi CMS saat bertanya."
+  ],
+  "handoff_flow": [
+    "inti: tujuan diteruskan ke halaman.",
+    "halaman: peta halaman menjadi daftar tulisan di isi.",
+    "isi: isi yang disetujui dipasang lewat pengaturan.",
+    "pengaturan: tema dan plugin dicatat untuk perawatan.",
+    "perawatan: masalah pengunjung dibahas kembali di inti."
+  ]
+}

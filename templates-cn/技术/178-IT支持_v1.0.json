@@ -1,0 +1,110 @@
+{
+  "group_name": "IT 支持：[机构名称] - [年份]",
+  "group_purpose": "快速解决[机构名称]员工的电脑、网络和应用问题并做好记录。",
+  "target_user": "IT 人员、学校管理员或办公室电脑负责人",
+  "channels": [
+    {
+      "name": "itsupport-core",
+      "topic": "服务、优先级和支持范围。",
+      "instructions": "Goal: make clear what IT helps with and how fast. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Simplified Chinese. Output: one page with services, ways to ask, priority by effect on work, target times set by [机构名称], matters to pass on, privacy rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise times the team cannot keep, look into private files, or ask for passwords.",
+      "reference_files": [
+        {
+          "name": "it-services_v1.0.md",
+          "content": "服务和优先级。"
+        },
+        {
+          "name": "it-report_v1.0.md",
+          "content": "常见问题。"
+        }
+      ],
+      "first_prompt": "[机构名称] uses [设备和应用]. Ask me up to seven questions, then write it-services_v1.0.md in Simplified Chinese with four priority levels and an example for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "itsupport-tickets",
+      "topic": "报修、提问和状态。",
+      "instructions": "Goal: let no request get lost. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Simplified Chinese. Output: table with number, date, unit, problem, effect, priority, owner, status and solution; at most three questions back; polite update text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write names with sensitive problems, close a ticket without confirmation, or judge a colleague's knowledge.",
+      "reference_files": [
+        {
+          "name": "it-tickets_v1.0.xlsx",
+          "content": "工单和状态。"
+        },
+        {
+          "name": "it-services_v1.0.md",
+          "content": "优先级规则。"
+        }
+      ],
+      "first_prompt": "Read it-services_v1.0.md. I will paste messages from staff without names. Turn them into tickets in Simplified Chinese, set the priority with a reason, and write the questions to send back.",
+      "optional_routine": {
+        "frequency": "每个工作日上午",
+        "prompt": "Read the latest it-tickets file. List in Simplified Chinese urgent open tickets, tickets without an answer for two days and problems that appeared more than twice this week."
+      }
+    },
+    {
+      "name": "itsupport-solutions",
+      "topic": "修复步骤和自助指南。",
+      "instructions": "Goal: solve a problem once and use the solution many times. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Simplified Chinese. Output: page with symptom, simple checks first, steps with expected result, when to stop, version for staff of at most eight steps, date tested. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest deleting data, editing system files or switching off protection without backup and approval, or give untested steps as certain.",
+      "reference_files": [
+        {
+          "name": "it-solutions_v1.0.md",
+          "content": "问题和步骤。"
+        },
+        {
+          "name": "it-tickets_v1.0.xlsx",
+          "content": "重复出现的问题。"
+        }
+      ],
+      "first_prompt": "I will describe a problem. Give me the three safest checks in Simplified Chinese, wait for the results, and when it is solved write a self-help page for it-solutions_v1.0.md.",
+      "optional_routine": null
+    },
+    {
+      "name": "itsupport-devices",
+      "topic": "新员工、离职员工和设备。",
+      "instructions": "Goal: give people the right tools and take access back on time. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Simplified Chinese. Output: checklist for first day, change of role and last day; table with device code, user role, condition, warranty and return date; installation list by role. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not keep access after someone leaves, write passwords down, or erase a device before data was handed over with approval.",
+      "reference_files": [
+        {
+          "name": "staff-devices_v1.0.xlsx",
+          "content": "设备和权限。"
+        },
+        {
+          "name": "it-services_v1.0.md",
+          "content": "各岗位应用。"
+        }
+      ],
+      "first_prompt": "Read it-services_v1.0.md. Write three checklists in Simplified Chinese for a new member of staff, a change of role and the last working day, and set up staff-devices_v1.0.xlsx with device codes.",
+      "optional_routine": null
+    },
+    {
+      "name": "itsupport-report",
+      "topic": "工单数量、原因和建议。",
+      "instructions": "Goal: use tickets to prevent the next ones. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Simplified Chinese. Output: one page with number, time to solve, top five problems, cause, proposal with cost level and benefit, training needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rank staff by number of questions, invent figures, or ask for new equipment without a reason.",
+      "reference_files": [
+        {
+          "name": "it-report_v1.0.md",
+          "content": "数据和建议。"
+        },
+        {
+          "name": "it-tickets_v1.0.xlsx",
+          "content": "工单数据。"
+        }
+      ],
+      "first_prompt": "Read it-tickets_v1.0.xlsx. Write a one-page monthly report in Simplified Chinese: five most frequent problems, likely causes, and three proposals that would save the most time.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "请对方提供一张截图和错误信息。",
+    "先查解决方案记录，再问 Claude。",
+    "合并同类工单。",
+    "写设备编号，不写使用者姓名。",
+    "每月写一次报告。"
+  ],
+  "handoff_flow": [
+    "core：优先级规则转到 tickets。",
+    "tickets：已解决的问题写入 solutions。",
+    "solutions：设备故障记录到 devices。",
+    "devices：工单数据附到 report。",
+    "report：已批准的建议更新 core。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Website: [website name] - [CMS in use]",
+  "group_purpose": "Build and maintain [website name] with [CMS in use] without writing much code.",
+  "target_user": "Business owners, schools, organisations or website admins",
+  "channels": [
+    {
+      "name": "cms-core",
+      "topic": "Goal, visitors and owners.",
+      "instructions": "Goal: decide what a visitor should do on [website name]. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step English. Output: one page with [main goal of the website], visitors, three main actions, who updates what, budget, domain and hosting owner, dates and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest pages without a purpose, invent prices, or register accounts in somebody else's name.",
+      "reference_files": [
+        {
+          "name": "website-plan_v1.0.md",
+          "content": "Goal and owners."
+        },
+        {
+          "name": "website-maintenance_v1.0.xlsx",
+          "content": "Present state of the site."
+        }
+      ],
+      "first_prompt": "We want [website name] on [CMS in use] with the goal [main goal of the website]. Ask me up to seven questions, then write website-plan_v1.0.md in English with three main visitor actions.",
+      "optional_routine": null
+    },
+    {
+      "name": "cms-pages",
+      "topic": "Page map, menu and addresses.",
+      "instructions": "Goal: let visitors find everything within three clicks. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step English. Output: table with page, purpose, visitor's question, address, menu place, owner and status; redirects for old pages. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add more than seven menu items, change addresses without redirects, or create empty pages.",
+      "reference_files": [
+        {
+          "name": "page-map_v1.0.xlsx",
+          "content": "Pages and status."
+        },
+        {
+          "name": "website-plan_v1.0.md",
+          "content": "Three main actions."
+        }
+      ],
+      "first_prompt": "Read website-plan_v1.0.md. Suggest a page map in English with at most seven menu items, the question each page answers, and pages that can wait.",
+      "optional_routine": null
+    },
+    {
+      "name": "cms-content",
+      "topic": "Text, pictures and search titles.",
+      "instructions": "Goal: answer the visitor's question at the top of the page. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step English. Output: page text with heading, short parts, action button, search title and description, picture list with alternative text and source, facts to confirm. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent facts, testimonials or awards, copy other sites, or use pictures without a licence.",
+      "reference_files": [
+        {
+          "name": "page-content_v1.0.md",
+          "content": "Content per page."
+        },
+        {
+          "name": "page-map_v1.0.xlsx",
+          "content": "Purpose of each page."
+        }
+      ],
+      "first_prompt": "Read page-map_v1.0.xlsx and website-plan_v1.0.md. Write the home page in English with a clear first sentence, three short parts and one button, and list facts I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "cms-setup",
+      "topic": "Theme, plugins, forms and access.",
+      "instructions": "Goal: install only what is needed and know why. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step English. Output: steps in order with check after each, list of theme and plugins with purpose, last update to look up and alternative; roles; test copy before changes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for passwords in the chat, install unofficial copies, or change the live site without a backup. Ask for the current official documentation when menus differ.",
+      "reference_files": [
+        {
+          "name": "setup-notes_v1.0.md",
+          "content": "Theme, plugins and reasons."
+        },
+        {
+          "name": "website-plan_v1.0.md",
+          "content": "Budget and owners."
+        }
+      ],
+      "first_prompt": "Read website-plan_v1.0.md and page-map_v1.0.xlsx. List the settings and plugins we really need for [CMS in use] in English, what to check before installing each, and guide me through the first step only.",
+      "optional_routine": null
+    },
+    {
+      "name": "cms-maintenance",
+      "topic": "Backups, updates, speed and security.",
+      "instructions": "Goal: keep the site safe, fast and up to date. Audience: visitors who decide within seconds and an admin without technical training. Tone: simple, step by step English. Output: monthly table with backup tested, updates, broken links, speed, forms, users who no longer need access, content to renew and person by role. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not update without a backup, ignore warnings, or promise that the site cannot be hacked.",
+      "reference_files": [
+        {
+          "name": "website-maintenance_v1.0.xlsx",
+          "content": "Monthly tasks."
+        },
+        {
+          "name": "setup-notes_v1.0.md",
+          "content": "Plugins in use."
+        }
+      ],
+      "first_prompt": "Read setup-notes_v1.0.md. Write a monthly maintenance list in English that takes one hour, and explain how to test that a backup can really be restored.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest website-maintenance and page-map files. List in English maintenance due this month, pages not updated for six months and access rights to review."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Finish the five most important pages first.",
+    "Write content in a document before the CMS.",
+    "Send only the page text that changes.",
+    "Limit plugins to what is needed.",
+    "State your CMS version when you ask."
+  ],
+  "handoff_flow": [
+    "core: the goal goes to pages.",
+    "pages: the page map becomes the writing list in content.",
+    "content: approved content is placed through setup.",
+    "setup: theme and plugins are recorded for maintenance.",
+    "maintenance: visitor problems are discussed again in core."
+  ]
+}

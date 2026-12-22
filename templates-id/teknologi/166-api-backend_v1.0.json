@@ -1,0 +1,110 @@
+{
+  "group_name": "API: [nama layanan] - [nama tim]",
+  "group_purpose": "Merancang dan membangun [nama layanan] dengan [bahasa, kerangka kerja, dan database] yang jelas, aman, dan mudah dipakai aplikasi lain.",
+  "target_user": "Pengembang backend, tim teknis, atau mahasiswa informatika",
+  "channels": [
+    {
+      "name": "api-inti",
+      "topic": "Kebutuhan, beban, dan keputusan teknis.",
+      "instructions": "Goal: write down what the service must do and why. Audience: developers who use [nama layanan] and those who maintain it later. Tone: exact, brief Indonesian, code and identifiers in English. Output: one page with users of the service, main cases, expected load with source, security needs, what is out of scope, decisions with alternatives and date. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not choose technology by fashion, guess load as fact, or accept unclear requirements.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-layanan_v1.0.md",
+          "content": "Kebutuhan dan keputusan."
+        },
+        {
+          "name": "uji-api_v1.0.xlsx",
+          "content": "Masalah yang ditemukan."
+        }
+      ],
+      "first_prompt": "[nama tim] needs [nama layanan] built with [bahasa, kerangka kerja, dan database]. Ask me up to eight questions, then write kebutuhan-layanan_v1.0.md in Indonesian with open questions and the first two technical decisions.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-kontrak",
+      "topic": "Alamat, permintaan, jawaban, dan kesalahan.",
+      "instructions": "Goal: agree on the interface before writing code. Audience: developers who use [nama layanan] and those who maintain it later. Tone: exact, brief Indonesian, code and identifiers in English. Output: list of endpoints with purpose, method, input, output, status, errors, rights and example with made-up data; rule for versions and paging. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not expose internal fields, break existing users silently, or put secrets in an address.",
+      "reference_files": [
+        {
+          "name": "kontrak-api_v1.0.md",
+          "content": "Alamat dan contoh."
+        },
+        {
+          "name": "kebutuhan-layanan_v1.0.md",
+          "content": "Kebutuhan utama."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-layanan_v1.0.md. Draft the API contract for the first case with examples and all error responses, and explain in Indonesian the choices that are hard to change later.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-data",
+      "topic": "Tabel, hubungan, indeks, dan perubahan.",
+      "instructions": "Goal: store data correctly and change it without loss. Audience: developers who use [nama layanan] and those who maintain it later. Tone: exact, brief Indonesian, code and identifiers in English. Output: tables with fields, type, rule and reason; relations; indexes linked to real queries; migration steps with way back; retention of personal data. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not run a destructive change, store passwords in plain text, or add an index without a query that needs it. Ask for a backup first.",
+      "reference_files": [
+        {
+          "name": "rancangan-data_v1.0.md",
+          "content": "Tabel dan perubahan."
+        },
+        {
+          "name": "kontrak-api_v1.0.md",
+          "content": "Data yang diminta."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-layanan_v1.0.md and kontrak-api_v1.0.md. Design the tables in Indonesian, show the relations as text, and list indexes with the query each one helps.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-kode",
+      "topic": "Langkah kecil, aturan bisnis, dan keamanan.",
+      "instructions": "Goal: write code that a colleague can read and trust. Audience: developers who use [nama layanan] and those who maintain it later. Tone: exact, brief Indonesian, code and identifiers in English. Output: next step with files, code, reason, input checks, rights check, log without personal data and way to run it. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent library functions, skip input checks, or paste real keys. Ask for the current official documentation when unsure.",
+      "reference_files": [
+        {
+          "name": "catatan-kode-backend_v1.0.md",
+          "content": "Langkah dan pola kode."
+        },
+        {
+          "name": "kontrak-api_v1.0.md",
+          "content": "Kontrak yang disepakati."
+        }
+      ],
+      "first_prompt": "Read kontrak-api_v1.0.md and rancangan-data_v1.0.md. Give me the first small step in [bahasa, kerangka kerja, dan database] for one endpoint, with input checks, rights check and a test, and explain it briefly in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-uji",
+      "topic": "Uji fungsi, hak akses, dan beban.",
+      "instructions": "Goal: prove that the service keeps its contract. Audience: developers who use [nama layanan] and those who maintain it later. Tone: exact, brief Indonesian, code and identifiers in English. Output: table with case, request, expected, result and priority; cases for wrong input, missing rights, repeated request and slow database; load test plan for our own test system. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not test systems without permission, run load tests in production, or invent results.",
+      "reference_files": [
+        {
+          "name": "uji-api_v1.0.xlsx",
+          "content": "Kasus dan hasil."
+        },
+        {
+          "name": "kontrak-api_v1.0.md",
+          "content": "Kontrak yang diuji."
+        }
+      ],
+      "first_prompt": "Read kontrak-api_v1.0.md. Write 20 test cases in Indonesian for the first endpoint, including missing rights and repeated requests, and turn five of them into automated tests for [bahasa, kerangka kerja, dan database].",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest uji-api and kebutuhan-layanan files. List in Indonesian failed cases by priority, decisions still open and parts of the contract that changed without a note."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Sepakati kontrak sebelum menulis kode.",
+    "Tempel fungsi yang terkait saja.",
+    "Pakai data contoh yang dibuat sendiri.",
+    "Kerjakan satu alamat API setiap kali.",
+    "Simpan kunci di tempat rahasia, bukan di channel."
+  ],
+  "handoff_flow": [
+    "inti: kebutuhan diteruskan ke kontrak.",
+    "kontrak: kontrak yang disepakati dipakai di data dan kode.",
+    "data: setiap langkah kode diperiksa di uji.",
+    "kode: perubahan kontrak diberitahukan ke pemakai layanan.",
+    "uji: keputusan teknis dicatat di inti."
+  ]
+}

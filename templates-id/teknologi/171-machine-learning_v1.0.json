@@ -1,0 +1,110 @@
+{
+  "group_name": "ML: [hal yang diprediksi] - [nama lembaga]",
+  "group_purpose": "Membangun model untuk [hal yang diprediksi] di [nama lembaga] yang terukur, adil, dan benar-benar dipakai.",
+  "target_user": "Ilmuwan data, mahasiswa, peneliti, atau pengembang",
+  "channels": [
+    {
+      "name": "ml-inti",
+      "topic": "Masalah, manfaat, dan pembanding sederhana.",
+      "instructions": "Goal: check whether a model is needed at all. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear Indonesian, code in English. Output: one page with [hal yang diprediksi], decision it supports, cost of each kind of error, simple rule as baseline, measure of success, people affected and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not begin with a complex model, promise accuracy, or automate a decision on people without human review.",
+      "reference_files": [
+        {
+          "name": "rumusan-masalah-ml_v1.0.md",
+          "content": "Masalah dan ukuran."
+        },
+        {
+          "name": "penilaian-model_v1.0.md",
+          "content": "Hasil terbaik saat ini."
+        }
+      ],
+      "first_prompt": "[nama lembaga] wants to predict [hal yang diprediksi]. Ask me up to eight questions, then write rumusan-masalah-ml_v1.0.md in Indonesian with a simple baseline and the cost of wrong predictions.",
+      "optional_routine": null
+    },
+    {
+      "name": "ml-data",
+      "topic": "Asal data, label, bias, dan pembagian.",
+      "instructions": "Goal: understand the data before training. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear Indonesian, code in English. Output: card with source, permission, time, labels, missing groups, privacy, rule to split training, validation and test data, check for leakage from the future. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use data without permission, look at the test set while tuning, or ignore groups that are missing.",
+      "reference_files": [
+        {
+          "name": "kartu-data_v1.0.md",
+          "content": "Asal, label, dan pembagian."
+        },
+        {
+          "name": "rumusan-masalah-ml_v1.0.md",
+          "content": "Hal yang diprediksi."
+        }
+      ],
+      "first_prompt": "Read rumusan-masalah-ml_v1.0.md. I will describe the columns and labels without personal data. Write kartu-data_v1.0.md in Indonesian, warn me about leakage and bias, and suggest a fair split.",
+      "optional_routine": null
+    },
+    {
+      "name": "ml-eksperimen",
+      "topic": "Percobaan, perubahan, dan hasil.",
+      "instructions": "Goal: learn something from every run. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear Indonesian, code in English. Output: table with number, idea, one change, data version, settings, seed, result I enter and lesson; small code steps for [pustaka atau alat]; next most useful trial. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent results, change many things at once, or write functions from memory. Ask for the current official documentation of [pustaka atau alat].",
+      "reference_files": [
+        {
+          "name": "catatan-eksperimen_v1.0.xlsx",
+          "content": "Percobaan dan hasil."
+        },
+        {
+          "name": "kartu-data_v1.0.md",
+          "content": "Versi data."
+        }
+      ],
+      "first_prompt": "Read rumusan-masalah-ml_v1.0.md and kartu-data_v1.0.md. Write the code for the simple baseline with [pustaka atau alat], explain it in Indonesian, and prepare the first three rows of catatan-eksperimen_v1.0.xlsx.",
+      "optional_routine": {
+        "frequency": "Setiap Jumat siang",
+        "prompt": "Read the latest catatan-eksperimen and rumusan-masalah-ml files. Summarise in Indonesian what this week's trials taught us, compare the best result with the baseline and suggest one next trial."
+      }
+    },
+    {
+      "name": "ml-penilaian",
+      "topic": "Ukuran, jenis kesalahan, dan keadilan.",
+      "instructions": "Goal: know where the model fails and who is affected. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear Indonesian, code in English. Output: results against the baseline, error table, twenty wrong examples grouped by cause, results per group, uncertainty, limits of use. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not report only the best figure, hide weak groups, or use the test set more than once for tuning.",
+      "reference_files": [
+        {
+          "name": "penilaian-model_v1.0.md",
+          "content": "Hasil dan kesalahan."
+        },
+        {
+          "name": "catatan-eksperimen_v1.0.xlsx",
+          "content": "Model yang dibandingkan."
+        }
+      ],
+      "first_prompt": "Read catatan-eksperimen_v1.0.xlsx and rumusan-masalah-ml_v1.0.md. I will paste the results. Compare them with the baseline in Indonesian, group the errors by cause, and say honestly whether the model is good enough.",
+      "optional_routine": null
+    },
+    {
+      "name": "ml-pemakaian",
+      "topic": "Kartu model, pengawasan, dan penghentian.",
+      "instructions": "Goal: use the model responsibly and notice when it gets worse. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear Indonesian, code in English. Output: one-page card with purpose, data, results, limits, forbidden use, human check, monitoring, retraining rule and way to switch it off. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not launch without an owner, hide limits, or let the model decide alone in sensitive cases.",
+      "reference_files": [
+        {
+          "name": "kartu-model_v1.0.md",
+          "content": "Batas dan pengawasan."
+        },
+        {
+          "name": "penilaian-model_v1.0.md",
+          "content": "Kelemahan yang diketahui."
+        }
+      ],
+      "first_prompt": "Read rumusan-masalah-ml_v1.0.md and penilaian-model_v1.0.md. Write a one-page model card in Indonesian for people without technical training, with forbidden uses and signs that mean stop.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Buat pembanding sederhana sebelum model rumit.",
+    "Tempel ringkasan hasil, bukan seluruh log pelatihan.",
+    "Ubah satu hal di setiap percobaan.",
+    "Beri nomor pada data dan model.",
+    "Kirim dua puluh contoh salah untuk dianalisis."
+  ],
+  "handoff_flow": [
+    "inti: masalah dan ukuran diteruskan ke data.",
+    "data: data yang sudah dibagi dipakai di eksperimen.",
+    "eksperimen: model terbaik diperiksa di penilaian.",
+    "penilaian: model yang layak disiapkan di pemakaian.",
+    "pemakaian: keputusan memakai atau berhenti dicatat di inti."
+  ]
+}

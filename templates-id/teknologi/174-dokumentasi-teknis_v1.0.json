@@ -1,0 +1,110 @@
+{
+  "group_name": "Dokumentasi: [nama produk] - [versi produk]",
+  "group_purpose": "Menulis petunjuk [nama produk] yang benar, singkat, dan membantu pembaca bekerja sendiri.",
+  "target_user": "Penulis teknis, pengembang, atau tim dukungan",
+  "channels": [
+    {
+      "name": "dokumentasi-inti",
+      "topic": "Pembaca, tugas, gaya, dan susunan.",
+      "instructions": "Goal: write what readers need, not everything we know. Audience: [pembaca utama], who is in the middle of a task and wants an answer. Tone: direct, simple Indonesian with short steps. Output: one page with readers, ten most frequent tasks with source, structure, style rules, word list, owner per page and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not start with company history, invent functions, or plan pages without an owner.",
+      "reference_files": [
+        {
+          "name": "rencana-dokumentasi_v1.0.md",
+          "content": "Tugas dan gaya."
+        },
+        {
+          "name": "pemeriksaan-dokumen_v1.0.xlsx",
+          "content": "Halaman yang bermasalah."
+        }
+      ],
+      "first_prompt": "We document [nama produk] [versi produk] for [pembaca utama]. Ask me up to seven questions, then write rencana-dokumentasi_v1.0.md in Indonesian with the ten most frequent tasks and a simple structure.",
+      "optional_routine": null
+    },
+    {
+      "name": "dokumentasi-panduan",
+      "topic": "Langkah untuk tugas nyata.",
+      "instructions": "Goal: bring the reader to a result without help. Audience: [pembaca utama], who is in the middle of a task and wants an answer. Tone: direct, simple Indonesian with short steps. Output: title as a task, result, requirements, numbered steps with one action each, expected result, place for a screenshot, next step. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not skip a step because it seems obvious, describe a screen that was not seen, or mix explanation into the steps.",
+      "reference_files": [
+        {
+          "name": "panduan-langkah_v1.0.md",
+          "content": "Panduan per tugas."
+        },
+        {
+          "name": "rencana-dokumentasi_v1.0.md",
+          "content": "Daftar tugas."
+        }
+      ],
+      "first_prompt": "Read rencana-dokumentasi_v1.0.md. I will describe how to do the first task. Write the guide in Indonesian, one action per step, and list every point you had to assume.",
+      "optional_routine": null
+    },
+    {
+      "name": "dokumentasi-referensi",
+      "topic": "Pengaturan, perintah, dan istilah.",
+      "instructions": "Goal: make facts quick to look up. Audience: [pembaca utama], who is in the middle of a task and wants an answer. Tone: direct, simple Indonesian with short steps. Output: tables with name, meaning, allowed values, default, example with made-up data and version; word list with one term per idea. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess values, copy code comments without a check, or show real keys and customer data.",
+      "reference_files": [
+        {
+          "name": "referensi-teknis_v1.0.md",
+          "content": "Fakta teknis."
+        },
+        {
+          "name": "rencana-dokumentasi_v1.0.md",
+          "content": "Istilah yang dipakai."
+        }
+      ],
+      "first_prompt": "Read rencana-dokumentasi_v1.0.md. I will paste code or settings without secrets. Build a reference table in Indonesian with meaning, values and examples, and mark facts a developer must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "dokumentasi-masalah",
+      "topic": "Gejala, sebab, dan solusi.",
+      "instructions": "Goal: solve frequent problems without a call to support. Audience: [pembaca utama], who is in the middle of a task and wants an answer. Tone: direct, simple Indonesian with short steps. Output: page per symptom in the reader's own words, exact error text, check, solution, when to contact support and what to send. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest a risky step without a warning, blame the reader, or give a solution nobody tested.",
+      "reference_files": [
+        {
+          "name": "tanya-jawab-masalah_v1.0.md",
+          "content": "Gejala dan solusi."
+        },
+        {
+          "name": "panduan-langkah_v1.0.md",
+          "content": "Langkah yang sering gagal."
+        }
+      ],
+      "first_prompt": "I will paste support questions without names. Group them in Indonesian by symptom, write the three most frequent as troubleshooting pages, and list solutions that need a test.",
+      "optional_routine": null
+    },
+    {
+      "name": "dokumentasi-pemeriksaan",
+      "topic": "Uji baca, kesalahan, dan pembaruan versi.",
+      "instructions": "Goal: keep pages true after every release. Audience: [pembaca utama], who is in the middle of a task and wants an answer. Tone: direct, simple Indonesian with short steps. Output: table with page, owner, version checked, result of a test by a new reader, error and date; list of pages affected by a change. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not mark a page as tested without a test, change facts alone, or keep old pages without a notice.",
+      "reference_files": [
+        {
+          "name": "pemeriksaan-dokumen_v1.0.xlsx",
+          "content": "Status tiap halaman."
+        },
+        {
+          "name": "referensi-teknis_v1.0.md",
+          "content": "Fakta yang berubah."
+        }
+      ],
+      "first_prompt": "Read panduan-langkah_v1.0.md and rencana-dokumentasi_v1.0.md. I will paste the changes in [versi produk]. List the pages affected in Indonesian, propose the new text, and write a test for one new reader.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest pemeriksaan-dokumen and tanya-jawab-masalah files. List in Indonesian pages not checked against the current version, pages without an owner and three questions that still have no page."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari sepuluh tugas yang paling sering.",
+    "Pakai satu pola untuk semua panduan.",
+    "Kirim perubahan versi, bukan seluruh dokumen.",
+    "Tetapkan satu istilah untuk satu arti.",
+    "Uji dengan satu pembaca baru."
+  ],
+  "handoff_flow": [
+    "inti: daftar tugas diteruskan ke panduan.",
+    "panduan: istilah dan nilai teknis diambil dari referensi.",
+    "referensi: langkah yang sering gagal dibahas di masalah.",
+    "masalah: semua halaman melewati pemeriksaan.",
+    "pemeriksaan: kebutuhan halaman baru dicatat di inti."
+  ]
+}

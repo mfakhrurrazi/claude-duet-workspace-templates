@@ -1,0 +1,110 @@
+{
+  "group_name": "Pipeline: [data source] - [organisation name]",
+  "group_purpose": "Move data from [data source] to [storage target] of [organisation name] regularly, lawfully and reliably.",
+  "target_user": "Data engineers, analysts or developers",
+  "channels": [
+    {
+      "name": "pipeline-core",
+      "topic": "Data users, schedule and decisions.",
+      "instructions": "Goal: collect only data that someone will use. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober English, code and identifiers in English. Output: one page with users, questions, fields needed, freshness, volume with source, owner, storage time, privacy level and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not collect everything just in case, promise real-time data without a need, or keep personal data without a purpose.",
+      "reference_files": [
+        {
+          "name": "data-requirements_v1.0.md",
+          "content": "Requirements and owner."
+        },
+        {
+          "name": "pipeline-runbook_v1.0.md",
+          "content": "Past incidents."
+        }
+      ],
+      "first_prompt": "[organisation name] needs data from [data source] in [storage target]. Ask me up to eight questions, then write data-requirements_v1.0.md in English with fields, freshness and what we should not collect.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-sources",
+      "topic": "Access method, permission and limits of use.",
+      "instructions": "Goal: take data in a way that is allowed and stable. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober English, code and identifiers in English. Output: table with source, official way to access it, terms to check, limits, fields, sample with made-up values, contact and risk of change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not get around a login, block or limit, collect personal data from websites, or treat public as free to use. Ask for the owner's permission or official interface.",
+      "reference_files": [
+        {
+          "name": "sources-and-permission_v1.0.md",
+          "content": "Sources, permission and limits."
+        },
+        {
+          "name": "data-requirements_v1.0.md",
+          "content": "Data needed."
+        }
+      ],
+      "first_prompt": "Read data-requirements_v1.0.md. For [data source], look up the official way to access the data and the terms of use, then summarise in English what is allowed and what I must ask the owner.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-design",
+      "topic": "Flow, schedule, data shape and failures.",
+      "instructions": "Goal: choose the simplest pipeline that can be run again safely. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober English, code and identifiers in English. Output: flow in text with steps, schedule, table shape, loading only new data, repeat without doubles, handling of late data, access rights and small code steps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add tools without a need, write credentials in code, or overwrite the only copy. Ask for the current official documentation of each tool.",
+      "reference_files": [
+        {
+          "name": "pipeline-design_v1.0.md",
+          "content": "Flow and data shape."
+        },
+        {
+          "name": "sources-and-permission_v1.0.md",
+          "content": "Limits of the source."
+        }
+      ],
+      "first_prompt": "Read data-requirements_v1.0.md and sources-and-permission_v1.0.md. Design the simplest pipeline to [storage target] in English, explain how it can be repeated without double rows, and give me the first code step.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-quality",
+      "topic": "Checks of volume, content and freshness.",
+      "instructions": "Goal: stop wrong data before people use it. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober English, code and identifiers in English. Output: table with rule, field, limit, action as warn or stop, owner and last result; comparison of totals with the source; report of rejected rows. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not correct data silently, set limits without looking at history, or let errors pass without a warning.",
+      "reference_files": [
+        {
+          "name": "data-quality-rules_v1.0.xlsx",
+          "content": "Rules and results."
+        },
+        {
+          "name": "pipeline-design_v1.0.md",
+          "content": "Steps checked."
+        }
+      ],
+      "first_prompt": "Read pipeline-design_v1.0.md and data-requirements_v1.0.md. Suggest ten quality rules in English, say for each whether to warn or stop, and write the first three as code.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-operations",
+      "topic": "Monitoring, incidents and recovery.",
+      "instructions": "Goal: let any team member repair a failed run. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober English, code and identifiers in English. Output: runbook with purpose, schedule, checks, common failures with steps, way to run again, people to inform, notes of incidents with cause and prevention. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not run a delete or full reload without approval, store secrets, or close an incident without a cause.",
+      "reference_files": [
+        {
+          "name": "pipeline-runbook_v1.0.md",
+          "content": "Runbook and incidents."
+        },
+        {
+          "name": "data-quality-rules_v1.0.xlsx",
+          "content": "Warnings raised."
+        }
+      ],
+      "first_prompt": "Read pipeline-design_v1.0.md and data-quality-rules_v1.0.xlsx. Write a runbook in English for the five most likely failures, with exact checks and a safe way to run the pipeline again.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest pipeline-runbook and data-quality-rules files. List in English failed runs noted last week, rules that warn often and changes announced by a source."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with one source and one table.",
+    "Paste the table structure, not its content.",
+    "Send only the failed part of the log.",
+    "Begin with ten quality rules.",
+    "Record source changes with a date."
+  ],
+  "handoff_flow": [
+    "core: data requirements go to sources.",
+    "sources: permitted sources are used in design.",
+    "design: each step gets checks in quality.",
+    "quality: warnings are handled through operations.",
+    "operations: changed requirements and schedules are recorded in core."
+  ]
+}

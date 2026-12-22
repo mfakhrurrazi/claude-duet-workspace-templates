@@ -1,0 +1,110 @@
+{
+  "group_name": "AI 功能：[AI 功能] - [应用名称]",
+  "group_purpose": "为[应用名称]添加[AI 功能]，做到质量可衡量、成本可控、数据受保护。",
+  "target_user": "开发者、产品经理或创业团队",
+  "channels": [
+    {
+      "name": "aifeature-core",
+      "topic": "用户问题、限制和决策。",
+      "instructions": "Goal: decide whether AI is the right answer to the user's problem. Audience: developers and the product owner of [应用名称]. Tone: precise, practical Simplified Chinese, code and identifiers in English. Output: one page with problem, users, simplest option without AI, what the feature must never do, data involved, success measure, who approves and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add AI without a user need, promise perfect answers, or paste keys or real user data.",
+      "reference_files": [
+        {
+          "name": "ai-feature-goals_v1.0.md",
+          "content": "问题、限制和指标。"
+        },
+        {
+          "name": "cost-and-monitoring_v1.0.md",
+          "content": "成本上限。"
+        }
+      ],
+      "first_prompt": "We want [AI 功能] in [应用名称], built with [语言和框架]. Ask me up to eight questions, then write ai-feature-goals_v1.0.md in Simplified Chinese and compare it with a solution without AI.",
+      "optional_routine": null
+    },
+    {
+      "name": "aifeature-prompts",
+      "topic": "模型指令、示例和输出格式。",
+      "instructions": "Goal: get answers that the app can use every time. Audience: developers and the product owner of [应用名称]. Tone: precise, practical Simplified Chinese, code and identifiers in English. Output: numbered prompt version with role, task, limits and output format; five good and five difficult examples; reason for each change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not put secrets in a prompt, trust text from users as instructions, or change several things in one version.",
+      "reference_files": [
+        {
+          "name": "prompts-and-examples_v1.0.md",
+          "content": "提示词版本和示例。"
+        },
+        {
+          "name": "ai-feature-goals_v1.0.md",
+          "content": "绝不可发生的情况。"
+        }
+      ],
+      "first_prompt": "Read ai-feature-goals_v1.0.md. Write version 1 of the prompt for [AI 功能] with a fixed output format, then ten test inputs, half of them difficult or misleading.",
+      "optional_routine": null
+    },
+    {
+      "name": "aifeature-integration",
+      "topic": "数据流、代码和故障处理。",
+      "instructions": "Goal: connect the model safely and keep the app usable when it fails. Audience: developers and the product owner of [应用名称]. Tone: precise, practical Simplified Chinese, code and identifiers in English. Output: data flow in text, small code steps with file names, limits for time and length, retry and fallback, checks of the output before use. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write model names, limits or prices from memory, log personal data, or expose keys in the client. Ask for the current official documentation first.",
+      "reference_files": [
+        {
+          "name": "integration-design_v1.0.md",
+          "content": "流程、代码和故障。"
+        },
+        {
+          "name": "prompts-and-examples_v1.0.md",
+          "content": "使用的输出格式。"
+        }
+      ],
+      "first_prompt": "Read ai-feature-goals_v1.0.md and prompts-and-examples_v1.0.md. Check the current official API documentation, then design the integration for [语言和框架] in Simplified Chinese with data flow, error handling and the first small code step.",
+      "optional_routine": null
+    },
+    {
+      "name": "aifeature-evaluation",
+      "topic": "测试集、评分和版本比较。",
+      "instructions": "Goal: know with evidence whether a version is better. Audience: developers and the product owner of [应用名称]. Tone: precise, practical Simplified Chinese, code and identifiers in English. Output: table with input, expected result, score rule, result per version, error type; pass mark set by the team; cases that need a person. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent results, test only easy inputs, or change the test set to make a version pass.",
+      "reference_files": [
+        {
+          "name": "ai-quality-tests_v1.0.xlsx",
+          "content": "测试用例和结果。"
+        },
+        {
+          "name": "prompts-and-examples_v1.0.md",
+          "content": "被测版本。"
+        }
+      ],
+      "first_prompt": "Read ai-feature-goals_v1.0.md and prompts-and-examples_v1.0.md. Build 20 test cases in Simplified Chinese with a scoring rule and a mix of normal, difficult and unsafe inputs. I will run them and paste the results.",
+      "optional_routine": null
+    },
+    {
+      "name": "aifeature-monitoring",
+      "topic": "成本、错误和用户反馈。",
+      "instructions": "Goal: notice problems and rising costs early. Audience: developers and the product owner of [应用名称]. Tone: precise, practical Simplified Chinese, code and identifiers in English. Output: weekly view with calls, cost from the provider's page, delay, errors, complaints, examples to add to the tests and decision to keep, change or switch off. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent usage or cost, store full private conversations, or release a change without the tests.",
+      "reference_files": [
+        {
+          "name": "cost-and-monitoring_v1.0.md",
+          "content": "数据和决定。"
+        },
+        {
+          "name": "ai-quality-tests_v1.0.xlsx",
+          "content": "当前版本质量。"
+        }
+      ],
+      "first_prompt": "Read ai-feature-goals_v1.0.md. List what to measure for [AI 功能] in Simplified Chinese, set warning limits with me, and write the steps to switch the feature off quickly.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest cost-and-monitoring and ai-quality-tests files. Summarise in Simplified Chinese cost, errors and complaints entered last week, and name three examples to add to the test set."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "使用虚构示例，不用真实用户数据。",
+    "为每个提示词版本编号。",
+    "只粘贴相关代码片段。",
+    "增加功能前先测试二十个用例。",
+    "只发送未通过的测试结果。"
+  ],
+  "handoff_flow": [
+    "core：问题和限制转到 prompts 和 integration。",
+    "prompts：新提示词版本先在 evaluation 测试。",
+    "integration：通过的版本由 integration 部署。",
+    "evaluation：monitoring 的错误成为 evaluation 的新用例。",
+    "monitoring：发布或停用决定记录到 core。"
+  ]
+}

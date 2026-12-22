@@ -1486,6 +1486,177 @@
       "version": "1.0",
       "prefix": "sleep",
       "category": "personal-health"
+    },
+    {
+      "number": 161,
+      "slug": "ai-integration",
+      "title": "Adding AI to an App",
+      "file": "technology/161-ai-integration_v1.0.json",
+      "version": "1.0",
+      "prefix": "aifeature",
+      "category": "technology"
+    },
+    {
+      "number": 162,
+      "slug": "ai-chatbot",
+      "title": "Building an AI Chatbot",
+      "file": "technology/162-ai-chatbot_v1.0.json",
+      "version": "1.0",
+      "prefix": "chatbot",
+      "category": "technology"
+    },
+    {
+      "number": 163,
+      "slug": "workflow-automation",
+      "title": "Workflow Automation",
+      "file": "technology/163-workflow-automation_v1.0.json",
+      "version": "1.0",
+      "prefix": "automation",
+      "category": "technology"
+    },
+    {
+      "number": 164,
+      "slug": "mobile-app",
+      "title": "Mobile App",
+      "file": "technology/164-mobile-app_v1.0.json",
+      "version": "1.0",
+      "prefix": "mobile",
+      "category": "technology"
+    },
+    {
+      "number": 165,
+      "slug": "ui-ux-design",
+      "title": "UI and UX Design",
+      "file": "technology/165-ui-ux-design_v1.0.json",
+      "version": "1.0",
+      "prefix": "uiux",
+      "category": "technology"
+    },
+    {
+      "number": 166,
+      "slug": "api-backend",
+      "title": "API and Backend",
+      "file": "technology/166-api-backend_v1.0.json",
+      "version": "1.0",
+      "prefix": "api",
+      "category": "technology"
+    },
+    {
+      "number": 167,
+      "slug": "cms-website",
+      "title": "Website with WordPress or a CMS",
+      "file": "technology/167-cms-website_v1.0.json",
+      "version": "1.0",
+      "prefix": "cms",
+      "category": "technology"
+    },
+    {
+      "number": 168,
+      "slug": "software-testing",
+      "title": "Software Testing and QA",
+      "file": "technology/168-software-testing_v1.0.json",
+      "version": "1.0",
+      "prefix": "qa",
+      "category": "technology"
+    },
+    {
+      "number": 169,
+      "slug": "data-analysis-dashboard",
+      "title": "Data Analysis and Dashboards",
+      "file": "technology/169-data-analysis-dashboard_v1.0.json",
+      "version": "1.0",
+      "prefix": "data",
+      "category": "technology"
+    },
+    {
+      "number": 170,
+      "slug": "data-pipeline",
+      "title": "Data Collection and Pipelines",
+      "file": "technology/170-data-pipeline_v1.0.json",
+      "version": "1.0",
+      "prefix": "pipeline",
+      "category": "technology"
+    },
+    {
+      "number": 171,
+      "slug": "machine-learning",
+      "title": "Machine Learning Project",
+      "file": "technology/171-machine-learning_v1.0.json",
+      "version": "1.0",
+      "prefix": "ml",
+      "category": "technology"
+    },
+    {
+      "number": 172,
+      "slug": "bug-fixing-maintenance",
+      "title": "Bug Fixing and Code Maintenance",
+      "file": "technology/172-bug-fixing-maintenance_v1.0.json",
+      "version": "1.0",
+      "prefix": "bugfix",
+      "category": "technology"
+    },
+    {
+      "number": 173,
+      "slug": "server-cloud-devops",
+      "title": "Servers, Cloud and DevOps",
+      "file": "technology/173-server-cloud-devops_v1.0.json",
+      "version": "1.0",
+      "prefix": "devops",
+      "category": "technology"
+    },
+    {
+      "number": 174,
+      "slug": "technical-documentation",
+      "title": "Technical Documentation",
+      "file": "technology/174-technical-documentation_v1.0.json",
+      "version": "1.0",
+      "prefix": "docs",
+      "category": "technology"
+    },
+    {
+      "number": 175,
+      "slug": "learn-programming",
+      "title": "Learning to Program",
+      "file": "technology/175-learn-programming_v1.0.json",
+      "version": "1.0",
+      "prefix": "coding",
+      "category": "technology"
+    },
+    {
+      "number": 176,
+      "slug": "cybersecurity",
+      "title": "Cybersecurity for Organisations",
+      "file": "technology/176-cybersecurity_v1.0.json",
+      "version": "1.0",
+      "prefix": "security",
+      "category": "technology"
+    },
+    {
+      "number": 177,
+      "slug": "game-development",
+      "title": "Game Development",
+      "file": "technology/177-game-development_v1.0.json",
+      "version": "1.0",
+      "prefix": "game",
+      "category": "technology"
+    },
+    {
+      "number": 178,
+      "slug": "it-support",
+      "title": "IT Support and Helpdesk",
+      "file": "technology/178-it-support_v1.0.json",
+      "version": "1.0",
+      "prefix": "itsupport",
+      "category": "technology"
+    },
+    {
+      "number": 179,
+      "slug": "excel-spreadsheets",
+      "title": "Excel and Spreadsheets",
+      "file": "technology/179-excel-spreadsheets_v1.0.json",
+      "version": "1.0",
+      "prefix": "spreadsheet",
+      "category": "technology"
     }
   ]
 }

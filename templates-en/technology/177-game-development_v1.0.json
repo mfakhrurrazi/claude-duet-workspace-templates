@@ -1,0 +1,110 @@
+{
+  "group_name": "Game: [game title] - [platform]",
+  "group_purpose": "Make [game title] for [platform] from a small idea to something other people can play.",
+  "target_user": "Independent game makers, students or small teams",
+  "channels": [
+    {
+      "name": "game-core",
+      "topic": "Idea, players and smallest version.",
+      "instructions": "Goal: find the one thing that makes the game fun. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear English, code in English. Output: one page with idea in one sentence, player, main action, feeling, smallest playable version, what waits, time available and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another game's characters or story, plan a huge world first, or add gambling elements.",
+      "reference_files": [
+        {
+          "name": "game-concept_v1.0.md",
+          "content": "Idea and smallest version."
+        },
+        {
+          "name": "playtests_v1.0.xlsx",
+          "content": "Players' reactions."
+        }
+      ],
+      "first_prompt": "I want to make [game title] for [platform]. Ask me up to seven questions, then write game-concept_v1.0.md in English with a smallest version I can finish in two weeks.",
+      "optional_routine": null
+    },
+    {
+      "name": "game-rules",
+      "topic": "Gameplay, levels and balance.",
+      "instructions": "Goal: make rules that are easy to learn and interesting to master. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear English, code in English. Output: goal, actions, win and lose, points, first three levels, table of values to adjust, help for new players. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add rules to hide a weak idea, make the first level hard, or use tricks that push children to pay.",
+      "reference_files": [
+        {
+          "name": "game-rules_v1.0.md",
+          "content": "Rules and values."
+        },
+        {
+          "name": "game-concept_v1.0.md",
+          "content": "Main action."
+        }
+      ],
+      "first_prompt": "Read game-concept_v1.0.md. Write the rules in English on one page, plan the first three levels, and list values I can change to adjust the difficulty.",
+      "optional_routine": null
+    },
+    {
+      "name": "game-build",
+      "topic": "Code steps and playable versions.",
+      "instructions": "Goal: have something playable after every step. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear English, code in English. Output: next step with code for [engine or tool], where to put it, how to test it, explanation in three sentences, version note. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write engine functions from memory, give hundreds of lines at once, or change working parts. Ask for the current official documentation of [engine or tool].",
+      "reference_files": [
+        {
+          "name": "game-build-notes_v1.0.md",
+          "content": "Steps and versions."
+        },
+        {
+          "name": "game-rules_v1.0.md",
+          "content": "Rules being built."
+        }
+      ],
+      "first_prompt": "Read game-concept_v1.0.md and game-rules_v1.0.md. Check the current documentation of [engine or tool], then give me the first step in English: one moving character or object on the screen.",
+      "optional_routine": null
+    },
+    {
+      "name": "game-art-sound",
+      "topic": "Art style, sound and licences.",
+      "instructions": "Goal: give the game one look without breaking rights. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear English, code in English. Output: style in five words, list with item, size, source, licence, status; placeholders to use now; prompts for own pictures; credits. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use pictures or music without a licence, imitate a living artist, or make art before the game is fun.",
+      "reference_files": [
+        {
+          "name": "art-sound-list_v1.0.xlsx",
+          "content": "Art, sound and licences."
+        },
+        {
+          "name": "game-concept_v1.0.md",
+          "content": "Mood of the game."
+        }
+      ],
+      "first_prompt": "Read game-concept_v1.0.md and game-rules_v1.0.md. List the pictures and sounds needed for the first level in English, suggest simple placeholders, and tell me what to check in each licence.",
+      "optional_routine": null
+    },
+    {
+      "name": "game-playtest",
+      "topic": "Player tests, obstacles and release.",
+      "instructions": "Goal: watch people play and improve the game. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear English, code in English. Output: test plan for five players without explanation, table with moment, problem and change, three changes for the next version, page text for release, version notes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not defend the game during a test, change everything after one opinion, or state store rules from memory.",
+      "reference_files": [
+        {
+          "name": "playtests_v1.0.xlsx",
+          "content": "Test results and changes."
+        },
+        {
+          "name": "game-build-notes_v1.0.md",
+          "content": "Version tested."
+        }
+      ],
+      "first_prompt": "Read game-rules_v1.0.md and game-build-notes_v1.0.md. Write a ten-minute test for five players in English. I will paste what I saw, and you choose the three most useful changes.",
+      "optional_routine": {
+        "frequency": "Every Friday afternoon",
+        "prompt": "Read the latest game-build-notes and playtests files. List in English the next playable step for the weekend, the most frequent player problem and one idea to leave out for now."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Make a playable version within two weeks.",
+    "Use boxes and circles as temporary art.",
+    "Paste only the script with the problem.",
+    "Change one value per test.",
+    "Save new ideas for the next version."
+  ],
+  "handoff_flow": [
+    "core: the main idea goes to rules.",
+    "rules: agreed rules are built in build.",
+    "build: a version that is fun gets art and sound.",
+    "art-sound: playtest results change the rules.",
+    "playtest: release decisions and next ideas are recorded in core."
+  ]
+}

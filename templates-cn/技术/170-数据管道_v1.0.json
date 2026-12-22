@@ -1,0 +1,110 @@
+{
+  "group_name": "数据管道：[数据来源] - [机构名称]",
+  "group_purpose": "将[数据来源]的数据定期、合法、可靠地传送到[机构名称]的[存储目标]。",
+  "target_user": "数据工程师、分析师或开发者",
+  "channels": [
+    {
+      "name": "pipeline-core",
+      "topic": "数据使用者、频率和决策。",
+      "instructions": "Goal: collect only data that someone will use. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Simplified Chinese, code and identifiers in English. Output: one page with users, questions, fields needed, freshness, volume with source, owner, storage time, privacy level and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not collect everything just in case, promise real-time data without a need, or keep personal data without a purpose.",
+      "reference_files": [
+        {
+          "name": "data-requirements_v1.0.md",
+          "content": "需求和负责人。"
+        },
+        {
+          "name": "pipeline-runbook_v1.0.md",
+          "content": "以往故障。"
+        }
+      ],
+      "first_prompt": "[机构名称] needs data from [数据来源] in [存储目标]. Ask me up to eight questions, then write data-requirements_v1.0.md in Simplified Chinese with fields, freshness and what we should not collect.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-sources",
+      "topic": "获取方式、许可和使用限制。",
+      "instructions": "Goal: take data in a way that is allowed and stable. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Simplified Chinese, code and identifiers in English. Output: table with source, official way to access it, terms to check, limits, fields, sample with made-up values, contact and risk of change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not get around a login, block or limit, collect personal data from websites, or treat public as free to use. Ask for the owner's permission or official interface.",
+      "reference_files": [
+        {
+          "name": "sources-and-permission_v1.0.md",
+          "content": "来源、许可和限制。"
+        },
+        {
+          "name": "data-requirements_v1.0.md",
+          "content": "所需数据。"
+        }
+      ],
+      "first_prompt": "Read data-requirements_v1.0.md. For [数据来源], look up the official way to access the data and the terms of use, then summarise in Simplified Chinese what is allowed and what I must ask the owner.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-design",
+      "topic": "流程、调度、数据结构和故障。",
+      "instructions": "Goal: choose the simplest pipeline that can be run again safely. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Simplified Chinese, code and identifiers in English. Output: flow in text with steps, schedule, table shape, loading only new data, repeat without doubles, handling of late data, access rights and small code steps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add tools without a need, write credentials in code, or overwrite the only copy. Ask for the current official documentation of each tool.",
+      "reference_files": [
+        {
+          "name": "pipeline-design_v1.0.md",
+          "content": "流程和数据结构。"
+        },
+        {
+          "name": "sources-and-permission_v1.0.md",
+          "content": "来源限制。"
+        }
+      ],
+      "first_prompt": "Read data-requirements_v1.0.md and sources-and-permission_v1.0.md. Design the simplest pipeline to [存储目标] in Simplified Chinese, explain how it can be repeated without double rows, and give me the first code step.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-quality",
+      "topic": "数量、内容和时效核查。",
+      "instructions": "Goal: stop wrong data before people use it. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Simplified Chinese, code and identifiers in English. Output: table with rule, field, limit, action as warn or stop, owner and last result; comparison of totals with the source; report of rejected rows. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not correct data silently, set limits without looking at history, or let errors pass without a warning.",
+      "reference_files": [
+        {
+          "name": "data-quality-rules_v1.0.xlsx",
+          "content": "规则和结果。"
+        },
+        {
+          "name": "pipeline-design_v1.0.md",
+          "content": "被核查的步骤。"
+        }
+      ],
+      "first_prompt": "Read pipeline-design_v1.0.md and data-requirements_v1.0.md. Suggest ten quality rules in Simplified Chinese, say for each whether to warn or stop, and write the first three as code.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-operations",
+      "topic": "监测、故障和恢复。",
+      "instructions": "Goal: let any team member repair a failed run. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Simplified Chinese, code and identifiers in English. Output: runbook with purpose, schedule, checks, common failures with steps, way to run again, people to inform, notes of incidents with cause and prevention. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not run a delete or full reload without approval, store secrets, or close an incident without a cause.",
+      "reference_files": [
+        {
+          "name": "pipeline-runbook_v1.0.md",
+          "content": "操作手册和故障。"
+        },
+        {
+          "name": "data-quality-rules_v1.0.xlsx",
+          "content": "出现的警告。"
+        }
+      ],
+      "first_prompt": "Read pipeline-design_v1.0.md and data-quality-rules_v1.0.xlsx. Write a runbook in Simplified Chinese for the five most likely failures, with exact checks and a safe way to run the pipeline again.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest pipeline-runbook and data-quality-rules files. List in Simplified Chinese failed runs noted last week, rules that warn often and changes announced by a source."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从一个来源和一张表开始。",
+    "粘贴表结构，不要粘贴内容。",
+    "只发送日志中失败的部分。",
+    "先使用十条质量规则。",
+    "记录来源变更及日期。"
+  ],
+  "handoff_flow": [
+    "core：数据需求转到 sources。",
+    "sources：获许可的来源用于 design。",
+    "design：每个步骤在 quality 中设置核查。",
+    "quality：警告由 operations 处理。",
+    "operations：需求和频率变更记录到 core。"
+  ]
+}

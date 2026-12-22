@@ -1486,6 +1486,177 @@
       "version": "1.0",
       "prefix": "sleep",
       "category": "个人与健康"
+    },
+    {
+      "number": 161,
+      "slug": "ai-integration",
+      "title": "为应用集成 AI 功能",
+      "file": "技术/161-AI功能集成_v1.0.json",
+      "version": "1.0",
+      "prefix": "aifeature",
+      "category": "技术"
+    },
+    {
+      "number": 162,
+      "slug": "ai-chatbot",
+      "title": "AI 聊天机器人开发",
+      "file": "技术/162-AI聊天机器人_v1.0.json",
+      "version": "1.0",
+      "prefix": "chatbot",
+      "category": "技术"
+    },
+    {
+      "number": 163,
+      "slug": "workflow-automation",
+      "title": "工作流程自动化",
+      "file": "技术/163-工作流程自动化_v1.0.json",
+      "version": "1.0",
+      "prefix": "automation",
+      "category": "技术"
+    },
+    {
+      "number": 164,
+      "slug": "mobile-app",
+      "title": "移动应用开发",
+      "file": "技术/164-移动应用_v1.0.json",
+      "version": "1.0",
+      "prefix": "mobile",
+      "category": "技术"
+    },
+    {
+      "number": 165,
+      "slug": "ui-ux-design",
+      "title": "界面与用户体验设计",
+      "file": "技术/165-界面与体验设计_v1.0.json",
+      "version": "1.0",
+      "prefix": "uiux",
+      "category": "技术"
+    },
+    {
+      "number": 166,
+      "slug": "api-backend",
+      "title": "API 与后端开发",
+      "file": "技术/166-API与后端_v1.0.json",
+      "version": "1.0",
+      "prefix": "api",
+      "category": "技术"
+    },
+    {
+      "number": 167,
+      "slug": "cms-website",
+      "title": "使用 WordPress 或 CMS 建站",
+      "file": "技术/167-CMS网站_v1.0.json",
+      "version": "1.0",
+      "prefix": "cms",
+      "category": "技术"
+    },
+    {
+      "number": 168,
+      "slug": "software-testing",
+      "title": "软件测试与质量保证",
+      "file": "技术/168-软件测试_v1.0.json",
+      "version": "1.0",
+      "prefix": "qa",
+      "category": "技术"
+    },
+    {
+      "number": 169,
+      "slug": "data-analysis-dashboard",
+      "title": "数据分析与仪表板",
+      "file": "技术/169-数据分析与仪表板_v1.0.json",
+      "version": "1.0",
+      "prefix": "data",
+      "category": "技术"
+    },
+    {
+      "number": 170,
+      "slug": "data-pipeline",
+      "title": "数据采集与管道",
+      "file": "技术/170-数据管道_v1.0.json",
+      "version": "1.0",
+      "prefix": "pipeline",
+      "category": "技术"
+    },
+    {
+      "number": 171,
+      "slug": "machine-learning",
+      "title": "机器学习项目",
+      "file": "技术/171-机器学习_v1.0.json",
+      "version": "1.0",
+      "prefix": "ml",
+      "category": "技术"
+    },
+    {
+      "number": 172,
+      "slug": "bug-fixing-maintenance",
+      "title": "代码修复与维护",
+      "file": "技术/172-代码修复与维护_v1.0.json",
+      "version": "1.0",
+      "prefix": "bugfix",
+      "category": "技术"
+    },
+    {
+      "number": 173,
+      "slug": "server-cloud-devops",
+      "title": "服务器、云与运维",
+      "file": "技术/173-服务器与云运维_v1.0.json",
+      "version": "1.0",
+      "prefix": "devops",
+      "category": "技术"
+    },
+    {
+      "number": 174,
+      "slug": "technical-documentation",
+      "title": "技术文档",
+      "file": "技术/174-技术文档_v1.0.json",
+      "version": "1.0",
+      "prefix": "docs",
+      "category": "技术"
+    },
+    {
+      "number": 175,
+      "slug": "learn-programming",
+      "title": "学习编程",
+      "file": "技术/175-学习编程_v1.0.json",
+      "version": "1.0",
+      "prefix": "coding",
+      "category": "技术"
+    },
+    {
+      "number": 176,
+      "slug": "cybersecurity",
+      "title": "组织网络安全",
+      "file": "技术/176-网络安全_v1.0.json",
+      "version": "1.0",
+      "prefix": "security",
+      "category": "技术"
+    },
+    {
+      "number": 177,
+      "slug": "game-development",
+      "title": "游戏开发",
+      "file": "技术/177-游戏开发_v1.0.json",
+      "version": "1.0",
+      "prefix": "game",
+      "category": "技术"
+    },
+    {
+      "number": 178,
+      "slug": "it-support",
+      "title": "IT 支持与服务台",
+      "file": "技术/178-IT支持_v1.0.json",
+      "version": "1.0",
+      "prefix": "itsupport",
+      "category": "技术"
+    },
+    {
+      "number": 179,
+      "slug": "excel-spreadsheets",
+      "title": "Excel 与电子表格",
+      "file": "技术/179-Excel与电子表格_v1.0.json",
+      "version": "1.0",
+      "prefix": "spreadsheet",
+      "category": "技术"
     }
   ]
 }

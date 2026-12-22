@@ -1,0 +1,110 @@
+{
+  "group_name": "Pipeline: [sumber data] - [nama lembaga]",
+  "group_purpose": "Mengalirkan data dari [sumber data] ke [tempat penyimpanan] milik [nama lembaga] secara teratur, sah, dan bisa dipercaya.",
+  "target_user": "Rekayasawan data, analis, atau pengembang",
+  "channels": [
+    {
+      "name": "pipeline-inti",
+      "topic": "Pemakai data, jadwal, dan keputusan.",
+      "instructions": "Goal: collect only data that someone will use. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Indonesian, code and identifiers in English. Output: one page with users, questions, fields needed, freshness, volume with source, owner, storage time, privacy level and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not collect everything just in case, promise real-time data without a need, or keep personal data without a purpose.",
+      "reference_files": [
+        {
+          "name": "kebutuhan-data_v1.0.md",
+          "content": "Kebutuhan dan pemilik."
+        },
+        {
+          "name": "buku-operasi-pipeline_v1.0.md",
+          "content": "Gangguan yang pernah terjadi."
+        }
+      ],
+      "first_prompt": "[nama lembaga] needs data from [sumber data] in [tempat penyimpanan]. Ask me up to eight questions, then write kebutuhan-data_v1.0.md in Indonesian with fields, freshness and what we should not collect.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-sumber",
+      "topic": "Cara ambil, izin, dan batas pemakaian.",
+      "instructions": "Goal: take data in a way that is allowed and stable. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Indonesian, code and identifiers in English. Output: table with source, official way to access it, terms to check, limits, fields, sample with made-up values, contact and risk of change. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not get around a login, block or limit, collect personal data from websites, or treat public as free to use. Ask for the owner's permission or official interface.",
+      "reference_files": [
+        {
+          "name": "sumber-dan-izin_v1.0.md",
+          "content": "Sumber, izin, dan batas."
+        },
+        {
+          "name": "kebutuhan-data_v1.0.md",
+          "content": "Data yang dibutuhkan."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-data_v1.0.md. For [sumber data], look up the official way to access the data and the terms of use, then summarise in Indonesian what is allowed and what I must ask the owner.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-rancangan",
+      "topic": "Alur, jadwal, bentuk data, dan kegagalan.",
+      "instructions": "Goal: choose the simplest pipeline that can be run again safely. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Indonesian, code and identifiers in English. Output: flow in text with steps, schedule, table shape, loading only new data, repeat without doubles, handling of late data, access rights and small code steps. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add tools without a need, write credentials in code, or overwrite the only copy. Ask for the current official documentation of each tool.",
+      "reference_files": [
+        {
+          "name": "rancangan-pipeline_v1.0.md",
+          "content": "Alur dan bentuk data."
+        },
+        {
+          "name": "sumber-dan-izin_v1.0.md",
+          "content": "Batas sumber."
+        }
+      ],
+      "first_prompt": "Read kebutuhan-data_v1.0.md and sumber-dan-izin_v1.0.md. Design the simplest pipeline to [tempat penyimpanan] in Indonesian, explain how it can be repeated without double rows, and give me the first code step.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-mutu",
+      "topic": "Pemeriksaan jumlah, isi, dan kesegaran.",
+      "instructions": "Goal: stop wrong data before people use it. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Indonesian, code and identifiers in English. Output: table with rule, field, limit, action as warn or stop, owner and last result; comparison of totals with the source; report of rejected rows. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not correct data silently, set limits without looking at history, or let errors pass without a warning.",
+      "reference_files": [
+        {
+          "name": "aturan-mutu-data_v1.0.xlsx",
+          "content": "Aturan dan hasil."
+        },
+        {
+          "name": "rancangan-pipeline_v1.0.md",
+          "content": "Langkah yang diperiksa."
+        }
+      ],
+      "first_prompt": "Read rancangan-pipeline_v1.0.md and kebutuhan-data_v1.0.md. Suggest ten quality rules in Indonesian, say for each whether to warn or stop, and write the first three as code.",
+      "optional_routine": null
+    },
+    {
+      "name": "pipeline-operasi",
+      "topic": "Pemantauan, gangguan, dan pemulihan.",
+      "instructions": "Goal: let any team member repair a failed run. Audience: people who use the data and engineers who must repair the pipeline at night. Tone: exact, sober Indonesian, code and identifiers in English. Output: runbook with purpose, schedule, checks, common failures with steps, way to run again, people to inform, notes of incidents with cause and prevention. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not run a delete or full reload without approval, store secrets, or close an incident without a cause.",
+      "reference_files": [
+        {
+          "name": "buku-operasi-pipeline_v1.0.md",
+          "content": "Panduan dan gangguan."
+        },
+        {
+          "name": "aturan-mutu-data_v1.0.xlsx",
+          "content": "Peringatan yang muncul."
+        }
+      ],
+      "first_prompt": "Read rancangan-pipeline_v1.0.md and aturan-mutu-data_v1.0.xlsx. Write a runbook in Indonesian for the five most likely failures, with exact checks and a safe way to run the pipeline again.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest buku-operasi-pipeline and aturan-mutu-data files. List in Indonesian failed runs noted last week, rules that warn often and changes announced by a source."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari satu sumber dan satu tabel.",
+    "Tempel struktur tabel, bukan isinya.",
+    "Kirim bagian log yang gagal saja.",
+    "Pakai sepuluh aturan mutu dulu.",
+    "Catat perubahan sumber dengan tanggal."
+  ],
+  "handoff_flow": [
+    "inti: kebutuhan data diteruskan ke sumber.",
+    "sumber: sumber yang sudah diizinkan dipakai di rancangan.",
+    "rancangan: setiap langkah diberi pemeriksaan di mutu.",
+    "mutu: peringatan ditangani lewat operasi.",
+    "operasi: perubahan kebutuhan dan jadwal dicatat di inti."
+  ]
+}

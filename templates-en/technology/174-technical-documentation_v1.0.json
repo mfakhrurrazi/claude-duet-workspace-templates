@@ -1,0 +1,110 @@
+{
+  "group_name": "Documentation: [product name] - [product version]",
+  "group_purpose": "Write documentation for [product name] that is correct, short and lets readers work on their own.",
+  "target_user": "Technical writers, developers or support teams",
+  "channels": [
+    {
+      "name": "docs-core",
+      "topic": "Readers, tasks, style and structure.",
+      "instructions": "Goal: write what readers need, not everything we know. Audience: [main reader], who is in the middle of a task and wants an answer. Tone: direct, simple English with short steps. Output: one page with readers, ten most frequent tasks with source, structure, style rules, word list, owner per page and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not start with company history, invent functions, or plan pages without an owner.",
+      "reference_files": [
+        {
+          "name": "documentation-plan_v1.0.md",
+          "content": "Tasks and style."
+        },
+        {
+          "name": "document-checks_v1.0.xlsx",
+          "content": "Pages with problems."
+        }
+      ],
+      "first_prompt": "We document [product name] [product version] for [main reader]. Ask me up to seven questions, then write documentation-plan_v1.0.md in English with the ten most frequent tasks and a simple structure.",
+      "optional_routine": null
+    },
+    {
+      "name": "docs-guides",
+      "topic": "Steps for real tasks.",
+      "instructions": "Goal: bring the reader to a result without help. Audience: [main reader], who is in the middle of a task and wants an answer. Tone: direct, simple English with short steps. Output: title as a task, result, requirements, numbered steps with one action each, expected result, place for a screenshot, next step. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not skip a step because it seems obvious, describe a screen that was not seen, or mix explanation into the steps.",
+      "reference_files": [
+        {
+          "name": "step-guides_v1.0.md",
+          "content": "Guide per task."
+        },
+        {
+          "name": "documentation-plan_v1.0.md",
+          "content": "List of tasks."
+        }
+      ],
+      "first_prompt": "Read documentation-plan_v1.0.md. I will describe how to do the first task. Write the guide in English, one action per step, and list every point you had to assume.",
+      "optional_routine": null
+    },
+    {
+      "name": "docs-reference",
+      "topic": "Settings, commands and terms.",
+      "instructions": "Goal: make facts quick to look up. Audience: [main reader], who is in the middle of a task and wants an answer. Tone: direct, simple English with short steps. Output: tables with name, meaning, allowed values, default, example with made-up data and version; word list with one term per idea. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess values, copy code comments without a check, or show real keys and customer data.",
+      "reference_files": [
+        {
+          "name": "technical-reference_v1.0.md",
+          "content": "Technical facts."
+        },
+        {
+          "name": "documentation-plan_v1.0.md",
+          "content": "Terms in use."
+        }
+      ],
+      "first_prompt": "Read documentation-plan_v1.0.md. I will paste code or settings without secrets. Build a reference table in English with meaning, values and examples, and mark facts a developer must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "docs-troubleshooting",
+      "topic": "Symptoms, causes and solutions.",
+      "instructions": "Goal: solve frequent problems without a call to support. Audience: [main reader], who is in the middle of a task and wants an answer. Tone: direct, simple English with short steps. Output: page per symptom in the reader's own words, exact error text, check, solution, when to contact support and what to send. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest a risky step without a warning, blame the reader, or give a solution nobody tested.",
+      "reference_files": [
+        {
+          "name": "troubleshooting-faq_v1.0.md",
+          "content": "Symptoms and solutions."
+        },
+        {
+          "name": "step-guides_v1.0.md",
+          "content": "Steps that often fail."
+        }
+      ],
+      "first_prompt": "I will paste support questions without names. Group them in English by symptom, write the three most frequent as troubleshooting pages, and list solutions that need a test.",
+      "optional_routine": null
+    },
+    {
+      "name": "docs-checks",
+      "topic": "Reading tests, errors and version updates.",
+      "instructions": "Goal: keep pages true after every release. Audience: [main reader], who is in the middle of a task and wants an answer. Tone: direct, simple English with short steps. Output: table with page, owner, version checked, result of a test by a new reader, error and date; list of pages affected by a change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not mark a page as tested without a test, change facts alone, or keep old pages without a notice.",
+      "reference_files": [
+        {
+          "name": "document-checks_v1.0.xlsx",
+          "content": "Status of each page."
+        },
+        {
+          "name": "technical-reference_v1.0.md",
+          "content": "Changed facts."
+        }
+      ],
+      "first_prompt": "Read step-guides_v1.0.md and documentation-plan_v1.0.md. I will paste the changes in [product version]. List the pages affected in English, propose the new text, and write a test for one new reader.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest document-checks and troubleshooting-faq files. List in English pages not checked against the current version, pages without an owner and three questions that still have no page."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with the ten most frequent tasks.",
+    "Use one pattern for all guides.",
+    "Send the version changes, not the full document.",
+    "Fix one term for one meaning.",
+    "Test with one new reader."
+  ],
+  "handoff_flow": [
+    "core: the task list goes to guides.",
+    "guides: terms and technical values come from reference.",
+    "reference: steps that often fail are covered in troubleshooting.",
+    "troubleshooting: all pages pass through checks.",
+    "checks: the need for new pages is recorded in core."
+  ]
+}

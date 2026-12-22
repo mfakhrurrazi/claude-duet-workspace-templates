@@ -1,0 +1,110 @@
+{
+  "group_name": "Analisis Data: [pertanyaan utama] - [nama lembaga]",
+  "group_purpose": "Menjawab [pertanyaan utama] untuk [nama lembaga] dengan data yang jujur dan dashboard yang mudah dibaca.",
+  "target_user": "Analis, mahasiswa, peneliti, atau manajer",
+  "channels": [
+    {
+      "name": "data-inti",
+      "topic": "Pertanyaan, keputusan, dan sumber data.",
+      "instructions": "Goal: turn a vague wish into a question that data can answer. Audience: decision makers who have five minutes and no statistics training. Tone: factual Indonesian that says clearly what is uncertain. Output: one page with question, decision it supports, who decides, data available with source and date, privacy limits, what the data cannot show and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not start with charts, use data without permission, or promise a cause from numbers alone.",
+      "reference_files": [
+        {
+          "name": "pertanyaan-analisis_v1.0.md",
+          "content": "Pertanyaan dan keputusan."
+        },
+        {
+          "name": "temuan-utama_v1.0.md",
+          "content": "Temuan sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama lembaga] wants to know: [pertanyaan utama]. Ask me up to seven questions, then write pertanyaan-analisis_v1.0.md in Indonesian and say which part the data can and cannot answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "data-data",
+      "topic": "Kolom, mutu, dan pembersihan.",
+      "instructions": "Goal: know what each number means before using it. Audience: decision makers who have five minutes and no statistics training. Tone: factual Indonesian that says clearly what is uncertain. Output: dictionary with column, meaning, unit, source, gaps and strange values; cleaning rules; number of rows before and after; doubtful cases. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not fill gaps silently, remove unusual values without a reason, or paste names or contact data.",
+      "reference_files": [
+        {
+          "name": "kamus-data_v1.0.xlsx",
+          "content": "Arti kolom dan mutu."
+        },
+        {
+          "name": "pertanyaan-analisis_v1.0.md",
+          "content": "Data yang dibutuhkan."
+        }
+      ],
+      "first_prompt": "Read pertanyaan-analisis_v1.0.md. I will paste the column names and 30 rows without personal data. Build kamus-data_v1.0.xlsx in Indonesian, list quality problems and suggest cleaning rules for [alat analisis].",
+      "optional_routine": null
+    },
+    {
+      "name": "data-analisis",
+      "topic": "Perhitungan, perbandingan, dan pemeriksaan.",
+      "instructions": "Goal: find an answer that survives a second look. Audience: decision makers who have five minutes and no statistics training. Tone: factual Indonesian that says clearly what is uncertain. Output: steps with formula or code for [alat analisis], result, check by another way, other explanations, size of the effect and uncertainty. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not search until something looks interesting, invent results, or confuse a link with a cause.",
+      "reference_files": [
+        {
+          "name": "catatan-analisis_v1.0.md",
+          "content": "Langkah dan hasil."
+        },
+        {
+          "name": "kamus-data_v1.0.xlsx",
+          "content": "Definisi kolom."
+        }
+      ],
+      "first_prompt": "Read pertanyaan-analisis_v1.0.md and kamus-data_v1.0.xlsx. Suggest the simplest analysis for the question in Indonesian, write the first step for [alat analisis], and tell me how to check the result another way.",
+      "optional_routine": null
+    },
+    {
+      "name": "data-dashboard",
+      "topic": "Ukuran, grafik, dan tata letak.",
+      "instructions": "Goal: show the answer at a glance. Audience: decision makers who have five minutes and no statistics training. Tone: factual Indonesian that says clearly what is uncertain. Output: layout with at most six elements, chart type with reason, title that states the message, colours that colour-blind people can tell apart, filters, date of the data and notes. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use three-dimensional or cut axes that mislead, show every number, or hide missing data.",
+      "reference_files": [
+        {
+          "name": "rancangan-dashboard_v1.0.md",
+          "content": "Tata letak dan grafik."
+        },
+        {
+          "name": "catatan-analisis_v1.0.md",
+          "content": "Hasil yang ditampilkan."
+        }
+      ],
+      "first_prompt": "Read catatan-analisis_v1.0.md and pertanyaan-analisis_v1.0.md. Design a dashboard in Indonesian with at most six elements, write the title of each chart as a message, and give build steps for [alat analisis].",
+      "optional_routine": null
+    },
+    {
+      "name": "data-temuan",
+      "topic": "Kesimpulan, saran, dan keterbatasan.",
+      "instructions": "Goal: help people act on the result. Audience: decision makers who have five minutes and no statistics training. Tone: factual Indonesian that says clearly what is uncertain. Output: one page with answer first, three findings with figures, meaning for the decision, limits, next step; spoken version of two minutes. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not leave out results that do not fit, exaggerate, or give advice that the data does not support.",
+      "reference_files": [
+        {
+          "name": "temuan-utama_v1.0.md",
+          "content": "Kesimpulan dan saran."
+        },
+        {
+          "name": "rancangan-dashboard_v1.0.md",
+          "content": "Grafik pendukung."
+        }
+      ],
+      "first_prompt": "Read catatan-analisis_v1.0.md and pertanyaan-analisis_v1.0.md. Write the findings in Indonesian on one page with the answer first, then a two-minute spoken version and three questions people will ask.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest rancangan-dashboard and pertanyaan-analisis files. Tell me in Indonesian which data must be refreshed, which measure needs an explanation and whether the original question still matters."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tulis pertanyaan sebelum membuka data.",
+    "Tempel contoh 30 baris, bukan seluruh data.",
+    "Simpan rumus dan kode yang sudah benar.",
+    "Batasi dashboard sampai enam elemen.",
+    "Kirim hasil hitung untuk ditafsirkan, bukan data mentah."
+  ],
+  "handoff_flow": [
+    "inti: pertanyaan dan sumber diteruskan ke data.",
+    "data: data yang rapi dipakai di analisis.",
+    "analisis: hasil yang sudah diperiksa ditampilkan di dashboard.",
+    "dashboard: grafik dan hasil dilampirkan ke temuan.",
+    "temuan: keputusan yang diambil dicatat di inti."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "界面体验：[产品名称] - [用户任务]",
+  "group_purpose": "设计[产品名称]，让[主要用户]轻松完成[用户任务]。",
+  "target_user": "设计师、开发者或产品经理",
+  "channels": [
+    {
+      "name": "uiux-core",
+      "topic": "问题、目标和设计限制。",
+      "instructions": "Goal: agree on the problem before drawing screens. Audience: [主要用户], including people with disabilities, and the developers who build it. Tone: plain Simplified Chinese that explains each design choice. Output: one page with users, situation, [用户任务], problem with evidence, measure of success, limits of time and technology and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not start with colours, treat an opinion as evidence, or copy a competitor's screens.",
+      "reference_files": [
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "问题和目标。"
+        },
+        {
+          "name": "usability-tests_v1.0.xlsx",
+          "content": "以往测试结果。"
+        }
+      ],
+      "first_prompt": "We design [产品名称] for [主要用户]. Ask me up to seven questions about [用户任务], then write design-brief_v1.0.md in Simplified Chinese and separate facts from assumptions.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-research",
+      "topic": "访谈、规律和需求。",
+      "instructions": "Goal: hear what users do, not only what they say. Audience: [主要用户], including people with disabilities, and the developers who build it. Tone: plain Simplified Chinese that explains each design choice. Output: interview guide with eight open questions, consent text, table of findings by code, patterns with number of people, three needs with evidence. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent users or quotes, lead the answers, or store names and recordings here.",
+      "reference_files": [
+        {
+          "name": "user-findings_v1.0.md",
+          "content": "带编号的发现。"
+        },
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "待验证的假设。"
+        }
+      ],
+      "first_prompt": "Read design-brief_v1.0.md. Write an interview guide of 30 minutes in Simplified Chinese. I will paste notes without names, and you group them into patterns with the evidence for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-wireframes",
+      "topic": "流程、界面结构和文案。",
+      "instructions": "Goal: solve the task with the fewest steps. Audience: [主要用户], including people with disabilities, and the developers who build it. Tone: plain Simplified Chinese that explains each design choice. Output: flow by step, wireframe in words or simple text boxes, headings, buttons, errors and empty states; two alternatives with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use filler text, hide the way to cancel, or rely on colour alone to give meaning.",
+      "reference_files": [
+        {
+          "name": "flows-and-wireframes_v1.0.md",
+          "content": "流程和结构。"
+        },
+        {
+          "name": "user-findings_v1.0.md",
+          "content": "用户需求。"
+        }
+      ],
+      "first_prompt": "Read design-brief_v1.0.md and user-findings_v1.0.md. Describe two alternatives for the flow of [用户任务] in Simplified Chinese as text wireframes with real button text, and compare the number of steps.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-system",
+      "topic": "颜色、字体、组件和无障碍。",
+      "instructions": "Goal: make all screens look and behave the same. Audience: [主要用户], including people with disabilities, and the developers who build it. Tone: plain Simplified Chinese that explains each design choice. Output: tokens for colour, type and spacing; components with states and rules of use; contrast values calculated; notes for developers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess contrast, create a new component when one exists, or remove visible focus.",
+      "reference_files": [
+        {
+          "name": "design-system_v1.0.md",
+          "content": "规则和组件。"
+        },
+        {
+          "name": "flows-and-wireframes_v1.0.md",
+          "content": "使用组件的界面。"
+        }
+      ],
+      "first_prompt": "Read flows-and-wireframes_v1.0.md. List the components needed in Simplified Chinese with all states, suggest colour and type tokens, and calculate the contrast for text and buttons.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-testing",
+      "topic": "测试场景、障碍和改进。",
+      "instructions": "Goal: watch five people use it and fix the largest obstacles. Audience: [主要用户], including people with disabilities, and the developers who build it. Tone: plain Simplified Chinese that explains each design choice. Output: three scenarios without hints, observation sheet, table with problem, number of people, severity and fix; summary on one page. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not help during the test, count opinions as success, or invent results.",
+      "reference_files": [
+        {
+          "name": "usability-tests_v1.0.xlsx",
+          "content": "问题和改进。"
+        },
+        {
+          "name": "flows-and-wireframes_v1.0.md",
+          "content": "被测设计。"
+        }
+      ],
+      "first_prompt": "Read flows-and-wireframes_v1.0.md. Write three test scenarios and an observation sheet in Simplified Chinese for five people. I will paste what happened, and you sort the problems by severity.",
+      "optional_routine": {
+        "frequency": "每周五中午",
+        "prompt": "Read the latest usability-tests and design-brief files. List in Simplified Chinese open problems by severity, decisions waiting for the team and one assumption that still has no evidence."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每次对话只讨论一个用户任务。",
+    "先做文字线框，再画图。",
+    "只发送有变动的界面。",
+    "研究参与者使用编号。",
+    "先解决三个最大问题。"
+  ],
+  "handoff_flow": [
+    "core：core 中的假设在 research 验证。",
+    "research：已证实的需求用于 wireframes。",
+    "wireframes：选定的结构在 system 中配置组件。",
+    "system：设计经测试后，问题返回 wireframes。",
+    "testing：最终设计和理由记录到 core。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Mobile App: [app name] - [Android, iOS or both]",
+  "group_purpose": "Build [app name] for [Android, iOS or both] from screen flow to release in the app store.",
+  "target_user": "Independent developers, small teams or people with an app idea",
+  "channels": [
+    {
+      "name": "mobile-core",
+      "topic": "Problem, users and first version.",
+      "instructions": "Goal: keep the first version small enough to finish. Audience: users who hold the phone in one hand and have little time. Tone: clear English, code and identifiers in English. Output: one page with problem, users, one main task, at most five functions, what waits for later, data collected and why, budget and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another app, add functions without a user need, or collect data that is not needed.",
+      "reference_files": [
+        {
+          "name": "app-concept_v1.0.md",
+          "content": "Problem and first version."
+        },
+        {
+          "name": "device-tests_v1.0.xlsx",
+          "content": "Feedback from testers."
+        }
+      ],
+      "first_prompt": "I want to build [app name] for [Android, iOS or both]. Ask me up to eight questions, then write app-concept_v1.0.md in English with one main task and no more than five functions.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-screens",
+      "topic": "Screen flow, button text and empty states.",
+      "instructions": "Goal: let a new user finish the main task without help. Audience: users who hold the phone in one hand and have little time. Tone: clear English, code and identifiers in English. Output: list of screens with aim, content, action and next screen; text for buttons, errors, empty and offline states; check for large text and screen readers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide costs, use tricks to get consent, or ask for device permission before it is needed.",
+      "reference_files": [
+        {
+          "name": "screen-flow_v1.0.md",
+          "content": "Screens and text."
+        },
+        {
+          "name": "app-concept_v1.0.md",
+          "content": "User's main task."
+        }
+      ],
+      "first_prompt": "Read app-concept_v1.0.md. Describe the screens for the main task in English, with button text and messages for errors, no data and no internet.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-code",
+      "topic": "Structure, small steps and device permissions.",
+      "instructions": "Goal: build in small steps that always run. Audience: users who hold the phone in one hand and have little time. Tone: clear English, code and identifiers in English. Output: project structure, next step with files to change, code with short explanation, way to check it, list of permissions and libraries with reason. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use outdated interfaces from memory, put keys in the app, or rewrite files that were not asked for. Ask for the current official documentation of [framework].",
+      "reference_files": [
+        {
+          "name": "mobile-tech-notes_v1.0.md",
+          "content": "Structure and decisions."
+        },
+        {
+          "name": "screen-flow_v1.0.md",
+          "content": "Screens being built."
+        }
+      ],
+      "first_prompt": "Read app-concept_v1.0.md and screen-flow_v1.0.md. Check the current documentation of [framework], propose a simple project structure, and give me only the first step that I can run.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-testing",
+      "topic": "Devices, weak connections and testers.",
+      "instructions": "Goal: find problems on real phones before release. Audience: users who hold the phone in one hand and have little time. Tone: clear English, code and identifiers in English. Output: table with case, device, version, result and priority; cases for weak connection, low battery, rotation, interrupted task and update; five questions for testers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent test results, test only on a simulator, or ignore crashes that happen rarely.",
+      "reference_files": [
+        {
+          "name": "device-tests_v1.0.xlsx",
+          "content": "Cases, devices and results."
+        },
+        {
+          "name": "screen-flow_v1.0.md",
+          "content": "Flow tested."
+        }
+      ],
+      "first_prompt": "Read screen-flow_v1.0.md. Write 20 test cases in English for phones we have, and a short task with five questions for five testers.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-release",
+      "topic": "Store page, requirements and new versions.",
+      "instructions": "Goal: release without a rejection that could be avoided. Audience: users who hold the phone in one hand and have little time. Tone: clear English, code and identifiers in English. Output: store name, short and long description, picture plan, privacy text based on real data use, checklist from the current store rules, version notes, replies to reviews. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state store rules or fees from memory, write false reviews, or claim functions that do not exist.",
+      "reference_files": [
+        {
+          "name": "store-listing_v1.0.md",
+          "content": "Store text and versions."
+        },
+        {
+          "name": "device-tests_v1.0.xlsx",
+          "content": "Problems still open."
+        }
+      ],
+      "first_prompt": "Read app-concept_v1.0.md and device-tests_v1.0.xlsx. Look up the current rules of the store for [Android, iOS or both], write the store page in English, and list what still blocks the release.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest device-tests and store-listing files. List in English open problems by priority, user reviews I have pasted that need a reply and the next small release."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Build one main flow first.",
+    "Paste the changed file, not the whole project.",
+    "Send the error log of the last run.",
+    "Combine small fixes in one version.",
+    "Start a new conversation for each screen."
+  ],
+  "handoff_flow": [
+    "core: the agreed first version goes to screens.",
+    "screens: approved screens are built in code.",
+    "code: the running version is checked in testing.",
+    "testing: the version that passes is prepared in release.",
+    "release: user feedback goes to core for the next version."
+  ]
+}

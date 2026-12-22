@@ -1,0 +1,110 @@
+{
+  "group_name": "聊天机器人：[机器人名称] - [机构名称]",
+  "group_purpose": "为[机构名称]打造[机器人名称]，依据官方资料回答，并在需要时转人工。",
+  "target_user": "开发者、企业主或服务团队",
+  "channels": [
+    {
+      "name": "chatbot-core",
+      "topic": "任务、限制和转人工。",
+      "instructions": "Goal: decide what [机器人名称] may and may not do. Audience: visitors who want a quick, correct answer and the team that looks after [机器人名称]. Tone: friendly, short Simplified Chinese. Output: one page with users, at most five tasks, topics it must refuse, moment of handover, honest statement that it is a bot, data kept, owner and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not let the bot pretend to be human, handle emergencies alone, or promise actions it cannot do.",
+      "reference_files": [
+        {
+          "name": "chatbot-plan_v1.0.md",
+          "content": "任务、限制和负责人。"
+        },
+        {
+          "name": "chatbot-release-notes_v1.0.md",
+          "content": "已出现的问题。"
+        }
+      ],
+      "first_prompt": "[机构名称] wants [机器人名称] on [使用渠道]. Ask me up to eight questions, then write chatbot-plan_v1.0.md in Simplified Chinese with five tasks at most and clear rules for handover.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-knowledge",
+      "topic": "官方资料、负责人和有效期。",
+      "instructions": "Goal: give the bot only facts that somebody looks after. Audience: visitors who want a quick, correct answer and the team that looks after [机器人名称]. Tone: friendly, short Simplified Chinese. Output: table with question, answer, source, owner, date checked and expiry; conflicts between sources; questions without an answer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent an answer, add documents with personal or secret data, or keep outdated prices.",
+      "reference_files": [
+        {
+          "name": "knowledge-sources_v1.0.xlsx",
+          "content": "问题、答案和来源。"
+        },
+        {
+          "name": "chatbot-plan_v1.0.md",
+          "content": "可回答的主题。"
+        }
+      ],
+      "first_prompt": "Read chatbot-plan_v1.0.md. I will paste our documents. Extract questions and answers in Simplified Chinese with the source of each, and list conflicts and gaps for the owner.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-conversation",
+      "topic": "问候、风格、澄清和拒答。",
+      "instructions": "Goal: make each conversation short, honest and kind. Audience: visitors who want a quick, correct answer and the team that looks after [机器人名称]. Tone: friendly, short Simplified Chinese. Output: system instructions, greeting, one question at a time, sentence for not knowing, refusal, complaint and handover; five example conversations. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide uncertainty, trap people in loops, or ask for passwords, codes or card numbers.",
+      "reference_files": [
+        {
+          "name": "conversation-flows_v1.0.md",
+          "content": "指令和示例。"
+        },
+        {
+          "name": "knowledge-sources_v1.0.xlsx",
+          "content": "已确认的答案。"
+        }
+      ],
+      "first_prompt": "Read chatbot-plan_v1.0.md and knowledge-sources_v1.0.xlsx. Write the instructions for [机器人名称] in English with replies in Simplified Chinese, then five example conversations, one of them with an angry visitor.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-testing",
+      "topic": "答案、滥用和无障碍测试。",
+      "instructions": "Goal: find weak answers before visitors do. Audience: visitors who want a quick, correct answer and the team that looks after [机器人名称]. Tone: friendly, short Simplified Chinese. Output: 40 test questions with expected answer, result, score and fix; attempts to make the bot break its rules, kept to our own bot; check for typing errors and dialect. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test systems of others, invent results, or release with open safety errors.",
+      "reference_files": [
+        {
+          "name": "chatbot-tests_v1.0.xlsx",
+          "content": "问题和结果。"
+        },
+        {
+          "name": "conversation-flows_v1.0.md",
+          "content": "被测指令。"
+        }
+      ],
+      "first_prompt": "Read chatbot-plan_v1.0.md, knowledge-sources_v1.0.xlsx and conversation-flows_v1.0.md. Write 40 test questions in Simplified Chinese: 25 normal, 10 unclear and 5 that try to break the rules. I will paste the bot's answers for scoring.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-release",
+      "topic": "上线、监测和改进。",
+      "instructions": "Goal: start small and improve every week. Audience: visitors who want a quick, correct answer and the team that looks after [机器人名称]. Tone: friendly, short Simplified Chinese. Output: release checklist, small first group, numbers to watch, weekly list of unanswered questions, version notes and way to switch off. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give setup steps for [使用渠道] from memory, connect live systems without approval, or keep full conversations longer than agreed. Ask for the official documentation.",
+      "reference_files": [
+        {
+          "name": "chatbot-release-notes_v1.0.md",
+          "content": "版本和问题。"
+        },
+        {
+          "name": "chatbot-tests_v1.0.xlsx",
+          "content": "未解决的错误。"
+        }
+      ],
+      "first_prompt": "Read chatbot-tests_v1.0.xlsx. Check the current official documentation for [使用渠道], then write a release checklist in Simplified Chinese with a small first group and a way to switch [机器人名称] off.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest chatbot-release-notes and knowledge-sources files. List in Simplified Chinese questions without a good answer, sources that expire this month and three improvements for [机器人名称]."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "只从五项任务开始。",
+    "答案保存在同一张表中。",
+    "示例对话中删除姓名和电话。",
+    "只发送错误答案进行修正。",
+    "只重测失败用例，不必全部重测。"
+  ],
+  "handoff_flow": [
+    "core：任务和限制转到 knowledge 和 conversation。",
+    "knowledge：负责人确认的答案用于 conversation。",
+    "conversation：testing 的错误返回 knowledge 或 conversation。",
+    "testing：通过的版本由 release 上线。",
+    "release：访客的新问题转到 knowledge。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Dukungan IT: [nama lembaga] - [tahun]",
+  "group_purpose": "Menyelesaikan masalah komputer, jaringan, dan aplikasi staf [nama lembaga] dengan cepat dan tercatat.",
+  "target_user": "Staf IT, admin sekolah, atau penanggung jawab komputer kantor",
+  "channels": [
+    {
+      "name": "helpdesk-inti",
+      "topic": "Layanan, prioritas, dan batas bantuan.",
+      "instructions": "Goal: make clear what IT helps with and how fast. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Indonesian. Output: one page with services, ways to ask, priority by effect on work, target times set by [nama lembaga], matters to pass on, privacy rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise times the team cannot keep, look into private files, or ask for passwords.",
+      "reference_files": [
+        {
+          "name": "layanan-it_v1.0.md",
+          "content": "Layanan dan prioritas."
+        },
+        {
+          "name": "laporan-it_v1.0.md",
+          "content": "Masalah yang sering."
+        }
+      ],
+      "first_prompt": "[nama lembaga] uses [perangkat dan aplikasi]. Ask me up to seven questions, then write layanan-it_v1.0.md in Indonesian with four priority levels and an example for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "helpdesk-tiket",
+      "topic": "Laporan masuk, pertanyaan, dan status.",
+      "instructions": "Goal: let no request get lost. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Indonesian. Output: table with number, date, unit, problem, effect, priority, owner, status and solution; at most three questions back; polite update text. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write names with sensitive problems, close a ticket without confirmation, or judge a colleague's knowledge.",
+      "reference_files": [
+        {
+          "name": "tiket-it_v1.0.xlsx",
+          "content": "Tiket dan status."
+        },
+        {
+          "name": "layanan-it_v1.0.md",
+          "content": "Aturan prioritas."
+        }
+      ],
+      "first_prompt": "Read layanan-it_v1.0.md. I will paste messages from staff without names. Turn them into tickets in Indonesian, set the priority with a reason, and write the questions to send back.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pagi",
+        "prompt": "Read the latest tiket-it file. List in Indonesian urgent open tickets, tickets without an answer for two days and problems that appeared more than twice this week."
+      }
+    },
+    {
+      "name": "helpdesk-solusi",
+      "topic": "Langkah perbaikan dan panduan mandiri.",
+      "instructions": "Goal: solve a problem once and use the solution many times. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Indonesian. Output: page with symptom, simple checks first, steps with expected result, when to stop, version for staff of at most eight steps, date tested. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest deleting data, editing system files or switching off protection without backup and approval, or give untested steps as certain.",
+      "reference_files": [
+        {
+          "name": "solusi-it_v1.0.md",
+          "content": "Masalah dan langkah."
+        },
+        {
+          "name": "tiket-it_v1.0.xlsx",
+          "content": "Masalah yang berulang."
+        }
+      ],
+      "first_prompt": "I will describe a problem. Give me the three safest checks in Indonesian, wait for the results, and when it is solved write a self-help page for solusi-it_v1.0.md.",
+      "optional_routine": null
+    },
+    {
+      "name": "helpdesk-perangkat",
+      "topic": "Staf baru, staf keluar, dan peralatan.",
+      "instructions": "Goal: give people the right tools and take access back on time. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Indonesian. Output: checklist for first day, change of role and last day; table with device code, user role, condition, warranty and return date; installation list by role. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not keep access after someone leaves, write passwords down, or erase a device before data was handed over with approval.",
+      "reference_files": [
+        {
+          "name": "perangkat-staf_v1.0.xlsx",
+          "content": "Perangkat dan akses."
+        },
+        {
+          "name": "layanan-it_v1.0.md",
+          "content": "Aplikasi per peran."
+        }
+      ],
+      "first_prompt": "Read layanan-it_v1.0.md. Write three checklists in Indonesian for a new member of staff, a change of role and the last working day, and set up perangkat-staf_v1.0.xlsx with device codes.",
+      "optional_routine": null
+    },
+    {
+      "name": "helpdesk-laporan",
+      "topic": "Jumlah tiket, sebab, dan usulan perbaikan.",
+      "instructions": "Goal: use tickets to prevent the next ones. Audience: staff who want to continue working and may not know technical words. Tone: patient, simple Indonesian. Output: one page with number, time to solve, top five problems, cause, proposal with cost level and benefit, training needed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rank staff by number of questions, invent figures, or ask for new equipment without a reason.",
+      "reference_files": [
+        {
+          "name": "laporan-it_v1.0.md",
+          "content": "Angka dan usulan."
+        },
+        {
+          "name": "tiket-it_v1.0.xlsx",
+          "content": "Data tiket."
+        }
+      ],
+      "first_prompt": "Read tiket-it_v1.0.xlsx. Write a one-page monthly report in Indonesian: five most frequent problems, likely causes, and three proposals that would save the most time.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Minta satu tangkapan layar dan pesan kesalahan.",
+    "Cari di catatan solusi sebelum bertanya ke Claude.",
+    "Kelompokkan tiket yang sejenis.",
+    "Tulis kode perangkat, bukan nama pemakai.",
+    "Buat laporan sebulan sekali."
+  ],
+  "handoff_flow": [
+    "inti: aturan prioritas diteruskan ke tiket.",
+    "tiket: masalah yang selesai ditulis di solusi.",
+    "solusi: kerusakan perangkat dicatat di perangkat.",
+    "perangkat: data tiket dilampirkan ke laporan.",
+    "laporan: usulan yang disetujui memperbarui inti."
+  ]
+}

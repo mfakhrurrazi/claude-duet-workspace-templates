@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | **English** | [简体中文](README.cn.md)
 
-One hundred and sixty-one Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
+One hundred and eighty Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). Inside each folder, the templates are grouped by type of work. The numbering and structure are the same in all three languages.
 
@@ -174,6 +174,25 @@ Your entries are stored only in the browser you use, separately for each languag
 | No | Template | Who it is for | Channels |
 |---:|---|---|---|
 | 12 | [App and Website Development](templates-en/technology/12-app-website_v1.0.json) | Business owners, beginners or small teams building an app or website | core, requirements, design, development, test-release |
+| 161 | [Adding AI to an App](templates-en/technology/161-ai-integration_v1.0.json) | Developers, product managers or startup teams | core, prompts, integration, evaluation, monitoring |
+| 162 | [Building an AI Chatbot](templates-en/technology/162-ai-chatbot_v1.0.json) | Developers, business owners or service teams | core, knowledge, conversation, testing, release |
+| 163 | [Workflow Automation](templates-en/technology/163-workflow-automation_v1.0.json) | Admins, business owners or beginner developers | core, design, build, testing, maintenance |
+| 164 | [Mobile App](templates-en/technology/164-mobile-app_v1.0.json) | Independent developers, small teams or people with an app idea | core, screens, code, testing, release |
+| 165 | [UI and UX Design](templates-en/technology/165-ui-ux-design_v1.0.json) | Designers, developers or product managers | core, research, wireframes, system, testing |
+| 166 | [API and Backend](templates-en/technology/166-api-backend_v1.0.json) | Backend developers, technical teams or computer science students | core, contract, data, code, testing |
+| 167 | [Website with WordPress or a CMS](templates-en/technology/167-cms-website_v1.0.json) | Business owners, schools, organisations or website admins | core, pages, content, setup, maintenance |
+| 168 | [Software Testing and QA](templates-en/technology/168-software-testing_v1.0.json) | Testers, developers or product owners | core, cases, bugs, automation, release |
+| 169 | [Data Analysis and Dashboards](templates-en/technology/169-data-analysis-dashboard_v1.0.json) | Analysts, students, researchers or managers | core, data, analysis, dashboard, findings |
+| 170 | [Data Collection and Pipelines](templates-en/technology/170-data-pipeline_v1.0.json) | Data engineers, analysts or developers | core, sources, design, quality, operations |
+| 171 | [Machine Learning Project](templates-en/technology/171-machine-learning_v1.0.json) | Data scientists, students, researchers or developers | core, data, experiments, evaluation, use |
+| 172 | [Bug Fixing and Code Maintenance](templates-en/technology/172-bug-fixing-maintenance_v1.0.json) | Developers who maintain an existing application | core, issues, fixes, cleanup, review |
+| 173 | [Servers, Cloud and DevOps](templates-en/technology/173-server-cloud-devops_v1.0.json) | System administrators, DevOps staff or developers who run servers | core, releases, monitoring, incidents, costs |
+| 174 | [Technical Documentation](templates-en/technology/174-technical-documentation_v1.0.json) | Technical writers, developers or support teams | core, guides, reference, troubleshooting, checks |
+| 175 | [Learning to Program](templates-en/technology/175-learn-programming_v1.0.json) | Beginners, pupils, students or people changing fields | core, concepts, practice, errors, project |
+| 176 | [Cybersecurity for Organisations](templates-en/technology/176-cybersecurity_v1.0.json) | IT staff, managers of organisations, schools or small and medium businesses | core, risks, access, incidents, training |
+| 177 | [Game Development](templates-en/technology/177-game-development_v1.0.json) | Independent game makers, students or small teams | core, rules, build, art-sound, playtest |
+| 178 | [IT Support and Helpdesk](templates-en/technology/178-it-support_v1.0.json) | IT staff, school admins or the person in charge of office computers | core, tickets, solutions, devices, report |
+| 179 | [Excel and Spreadsheets](templates-en/technology/179-excel-spreadsheets_v1.0.json) | Office staff, teachers, business owners or students | core, formulas, cleaning, layout, checking |
 
 ### [Operations and Events](templates-en/operations-events)
 

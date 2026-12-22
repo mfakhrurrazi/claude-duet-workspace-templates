@@ -1,0 +1,110 @@
+{
+  "group_name": "ML: [what to predict] - [organisation name]",
+  "group_purpose": "Build a model for [what to predict] at [organisation name] that is measured, fair and really used.",
+  "target_user": "Data scientists, students, researchers or developers",
+  "channels": [
+    {
+      "name": "ml-core",
+      "topic": "Problem, benefit and simple baseline.",
+      "instructions": "Goal: check whether a model is needed at all. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear English, code in English. Output: one page with [what to predict], decision it supports, cost of each kind of error, simple rule as baseline, measure of success, people affected and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not begin with a complex model, promise accuracy, or automate a decision on people without human review.",
+      "reference_files": [
+        {
+          "name": "ml-problem-statement_v1.0.md",
+          "content": "Problem and measures."
+        },
+        {
+          "name": "model-evaluation_v1.0.md",
+          "content": "Best result so far."
+        }
+      ],
+      "first_prompt": "[organisation name] wants to predict [what to predict]. Ask me up to eight questions, then write ml-problem-statement_v1.0.md in English with a simple baseline and the cost of wrong predictions.",
+      "optional_routine": null
+    },
+    {
+      "name": "ml-data",
+      "topic": "Origin, labels, bias and split of data.",
+      "instructions": "Goal: understand the data before training. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear English, code in English. Output: card with source, permission, time, labels, missing groups, privacy, rule to split training, validation and test data, check for leakage from the future. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use data without permission, look at the test set while tuning, or ignore groups that are missing.",
+      "reference_files": [
+        {
+          "name": "data-card_v1.0.md",
+          "content": "Origin, labels and split."
+        },
+        {
+          "name": "ml-problem-statement_v1.0.md",
+          "content": "What is predicted."
+        }
+      ],
+      "first_prompt": "Read ml-problem-statement_v1.0.md. I will describe the columns and labels without personal data. Write data-card_v1.0.md in English, warn me about leakage and bias, and suggest a fair split.",
+      "optional_routine": null
+    },
+    {
+      "name": "ml-experiments",
+      "topic": "Trials, changes and results.",
+      "instructions": "Goal: learn something from every run. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear English, code in English. Output: table with number, idea, one change, data version, settings, seed, result I enter and lesson; small code steps for [library or tool]; next most useful trial. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent results, change many things at once, or write functions from memory. Ask for the current official documentation of [library or tool].",
+      "reference_files": [
+        {
+          "name": "experiment-log_v1.0.xlsx",
+          "content": "Trials and results."
+        },
+        {
+          "name": "data-card_v1.0.md",
+          "content": "Data version."
+        }
+      ],
+      "first_prompt": "Read ml-problem-statement_v1.0.md and data-card_v1.0.md. Write the code for the simple baseline with [library or tool], explain it in English, and prepare the first three rows of experiment-log_v1.0.xlsx.",
+      "optional_routine": {
+        "frequency": "Every Friday at midday",
+        "prompt": "Read the latest experiment-log and ml-problem-statement files. Summarise in English what this week's trials taught us, compare the best result with the baseline and suggest one next trial."
+      }
+    },
+    {
+      "name": "ml-evaluation",
+      "topic": "Measures, types of error and fairness.",
+      "instructions": "Goal: know where the model fails and who is affected. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear English, code in English. Output: results against the baseline, error table, twenty wrong examples grouped by cause, results per group, uncertainty, limits of use. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not report only the best figure, hide weak groups, or use the test set more than once for tuning.",
+      "reference_files": [
+        {
+          "name": "model-evaluation_v1.0.md",
+          "content": "Results and errors."
+        },
+        {
+          "name": "experiment-log_v1.0.xlsx",
+          "content": "Models compared."
+        }
+      ],
+      "first_prompt": "Read experiment-log_v1.0.xlsx and ml-problem-statement_v1.0.md. I will paste the results. Compare them with the baseline in English, group the errors by cause, and say honestly whether the model is good enough.",
+      "optional_routine": null
+    },
+    {
+      "name": "ml-use",
+      "topic": "Model card, oversight and stopping.",
+      "instructions": "Goal: use the model responsibly and notice when it gets worse. Audience: the team that builds the model and the people affected by its predictions. Tone: careful, clear English, code in English. Output: one-page card with purpose, data, results, limits, forbidden use, human check, monitoring, retraining rule and way to switch it off. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not launch without an owner, hide limits, or let the model decide alone in sensitive cases.",
+      "reference_files": [
+        {
+          "name": "model-card_v1.0.md",
+          "content": "Limits and oversight."
+        },
+        {
+          "name": "model-evaluation_v1.0.md",
+          "content": "Known weaknesses."
+        }
+      ],
+      "first_prompt": "Read ml-problem-statement_v1.0.md and model-evaluation_v1.0.md. Write a one-page model card in English for people without technical training, with forbidden uses and signs that mean stop.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Build a simple baseline before a complex model.",
+    "Paste a summary of results, not the whole training log.",
+    "Change one thing in each trial.",
+    "Number data and model versions.",
+    "Send twenty wrong examples for analysis."
+  ],
+  "handoff_flow": [
+    "core: problem and measures go to data.",
+    "data: the split data is used in experiments.",
+    "experiments: the best model is checked in evaluation.",
+    "evaluation: a model that is good enough is prepared in use.",
+    "use: the decision to use or stop is recorded in core."
+  ]
+}

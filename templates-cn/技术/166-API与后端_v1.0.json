@@ -1,0 +1,110 @@
+{
+  "group_name": "API：[服务名称] - [团队名称]",
+  "group_purpose": "使用[语言、框架和数据库]设计并开发清晰、安全、易于其他应用调用的[服务名称]。",
+  "target_user": "后端开发者、技术团队或计算机专业学生",
+  "channels": [
+    {
+      "name": "api-core",
+      "topic": "需求、负载和技术决策。",
+      "instructions": "Goal: write down what the service must do and why. Audience: developers who use [服务名称] and those who maintain it later. Tone: exact, brief Simplified Chinese, code and identifiers in English. Output: one page with users of the service, main cases, expected load with source, security needs, what is out of scope, decisions with alternatives and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose technology by fashion, guess load as fact, or accept unclear requirements.",
+      "reference_files": [
+        {
+          "name": "service-requirements_v1.0.md",
+          "content": "需求和决策。"
+        },
+        {
+          "name": "api-tests_v1.0.xlsx",
+          "content": "发现的问题。"
+        }
+      ],
+      "first_prompt": "[团队名称] needs [服务名称] built with [语言、框架和数据库]. Ask me up to eight questions, then write service-requirements_v1.0.md in Simplified Chinese with open questions and the first two technical decisions.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-contract",
+      "topic": "端点、请求、响应和错误。",
+      "instructions": "Goal: agree on the interface before writing code. Audience: developers who use [服务名称] and those who maintain it later. Tone: exact, brief Simplified Chinese, code and identifiers in English. Output: list of endpoints with purpose, method, input, output, status, errors, rights and example with made-up data; rule for versions and paging. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not expose internal fields, break existing users silently, or put secrets in an address.",
+      "reference_files": [
+        {
+          "name": "api-contract_v1.0.md",
+          "content": "端点和示例。"
+        },
+        {
+          "name": "service-requirements_v1.0.md",
+          "content": "主要需求。"
+        }
+      ],
+      "first_prompt": "Read service-requirements_v1.0.md. Draft the API contract for the first case with examples and all error responses, and explain in Simplified Chinese the choices that are hard to change later.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-data",
+      "topic": "表、关系、索引和变更。",
+      "instructions": "Goal: store data correctly and change it without loss. Audience: developers who use [服务名称] and those who maintain it later. Tone: exact, brief Simplified Chinese, code and identifiers in English. Output: tables with fields, type, rule and reason; relations; indexes linked to real queries; migration steps with way back; retention of personal data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not run a destructive change, store passwords in plain text, or add an index without a query that needs it. Ask for a backup first.",
+      "reference_files": [
+        {
+          "name": "data-design_v1.0.md",
+          "content": "表和变更。"
+        },
+        {
+          "name": "api-contract_v1.0.md",
+          "content": "请求的数据。"
+        }
+      ],
+      "first_prompt": "Read service-requirements_v1.0.md and api-contract_v1.0.md. Design the tables in Simplified Chinese, show the relations as text, and list indexes with the query each one helps.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-code",
+      "topic": "小步开发、业务规则和安全。",
+      "instructions": "Goal: write code that a colleague can read and trust. Audience: developers who use [服务名称] and those who maintain it later. Tone: exact, brief Simplified Chinese, code and identifiers in English. Output: next step with files, code, reason, input checks, rights check, log without personal data and way to run it. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent library functions, skip input checks, or paste real keys. Ask for the current official documentation when unsure.",
+      "reference_files": [
+        {
+          "name": "backend-code-notes_v1.0.md",
+          "content": "步骤和代码模式。"
+        },
+        {
+          "name": "api-contract_v1.0.md",
+          "content": "约定的接口。"
+        }
+      ],
+      "first_prompt": "Read api-contract_v1.0.md and data-design_v1.0.md. Give me the first small step in [语言、框架和数据库] for one endpoint, with input checks, rights check and a test, and explain it briefly in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-testing",
+      "topic": "功能、权限和负载测试。",
+      "instructions": "Goal: prove that the service keeps its contract. Audience: developers who use [服务名称] and those who maintain it later. Tone: exact, brief Simplified Chinese, code and identifiers in English. Output: table with case, request, expected, result and priority; cases for wrong input, missing rights, repeated request and slow database; load test plan for our own test system. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test systems without permission, run load tests in production, or invent results.",
+      "reference_files": [
+        {
+          "name": "api-tests_v1.0.xlsx",
+          "content": "用例和结果。"
+        },
+        {
+          "name": "api-contract_v1.0.md",
+          "content": "被测接口。"
+        }
+      ],
+      "first_prompt": "Read api-contract_v1.0.md. Write 20 test cases in Simplified Chinese for the first endpoint, including missing rights and repeated requests, and turn five of them into automated tests for [语言、框架和数据库].",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest api-tests and service-requirements files. List in Simplified Chinese failed cases by priority, decisions still open and parts of the contract that changed without a note."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "写代码前先确定接口。",
+    "只粘贴相关函数。",
+    "使用自制的样本数据。",
+    "每次只做一个端点。",
+    "密钥存放在保密位置，不要放在频道中。"
+  ],
+  "handoff_flow": [
+    "core：需求转到 contract。",
+    "contract：约定的接口用于 data 和 code。",
+    "data：每个代码步骤在 testing 中检查。",
+    "code：接口变更通知服务使用方。",
+    "testing：技术决策记录到 core。"
+  ]
+}

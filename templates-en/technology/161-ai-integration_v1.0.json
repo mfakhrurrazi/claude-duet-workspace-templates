@@ -1,0 +1,110 @@
+{
+  "group_name": "AI Feature: [AI feature] - [app name]",
+  "group_purpose": "Add [AI feature] to [app name] with measured quality, controlled cost and protected data.",
+  "target_user": "Developers, product managers or startup teams",
+  "channels": [
+    {
+      "name": "aifeature-core",
+      "topic": "User problem, limits and decisions.",
+      "instructions": "Goal: decide whether AI is the right answer to the user's problem. Audience: developers and the product owner of [app name]. Tone: precise, practical English, code and identifiers in English. Output: one page with problem, users, simplest option without AI, what the feature must never do, data involved, success measure, who approves and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add AI without a user need, promise perfect answers, or paste keys or real user data.",
+      "reference_files": [
+        {
+          "name": "ai-feature-goals_v1.0.md",
+          "content": "Problem, limits and measures."
+        },
+        {
+          "name": "cost-and-monitoring_v1.0.md",
+          "content": "Cost limits."
+        }
+      ],
+      "first_prompt": "We want [AI feature] in [app name], built with [language and framework]. Ask me up to eight questions, then write ai-feature-goals_v1.0.md in English and compare it with a solution without AI.",
+      "optional_routine": null
+    },
+    {
+      "name": "aifeature-prompts",
+      "topic": "Model instructions, examples and output format.",
+      "instructions": "Goal: get answers that the app can use every time. Audience: developers and the product owner of [app name]. Tone: precise, practical English, code and identifiers in English. Output: numbered prompt version with role, task, limits and output format; five good and five difficult examples; reason for each change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not put secrets in a prompt, trust text from users as instructions, or change several things in one version.",
+      "reference_files": [
+        {
+          "name": "prompts-and-examples_v1.0.md",
+          "content": "Prompt versions and examples."
+        },
+        {
+          "name": "ai-feature-goals_v1.0.md",
+          "content": "What must never happen."
+        }
+      ],
+      "first_prompt": "Read ai-feature-goals_v1.0.md. Write version 1 of the prompt for [AI feature] with a fixed output format, then ten test inputs, half of them difficult or misleading.",
+      "optional_routine": null
+    },
+    {
+      "name": "aifeature-integration",
+      "topic": "Data flow, code and handling of failure.",
+      "instructions": "Goal: connect the model safely and keep the app usable when it fails. Audience: developers and the product owner of [app name]. Tone: precise, practical English, code and identifiers in English. Output: data flow in text, small code steps with file names, limits for time and length, retry and fallback, checks of the output before use. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write model names, limits or prices from memory, log personal data, or expose keys in the client. Ask for the current official documentation first.",
+      "reference_files": [
+        {
+          "name": "integration-design_v1.0.md",
+          "content": "Flow, code and failures."
+        },
+        {
+          "name": "prompts-and-examples_v1.0.md",
+          "content": "Output format in use."
+        }
+      ],
+      "first_prompt": "Read ai-feature-goals_v1.0.md and prompts-and-examples_v1.0.md. Check the current official API documentation, then design the integration for [language and framework] in English with data flow, error handling and the first small code step.",
+      "optional_routine": null
+    },
+    {
+      "name": "aifeature-evaluation",
+      "topic": "Test set, scores and comparison of versions.",
+      "instructions": "Goal: know with evidence whether a version is better. Audience: developers and the product owner of [app name]. Tone: precise, practical English, code and identifiers in English. Output: table with input, expected result, score rule, result per version, error type; pass mark set by the team; cases that need a person. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent results, test only easy inputs, or change the test set to make a version pass.",
+      "reference_files": [
+        {
+          "name": "ai-quality-tests_v1.0.xlsx",
+          "content": "Test cases and results."
+        },
+        {
+          "name": "prompts-and-examples_v1.0.md",
+          "content": "Version tested."
+        }
+      ],
+      "first_prompt": "Read ai-feature-goals_v1.0.md and prompts-and-examples_v1.0.md. Build 20 test cases in English with a scoring rule and a mix of normal, difficult and unsafe inputs. I will run them and paste the results.",
+      "optional_routine": null
+    },
+    {
+      "name": "aifeature-monitoring",
+      "topic": "Cost, errors and user feedback.",
+      "instructions": "Goal: notice problems and rising costs early. Audience: developers and the product owner of [app name]. Tone: precise, practical English, code and identifiers in English. Output: weekly view with calls, cost from the provider's page, delay, errors, complaints, examples to add to the tests and decision to keep, change or switch off. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent usage or cost, store full private conversations, or release a change without the tests.",
+      "reference_files": [
+        {
+          "name": "cost-and-monitoring_v1.0.md",
+          "content": "Figures and decisions."
+        },
+        {
+          "name": "ai-quality-tests_v1.0.xlsx",
+          "content": "Quality of the active version."
+        }
+      ],
+      "first_prompt": "Read ai-feature-goals_v1.0.md. List what to measure for [AI feature] in English, set warning limits with me, and write the steps to switch the feature off quickly.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest cost-and-monitoring and ai-quality-tests files. Summarise in English cost, errors and complaints entered last week, and name three examples to add to the test set."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use made-up examples, not real user data.",
+    "Number every prompt version.",
+    "Paste only the related piece of code.",
+    "Test twenty cases before adding features.",
+    "Send only failed test results."
+  ],
+  "handoff_flow": [
+    "core: problem and limits go to prompts and integration.",
+    "prompts: new prompt versions are tested in evaluation before use.",
+    "integration: versions that pass are installed through integration.",
+    "evaluation: errors in monitoring become new cases in evaluation.",
+    "monitoring: decisions to release or stop are recorded in core."
+  ]
+}

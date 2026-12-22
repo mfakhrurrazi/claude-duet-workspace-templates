@@ -1,0 +1,110 @@
+{
+  "group_name": "UI UX: [product name] - [user's task]",
+  "group_purpose": "Design [product name] so that [main users] can easily complete [user's task].",
+  "target_user": "Designers, developers or product managers",
+  "channels": [
+    {
+      "name": "uiux-core",
+      "topic": "Problem, goal and design limits.",
+      "instructions": "Goal: agree on the problem before drawing screens. Audience: [main users], including people with disabilities, and the developers who build it. Tone: plain English that explains each design choice. Output: one page with users, situation, [user's task], problem with evidence, measure of success, limits of time and technology and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not start with colours, treat an opinion as evidence, or copy a competitor's screens.",
+      "reference_files": [
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "Problem and goal."
+        },
+        {
+          "name": "usability-tests_v1.0.xlsx",
+          "content": "Earlier test results."
+        }
+      ],
+      "first_prompt": "We design [product name] for [main users]. Ask me up to seven questions about [user's task], then write design-brief_v1.0.md in English and separate facts from assumptions.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-research",
+      "topic": "Interviews, patterns and needs.",
+      "instructions": "Goal: hear what users do, not only what they say. Audience: [main users], including people with disabilities, and the developers who build it. Tone: plain English that explains each design choice. Output: interview guide with eight open questions, consent text, table of findings by code, patterns with number of people, three needs with evidence. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent users or quotes, lead the answers, or store names and recordings here.",
+      "reference_files": [
+        {
+          "name": "user-findings_v1.0.md",
+          "content": "Findings with codes."
+        },
+        {
+          "name": "design-brief_v1.0.md",
+          "content": "Assumptions to check."
+        }
+      ],
+      "first_prompt": "Read design-brief_v1.0.md. Write an interview guide of 30 minutes in English. I will paste notes without names, and you group them into patterns with the evidence for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-wireframes",
+      "topic": "Flows, screen structure and text.",
+      "instructions": "Goal: solve the task with the fewest steps. Audience: [main users], including people with disabilities, and the developers who build it. Tone: plain English that explains each design choice. Output: flow by step, wireframe in words or simple text boxes, headings, buttons, errors and empty states; two alternatives with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use filler text, hide the way to cancel, or rely on colour alone to give meaning.",
+      "reference_files": [
+        {
+          "name": "flows-and-wireframes_v1.0.md",
+          "content": "Flows and structure."
+        },
+        {
+          "name": "user-findings_v1.0.md",
+          "content": "User needs."
+        }
+      ],
+      "first_prompt": "Read design-brief_v1.0.md and user-findings_v1.0.md. Describe two alternatives for the flow of [user's task] in English as text wireframes with real button text, and compare the number of steps.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-system",
+      "topic": "Colours, type, components and accessibility.",
+      "instructions": "Goal: make all screens look and behave the same. Audience: [main users], including people with disabilities, and the developers who build it. Tone: plain English that explains each design choice. Output: tokens for colour, type and spacing; components with states and rules of use; contrast values calculated; notes for developers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess contrast, create a new component when one exists, or remove visible focus.",
+      "reference_files": [
+        {
+          "name": "design-system_v1.0.md",
+          "content": "Rules and components."
+        },
+        {
+          "name": "flows-and-wireframes_v1.0.md",
+          "content": "Screens that use components."
+        }
+      ],
+      "first_prompt": "Read flows-and-wireframes_v1.0.md. List the components needed in English with all states, suggest colour and type tokens, and calculate the contrast for text and buttons.",
+      "optional_routine": null
+    },
+    {
+      "name": "uiux-testing",
+      "topic": "Test scenarios, obstacles and fixes.",
+      "instructions": "Goal: watch five people use it and fix the largest obstacles. Audience: [main users], including people with disabilities, and the developers who build it. Tone: plain English that explains each design choice. Output: three scenarios without hints, observation sheet, table with problem, number of people, severity and fix; summary on one page. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not help during the test, count opinions as success, or invent results.",
+      "reference_files": [
+        {
+          "name": "usability-tests_v1.0.xlsx",
+          "content": "Problems and fixes."
+        },
+        {
+          "name": "flows-and-wireframes_v1.0.md",
+          "content": "Design tested."
+        }
+      ],
+      "first_prompt": "Read flows-and-wireframes_v1.0.md. Write three test scenarios and an observation sheet in English for five people. I will paste what happened, and you sort the problems by severity.",
+      "optional_routine": {
+        "frequency": "Every Friday at midday",
+        "prompt": "Read the latest usability-tests and design-brief files. List in English open problems by severity, decisions waiting for the team and one assumption that still has no evidence."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Discuss one user task per conversation.",
+    "Start with text wireframes before pictures.",
+    "Send only the screens that changed.",
+    "Use codes for research participants.",
+    "Fix the three largest problems first."
+  ],
+  "handoff_flow": [
+    "core: assumptions from core are checked in research.",
+    "research: proven needs are used in wireframes.",
+    "wireframes: the chosen structure gets components in system.",
+    "system: the design is tested and problems return to wireframes.",
+    "testing: the final design and reasons are recorded in core."
+  ]
+}

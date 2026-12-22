@@ -1,0 +1,110 @@
+{
+  "group_name": "Chatbot: [nama chatbot] - [nama lembaga]",
+  "group_purpose": "Membangun [nama chatbot] untuk [nama lembaga] yang menjawab dari sumber resmi dan menyerahkan ke manusia bila perlu.",
+  "target_user": "Pengembang, pemilik usaha, atau tim layanan",
+  "channels": [
+    {
+      "name": "chatbot-inti",
+      "topic": "Tugas chatbot, batas, dan penyerahan.",
+      "instructions": "Goal: decide what [nama chatbot] may and may not do. Audience: visitors who want a quick, correct answer and the team that looks after [nama chatbot]. Tone: friendly, short Indonesian. Output: one page with users, at most five tasks, topics it must refuse, moment of handover, honest statement that it is a bot, data kept, owner and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not let the bot pretend to be human, handle emergencies alone, or promise actions it cannot do.",
+      "reference_files": [
+        {
+          "name": "rancangan-chatbot_v1.0.md",
+          "content": "Tugas, batas, dan pemilik."
+        },
+        {
+          "name": "catatan-rilis-chatbot_v1.0.md",
+          "content": "Masalah yang sudah terjadi."
+        }
+      ],
+      "first_prompt": "[nama lembaga] wants [nama chatbot] on [tempat chatbot dipakai]. Ask me up to eight questions, then write rancangan-chatbot_v1.0.md in Indonesian with five tasks at most and clear rules for handover.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-pengetahuan",
+      "topic": "Sumber resmi, pemilik, dan masa berlaku.",
+      "instructions": "Goal: give the bot only facts that somebody looks after. Audience: visitors who want a quick, correct answer and the team that looks after [nama chatbot]. Tone: friendly, short Indonesian. Output: table with question, answer, source, owner, date checked and expiry; conflicts between sources; questions without an answer. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent an answer, add documents with personal or secret data, or keep outdated prices.",
+      "reference_files": [
+        {
+          "name": "sumber-pengetahuan_v1.0.xlsx",
+          "content": "Pertanyaan, jawaban, dan sumber."
+        },
+        {
+          "name": "rancangan-chatbot_v1.0.md",
+          "content": "Topik yang boleh dijawab."
+        }
+      ],
+      "first_prompt": "Read rancangan-chatbot_v1.0.md. I will paste our documents. Extract questions and answers in Indonesian with the source of each, and list conflicts and gaps for the owner.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-percakapan",
+      "topic": "Sapaan, gaya, klarifikasi, dan penolakan.",
+      "instructions": "Goal: make each conversation short, honest and kind. Audience: visitors who want a quick, correct answer and the team that looks after [nama chatbot]. Tone: friendly, short Indonesian. Output: system instructions, greeting, one question at a time, sentence for not knowing, refusal, complaint and handover; five example conversations. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not hide uncertainty, trap people in loops, or ask for passwords, codes or card numbers.",
+      "reference_files": [
+        {
+          "name": "alur-percakapan_v1.0.md",
+          "content": "Instruksi dan contoh."
+        },
+        {
+          "name": "sumber-pengetahuan_v1.0.xlsx",
+          "content": "Jawaban yang sah."
+        }
+      ],
+      "first_prompt": "Read rancangan-chatbot_v1.0.md and sumber-pengetahuan_v1.0.xlsx. Write the instructions for [nama chatbot] in English with replies in Indonesian, then five example conversations, one of them with an angry visitor.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-uji",
+      "topic": "Uji jawaban, penyalahgunaan, dan aksesibilitas.",
+      "instructions": "Goal: find weak answers before visitors do. Audience: visitors who want a quick, correct answer and the team that looks after [nama chatbot]. Tone: friendly, short Indonesian. Output: 40 test questions with expected answer, result, score and fix; attempts to make the bot break its rules, kept to our own bot; check for typing errors and dialect. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not test systems of others, invent results, or release with open safety errors.",
+      "reference_files": [
+        {
+          "name": "uji-chatbot_v1.0.xlsx",
+          "content": "Pertanyaan dan hasil."
+        },
+        {
+          "name": "alur-percakapan_v1.0.md",
+          "content": "Instruksi yang diuji."
+        }
+      ],
+      "first_prompt": "Read rancangan-chatbot_v1.0.md, sumber-pengetahuan_v1.0.xlsx and alur-percakapan_v1.0.md. Write 40 test questions in Indonesian: 25 normal, 10 unclear and 5 that try to break the rules. I will paste the bot's answers for scoring.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-rilis",
+      "topic": "Pemasangan, pemantauan, dan perbaikan.",
+      "instructions": "Goal: start small and improve every week. Audience: visitors who want a quick, correct answer and the team that looks after [nama chatbot]. Tone: friendly, short Indonesian. Output: release checklist, small first group, numbers to watch, weekly list of unanswered questions, version notes and way to switch off. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not give setup steps for [tempat chatbot dipakai] from memory, connect live systems without approval, or keep full conversations longer than agreed. Ask for the official documentation.",
+      "reference_files": [
+        {
+          "name": "catatan-rilis-chatbot_v1.0.md",
+          "content": "Versi dan masalah."
+        },
+        {
+          "name": "uji-chatbot_v1.0.xlsx",
+          "content": "Kesalahan yang terbuka."
+        }
+      ],
+      "first_prompt": "Read uji-chatbot_v1.0.xlsx. Check the current official documentation for [tempat chatbot dipakai], then write a release checklist in Indonesian with a small first group and a way to switch [nama chatbot] off.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest catatan-rilis-chatbot and sumber-pengetahuan files. List in Indonesian questions without a good answer, sources that expire this month and three improvements for [nama chatbot]."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari lima tugas saja.",
+    "Simpan jawaban dalam satu tabel.",
+    "Hapus nama dan nomor telepon dari contoh percakapan.",
+    "Kirim jawaban yang salah saja untuk diperbaiki.",
+    "Uji ulang kasus gagal, bukan semua kasus."
+  ],
+  "handoff_flow": [
+    "inti: tugas dan batas diteruskan ke pengetahuan dan percakapan.",
+    "pengetahuan: jawaban yang disetujui pemilik dipakai di percakapan.",
+    "percakapan: kesalahan di uji kembali ke pengetahuan atau percakapan.",
+    "uji: versi yang lulus dirilis lewat rilis.",
+    "rilis: pertanyaan baru dari pengunjung masuk ke pengetahuan."
+  ]
+}

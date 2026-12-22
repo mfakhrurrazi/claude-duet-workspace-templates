@@ -1,0 +1,110 @@
+{
+  "group_name": "移动应用：[应用名称] - [Android、iOS 或两者]",
+  "group_purpose": "为[Android、iOS 或两者]开发[应用名称]，从界面流程到应用商店上架。",
+  "target_user": "独立开发者、小团队或有应用创意的人",
+  "channels": [
+    {
+      "name": "mobile-core",
+      "topic": "问题、用户和首个版本。",
+      "instructions": "Goal: keep the first version small enough to finish. Audience: users who hold the phone in one hand and have little time. Tone: clear Simplified Chinese, code and identifiers in English. Output: one page with problem, users, one main task, at most five functions, what waits for later, data collected and why, budget and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another app, add functions without a user need, or collect data that is not needed.",
+      "reference_files": [
+        {
+          "name": "app-concept_v1.0.md",
+          "content": "问题和首个版本。"
+        },
+        {
+          "name": "device-tests_v1.0.xlsx",
+          "content": "测试用户反馈。"
+        }
+      ],
+      "first_prompt": "I want to build [应用名称] for [Android、iOS 或两者]. Ask me up to eight questions, then write app-concept_v1.0.md in Simplified Chinese with one main task and no more than five functions.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-screens",
+      "topic": "界面流程、按钮文字和空状态。",
+      "instructions": "Goal: let a new user finish the main task without help. Audience: users who hold the phone in one hand and have little time. Tone: clear Simplified Chinese, code and identifiers in English. Output: list of screens with aim, content, action and next screen; text for buttons, errors, empty and offline states; check for large text and screen readers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide costs, use tricks to get consent, or ask for device permission before it is needed.",
+      "reference_files": [
+        {
+          "name": "screen-flow_v1.0.md",
+          "content": "界面和文案。"
+        },
+        {
+          "name": "app-concept_v1.0.md",
+          "content": "用户的主要任务。"
+        }
+      ],
+      "first_prompt": "Read app-concept_v1.0.md. Describe the screens for the main task in Simplified Chinese, with button text and messages for errors, no data and no internet.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-code",
+      "topic": "结构、小步开发和设备权限。",
+      "instructions": "Goal: build in small steps that always run. Audience: users who hold the phone in one hand and have little time. Tone: clear Simplified Chinese, code and identifiers in English. Output: project structure, next step with files to change, code with short explanation, way to check it, list of permissions and libraries with reason. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use outdated interfaces from memory, put keys in the app, or rewrite files that were not asked for. Ask for the current official documentation of [开发框架].",
+      "reference_files": [
+        {
+          "name": "mobile-tech-notes_v1.0.md",
+          "content": "结构和决策。"
+        },
+        {
+          "name": "screen-flow_v1.0.md",
+          "content": "正在开发的界面。"
+        }
+      ],
+      "first_prompt": "Read app-concept_v1.0.md and screen-flow_v1.0.md. Check the current documentation of [开发框架], propose a simple project structure, and give me only the first step that I can run.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-testing",
+      "topic": "设备、弱网和测试用户。",
+      "instructions": "Goal: find problems on real phones before release. Audience: users who hold the phone in one hand and have little time. Tone: clear Simplified Chinese, code and identifiers in English. Output: table with case, device, version, result and priority; cases for weak connection, low battery, rotation, interrupted task and update; five questions for testers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent test results, test only on a simulator, or ignore crashes that happen rarely.",
+      "reference_files": [
+        {
+          "name": "device-tests_v1.0.xlsx",
+          "content": "用例、设备和结果。"
+        },
+        {
+          "name": "screen-flow_v1.0.md",
+          "content": "被测流程。"
+        }
+      ],
+      "first_prompt": "Read screen-flow_v1.0.md. Write 20 test cases in Simplified Chinese for phones we have, and a short task with five questions for five testers.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-release",
+      "topic": "商店页面、要求和新版本。",
+      "instructions": "Goal: release without a rejection that could be avoided. Audience: users who hold the phone in one hand and have little time. Tone: clear Simplified Chinese, code and identifiers in English. Output: store name, short and long description, picture plan, privacy text based on real data use, checklist from the current store rules, version notes, replies to reviews. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state store rules or fees from memory, write false reviews, or claim functions that do not exist.",
+      "reference_files": [
+        {
+          "name": "store-listing_v1.0.md",
+          "content": "商店文案和版本。"
+        },
+        {
+          "name": "device-tests_v1.0.xlsx",
+          "content": "未解决的问题。"
+        }
+      ],
+      "first_prompt": "Read app-concept_v1.0.md and device-tests_v1.0.xlsx. Look up the current rules of the store for [Android、iOS 或两者], write the store page in Simplified Chinese, and list what still blocks the release.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest device-tests and store-listing files. List in Simplified Chinese open problems by priority, user reviews I have pasted that need a reply and the next small release."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先完成一个主要流程。",
+    "粘贴改动的文件，不要粘贴整个项目。",
+    "发送最近一次的错误日志。",
+    "把小修复合并为一个版本。",
+    "每个界面开启新对话。"
+  ],
+  "handoff_flow": [
+    "core：约定的首个版本转到 screens。",
+    "screens：已确认的界面在 code 中开发。",
+    "code：可运行的版本在 testing 中检查。",
+    "testing：通过的版本在 release 中准备。",
+    "release：用户反馈转到 core，供下一版本使用。"
+  ]
+}

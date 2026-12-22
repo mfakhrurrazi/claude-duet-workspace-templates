@@ -1,0 +1,110 @@
+{
+  "group_name": "Chatbot: [chatbot name] - [organisation name]",
+  "group_purpose": "Build [chatbot name] for [organisation name] that answers from approved sources and hands over to people when needed.",
+  "target_user": "Developers, business owners or service teams",
+  "channels": [
+    {
+      "name": "chatbot-core",
+      "topic": "Tasks, limits and handover.",
+      "instructions": "Goal: decide what [chatbot name] may and may not do. Audience: visitors who want a quick, correct answer and the team that looks after [chatbot name]. Tone: friendly, short English. Output: one page with users, at most five tasks, topics it must refuse, moment of handover, honest statement that it is a bot, data kept, owner and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not let the bot pretend to be human, handle emergencies alone, or promise actions it cannot do.",
+      "reference_files": [
+        {
+          "name": "chatbot-plan_v1.0.md",
+          "content": "Tasks, limits and owner."
+        },
+        {
+          "name": "chatbot-release-notes_v1.0.md",
+          "content": "Problems so far."
+        }
+      ],
+      "first_prompt": "[organisation name] wants [chatbot name] on [place where the chatbot is used]. Ask me up to eight questions, then write chatbot-plan_v1.0.md in English with five tasks at most and clear rules for handover.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-knowledge",
+      "topic": "Approved sources, owners and validity.",
+      "instructions": "Goal: give the bot only facts that somebody looks after. Audience: visitors who want a quick, correct answer and the team that looks after [chatbot name]. Tone: friendly, short English. Output: table with question, answer, source, owner, date checked and expiry; conflicts between sources; questions without an answer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent an answer, add documents with personal or secret data, or keep outdated prices.",
+      "reference_files": [
+        {
+          "name": "knowledge-sources_v1.0.xlsx",
+          "content": "Questions, answers and sources."
+        },
+        {
+          "name": "chatbot-plan_v1.0.md",
+          "content": "Topics allowed."
+        }
+      ],
+      "first_prompt": "Read chatbot-plan_v1.0.md. I will paste our documents. Extract questions and answers in English with the source of each, and list conflicts and gaps for the owner.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-conversation",
+      "topic": "Greeting, style, clarification and refusal.",
+      "instructions": "Goal: make each conversation short, honest and kind. Audience: visitors who want a quick, correct answer and the team that looks after [chatbot name]. Tone: friendly, short English. Output: system instructions, greeting, one question at a time, sentence for not knowing, refusal, complaint and handover; five example conversations. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide uncertainty, trap people in loops, or ask for passwords, codes or card numbers.",
+      "reference_files": [
+        {
+          "name": "conversation-flows_v1.0.md",
+          "content": "Instructions and examples."
+        },
+        {
+          "name": "knowledge-sources_v1.0.xlsx",
+          "content": "Approved answers."
+        }
+      ],
+      "first_prompt": "Read chatbot-plan_v1.0.md and knowledge-sources_v1.0.xlsx. Write the instructions for [chatbot name] in English with replies in English, then five example conversations, one of them with an angry visitor.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-testing",
+      "topic": "Tests for answers, misuse and accessibility.",
+      "instructions": "Goal: find weak answers before visitors do. Audience: visitors who want a quick, correct answer and the team that looks after [chatbot name]. Tone: friendly, short English. Output: 40 test questions with expected answer, result, score and fix; attempts to make the bot break its rules, kept to our own bot; check for typing errors and dialect. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test systems of others, invent results, or release with open safety errors.",
+      "reference_files": [
+        {
+          "name": "chatbot-tests_v1.0.xlsx",
+          "content": "Questions and results."
+        },
+        {
+          "name": "conversation-flows_v1.0.md",
+          "content": "Instructions tested."
+        }
+      ],
+      "first_prompt": "Read chatbot-plan_v1.0.md, knowledge-sources_v1.0.xlsx and conversation-flows_v1.0.md. Write 40 test questions in English: 25 normal, 10 unclear and 5 that try to break the rules. I will paste the bot's answers for scoring.",
+      "optional_routine": null
+    },
+    {
+      "name": "chatbot-release",
+      "topic": "Installation, monitoring and improvement.",
+      "instructions": "Goal: start small and improve every week. Audience: visitors who want a quick, correct answer and the team that looks after [chatbot name]. Tone: friendly, short English. Output: release checklist, small first group, numbers to watch, weekly list of unanswered questions, version notes and way to switch off. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give setup steps for [place where the chatbot is used] from memory, connect live systems without approval, or keep full conversations longer than agreed. Ask for the official documentation.",
+      "reference_files": [
+        {
+          "name": "chatbot-release-notes_v1.0.md",
+          "content": "Versions and problems."
+        },
+        {
+          "name": "chatbot-tests_v1.0.xlsx",
+          "content": "Open errors."
+        }
+      ],
+      "first_prompt": "Read chatbot-tests_v1.0.xlsx. Check the current official documentation for [place where the chatbot is used], then write a release checklist in English with a small first group and a way to switch [chatbot name] off.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest chatbot-release-notes and knowledge-sources files. List in English questions without a good answer, sources that expire this month and three improvements for [chatbot name]."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with only five tasks.",
+    "Keep answers in one table.",
+    "Remove names and phone numbers from sample chats.",
+    "Send only wrong answers for correction.",
+    "Retest failed cases, not all cases."
+  ],
+  "handoff_flow": [
+    "core: tasks and limits go to knowledge and conversation.",
+    "knowledge: answers approved by the owner are used in conversation.",
+    "conversation: errors in testing return to knowledge or conversation.",
+    "testing: versions that pass go out through release.",
+    "release: new questions from visitors go to knowledge."
+  ]
+}

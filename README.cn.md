@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md) | **简体中文**
 
-AiCI 制作的一百六十一个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
+AiCI 制作的一百八十个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。各文件夹内的模板按工作类型分组。三个版本的编号和结构相同。
 
@@ -174,6 +174,25 @@ AiCI 制作的一百六十一个 Claude Duet 频道组模板，提供印尼语�
 | 编号 | 模板 | 适用对象 | 频道 |
 |---:|---|---|---|
 | 12 | [应用与网站开发](templates-cn/技术/12-应用与网站开发_v1.0.json) | 制作应用或网站的企业主、初学者或小团队 | core、requirements、design、development、test-release |
+| 161 | [为应用集成 AI 功能](templates-cn/技术/161-AI功能集成_v1.0.json) | 开发者、产品经理或创业团队 | core、prompts、integration、evaluation、monitoring |
+| 162 | [AI 聊天机器人开发](templates-cn/技术/162-AI聊天机器人_v1.0.json) | 开发者、企业主或服务团队 | core、knowledge、conversation、testing、release |
+| 163 | [工作流程自动化](templates-cn/技术/163-工作流程自动化_v1.0.json) | 行政人员、企业主或初级开发者 | core、design、build、testing、maintenance |
+| 164 | [移动应用开发](templates-cn/技术/164-移动应用_v1.0.json) | 独立开发者、小团队或有应用创意的人 | core、screens、code、testing、release |
+| 165 | [界面与用户体验设计](templates-cn/技术/165-界面与体验设计_v1.0.json) | 设计师、开发者或产品经理 | core、research、wireframes、system、testing |
+| 166 | [API 与后端开发](templates-cn/技术/166-API与后端_v1.0.json) | 后端开发者、技术团队或计算机专业学生 | core、contract、data、code、testing |
+| 167 | [使用 WordPress 或 CMS 建站](templates-cn/技术/167-CMS网站_v1.0.json) | 企业主、学校、组织或网站管理员 | core、pages、content、setup、maintenance |
+| 168 | [软件测试与质量保证](templates-cn/技术/168-软件测试_v1.0.json) | 测试人员、开发者或产品负责人 | core、cases、bugs、automation、release |
+| 169 | [数据分析与仪表板](templates-cn/技术/169-数据分析与仪表板_v1.0.json) | 分析师、学生、研究人员或管理者 | core、data、analysis、dashboard、findings |
+| 170 | [数据采集与管道](templates-cn/技术/170-数据管道_v1.0.json) | 数据工程师、分析师或开发者 | core、sources、design、quality、operations |
+| 171 | [机器学习项目](templates-cn/技术/171-机器学习_v1.0.json) | 数据科学家、学生、研究人员或开发者 | core、data、experiments、evaluation、use |
+| 172 | [代码修复与维护](templates-cn/技术/172-代码修复与维护_v1.0.json) | 维护现有应用的开发者 | core、issues、fixes、cleanup、review |
+| 173 | [服务器、云与运维](templates-cn/技术/173-服务器与云运维_v1.0.json) | 系统管理员、运维人员或负责服务器的开发者 | core、releases、monitoring、incidents、costs |
+| 174 | [技术文档](templates-cn/技术/174-技术文档_v1.0.json) | 技术写作者、开发者或支持团队 | core、guides、reference、troubleshooting、checks |
+| 175 | [学习编程](templates-cn/技术/175-学习编程_v1.0.json) | 新手、中学生、大学生或转行者 | core、concepts、practice、errors、project |
+| 176 | [组织网络安全](templates-cn/技术/176-网络安全_v1.0.json) | IT 人员、机构管理者、学校或中小企业 | core、risks、access、incidents、training |
+| 177 | [游戏开发](templates-cn/技术/177-游戏开发_v1.0.json) | 独立游戏制作者、学生或小团队 | core、rules、build、art-sound、playtest |
+| 178 | [IT 支持与服务台](templates-cn/技术/178-IT支持_v1.0.json) | IT 人员、学校管理员或办公室电脑负责人 | core、tickets、solutions、devices、report |
+| 179 | [Excel 与电子表格](templates-cn/技术/179-Excel与电子表格_v1.0.json) | 办公人员、教师、企业主或学生 | core、formulas、cleaning、layout、checking |
 
 ### [运营与活动](templates-cn/运营与活动)
 

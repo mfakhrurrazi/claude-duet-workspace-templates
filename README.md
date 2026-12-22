@@ -2,7 +2,7 @@
 
 **Bahasa Indonesia** | [English](README.en.md) | [简体中文](README.cn.md)
 
-Seratus enam puluh satu template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
+Seratus delapan puluh template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
 
 Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](templates-en), dan Cina di [templates-cn](templates-cn). Di dalamnya, template dikelompokkan menurut jenis pekerjaan. Nomor dan susunannya sama di ketiga bahasa.
 
@@ -174,6 +174,25 @@ Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 | No | Template | Untuk siapa | Channel |
 |---:|---|---|---|
 | 12 | [Pembuatan Aplikasi dan Website](templates-id/teknologi/12-aplikasi-website_v1.0.json) | Pemilik usaha, pemula, atau tim kecil yang membuat aplikasi atau website | inti, kebutuhan, desain, pengembangan, uji-rilis |
+| 161 | [Integrasi AI ke Aplikasi](templates-id/teknologi/161-integrasi-ai_v1.0.json) | Pengembang, manajer produk, atau tim rintisan | inti, prompt, integrasi, uji, pantauan |
+| 162 | [Pembuatan Chatbot AI](templates-id/teknologi/162-chatbot-ai_v1.0.json) | Pengembang, pemilik usaha, atau tim layanan | inti, pengetahuan, percakapan, uji, rilis |
+| 163 | [Otomasi Kerja](templates-id/teknologi/163-otomasi-kerja_v1.0.json) | Admin, pemilik usaha, atau pengembang pemula | inti, rancangan, pembuatan, uji, perawatan |
+| 164 | [Aplikasi Mobile](templates-id/teknologi/164-aplikasi-mobile_v1.0.json) | Pengembang mandiri, tim kecil, atau pemilik ide aplikasi | inti, layar, kode, uji, penerbitan |
+| 165 | [Desain UI dan UX](templates-id/teknologi/165-desain-ui-ux_v1.0.json) | Desainer, pengembang, atau manajer produk | inti, riset, kerangka, sistem, uji |
+| 166 | [API dan Backend](templates-id/teknologi/166-api-backend_v1.0.json) | Pengembang backend, tim teknis, atau mahasiswa informatika | inti, kontrak, data, kode, uji |
+| 167 | [Website dengan WordPress atau CMS](templates-id/teknologi/167-website-cms_v1.0.json) | Pemilik usaha, sekolah, organisasi, atau admin website | inti, halaman, isi, pengaturan, perawatan |
+| 168 | [Pengujian Perangkat Lunak](templates-id/teknologi/168-pengujian-perangkat-lunak_v1.0.json) | Penguji, pengembang, atau pemilik produk | inti, kasus, bug, otomatis, rilis |
+| 169 | [Analisis Data dan Dashboard](templates-id/teknologi/169-analisis-data-dashboard_v1.0.json) | Analis, mahasiswa, peneliti, atau manajer | inti, data, analisis, dashboard, temuan |
+| 170 | [Pengumpulan dan Pipeline Data](templates-id/teknologi/170-pipeline-data_v1.0.json) | Rekayasawan data, analis, atau pengembang | inti, sumber, rancangan, mutu, operasi |
+| 171 | [Proyek Machine Learning](templates-id/teknologi/171-machine-learning_v1.0.json) | Ilmuwan data, mahasiswa, peneliti, atau pengembang | inti, data, eksperimen, penilaian, pemakaian |
+| 172 | [Perbaikan Bug dan Perawatan Kode](templates-id/teknologi/172-perbaikan-bug-kode_v1.0.json) | Pengembang yang merawat aplikasi yang sudah ada | inti, masalah, perbaikan, kerapian, tinjauan |
+| 173 | [Server, Cloud, dan DevOps](templates-id/teknologi/173-server-cloud-devops_v1.0.json) | Administrator sistem, DevOps, atau pengembang yang mengurus server | inti, rilis, pantauan, gangguan, biaya |
+| 174 | [Dokumentasi Teknis](templates-id/teknologi/174-dokumentasi-teknis_v1.0.json) | Penulis teknis, pengembang, atau tim dukungan | inti, panduan, referensi, masalah, pemeriksaan |
+| 175 | [Belajar Pemrograman](templates-id/teknologi/175-belajar-pemrograman_v1.0.json) | Pemula, siswa, mahasiswa, atau pekerja yang ganti bidang | inti, konsep, latihan, kesalahan, proyek |
+| 176 | [Keamanan Siber Organisasi](templates-id/teknologi/176-keamanan-siber_v1.0.json) | Staf IT, pengurus lembaga, sekolah, atau usaha kecil dan menengah | inti, risiko, akses, insiden, pelatihan |
+| 177 | [Pembuatan Game](templates-id/teknologi/177-pembuatan-game_v1.0.json) | Pembuat game mandiri, pelajar, atau tim kecil | inti, aturan, pembuatan, gambar-suara, uji-main |
+| 178 | [Dukungan IT dan Helpdesk](templates-id/teknologi/178-dukungan-it_v1.0.json) | Staf IT, admin sekolah, atau penanggung jawab komputer kantor | inti, tiket, solusi, perangkat, laporan |
+| 179 | [Excel dan Spreadsheet](templates-id/teknologi/179-excel-spreadsheet_v1.0.json) | Staf kantor, guru, pemilik usaha, atau mahasiswa | inti, rumus, kerapian, tampilan, pemeriksaan |
 
 ### [Operasional dan Event](templates-id/operasional-event)
 

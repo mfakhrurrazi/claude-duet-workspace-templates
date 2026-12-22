@@ -1,0 +1,110 @@
+{
+  "group_name": "质量测试：[产品名称] - [被测版本]",
+  "group_purpose": "在[被测版本]到达用户之前发现[产品名称]的问题。",
+  "target_user": "测试人员、开发者或产品负责人",
+  "channels": [
+    {
+      "name": "qa-core",
+      "topic": "风险、范围和通过标准。",
+      "instructions": "Goal: spend test time where failure hurts most. Audience: testers, developers and the person who decides on the release. Tone: neutral, exact Simplified Chinese. Output: one page with functions by risk, what is tested and not tested, [测试环境], roles, time, pass criteria set by the team and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise software without errors, test everything equally, or use real personal data.",
+      "reference_files": [
+        {
+          "name": "test-strategy_v1.0.md",
+          "content": "风险和范围。"
+        },
+        {
+          "name": "release-decision_v1.0.md",
+          "content": "上一版本的问题。"
+        }
+      ],
+      "first_prompt": "We test [产品名称] [被测版本] in [测试环境]. Ask me up to seven questions, then write test-strategy_v1.0.md in Simplified Chinese and rank the functions by effect and likelihood of failure.",
+      "optional_routine": null
+    },
+    {
+      "name": "qa-cases",
+      "topic": "正常、边界和错误用例。",
+      "instructions": "Goal: cover important behaviour with few cases. Audience: testers, developers and the person who decides on the release. Tone: neutral, exact Simplified Chinese. Output: table with code, aim, precondition, steps, data, expected result, priority and requirement; cases for limits, wrong input, rights and interruption. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write cases without an expected result, repeat the same check, or guess a requirement. Ask the product owner about gaps.",
+      "reference_files": [
+        {
+          "name": "test-cases_v1.0.xlsx",
+          "content": "用例和优先级。"
+        },
+        {
+          "name": "test-strategy_v1.0.md",
+          "content": "高风险功能。"
+        }
+      ],
+      "first_prompt": "Read test-strategy_v1.0.md. I will paste one requirement. Write at most 15 cases in Simplified Chinese, mark the five to run first, and list questions about unclear points.",
+      "optional_routine": null
+    },
+    {
+      "name": "qa-bugs",
+      "topic": "报告、复现步骤和严重程度。",
+      "instructions": "Goal: write reports that a developer can repeat at the first attempt. Audience: testers, developers and the person who decides on the release. Tone: neutral, exact Simplified Chinese. Output: title, version, [测试环境], steps, expected, actual, evidence without personal data, frequency, severity with reason and similar reports. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the cause as fact, blame a developer, or put two problems in one report.",
+      "reference_files": [
+        {
+          "name": "bug-reports_v1.0.xlsx",
+          "content": "报告和状态。"
+        },
+        {
+          "name": "test-cases_v1.0.xlsx",
+          "content": "未通过的用例。"
+        }
+      ],
+      "first_prompt": "I will describe a problem in my own words. Turn it into a bug report in Simplified Chinese, ask for missing steps, and check bug-reports_v1.0.xlsx for a similar report.",
+      "optional_routine": {
+        "frequency": "每个工作日上午",
+        "prompt": "Read the latest bug-reports and test-cases files. List in Simplified Chinese serious open reports, fixes that wait for a retest and high-priority cases not yet run."
+      }
+    },
+    {
+      "name": "qa-automation",
+      "topic": "值得自动化的测试及维护。",
+      "instructions": "Goal: automate checks that repeat and stay stable. Audience: testers, developers and the person who decides on the release. Tone: neutral, exact Simplified Chinese. Output: list of candidates with benefit and effort, small readable test, test data, way to run it, table of unreliable tests with cause. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not automate everything, hide a failing test, or use library functions from memory. Ask for the current documentation of the tool.",
+      "reference_files": [
+        {
+          "name": "automated-tests_v1.0.md",
+          "content": "自动化测试和问题。"
+        },
+        {
+          "name": "test-cases_v1.0.xlsx",
+          "content": "常重复的用例。"
+        }
+      ],
+      "first_prompt": "Read test-cases_v1.0.xlsx. Choose five cases worth automating and explain why in Simplified Chinese. Then write the first test for the tool I name, small and readable.",
+      "optional_routine": null
+    },
+    {
+      "name": "qa-release",
+      "topic": "测试结果、剩余风险和决定。",
+      "instructions": "Goal: help the owner decide with open eyes. Audience: testers, developers and the person who decides on the release. Tone: neutral, exact Simplified Chinese. Output: one page with cases run, passed, failed and not run, serious open problems, areas not tested, suggestion with reason, check after release. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide on the release, hide tests that were not run, or turn numbers into a promise of quality.",
+      "reference_files": [
+        {
+          "name": "release-decision_v1.0.md",
+          "content": "摘要和决定。"
+        },
+        {
+          "name": "bug-reports_v1.0.xlsx",
+          "content": "未解决的问题。"
+        }
+      ],
+      "first_prompt": "Read test-cases_v1.0.xlsx and bug-reports_v1.0.xlsx. Write a one-page test summary in Simplified Chinese with figures, remaining risks and what was not tested, for the person who decides on the release.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从风险最高的功能开始。",
+    "每次只粘贴一项需求。",
+    "在缺陷报告中使用用例编号。",
+    "只重测失败项和相关部分。",
+    "保存可重复使用的虚构测试数据。"
+  ],
+  "handoff_flow": [
+    "core：高风险功能转到 cases。",
+    "cases：未通过的用例在 bugs 中报告。",
+    "bugs：稳定且重复的用例转到 automation。",
+    "automation：结果和未解决问题附到 release。",
+    "release：发布后的问题更新 core 的风险。"
+  ]
+}

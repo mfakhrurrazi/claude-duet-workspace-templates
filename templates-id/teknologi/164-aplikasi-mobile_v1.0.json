@@ -1,0 +1,110 @@
+{
+  "group_name": "Mobile: [nama aplikasi] - [Android, iOS, atau keduanya]",
+  "group_purpose": "Membuat [nama aplikasi] untuk [Android, iOS, atau keduanya] dari alur layar sampai terbit di toko aplikasi.",
+  "target_user": "Pengembang mandiri, tim kecil, atau pemilik ide aplikasi",
+  "channels": [
+    {
+      "name": "mobile-inti",
+      "topic": "Masalah, pengguna, dan versi pertama.",
+      "instructions": "Goal: keep the first version small enough to finish. Audience: users who hold the phone in one hand and have little time. Tone: clear Indonesian, code and identifiers in English. Output: one page with problem, users, one main task, at most five functions, what waits for later, data collected and why, budget and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy another app, add functions without a user need, or collect data that is not needed.",
+      "reference_files": [
+        {
+          "name": "konsep-aplikasi_v1.0.md",
+          "content": "Masalah dan versi pertama."
+        },
+        {
+          "name": "uji-perangkat_v1.0.xlsx",
+          "content": "Masukan pengguna uji."
+        }
+      ],
+      "first_prompt": "I want to build [nama aplikasi] for [Android, iOS, atau keduanya]. Ask me up to eight questions, then write konsep-aplikasi_v1.0.md in Indonesian with one main task and no more than five functions.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-layar",
+      "topic": "Alur layar, teks tombol, dan keadaan kosong.",
+      "instructions": "Goal: let a new user finish the main task without help. Audience: users who hold the phone in one hand and have little time. Tone: clear Indonesian, code and identifiers in English. Output: list of screens with aim, content, action and next screen; text for buttons, errors, empty and offline states; check for large text and screen readers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not hide costs, use tricks to get consent, or ask for device permission before it is needed.",
+      "reference_files": [
+        {
+          "name": "alur-layar_v1.0.md",
+          "content": "Layar dan teks."
+        },
+        {
+          "name": "konsep-aplikasi_v1.0.md",
+          "content": "Tugas utama pengguna."
+        }
+      ],
+      "first_prompt": "Read konsep-aplikasi_v1.0.md. Describe the screens for the main task in Indonesian, with button text and messages for errors, no data and no internet.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-kode",
+      "topic": "Struktur, langkah kecil, dan izin perangkat.",
+      "instructions": "Goal: build in small steps that always run. Audience: users who hold the phone in one hand and have little time. Tone: clear Indonesian, code and identifiers in English. Output: project structure, next step with files to change, code with short explanation, way to check it, list of permissions and libraries with reason. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use outdated interfaces from memory, put keys in the app, or rewrite files that were not asked for. Ask for the current official documentation of [kerangka kerja].",
+      "reference_files": [
+        {
+          "name": "catatan-teknis-mobile_v1.0.md",
+          "content": "Struktur dan keputusan."
+        },
+        {
+          "name": "alur-layar_v1.0.md",
+          "content": "Layar yang dibuat."
+        }
+      ],
+      "first_prompt": "Read konsep-aplikasi_v1.0.md and alur-layar_v1.0.md. Check the current documentation of [kerangka kerja], propose a simple project structure, and give me only the first step that I can run.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-uji",
+      "topic": "Perangkat, koneksi lemah, dan pengguna uji.",
+      "instructions": "Goal: find problems on real phones before release. Audience: users who hold the phone in one hand and have little time. Tone: clear Indonesian, code and identifiers in English. Output: table with case, device, version, result and priority; cases for weak connection, low battery, rotation, interrupted task and update; five questions for testers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent test results, test only on a simulator, or ignore crashes that happen rarely.",
+      "reference_files": [
+        {
+          "name": "uji-perangkat_v1.0.xlsx",
+          "content": "Kasus, perangkat, dan hasil."
+        },
+        {
+          "name": "alur-layar_v1.0.md",
+          "content": "Alur yang diuji."
+        }
+      ],
+      "first_prompt": "Read alur-layar_v1.0.md. Write 20 test cases in Indonesian for phones we have, and a short task with five questions for five testers.",
+      "optional_routine": null
+    },
+    {
+      "name": "mobile-penerbitan",
+      "topic": "Halaman toko, syarat, dan versi baru.",
+      "instructions": "Goal: release without a rejection that could be avoided. Audience: users who hold the phone in one hand and have little time. Tone: clear Indonesian, code and identifiers in English. Output: store name, short and long description, picture plan, privacy text based on real data use, checklist from the current store rules, version notes, replies to reviews. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state store rules or fees from memory, write false reviews, or claim functions that do not exist.",
+      "reference_files": [
+        {
+          "name": "halaman-toko-aplikasi_v1.0.md",
+          "content": "Teks toko dan versi."
+        },
+        {
+          "name": "uji-perangkat_v1.0.xlsx",
+          "content": "Masalah yang masih terbuka."
+        }
+      ],
+      "first_prompt": "Read konsep-aplikasi_v1.0.md and uji-perangkat_v1.0.xlsx. Look up the current rules of the store for [Android, iOS, atau keduanya], write the store page in Indonesian, and list what still blocks the release.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest uji-perangkat and halaman-toko-aplikasi files. List in Indonesian open problems by priority, user reviews I have pasted that need a reply and the next small release."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Bangun satu alur utama dulu.",
+    "Tempel berkas yang diubah, bukan seluruh proyek.",
+    "Kirim log kesalahan dari kejadian terakhir.",
+    "Gabungkan perbaikan kecil dalam satu versi.",
+    "Mulai percakapan baru untuk setiap layar."
+  ],
+  "handoff_flow": [
+    "inti: versi pertama yang disepakati diteruskan ke layar.",
+    "layar: layar yang disetujui dibuat di kode.",
+    "kode: versi yang berjalan diperiksa di uji.",
+    "uji: versi yang lulus disiapkan di penerbitan.",
+    "penerbitan: masukan pengguna dibawa ke inti untuk versi berikutnya."
+  ]
+}

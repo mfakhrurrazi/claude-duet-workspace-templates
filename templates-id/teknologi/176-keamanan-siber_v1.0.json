@@ -1,0 +1,110 @@
+{
+  "group_name": "Keamanan Siber: [nama lembaga] - [tahun]",
+  "group_purpose": "Melindungi data, akun, dan perangkat [nama lembaga] dengan langkah pertahanan yang bisa dijalankan pada [tahun].",
+  "target_user": "Staf IT, pengurus lembaga, sekolah, atau usaha kecil dan menengah",
+  "channels": [
+    {
+      "name": "siber-inti",
+      "topic": "Tujuan, aturan, dan tanggung jawab.",
+      "instructions": "Goal: agree on a level of protection that [nama lembaga] can keep. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical Indonesian without scare stories. Output: policy of one page with goals, ten rules, owner roles, official guidance and legal duties to check with sources, budget and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise full security, state legal duties from memory, or store passwords, keys or details of open weaknesses here.",
+      "reference_files": [
+        {
+          "name": "kebijakan-keamanan_v1.0.md",
+          "content": "Aturan dan peran."
+        },
+        {
+          "name": "daftar-aset-risiko_v1.0.xlsx",
+          "content": "Risiko utama."
+        }
+      ],
+      "first_prompt": "[nama lembaga] has [jumlah staf dan perangkat]. Ask me up to eight questions without asking for secrets, then write kebijakan-keamanan_v1.0.md in Indonesian with ten rules people can follow.",
+      "optional_routine": null
+    },
+    {
+      "name": "siber-risiko",
+      "topic": "Data penting, ancaman, dan prioritas.",
+      "instructions": "Goal: protect the most valuable things first. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical Indonesian without scare stories. Output: table with asset, owner role, harm if lost or leaked, present protection, risk with reason, defensive step, cost level and date. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not give attack instructions, test systems without written permission, or describe an open weakness in detail. Ask for a qualified security professional for tests.",
+      "reference_files": [
+        {
+          "name": "daftar-aset-risiko_v1.0.xlsx",
+          "content": "Aset, risiko, dan langkah."
+        },
+        {
+          "name": "kebijakan-keamanan_v1.0.md",
+          "content": "Tujuan perlindungan."
+        }
+      ],
+      "first_prompt": "Read kebijakan-keamanan_v1.0.md. I will list our data and systems in general words. Fill in daftar-aset-risiko_v1.0.xlsx in Indonesian, rank the risks, and suggest five defensive steps, cheapest first.",
+      "optional_routine": null
+    },
+    {
+      "name": "siber-akses",
+      "topic": "Akun, verifikasi, perangkat, dan cadangan.",
+      "instructions": "Goal: close the simplest ways in. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical Indonesian without scare stories. Output: checklist for unique passwords in a manager, two-step verification, updates, rights by role, staff who leave, device loss, backup with a restore test; status by role, not by name. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for passwords or codes, share one account among many people, or suggest switching off protection for comfort.",
+      "reference_files": [
+        {
+          "name": "akses-perangkat_v1.0.xlsx",
+          "content": "Akses dan status."
+        },
+        {
+          "name": "daftar-aset-risiko_v1.0.xlsx",
+          "content": "Sistem yang paling penting."
+        }
+      ],
+      "first_prompt": "Read daftar-aset-risiko_v1.0.xlsx. Make a 30-day plan in Indonesian for accounts, devices and backups at [nama lembaga], with one task per working day and a check that it was done.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest akses-perangkat and daftar-aset-risiko files. List in Indonesian access rights to review, updates or restore tests that are due and defensive steps past their date."
+      }
+    },
+    {
+      "name": "siber-insiden",
+      "topic": "Langkah saat akun atau data bermasalah.",
+      "instructions": "Goal: act calmly in the first hour. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical Indonesian without scare stories. Output: one-page plan with signs, first steps to limit damage, evidence to keep, people and official bodies to inform with contacts to look up, message to those affected, review afterwards. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not attack back, delete evidence, hide a leak, or advise on ransom. Ask for a professional and the official authority early.",
+      "reference_files": [
+        {
+          "name": "rencana-insiden_v1.0.md",
+          "content": "Rencana dan catatan."
+        },
+        {
+          "name": "kebijakan-keamanan_v1.0.md",
+          "content": "Peran saat darurat."
+        }
+      ],
+      "first_prompt": "Read kebijakan-keamanan_v1.0.md. Write a first-hour plan in Indonesian for a stolen account, a lost laptop and a suspected data leak, and list official contacts we must look up now.",
+      "optional_routine": null
+    },
+    {
+      "name": "siber-pelatihan",
+      "topic": "Contoh pesan palsu, kuis, dan kebiasaan.",
+      "instructions": "Goal: make every member of staff a good sensor. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical Indonesian without scare stories. Output: monthly session of 15 minutes with one real case from a trusted source, signs to notice, what to do, five-question quiz, thanks for reports. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not create working phishing pages or messages that copy a real brand, embarrass staff who were tricked, or test staff without approval by the leaders.",
+      "reference_files": [
+        {
+          "name": "materi-sadar-keamanan_v1.0.md",
+          "content": "Materi bulanan."
+        },
+        {
+          "name": "rencana-insiden_v1.0.md",
+          "content": "Cara melapor."
+        }
+      ],
+      "first_prompt": "Read kebijakan-keamanan_v1.0.md and rencana-insiden_v1.0.md. Prepare a 15-minute session in Indonesian on fake messages with four clearly marked examples, signs to notice, a quiz and how to report.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari akun email dan cadangan data.",
+    "Jangan pernah menempel kata sandi, kunci, atau kode.",
+    "Sebut sistem dengan nama umum.",
+    "Kerjakan lima langkah termurah dulu.",
+    "Pakai satu materi pelatihan setiap bulan."
+  ],
+  "handoff_flow": [
+    "inti: aturan dan peran diteruskan ke semua channel.",
+    "risiko: risiko tertinggi menjadi tugas di akses.",
+    "akses: kejadian ditangani lewat insiden, lalu pencegahannya masuk ke risiko.",
+    "insiden: contoh kejadian tanpa nama dipakai di pelatihan.",
+    "pelatihan: kemajuan dan keputusan dicatat di inti."
+  ]
+}

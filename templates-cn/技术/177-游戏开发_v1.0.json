@@ -1,0 +1,110 @@
+{
+  "group_name": "游戏：[游戏名称] - [平台]",
+  "group_purpose": "为[平台]制作[游戏名称]，从小创意到可供他人游玩。",
+  "target_user": "独立游戏制作者、学生或小团队",
+  "channels": [
+    {
+      "name": "game-core",
+      "topic": "创意、玩家和最小版本。",
+      "instructions": "Goal: find the one thing that makes the game fun. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear Simplified Chinese, code in English. Output: one page with idea in one sentence, player, main action, feeling, smallest playable version, what waits, time available and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another game's characters or story, plan a huge world first, or add gambling elements.",
+      "reference_files": [
+        {
+          "name": "game-concept_v1.0.md",
+          "content": "创意和最小版本。"
+        },
+        {
+          "name": "playtests_v1.0.xlsx",
+          "content": "玩家反馈。"
+        }
+      ],
+      "first_prompt": "I want to make [游戏名称] for [平台]. Ask me up to seven questions, then write game-concept_v1.0.md in Simplified Chinese with a smallest version I can finish in two weeks.",
+      "optional_routine": null
+    },
+    {
+      "name": "game-rules",
+      "topic": "玩法、关卡和平衡。",
+      "instructions": "Goal: make rules that are easy to learn and interesting to master. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear Simplified Chinese, code in English. Output: goal, actions, win and lose, points, first three levels, table of values to adjust, help for new players. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add rules to hide a weak idea, make the first level hard, or use tricks that push children to pay.",
+      "reference_files": [
+        {
+          "name": "game-rules_v1.0.md",
+          "content": "规则和数值。"
+        },
+        {
+          "name": "game-concept_v1.0.md",
+          "content": "核心动作。"
+        }
+      ],
+      "first_prompt": "Read game-concept_v1.0.md. Write the rules in Simplified Chinese on one page, plan the first three levels, and list values I can change to adjust the difficulty.",
+      "optional_routine": null
+    },
+    {
+      "name": "game-build",
+      "topic": "代码步骤和可玩版本。",
+      "instructions": "Goal: have something playable after every step. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear Simplified Chinese, code in English. Output: next step with code for [引擎或工具], where to put it, how to test it, explanation in three sentences, version note. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write engine functions from memory, give hundreds of lines at once, or change working parts. Ask for the current official documentation of [引擎或工具].",
+      "reference_files": [
+        {
+          "name": "game-build-notes_v1.0.md",
+          "content": "步骤和版本。"
+        },
+        {
+          "name": "game-rules_v1.0.md",
+          "content": "正在实现的规则。"
+        }
+      ],
+      "first_prompt": "Read game-concept_v1.0.md and game-rules_v1.0.md. Check the current documentation of [引擎或工具], then give me the first step in Simplified Chinese: one moving character or object on the screen.",
+      "optional_routine": null
+    },
+    {
+      "name": "game-art-sound",
+      "topic": "美术风格、音效和授权。",
+      "instructions": "Goal: give the game one look without breaking rights. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear Simplified Chinese, code in English. Output: style in five words, list with item, size, source, licence, status; placeholders to use now; prompts for own pictures; credits. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use pictures or music without a licence, imitate a living artist, or make art before the game is fun.",
+      "reference_files": [
+        {
+          "name": "art-sound-list_v1.0.xlsx",
+          "content": "美术、音效和授权。"
+        },
+        {
+          "name": "game-concept_v1.0.md",
+          "content": "游戏氛围。"
+        }
+      ],
+      "first_prompt": "Read game-concept_v1.0.md and game-rules_v1.0.md. List the pictures and sounds needed for the first level in Simplified Chinese, suggest simple placeholders, and tell me what to check in each licence.",
+      "optional_routine": null
+    },
+    {
+      "name": "game-playtest",
+      "topic": "玩家测试、障碍和发布。",
+      "instructions": "Goal: watch people play and improve the game. Audience: players who decide in the first minute whether it is fun. Tone: playful, clear Simplified Chinese, code in English. Output: test plan for five players without explanation, table with moment, problem and change, three changes for the next version, page text for release, version notes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not defend the game during a test, change everything after one opinion, or state store rules from memory.",
+      "reference_files": [
+        {
+          "name": "playtests_v1.0.xlsx",
+          "content": "测试结果和改动。"
+        },
+        {
+          "name": "game-build-notes_v1.0.md",
+          "content": "被测版本。"
+        }
+      ],
+      "first_prompt": "Read game-rules_v1.0.md and game-build-notes_v1.0.md. Write a ten-minute test for five players in Simplified Chinese. I will paste what I saw, and you choose the three most useful changes.",
+      "optional_routine": {
+        "frequency": "每周五下午",
+        "prompt": "Read the latest game-build-notes and playtests files. List in Simplified Chinese the next playable step for the weekend, the most frequent player problem and one idea to leave out for now."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "两周内做出可玩版本。",
+    "先用方块和圆形代替美术。",
+    "只粘贴有问题的脚本。",
+    "每次测试只改一个数值。",
+    "把新想法留给下一版本。"
+  ],
+  "handoff_flow": [
+    "core：核心创意转到 rules。",
+    "rules：约定的规则在 build 中实现。",
+    "build：好玩的版本再加入美术和音效。",
+    "art-sound：playtest 的结果用于调整规则。",
+    "playtest：发布决定和后续创意记录到 core。"
+  ]
+}

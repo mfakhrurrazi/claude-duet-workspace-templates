@@ -1,0 +1,110 @@
+{
+  "group_name": "Spreadsheet: [name or content of the file] - [organisation name]",
+  "group_purpose": "Build and tidy [name or content of the file] for [organisation name] with correct formulas that other people can understand.",
+  "target_user": "Office staff, teachers, business owners or students",
+  "channels": [
+    {
+      "name": "spreadsheet-core",
+      "topic": "Purpose, users and sheet structure.",
+      "instructions": "Goal: plan the file before typing data. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step English. Output: one page with purpose, users, input, results, sheets with columns, data type and one example row, who may change what and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not mix input and results in one sheet, merge cells in data tables, or build in Excel what needs a real system without saying so.",
+      "reference_files": [
+        {
+          "name": "file-requirements_v1.0.md",
+          "content": "Purpose and structure."
+        },
+        {
+          "name": "file-checks_v1.0.xlsx",
+          "content": "Problems of the old file."
+        }
+      ],
+      "first_prompt": "I need [name or content of the file] in [application and version]. Ask me up to seven questions, then write file-requirements_v1.0.md in English with sheets, columns and one made-up example row.",
+      "optional_routine": null
+    },
+    {
+      "name": "spreadsheet-formulas",
+      "topic": "Formulas, explanations and examples.",
+      "instructions": "Goal: give a formula that works in this version and can be explained. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step English. Output: formula with cell addresses, separator that fits the settings, explanation in two sentences, test with three rows including an empty one, simpler alternative. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use functions that [application and version] does not have, hide errors without a reason, or type fixed numbers inside a formula.",
+      "reference_files": [
+        {
+          "name": "formula-list_v1.0.md",
+          "content": "Formulas and meaning."
+        },
+        {
+          "name": "file-requirements_v1.0.md",
+          "content": "Columns in use."
+        }
+      ],
+      "first_prompt": "Read file-requirements_v1.0.md. I will describe a calculation. Write the formula for [application and version], explain it in English, and show the result for three example rows, one of them empty.",
+      "optional_routine": null
+    },
+    {
+      "name": "spreadsheet-cleaning",
+      "topic": "Duplicates, dates, spaces and text.",
+      "instructions": "Goal: turn messy data into a clean table. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step English. Output: list of problems with number of cases, steps in order, formula or menu for each, control total before and after, copy of the original kept. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not delete rows without showing them, change the only copy, or accept personal data that is not needed.",
+      "reference_files": [
+        {
+          "name": "cleaning-rules_v1.0.md",
+          "content": "Steps and rules."
+        },
+        {
+          "name": "file-requirements_v1.0.md",
+          "content": "Correct formats."
+        }
+      ],
+      "first_prompt": "Read file-requirements_v1.0.md. I will paste 20 messy rows with changed names. List the problems in English, then give cleaning steps for [application and version] in the right order with a control total.",
+      "optional_routine": null
+    },
+    {
+      "name": "spreadsheet-layout",
+      "topic": "Summary tables, charts and printing.",
+      "instructions": "Goal: show the result so that it is understood in ten seconds. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step English. Output: summary table plan, chart type with reason, title as a message, colours with enough contrast, print settings, freeze and filter. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use many colours, three-dimensional charts, or hide columns that change the meaning.",
+      "reference_files": [
+        {
+          "name": "report-layout_v1.0.md",
+          "content": "Summary and charts."
+        },
+        {
+          "name": "formula-list_v1.0.md",
+          "content": "Results shown."
+        }
+      ],
+      "first_prompt": "Read file-requirements_v1.0.md. Plan a one-page report sheet in English with a summary table and at most two charts, and give the steps for [application and version].",
+      "optional_routine": null
+    },
+    {
+      "name": "spreadsheet-checking",
+      "topic": "Tests of formulas, protection and instructions.",
+      "instructions": "Goal: find errors before others trust the numbers. Audience: colleagues who open the file without the person who made it. Tone: simple, step by step English. Output: table with check, place, expected, result and fix; tests with zero, empty and very large values; protected cells; instruction sheet of ten lines; version note. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call the file correct without tests, invent results, or add macros from unknown sources.",
+      "reference_files": [
+        {
+          "name": "file-checks_v1.0.xlsx",
+          "content": "Tests and fixes."
+        },
+        {
+          "name": "formula-list_v1.0.md",
+          "content": "Formulas tested."
+        }
+      ],
+      "first_prompt": "Read formula-list_v1.0.md and file-requirements_v1.0.md. Write ten checks for [name or content of the file] in English, including empty and very large values, and a ten-line instruction sheet for new users.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest file-checks and file-requirements files. List in English checks to repeat before this month's report, open errors and columns that people no longer fill in."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "State the application and version first.",
+    "Paste 20 sample rows, not the whole file.",
+    "Replace real names with examples.",
+    "Ask for one formula at a time.",
+    "Keep formulas that were tested."
+  ],
+  "handoff_flow": [
+    "core: the sheet structure goes to formulas and cleaning.",
+    "formulas: clean data is used by the formulas.",
+    "cleaning: formula results are shown in layout.",
+    "layout: the whole file is tested in checking.",
+    "checking: changes in structure are recorded in core."
+  ]
+}

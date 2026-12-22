@@ -1486,6 +1486,177 @@
       "version": "1.0",
       "prefix": "tidur",
       "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 161,
+      "slug": "integrasi-ai",
+      "title": "Integrasi AI ke Aplikasi",
+      "file": "teknologi/161-integrasi-ai_v1.0.json",
+      "version": "1.0",
+      "prefix": "integrasiai",
+      "category": "teknologi"
+    },
+    {
+      "number": 162,
+      "slug": "chatbot-ai",
+      "title": "Pembuatan Chatbot AI",
+      "file": "teknologi/162-chatbot-ai_v1.0.json",
+      "version": "1.0",
+      "prefix": "chatbot",
+      "category": "teknologi"
+    },
+    {
+      "number": 163,
+      "slug": "otomasi-kerja",
+      "title": "Otomasi Kerja",
+      "file": "teknologi/163-otomasi-kerja_v1.0.json",
+      "version": "1.0",
+      "prefix": "otomasi",
+      "category": "teknologi"
+    },
+    {
+      "number": 164,
+      "slug": "aplikasi-mobile",
+      "title": "Aplikasi Mobile",
+      "file": "teknologi/164-aplikasi-mobile_v1.0.json",
+      "version": "1.0",
+      "prefix": "mobile",
+      "category": "teknologi"
+    },
+    {
+      "number": 165,
+      "slug": "desain-ui-ux",
+      "title": "Desain UI dan UX",
+      "file": "teknologi/165-desain-ui-ux_v1.0.json",
+      "version": "1.0",
+      "prefix": "uiux",
+      "category": "teknologi"
+    },
+    {
+      "number": 166,
+      "slug": "api-backend",
+      "title": "API dan Backend",
+      "file": "teknologi/166-api-backend_v1.0.json",
+      "version": "1.0",
+      "prefix": "api",
+      "category": "teknologi"
+    },
+    {
+      "number": 167,
+      "slug": "website-cms",
+      "title": "Website dengan WordPress atau CMS",
+      "file": "teknologi/167-website-cms_v1.0.json",
+      "version": "1.0",
+      "prefix": "cms",
+      "category": "teknologi"
+    },
+    {
+      "number": 168,
+      "slug": "pengujian-perangkat-lunak",
+      "title": "Pengujian Perangkat Lunak",
+      "file": "teknologi/168-pengujian-perangkat-lunak_v1.0.json",
+      "version": "1.0",
+      "prefix": "uji",
+      "category": "teknologi"
+    },
+    {
+      "number": 169,
+      "slug": "analisis-data-dashboard",
+      "title": "Analisis Data dan Dashboard",
+      "file": "teknologi/169-analisis-data-dashboard_v1.0.json",
+      "version": "1.0",
+      "prefix": "data",
+      "category": "teknologi"
+    },
+    {
+      "number": 170,
+      "slug": "pipeline-data",
+      "title": "Pengumpulan dan Pipeline Data",
+      "file": "teknologi/170-pipeline-data_v1.0.json",
+      "version": "1.0",
+      "prefix": "pipeline",
+      "category": "teknologi"
+    },
+    {
+      "number": 171,
+      "slug": "machine-learning",
+      "title": "Proyek Machine Learning",
+      "file": "teknologi/171-machine-learning_v1.0.json",
+      "version": "1.0",
+      "prefix": "ml",
+      "category": "teknologi"
+    },
+    {
+      "number": 172,
+      "slug": "perbaikan-bug-kode",
+      "title": "Perbaikan Bug dan Perawatan Kode",
+      "file": "teknologi/172-perbaikan-bug-kode_v1.0.json",
+      "version": "1.0",
+      "prefix": "bug",
+      "category": "teknologi"
+    },
+    {
+      "number": 173,
+      "slug": "server-cloud-devops",
+      "title": "Server, Cloud, dan DevOps",
+      "file": "teknologi/173-server-cloud-devops_v1.0.json",
+      "version": "1.0",
+      "prefix": "server",
+      "category": "teknologi"
+    },
+    {
+      "number": 174,
+      "slug": "dokumentasi-teknis",
+      "title": "Dokumentasi Teknis",
+      "file": "teknologi/174-dokumentasi-teknis_v1.0.json",
+      "version": "1.0",
+      "prefix": "dokumentasi",
+      "category": "teknologi"
+    },
+    {
+      "number": 175,
+      "slug": "belajar-pemrograman",
+      "title": "Belajar Pemrograman",
+      "file": "teknologi/175-belajar-pemrograman_v1.0.json",
+      "version": "1.0",
+      "prefix": "koding",
+      "category": "teknologi"
+    },
+    {
+      "number": 176,
+      "slug": "keamanan-siber",
+      "title": "Keamanan Siber Organisasi",
+      "file": "teknologi/176-keamanan-siber_v1.0.json",
+      "version": "1.0",
+      "prefix": "siber",
+      "category": "teknologi"
+    },
+    {
+      "number": 177,
+      "slug": "pembuatan-game",
+      "title": "Pembuatan Game",
+      "file": "teknologi/177-pembuatan-game_v1.0.json",
+      "version": "1.0",
+      "prefix": "game",
+      "category": "teknologi"
+    },
+    {
+      "number": 178,
+      "slug": "dukungan-it",
+      "title": "Dukungan IT dan Helpdesk",
+      "file": "teknologi/178-dukungan-it_v1.0.json",
+      "version": "1.0",
+      "prefix": "helpdesk",
+      "category": "teknologi"
+    },
+    {
+      "number": 179,
+      "slug": "excel-spreadsheet",
+      "title": "Excel dan Spreadsheet",
+      "file": "teknologi/179-excel-spreadsheet_v1.0.json",
+      "version": "1.0",
+      "prefix": "excel",
+      "category": "teknologi"
     }
   ]
 }

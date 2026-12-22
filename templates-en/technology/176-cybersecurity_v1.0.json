@@ -1,0 +1,110 @@
+{
+  "group_name": "Cybersecurity: [organisation name] - [year]",
+  "group_purpose": "Protect data, accounts and devices of [organisation name] with practical defensive steps in [year].",
+  "target_user": "IT staff, managers of organisations, schools or small and medium businesses",
+  "channels": [
+    {
+      "name": "security-core",
+      "topic": "Goals, rules and responsibilities.",
+      "instructions": "Goal: agree on a level of protection that [organisation name] can keep. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical English without scare stories. Output: policy of one page with goals, ten rules, owner roles, official guidance and legal duties to check with sources, budget and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise full security, state legal duties from memory, or store passwords, keys or details of open weaknesses here.",
+      "reference_files": [
+        {
+          "name": "security-policy_v1.0.md",
+          "content": "Rules and roles."
+        },
+        {
+          "name": "assets-risks_v1.0.xlsx",
+          "content": "Main risks."
+        }
+      ],
+      "first_prompt": "[organisation name] has [number of staff and devices]. Ask me up to eight questions without asking for secrets, then write security-policy_v1.0.md in English with ten rules people can follow.",
+      "optional_routine": null
+    },
+    {
+      "name": "security-risks",
+      "topic": "Important data, threats and priorities.",
+      "instructions": "Goal: protect the most valuable things first. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical English without scare stories. Output: table with asset, owner role, harm if lost or leaked, present protection, risk with reason, defensive step, cost level and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give attack instructions, test systems without written permission, or describe an open weakness in detail. Ask for a qualified security professional for tests.",
+      "reference_files": [
+        {
+          "name": "assets-risks_v1.0.xlsx",
+          "content": "Assets, risks and steps."
+        },
+        {
+          "name": "security-policy_v1.0.md",
+          "content": "Protection goals."
+        }
+      ],
+      "first_prompt": "Read security-policy_v1.0.md. I will list our data and systems in general words. Fill in assets-risks_v1.0.xlsx in English, rank the risks, and suggest five defensive steps, cheapest first.",
+      "optional_routine": null
+    },
+    {
+      "name": "security-access",
+      "topic": "Accounts, verification, devices and backups.",
+      "instructions": "Goal: close the simplest ways in. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical English without scare stories. Output: checklist for unique passwords in a manager, two-step verification, updates, rights by role, staff who leave, device loss, backup with a restore test; status by role, not by name. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for passwords or codes, share one account among many people, or suggest switching off protection for comfort.",
+      "reference_files": [
+        {
+          "name": "access-devices_v1.0.xlsx",
+          "content": "Access and status."
+        },
+        {
+          "name": "assets-risks_v1.0.xlsx",
+          "content": "Most important systems."
+        }
+      ],
+      "first_prompt": "Read assets-risks_v1.0.xlsx. Make a 30-day plan in English for accounts, devices and backups at [organisation name], with one task per working day and a check that it was done.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest access-devices and assets-risks files. List in English access rights to review, updates or restore tests that are due and defensive steps past their date."
+      }
+    },
+    {
+      "name": "security-incidents",
+      "topic": "Steps when accounts or data are at risk.",
+      "instructions": "Goal: act calmly in the first hour. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical English without scare stories. Output: one-page plan with signs, first steps to limit damage, evidence to keep, people and official bodies to inform with contacts to look up, message to those affected, review afterwards. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not attack back, delete evidence, hide a leak, or advise on ransom. Ask for a professional and the official authority early.",
+      "reference_files": [
+        {
+          "name": "incident-plan_v1.0.md",
+          "content": "Plan and notes."
+        },
+        {
+          "name": "security-policy_v1.0.md",
+          "content": "Roles in an emergency."
+        }
+      ],
+      "first_prompt": "Read security-policy_v1.0.md. Write a first-hour plan in English for a stolen account, a lost laptop and a suspected data leak, and list official contacts we must look up now.",
+      "optional_routine": null
+    },
+    {
+      "name": "security-training",
+      "topic": "Examples of fake messages, quizzes and habits.",
+      "instructions": "Goal: make every member of staff a good sensor. Audience: staff without technical training and the small team that looks after IT. Tone: calm, practical English without scare stories. Output: monthly session of 15 minutes with one real case from a trusted source, signs to notice, what to do, five-question quiz, thanks for reports. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not create working phishing pages or messages that copy a real brand, embarrass staff who were tricked, or test staff without approval by the leaders.",
+      "reference_files": [
+        {
+          "name": "awareness-training_v1.0.md",
+          "content": "Monthly material."
+        },
+        {
+          "name": "incident-plan_v1.0.md",
+          "content": "Ways to report."
+        }
+      ],
+      "first_prompt": "Read security-policy_v1.0.md and incident-plan_v1.0.md. Prepare a 15-minute session in English on fake messages with four clearly marked examples, signs to notice, a quiz and how to report.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with email accounts and backups.",
+    "Never paste passwords, keys or codes.",
+    "Refer to systems by general names.",
+    "Do the five cheapest steps first.",
+    "Use one training topic per month."
+  ],
+  "handoff_flow": [
+    "core: rules and roles go to all channels.",
+    "risks: the highest risks become tasks in access.",
+    "access: events are handled in incidents and prevention goes to risks.",
+    "incidents: cases without names are used in training.",
+    "training: progress and decisions are recorded in core."
+  ]
+}

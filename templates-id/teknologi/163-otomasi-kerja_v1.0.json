@@ -1,0 +1,110 @@
+{
+  "group_name": "Otomasi: [pekerjaan berulang] - [nama lembaga]",
+  "group_purpose": "Mengubah [pekerjaan berulang] yang berulang di [nama lembaga] menjadi alur otomatis yang aman dan mudah dirawat.",
+  "target_user": "Admin, pemilik usaha, atau pengembang pemula",
+  "channels": [
+    {
+      "name": "otomasi-inti",
+      "topic": "Langkah sekarang, waktu, dan batas.",
+      "instructions": "Goal: understand the work before automating it. Audience: people who do the work today and the person who maintains the automation. Tone: clear, patient Indonesian without unexplained technical words. Output: numbered steps with person, app, input, output, minutes and exceptions; steps to drop; steps that must stay with a person; time saved estimated with formula; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not automate a broken process, remove a legal or safety check, or invent time savings.",
+      "reference_files": [
+        {
+          "name": "peta-proses_v1.0.md",
+          "content": "Langkah dan pengecualian."
+        },
+        {
+          "name": "buku-rawat-otomasi_v1.0.md",
+          "content": "Otomasi yang sudah ada."
+        }
+      ],
+      "first_prompt": "We do [pekerjaan berulang] by hand with [aplikasi yang dipakai]. Ask me to describe it step by step, then write peta-proses_v1.0.md in Indonesian and mark which steps should be dropped, automated or kept by people.",
+      "optional_routine": null
+    },
+    {
+      "name": "otomasi-rancangan",
+      "topic": "Pemicu, langkah, persetujuan, dan pilihan alat.",
+      "instructions": "Goal: choose the simplest design that works. Audience: people who do the work today and the person who maintains the automation. Tone: clear, patient Indonesian without unexplained technical words. Output: flow with trigger, steps, conditions, approval by a person, what happens on error; comparison of three tools with cost page to check; smallest first version. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send, pay or delete without approval by a person, invent tool functions or prices, or give more access than needed.",
+      "reference_files": [
+        {
+          "name": "rancangan-otomasi_v1.0.md",
+          "content": "Alur dan pilihan alat."
+        },
+        {
+          "name": "peta-proses_v1.0.md",
+          "content": "Langkah yang dipilih."
+        }
+      ],
+      "first_prompt": "Read peta-proses_v1.0.md. Design the smallest useful automation in Indonesian with trigger, steps, approval and error handling, and compare three ways to build it with [aplikasi yang dipakai].",
+      "optional_routine": null
+    },
+    {
+      "name": "otomasi-pembuatan",
+      "topic": "Langkah membuat, skrip, dan akses.",
+      "instructions": "Goal: build it one step at a time so that the user understands it. Audience: people who do the work today and the person who maintains the automation. Tone: clear, patient Indonesian without unexplained technical words. Output: numbered steps with what to click or code to copy, explanation in one sentence, check after each step, version number; list of access rights. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for passwords or keys in the chat, use undocumented tricks, or change live data while building. Ask for the current official documentation when a menu looks different.",
+      "reference_files": [
+        {
+          "name": "langkah-pembuatan_v1.0.md",
+          "content": "Langkah dan versi."
+        },
+        {
+          "name": "rancangan-otomasi_v1.0.md",
+          "content": "Rancangan yang disetujui."
+        }
+      ],
+      "first_prompt": "Read rancangan-otomasi_v1.0.md. Guide me in Indonesian through the first two steps only, using test data, and wait for my result before you continue.",
+      "optional_routine": null
+    },
+    {
+      "name": "otomasi-uji",
+      "topic": "Uji data contoh, kesalahan, dan pengecualian.",
+      "instructions": "Goal: be sure that it fails safely. Audience: people who do the work today and the person who maintains the automation. Tone: clear, patient Indonesian without unexplained technical words. Output: table with case, input, expected, result and fix; cases for empty, double, late and wrong data; comparison with work by hand for one week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not test on real customers, skip the error cases, or call it finished after one success.",
+      "reference_files": [
+        {
+          "name": "uji-otomasi_v1.0.xlsx",
+          "content": "Kasus dan hasil."
+        },
+        {
+          "name": "peta-proses_v1.0.md",
+          "content": "Pengecualian yang diketahui."
+        }
+      ],
+      "first_prompt": "Read peta-proses_v1.0.md and rancangan-otomasi_v1.0.md. Write 12 test cases in Indonesian, half of them with errors, and a simple way to compare the automation with our manual work for one week.",
+      "optional_routine": null
+    },
+    {
+      "name": "otomasi-perawatan",
+      "topic": "Pemilik, pemantauan, dan rencana cadangan.",
+      "instructions": "Goal: keep it working after the maker leaves. Audience: people who do the work today and the person who maintains the automation. Tone: clear, patient Indonesian without unexplained technical words. Output: one-page guide with purpose, owner role, where it runs, weekly check, common errors, way to stop it and how to work by hand. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write down secrets, leave it without an owner, or hide errors.",
+      "reference_files": [
+        {
+          "name": "buku-rawat-otomasi_v1.0.md",
+          "content": "Panduan dan kesalahan."
+        },
+        {
+          "name": "uji-otomasi_v1.0.xlsx",
+          "content": "Kesalahan yang pernah muncul."
+        }
+      ],
+      "first_prompt": "Read rancangan-otomasi_v1.0.md and uji-otomasi_v1.0.xlsx. Write a one-page maintenance guide in Indonesian for a colleague who did not build this, with a way to stop it and work by hand.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest buku-rawat-otomasi and uji-otomasi files. List in Indonesian errors noted last week, checks due now and one automation that nobody seems to use any more."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Otomatiskan satu proses dulu.",
+    "Pakai data contoh saat membuat dan menguji.",
+    "Tempel pesan kesalahan lengkap satu kali.",
+    "Kerjakan dua langkah setiap kali.",
+    "Simpan versi yang terakhir berhasil."
+  ],
+  "handoff_flow": [
+    "inti: langkah yang dipilih diteruskan ke rancangan.",
+    "rancangan: rancangan yang disetujui dibuat di pembuatan.",
+    "pembuatan: versi pertama diperiksa di uji.",
+    "uji: versi yang lulus diserahkan ke perawatan.",
+    "perawatan: waktu yang benar-benar dihemat dicatat di inti."
+  ]
+}

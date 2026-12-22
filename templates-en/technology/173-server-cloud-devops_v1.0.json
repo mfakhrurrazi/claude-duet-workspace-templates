@@ -1,0 +1,110 @@
+{
+  "group_name": "Servers: [system name] - [organisation name]",
+  "group_purpose": "Run [system name] of [organisation name] with safe releases, visible costs and tested recovery.",
+  "target_user": "System administrators, DevOps staff or developers who run servers",
+  "channels": [
+    {
+      "name": "devops-core",
+      "topic": "System map, access and service level.",
+      "instructions": "Goal: know what runs where and who may change it. Audience: a small team that must act correctly even at night. Tone: short, exact English, commands in English with explanation. Output: one page with parts, places, dependencies, owners, access by role, service target set by the team, backup plan and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store passwords, keys or private addresses, give everyone full access, or guess how the system is built.",
+      "reference_files": [
+        {
+          "name": "system-map_v1.0.md",
+          "content": "Parts and access."
+        },
+        {
+          "name": "incident-notes_v1.0.md",
+          "content": "Earlier large incidents."
+        }
+      ],
+      "first_prompt": "[organisation name] runs [system name] on [provider or type of server]. Ask me up to eight questions, then write system-map_v1.0.md in English without secrets and mark parts that nobody owns.",
+      "optional_routine": null
+    },
+    {
+      "name": "devops-releases",
+      "topic": "Release steps, checks and way back.",
+      "instructions": "Goal: release often without fear. Audience: a small team that must act correctly even at night. Tone: short, exact English, commands in English with explanation. Output: numbered procedure with condition, command, expected result, check and way back; small automation in [provider or type of server] or the build tool; list of approvals. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give a destructive command without a warning, skip the way back, or write settings from memory. Ask for the current official documentation first.",
+      "reference_files": [
+        {
+          "name": "release-procedure_v1.0.md",
+          "content": "Steps and way back."
+        },
+        {
+          "name": "system-map_v1.0.md",
+          "content": "Parts that change."
+        }
+      ],
+      "first_prompt": "Read system-map_v1.0.md. Describe our present release with me step by step, then write a safer procedure in English with a check after each step and a tested way back.",
+      "optional_routine": null
+    },
+    {
+      "name": "devops-monitoring",
+      "topic": "Measures, alerts and backups.",
+      "instructions": "Goal: hear about problems before users do. Audience: a small team that must act correctly even at night. Tone: short, exact English, commands in English with explanation. Output: table with measure, normal range from our own data, alert limit, action, owner; test of backup restore with date; alerts to delete because nobody acts on them. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent normal values, alert on everything, or call a backup safe before it was restored in a test.",
+      "reference_files": [
+        {
+          "name": "system-monitoring_v1.0.xlsx",
+          "content": "Measures and alerts."
+        },
+        {
+          "name": "system-map_v1.0.md",
+          "content": "Critical parts."
+        }
+      ],
+      "first_prompt": "Read system-map_v1.0.md. Suggest at most ten alerts in English, each with an action and owner, and write a plan to test restoring our backup safely.",
+      "optional_routine": null
+    },
+    {
+      "name": "devops-incidents",
+      "topic": "Emergency action, updates and causes.",
+      "instructions": "Goal: restore service first and learn afterwards. Audience: a small team that must act correctly even at night. Tone: short, exact English, commands in English with explanation. Output: checklist for the first 15 minutes, timeline, read-only checks before changes, update text for users, later a review with cause, effect and prevention without blame. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not run changes on a live system without approval, delete logs, or name a guilty person.",
+      "reference_files": [
+        {
+          "name": "incident-notes_v1.0.md",
+          "content": "Timeline and causes."
+        },
+        {
+          "name": "release-procedure_v1.0.md",
+          "content": "Latest changes."
+        }
+      ],
+      "first_prompt": "We have a problem that I will describe. Ask for the time it began and the latest change, give me only read-only checks first in English, and draft a short update for users.",
+      "optional_routine": null
+    },
+    {
+      "name": "devops-costs",
+      "topic": "Bills, waste and capacity.",
+      "instructions": "Goal: pay only for what is used. Audience: a small team that must act correctly even at night. Tone: short, exact English, commands in English with explanation. Output: table with service, purpose, cost from the bill, use, owner and saving; three savings by effect and risk; forecast with assumptions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, remove a resource without its owner's approval, or save on backup and security.",
+      "reference_files": [
+        {
+          "name": "cloud-costs_v1.0.xlsx",
+          "content": "Costs and savings."
+        },
+        {
+          "name": "system-monitoring_v1.0.xlsx",
+          "content": "Level of use."
+        }
+      ],
+      "first_prompt": "I will paste the last bill without account data. Sort the costs in English, find services without an owner in system-map_v1.0.md, and suggest three savings with their risk.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest cloud-costs and system-monitoring files. List in English costs that rose, alerts nobody acted on, the date of the last restore test and access rights to review."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Remove keys and private addresses before pasting logs.",
+    "Paste 30 log lines around the error.",
+    "Keep procedures that were tested.",
+    "Ask for checks first and changes later.",
+    "Discuss one service at a time."
+  ],
+  "handoff_flow": [
+    "core: the system map goes to releases and monitoring.",
+    "releases: serious alerts are opened in incidents.",
+    "monitoring: prevention from incidents updates releases and monitoring.",
+    "incidents: usage data is attached to costs.",
+    "costs: changes in the system are recorded in core."
+  ]
+}

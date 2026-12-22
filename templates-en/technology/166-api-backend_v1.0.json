@@ -1,0 +1,110 @@
+{
+  "group_name": "API: [service name] - [team name]",
+  "group_purpose": "Design and build [service name] with [language, framework and database] so that it is clear, secure and easy for other apps to use.",
+  "target_user": "Backend developers, technical teams or computer science students",
+  "channels": [
+    {
+      "name": "api-core",
+      "topic": "Requirements, load and technical decisions.",
+      "instructions": "Goal: write down what the service must do and why. Audience: developers who use [service name] and those who maintain it later. Tone: exact, brief English, code and identifiers in English. Output: one page with users of the service, main cases, expected load with source, security needs, what is out of scope, decisions with alternatives and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not choose technology by fashion, guess load as fact, or accept unclear requirements.",
+      "reference_files": [
+        {
+          "name": "service-requirements_v1.0.md",
+          "content": "Requirements and decisions."
+        },
+        {
+          "name": "api-tests_v1.0.xlsx",
+          "content": "Problems found."
+        }
+      ],
+      "first_prompt": "[team name] needs [service name] built with [language, framework and database]. Ask me up to eight questions, then write service-requirements_v1.0.md in English with open questions and the first two technical decisions.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-contract",
+      "topic": "Endpoints, requests, responses and errors.",
+      "instructions": "Goal: agree on the interface before writing code. Audience: developers who use [service name] and those who maintain it later. Tone: exact, brief English, code and identifiers in English. Output: list of endpoints with purpose, method, input, output, status, errors, rights and example with made-up data; rule for versions and paging. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not expose internal fields, break existing users silently, or put secrets in an address.",
+      "reference_files": [
+        {
+          "name": "api-contract_v1.0.md",
+          "content": "Endpoints and examples."
+        },
+        {
+          "name": "service-requirements_v1.0.md",
+          "content": "Main requirements."
+        }
+      ],
+      "first_prompt": "Read service-requirements_v1.0.md. Draft the API contract for the first case with examples and all error responses, and explain in English the choices that are hard to change later.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-data",
+      "topic": "Tables, relations, indexes and changes.",
+      "instructions": "Goal: store data correctly and change it without loss. Audience: developers who use [service name] and those who maintain it later. Tone: exact, brief English, code and identifiers in English. Output: tables with fields, type, rule and reason; relations; indexes linked to real queries; migration steps with way back; retention of personal data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not run a destructive change, store passwords in plain text, or add an index without a query that needs it. Ask for a backup first.",
+      "reference_files": [
+        {
+          "name": "data-design_v1.0.md",
+          "content": "Tables and changes."
+        },
+        {
+          "name": "api-contract_v1.0.md",
+          "content": "Data requested."
+        }
+      ],
+      "first_prompt": "Read service-requirements_v1.0.md and api-contract_v1.0.md. Design the tables in English, show the relations as text, and list indexes with the query each one helps.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-code",
+      "topic": "Small steps, business rules and security.",
+      "instructions": "Goal: write code that a colleague can read and trust. Audience: developers who use [service name] and those who maintain it later. Tone: exact, brief English, code and identifiers in English. Output: next step with files, code, reason, input checks, rights check, log without personal data and way to run it. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent library functions, skip input checks, or paste real keys. Ask for the current official documentation when unsure.",
+      "reference_files": [
+        {
+          "name": "backend-code-notes_v1.0.md",
+          "content": "Steps and code patterns."
+        },
+        {
+          "name": "api-contract_v1.0.md",
+          "content": "Agreed contract."
+        }
+      ],
+      "first_prompt": "Read api-contract_v1.0.md and data-design_v1.0.md. Give me the first small step in [language, framework and database] for one endpoint, with input checks, rights check and a test, and explain it briefly in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "api-testing",
+      "topic": "Tests of function, access rights and load.",
+      "instructions": "Goal: prove that the service keeps its contract. Audience: developers who use [service name] and those who maintain it later. Tone: exact, brief English, code and identifiers in English. Output: table with case, request, expected, result and priority; cases for wrong input, missing rights, repeated request and slow database; load test plan for our own test system. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test systems without permission, run load tests in production, or invent results.",
+      "reference_files": [
+        {
+          "name": "api-tests_v1.0.xlsx",
+          "content": "Cases and results."
+        },
+        {
+          "name": "api-contract_v1.0.md",
+          "content": "Contract tested."
+        }
+      ],
+      "first_prompt": "Read api-contract_v1.0.md. Write 20 test cases in English for the first endpoint, including missing rights and repeated requests, and turn five of them into automated tests for [language, framework and database].",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest api-tests and service-requirements files. List in English failed cases by priority, decisions still open and parts of the contract that changed without a note."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Agree on the contract before writing code.",
+    "Paste only the related function.",
+    "Use sample data that you made up.",
+    "Work on one endpoint at a time.",
+    "Keep keys in a secret store, not in the channel."
+  ],
+  "handoff_flow": [
+    "core: requirements go to contract.",
+    "contract: the agreed contract is used in data and code.",
+    "data: each code step is checked in testing.",
+    "code: contract changes are announced to users of the service.",
+    "testing: technical decisions are recorded in core."
+  ]
+}

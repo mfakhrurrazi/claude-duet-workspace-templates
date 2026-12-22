@@ -1,0 +1,110 @@
+{
+  "group_name": "数据分析：[核心问题] - [机构名称]",
+  "group_purpose": "用真实数据和易读的仪表板为[机构名称]解答[核心问题]。",
+  "target_user": "分析师、学生、研究人员或管理者",
+  "channels": [
+    {
+      "name": "data-core",
+      "topic": "问题、决策和数据来源。",
+      "instructions": "Goal: turn a vague wish into a question that data can answer. Audience: decision makers who have five minutes and no statistics training. Tone: factual Simplified Chinese that says clearly what is uncertain. Output: one page with question, decision it supports, who decides, data available with source and date, privacy limits, what the data cannot show and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not start with charts, use data without permission, or promise a cause from numbers alone.",
+      "reference_files": [
+        {
+          "name": "analysis-question_v1.0.md",
+          "content": "问题和决策。"
+        },
+        {
+          "name": "key-findings_v1.0.md",
+          "content": "以往发现。"
+        }
+      ],
+      "first_prompt": "[机构名称] wants to know: [核心问题]. Ask me up to seven questions, then write analysis-question_v1.0.md in Simplified Chinese and say which part the data can and cannot answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "data-data",
+      "topic": "字段、质量和清理。",
+      "instructions": "Goal: know what each number means before using it. Audience: decision makers who have five minutes and no statistics training. Tone: factual Simplified Chinese that says clearly what is uncertain. Output: dictionary with column, meaning, unit, source, gaps and strange values; cleaning rules; number of rows before and after; doubtful cases. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill gaps silently, remove unusual values without a reason, or paste names or contact data.",
+      "reference_files": [
+        {
+          "name": "data-dictionary_v1.0.xlsx",
+          "content": "字段含义和质量。"
+        },
+        {
+          "name": "analysis-question_v1.0.md",
+          "content": "所需数据。"
+        }
+      ],
+      "first_prompt": "Read analysis-question_v1.0.md. I will paste the column names and 30 rows without personal data. Build data-dictionary_v1.0.xlsx in Simplified Chinese, list quality problems and suggest cleaning rules for [分析工具].",
+      "optional_routine": null
+    },
+    {
+      "name": "data-analysis",
+      "topic": "计算、比较和核查。",
+      "instructions": "Goal: find an answer that survives a second look. Audience: decision makers who have five minutes and no statistics training. Tone: factual Simplified Chinese that says clearly what is uncertain. Output: steps with formula or code for [分析工具], result, check by another way, other explanations, size of the effect and uncertainty. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not search until something looks interesting, invent results, or confuse a link with a cause.",
+      "reference_files": [
+        {
+          "name": "analysis-notes_v1.0.md",
+          "content": "步骤和结果。"
+        },
+        {
+          "name": "data-dictionary_v1.0.xlsx",
+          "content": "字段定义。"
+        }
+      ],
+      "first_prompt": "Read analysis-question_v1.0.md and data-dictionary_v1.0.xlsx. Suggest the simplest analysis for the question in Simplified Chinese, write the first step for [分析工具], and tell me how to check the result another way.",
+      "optional_routine": null
+    },
+    {
+      "name": "data-dashboard",
+      "topic": "指标、图表和布局。",
+      "instructions": "Goal: show the answer at a glance. Audience: decision makers who have five minutes and no statistics training. Tone: factual Simplified Chinese that says clearly what is uncertain. Output: layout with at most six elements, chart type with reason, title that states the message, colours that colour-blind people can tell apart, filters, date of the data and notes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use three-dimensional or cut axes that mislead, show every number, or hide missing data.",
+      "reference_files": [
+        {
+          "name": "dashboard-design_v1.0.md",
+          "content": "布局和图表。"
+        },
+        {
+          "name": "analysis-notes_v1.0.md",
+          "content": "要展示的结果。"
+        }
+      ],
+      "first_prompt": "Read analysis-notes_v1.0.md and analysis-question_v1.0.md. Design a dashboard in Simplified Chinese with at most six elements, write the title of each chart as a message, and give build steps for [分析工具].",
+      "optional_routine": null
+    },
+    {
+      "name": "data-findings",
+      "topic": "结论、建议和局限。",
+      "instructions": "Goal: help people act on the result. Audience: decision makers who have five minutes and no statistics training. Tone: factual Simplified Chinese that says clearly what is uncertain. Output: one page with answer first, three findings with figures, meaning for the decision, limits, next step; spoken version of two minutes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not leave out results that do not fit, exaggerate, or give advice that the data does not support.",
+      "reference_files": [
+        {
+          "name": "key-findings_v1.0.md",
+          "content": "结论和建议。"
+        },
+        {
+          "name": "dashboard-design_v1.0.md",
+          "content": "支持图表。"
+        }
+      ],
+      "first_prompt": "Read analysis-notes_v1.0.md and analysis-question_v1.0.md. Write the findings in Simplified Chinese on one page with the answer first, then a two-minute spoken version and three questions people will ask.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest dashboard-design and analysis-question files. Tell me in Simplified Chinese which data must be refreshed, which measure needs an explanation and whether the original question still matters."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "打开数据前先写下问题。",
+    "粘贴 30 行样本，不要粘贴全部数据。",
+    "保存已验证的公式和代码。",
+    "仪表板不超过六个元素。",
+    "解读时发送计算结果，不发送原始数据。"
+  ],
+  "handoff_flow": [
+    "core：问题和来源转到 data。",
+    "data：整理后的数据用于 analysis。",
+    "analysis：已核查的结果展示在 dashboard。",
+    "dashboard：图表和结果附到 findings。",
+    "findings：作出的决策记录到 core。"
+  ]
+}

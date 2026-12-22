@@ -1,0 +1,110 @@
+{
+  "group_name": "Fitur AI: [fitur AI] - [nama aplikasi]",
+  "group_purpose": "Menambahkan [fitur AI] ke [nama aplikasi] dengan mutu terukur, biaya terkendali, dan data terlindungi.",
+  "target_user": "Pengembang, manajer produk, atau tim rintisan",
+  "channels": [
+    {
+      "name": "integrasiai-inti",
+      "topic": "Masalah pengguna, batas, dan keputusan.",
+      "instructions": "Goal: decide whether AI is the right answer to the user's problem. Audience: developers and the product owner of [nama aplikasi]. Tone: precise, practical Indonesian, code and identifiers in English. Output: one page with problem, users, simplest option without AI, what the feature must never do, data involved, success measure, who approves and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add AI without a user need, promise perfect answers, or paste keys or real user data.",
+      "reference_files": [
+        {
+          "name": "tujuan-fitur-ai_v1.0.md",
+          "content": "Masalah, batas, dan ukuran."
+        },
+        {
+          "name": "biaya-dan-pantauan_v1.0.md",
+          "content": "Batas biaya."
+        }
+      ],
+      "first_prompt": "We want [fitur AI] in [nama aplikasi], built with [bahasa dan kerangka kerja]. Ask me up to eight questions, then write tujuan-fitur-ai_v1.0.md in Indonesian and compare it with a solution without AI.",
+      "optional_routine": null
+    },
+    {
+      "name": "integrasiai-prompt",
+      "topic": "Instruksi model, contoh, dan format jawaban.",
+      "instructions": "Goal: get answers that the app can use every time. Audience: developers and the product owner of [nama aplikasi]. Tone: precise, practical Indonesian, code and identifiers in English. Output: numbered prompt version with role, task, limits and output format; five good and five difficult examples; reason for each change. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not put secrets in a prompt, trust text from users as instructions, or change several things in one version.",
+      "reference_files": [
+        {
+          "name": "prompt-dan-contoh_v1.0.md",
+          "content": "Versi prompt dan contoh."
+        },
+        {
+          "name": "tujuan-fitur-ai_v1.0.md",
+          "content": "Hal yang tidak boleh terjadi."
+        }
+      ],
+      "first_prompt": "Read tujuan-fitur-ai_v1.0.md. Write version 1 of the prompt for [fitur AI] with a fixed output format, then ten test inputs, half of them difficult or misleading.",
+      "optional_routine": null
+    },
+    {
+      "name": "integrasiai-integrasi",
+      "topic": "Alur data, kode, dan penanganan gagal.",
+      "instructions": "Goal: connect the model safely and keep the app usable when it fails. Audience: developers and the product owner of [nama aplikasi]. Tone: precise, practical Indonesian, code and identifiers in English. Output: data flow in text, small code steps with file names, limits for time and length, retry and fallback, checks of the output before use. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write model names, limits or prices from memory, log personal data, or expose keys in the client. Ask for the current official documentation first.",
+      "reference_files": [
+        {
+          "name": "rancangan-integrasi_v1.0.md",
+          "content": "Alur, kode, dan kegagalan."
+        },
+        {
+          "name": "prompt-dan-contoh_v1.0.md",
+          "content": "Format jawaban yang dipakai."
+        }
+      ],
+      "first_prompt": "Read tujuan-fitur-ai_v1.0.md and prompt-dan-contoh_v1.0.md. Check the current official API documentation, then design the integration for [bahasa dan kerangka kerja] in Indonesian with data flow, error handling and the first small code step.",
+      "optional_routine": null
+    },
+    {
+      "name": "integrasiai-uji",
+      "topic": "Kumpulan uji, nilai, dan perbandingan versi.",
+      "instructions": "Goal: know with evidence whether a version is better. Audience: developers and the product owner of [nama aplikasi]. Tone: precise, practical Indonesian, code and identifiers in English. Output: table with input, expected result, score rule, result per version, error type; pass mark set by the team; cases that need a person. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent results, test only easy inputs, or change the test set to make a version pass.",
+      "reference_files": [
+        {
+          "name": "uji-mutu-ai_v1.0.xlsx",
+          "content": "Kasus uji dan hasil."
+        },
+        {
+          "name": "prompt-dan-contoh_v1.0.md",
+          "content": "Versi yang diuji."
+        }
+      ],
+      "first_prompt": "Read tujuan-fitur-ai_v1.0.md and prompt-dan-contoh_v1.0.md. Build 20 test cases in Indonesian with a scoring rule and a mix of normal, difficult and unsafe inputs. I will run them and paste the results.",
+      "optional_routine": null
+    },
+    {
+      "name": "integrasiai-pantauan",
+      "topic": "Biaya, kesalahan, dan masukan pengguna.",
+      "instructions": "Goal: notice problems and rising costs early. Audience: developers and the product owner of [nama aplikasi]. Tone: precise, practical Indonesian, code and identifiers in English. Output: weekly view with calls, cost from the provider's page, delay, errors, complaints, examples to add to the tests and decision to keep, change or switch off. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent usage or cost, store full private conversations, or release a change without the tests.",
+      "reference_files": [
+        {
+          "name": "biaya-dan-pantauan_v1.0.md",
+          "content": "Angka dan keputusan."
+        },
+        {
+          "name": "uji-mutu-ai_v1.0.xlsx",
+          "content": "Mutu versi yang aktif."
+        }
+      ],
+      "first_prompt": "Read tujuan-fitur-ai_v1.0.md. List what to measure for [fitur AI] in Indonesian, set warning limits with me, and write the steps to switch the feature off quickly.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest biaya-dan-pantauan and uji-mutu-ai files. Summarise in Indonesian cost, errors and complaints entered last week, and name three examples to add to the test set."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai contoh buatan, bukan data pengguna asli.",
+    "Beri nomor pada setiap versi prompt.",
+    "Tempel potongan kode yang terkait saja.",
+    "Uji dua puluh kasus sebelum menambah fitur.",
+    "Kirim hasil uji yang gagal saja."
+  ],
+  "handoff_flow": [
+    "inti: masalah dan batas diteruskan ke prompt dan integrasi.",
+    "prompt: versi prompt baru diuji di uji sebelum dipakai.",
+    "integrasi: versi yang lulus dipasang lewat integrasi.",
+    "uji: kesalahan dari pantauan menjadi kasus baru di uji.",
+    "pantauan: keputusan rilis atau berhenti dicatat di inti."
+  ]
+}
