@@ -2,7 +2,7 @@
 
 **Bahasa Indonesia** | [English](README.en.md) | [简体中文](README.cn.md)
 
-Lima puluh tujuh template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
+Tujuh puluh tiga template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
 
 Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](templates-en), dan Cina di [templates-cn](templates-cn). Di dalamnya, template dikelompokkan menurut jenis pekerjaan. Nomor dan susunannya sama di ketiga bahasa.
 
@@ -99,6 +99,22 @@ Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 | 3 | [Riset / Skripsi Mahasiswa](templates-id/pendidikan-pelatihan/3-riset-skripsi_v1.0.json) | Mahasiswa S1, S2, atau S3 | inti, sumber, metode, naskah, revisi |
 | 10 | [Belajar dan Persiapan Ujian](templates-id/pendidikan-pelatihan/10-belajar-persiapan-ujian_v1.0.json) | Pelajar, mahasiswa, atau peserta ujian masuk dan sertifikasi | inti, jadwal, rangkuman, latihan-soal, evaluasi |
 | 11 | [Guru dan Bahan Ajar](templates-id/pendidikan-pelatihan/11-guru-bahan-ajar_v1.0.json) | Guru sekolah atau pengajar bimbingan belajar | inti, modul-ajar, soal, penilaian, info-orang-tua |
+| 57 | [Bank Soal dan Asesmen](templates-id/pendidikan-pelatihan/57-bank-soal-asesmen_v1.0.json) | Tim guru, penulis soal, atau penyelenggara ujian | inti, kisi-kisi, penulisan, telaah, analisis |
+| 58 | [Kurikulum dan Silabus](templates-id/pendidikan-pelatihan/58-kurikulum-silabus_v1.0.json) | Kepala sekolah, tim kurikulum, dosen, atau pengelola lembaga kursus | inti, capaian, peta, silabus, evaluasi |
+| 59 | [Media Pembelajaran Interaktif](templates-id/pendidikan-pelatihan/59-media-pembelajaran-interaktif_v1.0.json) | Guru, pengembang media belajar, atau mahasiswa pendidikan | inti, rancangan, isi, pembuatan, uji-coba |
+| 60 | [Administrasi Sekolah](templates-id/pendidikan-pelatihan/60-administrasi-sekolah_v1.0.json) | Kepala sekolah, tata usaha, atau guru yang mendapat tugas administrasi | inti, kalender, surat, rapat, laporan |
+| 61 | [Penelitian Tindakan Kelas](templates-id/pendidikan-pelatihan/61-penelitian-tindakan-kelas_v1.0.json) | Guru, kepala sekolah, atau mahasiswa pendidikan profesi guru | inti, rujukan, tindakan, data, laporan |
+| 62 | [Kursus Online](templates-id/pendidikan-pelatihan/62-kursus-online_v1.0.json) | Pengajar, pakar, atau lembaga yang membuat kelas belajar mandiri | inti, modul, naskah, tugas, pendampingan |
+| 63 | [Informasi Sekolah dan Penerimaan Siswa Baru](templates-id/pendidikan-pelatihan/63-informasi-sekolah-siswa-baru_v1.0.json) | Panitia siswa baru, humas sekolah, atau pengelola lembaga pendidikan | inti, informasi, publikasi, layanan, rekap |
+| 64 | [Pelatihan Karyawan Internal](templates-id/pendidikan-pelatihan/64-pelatihan-karyawan-internal_v1.0.json) | Tim SDM, bagian pelatihan, atau manajer yang melatih timnya sendiri | inti, program, materi, pelaksanaan, evaluasi |
+| 65 | [Kepemimpinan dan Soft Skills](templates-id/pendidikan-pelatihan/65-kepemimpinan-soft-skills_v1.0.json) | Pelatih, coach, manajer, atau pengurus organisasi | inti, modul, latihan-peran, praktik, evaluasi |
+| 66 | [Literasi Digital dan AI](templates-id/pendidikan-pelatihan/66-literasi-digital-ai_v1.0.json) | Trainer, guru, relawan, atau organisasi yang mengajarkan pemakaian AI | inti, sesi, latihan, keamanan, evaluasi |
+| 67 | [Kursus Keterampilan Kerja](templates-id/pendidikan-pelatihan/67-kursus-keterampilan-kerja_v1.0.json) | Lembaga kursus, instruktur keterampilan, atau balai latihan | inti, rencana, lembar-kerja, uji, siap-kerja |
+| 68 | [Belajar Bahasa Asing](templates-id/pendidikan-pelatihan/68-belajar-bahasa-asing_v1.0.json) | Pelajar mandiri, karyawan, calon pekerja, atau pengajar bahasa | inti, kosakata, percakapan, menulis, kemajuan |
+| 69 | [Artikel Ilmiah dan Publikasi Jurnal](templates-id/pendidikan-pelatihan/69-artikel-ilmiah-publikasi_v1.0.json) | Dosen, peneliti, atau mahasiswa pascasarjana | inti, pustaka, naskah, jurnal, revisi |
+| 70 | [Beasiswa dan Studi Lanjut](templates-id/pendidikan-pelatihan/70-beasiswa-studi-lanjut_v1.0.json) | Calon mahasiswa, karyawan, atau dosen yang ingin kuliah lagi | inti, pilihan, dokumen, esai, wawancara |
+| 71 | [Les Privat dan Bimbingan Belajar](templates-id/pendidikan-pelatihan/71-les-privat-bimbel_v1.0.json) | Guru les, mahasiswa pengajar, atau pemilik bimbingan belajar kecil | inti, kemampuan, rencana, latihan, laporan |
+| 72 | [Belajar di Rumah dan Homeschooling](templates-id/pendidikan-pelatihan/72-belajar-di-rumah-homeschooling_v1.0.json) | Orang tua, wali, atau komunitas homeschooling | inti, rencana, kegiatan, portofolio, evaluasi |
 
 ### [Teknologi](templates-id/teknologi)
 

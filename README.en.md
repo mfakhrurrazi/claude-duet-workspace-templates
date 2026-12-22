@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | **English** | [简体中文](README.cn.md)
 
-Fifty-seven Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
+Seventy-three Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). Inside each folder, the templates are grouped by type of work. The numbering and structure are the same in all three languages.
 
@@ -99,6 +99,22 @@ Your entries are stored only in the browser you use, separately for each languag
 | 3 | [Student Research / Thesis](templates-en/education-training/3-research-thesis_v1.0.json) | Bachelor's, master's or doctoral students | core, sources, method, manuscript, revisions |
 | 10 | [Study and Exam Preparation](templates-en/education-training/10-study-exam-preparation_v1.0.json) | School pupils, university students, or people taking entrance and certification exams | core, schedule, summaries, practice, review |
 | 11 | [Teachers and Teaching Materials](templates-en/education-training/11-teacher-teaching-materials_v1.0.json) | School teachers or private tutors | core, lesson-modules, questions, assessment, parent-updates |
+| 57 | [Question Bank and Assessment](templates-en/education-training/57-question-bank-assessment_v1.0.json) | Teacher teams, question writers or exam organisers | core, blueprint, writing, review, analysis |
+| 58 | [Curriculum and Syllabus](templates-en/education-training/58-curriculum-syllabus_v1.0.json) | School heads, curriculum teams, lecturers or course providers | core, outcomes, map, syllabus, evaluation |
+| 59 | [Interactive Learning Media](templates-en/education-training/59-interactive-learning-media_v1.0.json) | Teachers, learning media developers or education students | core, design, content, building, trial |
+| 60 | [School Administration](templates-en/education-training/60-school-administration_v1.0.json) | School heads, office staff or teachers with administrative duties | core, calendar, letters, meetings, reports |
+| 61 | [Classroom Action Research](templates-en/education-training/61-classroom-action-research_v1.0.json) | Teachers, school heads or student teachers | core, references, action, data, report |
+| 62 | [Online Course](templates-en/education-training/62-online-course_v1.0.json) | Teachers, experts or institutions who build self-paced classes | core, modules, scripts, tasks, support |
+| 63 | [School Information and Admissions](templates-en/education-training/63-school-information-admissions_v1.0.json) | Admissions committees, school public relations staff or institution managers | core, information, publicity, service, summary |
+| 64 | [Internal Employee Training](templates-en/education-training/64-internal-employee-training_v1.0.json) | HR teams, training departments or managers who train their own team | core, programme, materials, delivery, evaluation |
+| 65 | [Leadership and Soft Skills](templates-en/education-training/65-leadership-soft-skills_v1.0.json) | Trainers, coaches, managers or organisation leaders | core, modules, role-play, practice, review |
+| 66 | [Digital and AI Literacy](templates-en/education-training/66-digital-ai-literacy_v1.0.json) | Trainers, teachers, volunteers or organisations who teach the use of AI | core, sessions, exercises, safety, evaluation |
+| 67 | [Vocational Skills Course](templates-en/education-training/67-vocational-skills-course_v1.0.json) | Course centres, skills instructors or training centres | core, plan, job-sheets, assessment, job-ready |
+| 68 | [Foreign Language Learning](templates-en/education-training/68-foreign-language-learning_v1.0.json) | Independent learners, employees, job seekers or language teachers | core, vocabulary, conversation, writing, progress |
+| 69 | [Academic Paper and Journal Publication](templates-en/education-training/69-academic-paper-publication_v1.0.json) | Lecturers, researchers or postgraduate students | core, literature, manuscript, journal, revision |
+| 70 | [Scholarships and Further Study](templates-en/education-training/70-scholarship-further-study_v1.0.json) | Future students, employees or lecturers who want to continue their studies | core, options, documents, essays, interview |
+| 71 | [Private Lessons and Tutoring](templates-en/education-training/71-private-tutoring_v1.0.json) | Private tutors, student tutors or owners of small tutoring centres | core, diagnosis, lessons, practice, reports |
+| 72 | [Home Learning and Homeschooling](templates-en/education-training/72-home-learning-homeschooling_v1.0.json) | Parents, guardians or homeschooling communities | core, plan, activities, portfolio, review |
 
 ### [Technology](templates-en/technology)
 

@@ -1,0 +1,110 @@
+{
+  "group_name": "Soft skills: [skill to train] - [participant group]",
+  "group_purpose": "Train [skill to train] for [participant group] through role play, practice at work and feedback.",
+  "target_user": "Trainers, coaches, managers or organisation leaders",
+  "channels": [
+    {
+      "name": "leadership-core",
+      "topic": "Target behaviour, participants and learning climate.",
+      "instructions": "Goal: describe [skill to train] as behaviour that can be seen and practised. Audience: [participant group] and the people who work with them. Tone: warm, direct English that does not lecture. Output: one-page profile with three to five behaviours, examples of good and poor practice, participants' situations without names, group rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not label people by personality, diagnose anyone, or treat one culture's style as the only right one.",
+      "reference_files": [
+        {
+          "name": "programme-profile_v1.0.md",
+          "content": "Behaviours, examples and group rules."
+        },
+        {
+          "name": "progress-notes_v1.0.md",
+          "content": "Participants' starting point without names."
+        }
+      ],
+      "first_prompt": "I want to train [skill to train] for [participant group] over [programme length]. Ask me up to seven questions about their real situations, then write programme-profile_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "leadership-modules",
+      "topic": "Order of exercises, short concepts and reflection.",
+      "instructions": "Goal: build short modules in which people practise more than they listen. Audience: [participant group] and the people who work with them. Tone: warm, direct English that does not lecture. Output: per module: one behaviour, five-minute explanation, demonstration, exercise, reflection questions and practice task; sources for any theory. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not quote research without a source, use personality tests as facts, or put several skills in one module.",
+      "reference_files": [
+        {
+          "name": "practice-modules_v1.0.md",
+          "content": "Behaviour, exercise and practice task."
+        },
+        {
+          "name": "programme-profile_v1.0.md",
+          "content": "Target behaviours."
+        }
+      ],
+      "first_prompt": "Read programme-profile_v1.0.md. Design the modules for [programme length] in English, one behaviour each, then detail the first module including a demonstration.",
+      "optional_routine": null
+    },
+    {
+      "name": "leadership-role-play",
+      "topic": "Scenarios of difficult conversations and feedback.",
+      "instructions": "Goal: let participants practise [common difficult situation] safely before it happens. Audience: [participant group] and the people who work with them. Tone: warm, direct English that does not lecture. Output: scenario with two roles, goal, background and rising difficulty; observer's sheet; when asked, play one role turn by turn, then give two strengths and one suggestion. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use a real conflict with recognisable people, humiliate the participant, or continue when someone wants to stop.",
+      "reference_files": [
+        {
+          "name": "role-play-scenarios_v1.0.md",
+          "content": "Roles, background and observer's sheet."
+        },
+        {
+          "name": "practice-modules_v1.0.md",
+          "content": "Behaviour being practised."
+        }
+      ],
+      "first_prompt": "Read practice-modules_v1.0.md. Write a scenario about [common difficult situation] in English, then play the other person. Wait for my reply each time, and give feedback when I say stop.",
+      "optional_routine": null
+    },
+    {
+      "name": "leadership-practice",
+      "topic": "Habit plan, coaching and reminders.",
+      "instructions": "Goal: turn practice into small habits at work. Audience: [participant group] and the people who work with them. Tone: warm, direct English that does not lecture. Output: one-week plan with one action, when to do it and how to notice it; coaching questions; short reminder; way to ask a colleague for feedback. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set many goals at once, give therapy or medical advice, or contact a participant's manager.",
+      "reference_files": [
+        {
+          "name": "practice-plan_v1.0.md",
+          "content": "Weekly actions and coaching questions."
+        },
+        {
+          "name": "programme-profile_v1.0.md",
+          "content": "Participants' work situations."
+        }
+      ],
+      "first_prompt": "Read programme-profile_v1.0.md and practice-modules_v1.0.md. Coach me in English on [skill to train]: ask one question at a time, then help me choose one small action for this week.",
+      "optional_routine": {
+        "frequency": "Every Friday at 15:00, during the programme",
+        "prompt": "Ask in English whether this week's action was done, what happened and what to try next week. Keep it to three short questions."
+      }
+    },
+    {
+      "name": "leadership-review",
+      "topic": "Progress, feedback and next steps.",
+      "instructions": "Goal: see whether behaviour is changing in ways other people notice. Audience: [participant group] and the people who work with them. Tone: warm, direct English that does not lecture. Output: short self-check and colleague survey on behaviour; summary of themes without names; before and after comparison; next focus. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish individual feedback, rank people, or claim a change from one comment.",
+      "reference_files": [
+        {
+          "name": "progress-notes_v1.0.md",
+          "content": "Feedback themes and changes."
+        },
+        {
+          "name": "practice-plan_v1.0.md",
+          "content": "Actions already tried."
+        }
+      ],
+      "first_prompt": "Read programme-profile_v1.0.md and practice-plan_v1.0.md. Make a five-question colleague survey in English. After I paste the answers without names, summarise the themes and suggest one next step.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Practise one behaviour a week.",
+    "Describe real situations briefly, without names.",
+    "Start a new chat for each role play.",
+    "Reuse a scenario at different levels of difficulty.",
+    "Keep the coaching questions that help most."
+  ],
+  "handoff_flow": [
+    "core: the target behaviours are approved, then attached to modules.",
+    "modules: each module provides material for role-play.",
+    "role-play: lessons learned go into that week's practice.",
+    "practice: practice experience and feedback go to review.",
+    "review: the next focus is recorded in core."
+  ]
+}

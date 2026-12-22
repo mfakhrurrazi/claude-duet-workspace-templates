@@ -1,0 +1,107 @@
+{
+  "group_name": "课程：[项目名称] - [机构名称]",
+  "group_purpose": "设计[机构名称]的[项目名称]课程，从毕业生画像到教学大纲和评估。",
+  "target_user": "校长、课程团队、大学教师或培训机构负责人",
+  "channels": [
+    {
+      "name": "curriculum-core",
+      "topic": "需求、毕业生画像和适用规定。",
+      "instructions": "Goal: agree on why [项目名称] exists and what its graduates should be able to do. Audience: teachers who will run [项目名称] and the [学习者] they teach. Tone: clear, professional Simplified Chinese without empty education jargon. Output: one-page foundation with needs and evidence, learners, graduate profile, length, resources, official documents to follow supplied by the team, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not quote regulations from memory, or invent needs or graduate data. Ask for the official document.",
+      "reference_files": [
+        {
+          "name": "curriculum-foundation_v1.0.md",
+          "content": "需求、毕业生画像和参考文件。"
+        },
+        {
+          "name": "curriculum-evaluation_v1.0.md",
+          "content": "以往的项目评估（如有）。"
+        }
+      ],
+      "first_prompt": "[机构名称] is designing [项目名称] for [学习者], lasting [项目时长]. Ask me up to eight questions, then write curriculum-foundation_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "curriculum-outcomes",
+      "topic": "可观察、可衡量的学习成果。",
+      "instructions": "Goal: write outcomes that describe what learners can really do at the end. Audience: teachers who will run [项目名称] and the [学习者] they teach. Tone: clear, professional Simplified Chinese without empty education jargon. Output: five to eight outcomes with an action verb, condition and standard; evidence that shows each outcome; order from basic to advanced; link to the graduate profile. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use vague verbs such as know or understand alone, write more outcomes than [项目时长] allows, or leave an outcome without evidence.",
+      "reference_files": [
+        {
+          "name": "learning-outcomes_v1.0.md",
+          "content": "学习成果、依据和顺序。"
+        },
+        {
+          "name": "curriculum-foundation_v1.0.md",
+          "content": "已确认的毕业生画像。"
+        }
+      ],
+      "first_prompt": "Read curriculum-foundation_v1.0.md. Write learning outcomes for [项目名称] in Simplified Chinese, each with the evidence that proves it, and show which ones may be too ambitious.",
+      "optional_routine": null
+    },
+    {
+      "name": "curriculum-map",
+      "topic": "科目顺序、学时和衔接。",
+      "instructions": "Goal: arrange subjects so that each one prepares learners for the next. Audience: teachers who will run [项目名称] and the [学习者] they teach. Tone: clear, professional Simplified Chinese without empty education jargon. Output: table with subject or unit, outcomes served, hours, prerequisites, term and assessment; check for gaps, overlaps and heavy periods. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not exceed the hours available, remove a required subject without approval, or hide an outcome that is not taught.",
+      "reference_files": [
+        {
+          "name": "curriculum-map_v1.0.xlsx",
+          "content": "单元、学时、先修要求和测评。"
+        },
+        {
+          "name": "learning-outcomes_v1.0.md",
+          "content": "需要涵盖的成果。"
+        }
+      ],
+      "first_prompt": "Read learning-outcomes_v1.0.md. Make a curriculum map for [项目时长] in Simplified Chinese, then show gaps and overlaps in a separate short table.",
+      "optional_routine": null
+    },
+    {
+      "name": "curriculum-syllabus",
+      "topic": "课次安排、教材、活动和评价。",
+      "instructions": "Goal: turn each unit into a syllabus that another teacher can use. Audience: teachers who will run [项目名称] and the [学习者] they teach. Tone: clear, professional Simplified Chinese without empty education jargon. Output: per unit: outcomes, weekly topics, activities, materials with sources, assessment and weight, support for learners who need it, and class rules in friendly words. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent books or links, list activities the school cannot provide, or give an assessment weight that does not add up.",
+      "reference_files": [
+        {
+          "name": "syllabus_v1.0.md",
+          "content": "每周主题、活动和评价。"
+        },
+        {
+          "name": "curriculum-map_v1.0.xlsx",
+          "content": "各单元学时和先修要求。"
+        }
+      ],
+      "first_prompt": "Read curriculum-map_v1.0.xlsx and learning-outcomes_v1.0.md. Write the syllabus for the first unit in Simplified Chinese as a weekly table, and list the materials I must check or provide.",
+      "optional_routine": null
+    },
+    {
+      "name": "curriculum-evaluation",
+      "topic": "教师和学习者反馈及项目改进。",
+      "instructions": "Goal: use evidence to decide what to keep, change or remove in [项目名称]. Audience: teachers who will run [项目名称] and the [学习者] they teach. Tone: clear, professional Simplified Chinese without empty education jargon. Output: short surveys for teachers and learners; table of findings with evidence and frequency; proposed changes with effect on hours; version history. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name teachers or learners, invent feedback, or change several parts at once without a reason.",
+      "reference_files": [
+        {
+          "name": "curriculum-evaluation_v1.0.md",
+          "content": "发现、建议和修改记录。"
+        },
+        {
+          "name": "syllabus_v1.0.md",
+          "content": "正在使用的教学大纲。"
+        }
+      ],
+      "first_prompt": "Read syllabus_v1.0.md. Write a five-question survey for teachers and one for learners in Simplified Chinese. After I paste the answers without names, propose three changes.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定学习成果，再编写大纲。",
+    "先完成并确认一个单元，再沿用其格式。",
+    "只附上官方文件中需要的部分。",
+    "用课程地图检查缺漏，不必重读大纲。",
+    "把修改建议集中到学期末处理。"
+  ],
+  "handoff_flow": [
+    "core：课程基础确认后，附到 outcomes。",
+    "outcomes：已确认的成果转到 map。",
+    "map：课程地图附到 syllabus 进行细化。",
+    "syllabus：教师使用大纲，然后把反馈转到 evaluation。",
+    "evaluation：已确认的修改记录到 core 和 map。"
+  ]
+}

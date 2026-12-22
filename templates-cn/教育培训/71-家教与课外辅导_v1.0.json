@@ -1,0 +1,110 @@
+{
+  "group_name": "辅导：[科目] - [教师或机构名称]",
+  "group_purpose": "管理[教师或机构名称]的[科目]辅导，从学生起点到家长报告。",
+  "target_user": "家教、大学生辅导老师或小型辅导机构负责人",
+  "channels": [
+    {
+      "name": "tutoring-core",
+      "topic": "服务、学生、时间安排和规则。",
+      "instructions": "Goal: record how [教师或机构名称] teaches and works with families. Audience: students at [学生年级] and their parents. Tone: patient, encouraging Simplified Chinese. Output: one-page profile with subjects, grades, lesson length, fees set by the tutor, rules for changes and absence, safety rules for lessons with children and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set fees for the tutor, promise grades, or store children's full names, addresses or phone numbers here.",
+      "reference_files": [
+        {
+          "name": "service-profile_v1.0.md",
+          "content": "服务、时间、费用和规则。"
+        },
+        {
+          "name": "student-reports_v1.0.md",
+          "content": "使用的报告格式。"
+        }
+      ],
+      "first_prompt": "I teach [科目] for [学生年级] as [教师或机构名称], [上课时间]. Ask me up to seven questions, then write service-profile_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "tutoring-diagnosis",
+      "topic": "入门测试、困难和各学生目标。",
+      "instructions": "Goal: find the first gap that stops a student from understanding. Audience: students at [学生年级] and their parents. Tone: patient, encouraging Simplified Chinese. Output: ten-question starting test from basic to current level; skills map by student code; likely cause of mistakes; one target for four weeks. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not label a student as lazy or unable, diagnose a learning disorder, or decide from one wrong answer.",
+      "reference_files": [
+        {
+          "name": "skills-map_v1.0.md",
+          "content": "学生代码、薄弱点和目标。"
+        },
+        {
+          "name": "service-profile_v1.0.md",
+          "content": "科目和年级。"
+        }
+      ],
+      "first_prompt": "Read service-profile_v1.0.md. Make a starting test for [科目], [学生年级], in Simplified Chinese. I will send the answers of student A, and you find the first gap to work on.",
+      "optional_routine": null
+    },
+    {
+      "name": "tutoring-lessons",
+      "topic": "每次课目标、讲解和示例。",
+      "instructions": "Goal: plan lessons in which the student thinks and talks more than the tutor. Audience: students at [学生年级] and their parents. Tone: patient, encouraging Simplified Chinese. Output: plan with warm-up, one goal, explanation in two ways, examples, guided practice, exit question and notes for next time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not do the student's homework, move on before the basics are clear, or plan more than one main goal per lesson.",
+      "reference_files": [
+        {
+          "name": "lesson-plan_v1.0.md",
+          "content": "目标、示例和结束提问。"
+        },
+        {
+          "name": "skills-map_v1.0.md",
+          "content": "正在弥补的薄弱点。"
+        }
+      ],
+      "first_prompt": "Read skills-map_v1.0.md. Plan the next lesson for student A in Simplified Chinese, explaining the same idea in two different ways, with three questions I can ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "tutoring-practice",
+      "topic": "分级练习、提示和解析。",
+      "instructions": "Goal: give practice at the right level that builds confidence. Audience: students at [学生年级] and their parents. Tone: patient, encouraging Simplified Chinese. Output: eight questions from easy to challenging; hints separate from solutions; common mistakes; short weekly review of old material. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy questions from paid books, give answers before the student tries, or give too much homework.",
+      "reference_files": [
+        {
+          "name": "student-exercises_v1.0.md",
+          "content": "题目、提示和解析。"
+        },
+        {
+          "name": "lesson-plan_v1.0.md",
+          "content": "刚讲过的内容。"
+        }
+      ],
+      "first_prompt": "Read lesson-plan_v1.0.md. Write eight practice questions in Simplified Chinese for student A with hints on one page and solutions on another.",
+      "optional_routine": null
+    },
+    {
+      "name": "tutoring-reports",
+      "topic": "出勤、进展和给家长的信息。",
+      "instructions": "Goal: tell parents honestly what is improving and how they can help. Audience: students at [学生年级] and their parents. Tone: patient, encouraging Simplified Chinese. Output: monthly report with goal, progress and example, difficulty, next goal and one tip for home; attendance and fee table by code; polite schedule or fee reminder. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, compare students, blame the child or parents, or invent progress.",
+      "reference_files": [
+        {
+          "name": "student-reports_v1.0.md",
+          "content": "进展、出勤和目标。"
+        },
+        {
+          "name": "skills-map_v1.0.md",
+          "content": "学生起点。"
+        }
+      ],
+      "first_prompt": "Read skills-map_v1.0.md and my lesson notes. Write a short monthly report for the parents of student A in Simplified Chinese, with one example of progress and one next goal.",
+      "optional_routine": {
+        "frequency": "每周日 18:00",
+        "prompt": "Read the latest lesson-plan and student-reports files. List in Simplified Chinese this week's lessons by student code, what to prepare and which reports are due. Do not message parents."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "所有频道使用相同的学生代码。",
+    "保存入门测试，供同年级新生使用。",
+    "一次性要求两次课的练习。",
+    "课后写下三条简短记录。",
+    "所有家长使用同一份报告格式。"
+  ],
+  "handoff_flow": [
+    "core：服务规则确认后，新生进入 diagnosis。",
+    "diagnosis：首个薄弱点转到 lessons。",
+    "lessons：所授内容附到 practice。",
+    "practice：练习结果和课堂记录转到 reports。",
+    "reports：家长反馈和新目标记录到 core。"
+  ]
+}

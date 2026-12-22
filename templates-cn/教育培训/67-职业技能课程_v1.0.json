@@ -1,0 +1,110 @@
+{
+  "group_name": "技能课程：[技能领域] - [机构名称]",
+  "group_purpose": "在[机构名称]开设[技能领域]课程，从实操教材到学员就业准备。",
+  "target_user": "培训机构、技能讲师或培训中心",
+  "channels": [
+    {
+      "name": "vocational-core",
+      "topic": "目标职业、学员、设备和费用。",
+      "instructions": "Goal: connect the course to jobs that really exist around [机构名称]. Audience: adults and young people who want to work in [技能领域]. Tone: practical, respectful Simplified Chinese with short instructions. Output: one-page profile with target jobs, skills employers ask for with sources, learners, equipment, instructors, cost items and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise employment, invent labour market data, or state certification rules from memory. Ask the centre to check the official body.",
+      "reference_files": [
+        {
+          "name": "course-profile_v1.0.md",
+          "content": "目标职业、设备和需求。"
+        },
+        {
+          "name": "job-readiness_v1.0.md",
+          "content": "周边用人单位需求。"
+        }
+      ],
+      "first_prompt": "[机构名称] will run a [技能领域] course for [学员人数] learners over [课程时长]. Ask me up to eight questions, then write course-profile_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "vocational-plan",
+      "topic": "单元、实操学时、材料和时间表。",
+      "instructions": "Goal: order the skills so that learners produce something useful early. Audience: adults and young people who want to work in [技能领域]. Tone: practical, respectful Simplified Chinese with short instructions. Output: table with unit, skill, theory and practical hours, equipment, materials for [学员人数], instructor and result; budget cells to fill in. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan practice without enough tools, exceed [课程时长], or guess material prices.",
+      "reference_files": [
+        {
+          "name": "practical-plan_v1.0.md",
+          "content": "单元、学时、设备和材料。"
+        },
+        {
+          "name": "course-profile_v1.0.md",
+          "content": "必须掌握的技能。"
+        }
+      ],
+      "first_prompt": "Read course-profile_v1.0.md. Make a practical plan for [课程时长] in Simplified Chinese, with at least two thirds practice, and list equipment that may cause waiting.",
+      "optional_routine": null
+    },
+    {
+      "name": "vocational-job-sheets",
+      "topic": "实操步骤、安全和质量标准。",
+      "instructions": "Goal: write job sheets that learners can follow at the workbench. Audience: adults and young people who want to work in [技能领域]. Tone: practical, respectful Simplified Chinese with short instructions. Output: one page per job with goal, tools, materials, numbered steps, picture list, safety, common mistakes and how a good result looks. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not skip protective equipment, invent technical sizes or doses, or replace a demonstration. Ask the instructor.",
+      "reference_files": [
+        {
+          "name": "job-sheets_v1.0.md",
+          "content": "步骤、安全和合格成果。"
+        },
+        {
+          "name": "practical-plan_v1.0.md",
+          "content": "实操顺序。"
+        }
+      ],
+      "first_prompt": "Read practical-plan_v1.0.md. Write the first three job sheets for [技能领域] in Simplified Chinese. Mark every size, time or safety point the instructor must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "vocational-assessment",
+      "topic": "考核任务、评分表和改进。",
+      "instructions": "Goal: assess skills fairly by looking at the work. Audience: adults and young people who want to work in [技能领域]. Tone: practical, respectful Simplified Chinese with short instructions. Output: practical test with time, tools and materials; checklist with observable criteria; feedback form; plan for learners who need another try. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not judge appearance or background, give a certificate, or change the criteria after the test.",
+      "reference_files": [
+        {
+          "name": "skills-test_v1.0.md",
+          "content": "任务、标准和反馈。"
+        },
+        {
+          "name": "job-sheets_v1.0.md",
+          "content": "已练习的工作。"
+        }
+      ],
+      "first_prompt": "Read job-sheets_v1.0.md. Make a practical test for unit 1 in Simplified Chinese with a checklist that two instructors would score in the same way.",
+      "optional_routine": null
+    },
+    {
+      "name": "vocational-job-ready",
+      "topic": "作品集、实习、小本创业和合作单位。",
+      "instructions": "Goal: help graduates show their skills and find their first work. Audience: adults and young people who want to work in [技能领域]. Tone: practical, respectful Simplified Chinese with short instructions. Output: portfolio list; simple CV pattern; message to partner businesses; interview and test practice; first steps for working independently. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not contact employers, share learners' data without permission, invent experience, or promise pay.",
+      "reference_files": [
+        {
+          "name": "job-readiness_v1.0.md",
+          "content": "作品集、合作单位和起步步骤。"
+        },
+        {
+          "name": "skills-test_v1.0.md",
+          "content": "已证明的能力。"
+        }
+      ],
+      "first_prompt": "Read course-profile_v1.0.md and skills-test_v1.0.md. Make a job-readiness week in Simplified Chinese, with a portfolio list, a message to partner businesses and one practice interview.",
+      "optional_routine": {
+        "frequency": "课程期间每周一 08:00",
+        "prompt": "Read the latest practical-plan file. List in Simplified Chinese this week's units, equipment and materials to prepare, and safety points to repeat. Do not order anything."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "与讲师共同编写一份作业单，再沿用其格式。",
+    "设备照片只在 core 中发送一次。",
+    "先算每人用料，再乘以学员人数。",
+    "练习和考核使用同一份评分表。",
+    "从一开始就收集作品照片用于作品集。"
+  ],
+  "handoff_flow": [
+    "core：课程概况确认后，附到 plan。",
+    "plan：实操顺序转到 job-sheets。",
+    "job-sheets：已练习的工作转到 assessment。",
+    "assessment：已证明的能力附到 job-ready。",
+    "job-ready：用人单位反馈回到 core 和 plan。"
+  ]
+}

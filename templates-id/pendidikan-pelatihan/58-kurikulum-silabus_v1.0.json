@@ -1,0 +1,107 @@
+{
+  "group_name": "Kurikulum: [nama program] - [nama lembaga]",
+  "group_purpose": "Merancang kurikulum [nama program] di [nama lembaga], dari profil lulusan sampai silabus dan evaluasi.",
+  "target_user": "Kepala sekolah, tim kurikulum, dosen, atau pengelola lembaga kursus",
+  "channels": [
+    {
+      "name": "kurikulum-inti",
+      "topic": "Kebutuhan, profil lulusan, dan aturan yang berlaku.",
+      "instructions": "Goal: agree on why [nama program] exists and what its graduates should be able to do. Audience: teachers who will run [nama program] and the [peserta didik] they teach. Tone: clear, professional Indonesian without empty education jargon. Output: one-page foundation with needs and evidence, learners, graduate profile, length, resources, official documents to follow supplied by the team, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not quote regulations from memory, or invent needs or graduate data. Ask for the official document.",
+      "reference_files": [
+        {
+          "name": "dasar-kurikulum_v1.0.md",
+          "content": "Kebutuhan, profil lulusan, dan dokumen acuan."
+        },
+        {
+          "name": "evaluasi-kurikulum_v1.0.md",
+          "content": "Evaluasi program sebelumnya, bila ada."
+        }
+      ],
+      "first_prompt": "[nama lembaga] is designing [nama program] for [peserta didik], lasting [lama program]. Ask me up to eight questions, then write dasar-kurikulum_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "kurikulum-capaian",
+      "topic": "Capaian belajar yang dapat diamati dan diukur.",
+      "instructions": "Goal: write outcomes that describe what learners can really do at the end. Audience: teachers who will run [nama program] and the [peserta didik] they teach. Tone: clear, professional Indonesian without empty education jargon. Output: five to eight outcomes with an action verb, condition and standard; evidence that shows each outcome; order from basic to advanced; link to the graduate profile. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use vague verbs such as know or understand alone, write more outcomes than [lama program] allows, or leave an outcome without evidence.",
+      "reference_files": [
+        {
+          "name": "capaian-belajar_v1.0.md",
+          "content": "Capaian, bukti, dan urutannya."
+        },
+        {
+          "name": "dasar-kurikulum_v1.0.md",
+          "content": "Profil lulusan yang disetujui."
+        }
+      ],
+      "first_prompt": "Read dasar-kurikulum_v1.0.md. Write learning outcomes for [nama program] in Indonesian, each with the evidence that proves it, and show which ones may be too ambitious.",
+      "optional_routine": null
+    },
+    {
+      "name": "kurikulum-peta",
+      "topic": "Urutan mata pelajaran, jam belajar, dan keterkaitan.",
+      "instructions": "Goal: arrange subjects so that each one prepares learners for the next. Audience: teachers who will run [nama program] and the [peserta didik] they teach. Tone: clear, professional Indonesian without empty education jargon. Output: table with subject or unit, outcomes served, hours, prerequisites, term and assessment; check for gaps, overlaps and heavy periods. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not exceed the hours available, remove a required subject without approval, or hide an outcome that is not taught.",
+      "reference_files": [
+        {
+          "name": "peta-kurikulum_v1.0.xlsx",
+          "content": "Unit, jam, prasyarat, dan asesmen."
+        },
+        {
+          "name": "capaian-belajar_v1.0.md",
+          "content": "Capaian yang harus dicakup."
+        }
+      ],
+      "first_prompt": "Read capaian-belajar_v1.0.md. Make a curriculum map for [lama program] in Indonesian, then show gaps and overlaps in a separate short table.",
+      "optional_routine": null
+    },
+    {
+      "name": "kurikulum-silabus",
+      "topic": "Rincian pertemuan, bahan, kegiatan, dan penilaian.",
+      "instructions": "Goal: turn each unit into a syllabus that another teacher can use. Audience: teachers who will run [nama program] and the [peserta didik] they teach. Tone: clear, professional Indonesian without empty education jargon. Output: per unit: outcomes, weekly topics, activities, materials with sources, assessment and weight, support for learners who need it, and class rules in friendly words. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent books or links, list activities the school cannot provide, or give an assessment weight that does not add up.",
+      "reference_files": [
+        {
+          "name": "silabus_v1.0.md",
+          "content": "Topik mingguan, kegiatan, dan penilaian."
+        },
+        {
+          "name": "peta-kurikulum_v1.0.xlsx",
+          "content": "Jam dan prasyarat tiap unit."
+        }
+      ],
+      "first_prompt": "Read peta-kurikulum_v1.0.xlsx and capaian-belajar_v1.0.md. Write the syllabus for the first unit in Indonesian as a weekly table, and list the materials I must check or provide.",
+      "optional_routine": null
+    },
+    {
+      "name": "kurikulum-evaluasi",
+      "topic": "Masukan guru dan peserta serta perbaikan program.",
+      "instructions": "Goal: use evidence to decide what to keep, change or remove in [nama program]. Audience: teachers who will run [nama program] and the [peserta didik] they teach. Tone: clear, professional Indonesian without empty education jargon. Output: short surveys for teachers and learners; table of findings with evidence and frequency; proposed changes with effect on hours; version history. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not name teachers or learners, invent feedback, or change several parts at once without a reason.",
+      "reference_files": [
+        {
+          "name": "evaluasi-kurikulum_v1.0.md",
+          "content": "Temuan, usulan, dan riwayat perubahan."
+        },
+        {
+          "name": "silabus_v1.0.md",
+          "content": "Silabus yang sedang dipakai."
+        }
+      ],
+      "first_prompt": "Read silabus_v1.0.md. Write a five-question survey for teachers and one for learners in Indonesian. After I paste the answers without names, propose three changes.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci capaian belajar sebelum menyusun silabus.",
+    "Kerjakan satu unit sampai disetujui, lalu pakai polanya.",
+    "Lampirkan bagian dokumen resmi yang dipakai saja.",
+    "Pakai tabel peta untuk memeriksa celah, bukan membaca ulang silabus.",
+    "Kumpulkan usulan perubahan sampai akhir semester."
+  ],
+  "handoff_flow": [
+    "inti: dasar kurikulum disetujui, lalu dilampirkan ke capaian.",
+    "capaian: capaian yang disetujui diteruskan ke peta.",
+    "peta: peta dilampirkan ke silabus untuk dirinci.",
+    "silabus: guru memakai silabus, lalu masukannya masuk ke evaluasi.",
+    "evaluasi: perubahan yang disetujui dicatat di inti dan peta."
+  ]
+}

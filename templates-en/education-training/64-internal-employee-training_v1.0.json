@@ -1,0 +1,110 @@
+{
+  "group_name": "Training: [company name] - [training programme name]",
+  "group_purpose": "Design and run [training programme name] for [target employees] at [company name] and measure its benefit.",
+  "target_user": "HR teams, training departments or managers who train their own team",
+  "channels": [
+    {
+      "name": "training-core",
+      "topic": "Work problem, needs and measure of results.",
+      "instructions": "Goal: find out whether training is the right answer and what must change at work. Audience: [target employees] and their managers at [company name]. Tone: practical, respectful English tied to daily work. Output: one-page needs summary with work problem, evidence, causes that training cannot fix, target behaviour, measure, budget owner and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume training solves every problem, name employees who perform badly, or invent performance data.",
+      "reference_files": [
+        {
+          "name": "training-needs_v1.0.md",
+          "content": "Problem, causes and target behaviour."
+        },
+        {
+          "name": "training-evaluation_v1.0.md",
+          "content": "Earlier training results."
+        }
+      ],
+      "first_prompt": "[company name] wants [training programme name] for [target employees]. Ask me up to eight questions about the work problem and evidence, then write training-needs_v1.0.md in English and say honestly whether training is enough.",
+      "optional_routine": null
+    },
+    {
+      "name": "training-programme",
+      "topic": "Goals, learning format, sessions and schedule.",
+      "instructions": "Goal: design a programme that fits work schedules and leads to practice. Audience: [target employees] and their managers at [company name]. Tone: practical, respectful English tied to daily work. Output: goals; session table with activity, minutes, format and trainer; practice at work between sessions; role of the manager; cost items to fill in. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not exceed [time available], plan only lectures, or make company policy.",
+      "reference_files": [
+        {
+          "name": "programme-plan_v1.0.md",
+          "content": "Goals, sessions, practice and manager's role."
+        },
+        {
+          "name": "training-needs_v1.0.md",
+          "content": "Behaviour to change."
+        }
+      ],
+      "first_prompt": "Read training-needs_v1.0.md. Design [training programme name] in English for [time available], with practice at work and a clear role for managers. Offer one shorter alternative.",
+      "optional_routine": null
+    },
+    {
+      "name": "training-materials",
+      "topic": "Slides, case studies, exercises and job aids.",
+      "instructions": "Goal: make materials that use real situations at [company name]. Audience: [target employees] and their managers at [company name]. Tone: practical, respectful English tied to daily work. Output: slide outline, two case studies with changed names, exercise with answer notes, one-page job aid, and trainer's guide. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not include confidential data, customers or real employees, copy paid materials, or state legal duties without a source checked by the company.",
+      "reference_files": [
+        {
+          "name": "training-materials_v1.0.md",
+          "content": "Slide outline, cases and guides."
+        },
+        {
+          "name": "programme-plan_v1.0.md",
+          "content": "Goal of each session."
+        }
+      ],
+      "first_prompt": "Read programme-plan_v1.0.md. Make the materials for session 1 in English: slide outline, one case from our daily work, an exercise and a one-page job aid.",
+      "optional_routine": null
+    },
+    {
+      "name": "training-delivery",
+      "topic": "Invitations, participants, room and task list.",
+      "instructions": "Goal: make every session ready on time and easy to join. Audience: [target employees] and their managers at [company name]. Tone: practical, respectful English tied to daily work. Output: task table with due date and person in charge; invitation, reminder and follow-up message; checklist for room or online meeting; attendance as numbers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, book rooms, make attendance public, or share a participant's test result with others.",
+      "reference_files": [
+        {
+          "name": "delivery-plan_v1.0.xlsx",
+          "content": "Tasks, due dates and status."
+        },
+        {
+          "name": "programme-plan_v1.0.md",
+          "content": "Session schedule."
+        }
+      ],
+      "first_prompt": "Read programme-plan_v1.0.md. Make a delivery checklist and three messages for [target employees] in English: invitation, reminder and follow-up with one practice task.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00, while the programme is running",
+        "prompt": "Read the latest delivery-plan file. List in English this week's sessions, tasks not yet done and what the trainer needs. Do not send invitations."
+      }
+    },
+    {
+      "name": "training-evaluation",
+      "topic": "Participants' opinions, skills and change at work.",
+      "instructions": "Goal: check whether people use what they learned. Audience: [target employees] and their managers at [company name]. Tone: practical, respectful English tied to daily work. Output: short survey; skill check before and after; question list for managers after 30 days; one-page report with result against measure and next step. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim financial benefit without data, publish individual scores, or judge the training by satisfaction alone.",
+      "reference_files": [
+        {
+          "name": "training-evaluation_v1.0.md",
+          "content": "Opinions, test results and changes at work."
+        },
+        {
+          "name": "training-needs_v1.0.md",
+          "content": "Agreed measure."
+        }
+      ],
+      "first_prompt": "Read training-needs_v1.0.md and programme-plan_v1.0.md. Make a survey, a skill check and five questions for managers in English. Then use the summary I paste to write a one-page evaluation.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Make sure training can really solve the problem.",
+    "Design one session until approved before making the rest.",
+    "Use one case study for several exercises.",
+    "Paste a survey summary, not every answer.",
+    "Reuse job aids for onboarding as well."
+  ],
+  "handoff_flow": [
+    "core: the needs are approved, then attached to programme.",
+    "programme: the session design goes to materials.",
+    "materials: approved materials are prepared in delivery.",
+    "delivery: the team runs the sessions, then results go to evaluation.",
+    "evaluation: findings are recorded in core for the next programme."
+  ]
+}

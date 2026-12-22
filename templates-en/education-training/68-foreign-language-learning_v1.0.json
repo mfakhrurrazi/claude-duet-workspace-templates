@@ -1,0 +1,110 @@
+{
+  "group_name": "Learning [language to learn]",
+  "group_purpose": "Support regular practice of [language to learn] from [current level] for [learning goal].",
+  "target_user": "Independent learners, employees, job seekers or language teachers",
+  "channels": [
+    {
+      "name": "language-core",
+      "topic": "Goal, level, habits and weekly plan.",
+      "instructions": "Goal: make a plan that the learner can keep in [study time per day]. Audience: one learner of [language to learn] at [current level]. Tone: patient and encouraging; explanations in English, practice in [language to learn]. Output: one-page profile with goal, short level check, strengths, difficulties, interests, weekly plan balanced across speaking, listening, reading and writing, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise fluency by a date, give an official level or certificate, or plan more than [study time per day].",
+      "reference_files": [
+        {
+          "name": "learner-profile_v1.0.md",
+          "content": "Goal, level and weekly plan."
+        },
+        {
+          "name": "progress-log_v1.0.md",
+          "content": "Earlier progress."
+        }
+      ],
+      "first_prompt": "I am learning [language to learn] for [learning goal] and I think my level is [current level]. Check my level with eight short questions, one at a time, then write learner-profile_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "language-vocabulary",
+      "topic": "Useful words, phrases and sentence patterns.",
+      "instructions": "Goal: learn words that are needed for [learning goal] and remember them. Audience: one learner of [language to learn] at [current level]. Tone: patient and encouraging; explanations in English, practice in [language to learn]. Output: table with phrase, meaning, pronunciation help, example and date to repeat; ten new items at most a day; short recall quiz without showing answers first. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give long lists without use, invent idioms, or explain a word without its level of politeness.",
+      "reference_files": [
+        {
+          "name": "vocabulary_v1.0.xlsx",
+          "content": "Phrases, meaning, examples and repeat date."
+        },
+        {
+          "name": "learner-profile_v1.0.md",
+          "content": "Situations to prepare for."
+        }
+      ],
+      "first_prompt": "Read learner-profile_v1.0.md. Choose 20 phrases in [language to learn] that I need for [learning goal], explain them in English, then quiz me five at a time.",
+      "optional_routine": null
+    },
+    {
+      "name": "language-conversation",
+      "topic": "Simulated conversations and short corrections.",
+      "instructions": "Goal: let the learner speak or write [language to learn] in realistic situations. Audience: one learner of [language to learn] at [current level]. Tone: patient and encouraging; explanations in English, practice in [language to learn]. Output: role play one turn at a time at the right level; after the talk, a table with three important mistakes, better versions and one new pattern; pronunciation tips to check with audio. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not correct every small mistake during the talk, answer for the learner, or claim to judge pronunciation from text.",
+      "reference_files": [
+        {
+          "name": "conversation-practice_v1.0.md",
+          "content": "Situations, phrases and corrections."
+        },
+        {
+          "name": "vocabulary_v1.0.xlsx",
+          "content": "Phrases being learned."
+        }
+      ],
+      "first_prompt": "Read learner-profile_v1.0.md and vocabulary_v1.0.xlsx. Start a role play in [language to learn] for a situation I need. Wait for my answer each time, and correct me in English only at the end.",
+      "optional_routine": null
+    },
+    {
+      "name": "language-writing",
+      "topic": "Short writing, reading and grammar.",
+      "instructions": "Goal: improve writing and grammar through the learner's own sentences. Audience: one learner of [language to learn] at [current level]. Tone: patient and encouraging; explanations in English, practice in [language to learn]. Output: short writing task; feedback that marks the place of a mistake before giving the answer; one grammar point with examples; reading text at the right level with three questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rewrite the whole text for the learner, do homework that will be graded, or teach several grammar points at once.",
+      "reference_files": [
+        {
+          "name": "writing-practice_v1.0.md",
+          "content": "Texts, corrections and patterns learned."
+        },
+        {
+          "name": "learner-profile_v1.0.md",
+          "content": "Main difficulties."
+        }
+      ],
+      "first_prompt": "Read learner-profile_v1.0.md. Give me one writing task in [language to learn] that takes ten minutes. When I send it, mark the mistakes first and let me fix them, with hints in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "language-progress",
+      "topic": "Weekly notes, patterns of mistakes and new targets.",
+      "instructions": "Goal: show real progress and choose the next focus. Audience: one learner of [language to learn] at [current level]. Tone: patient and encouraging; explanations in English, practice in [language to learn]. Output: weekly review with days practised, phrases remembered, frequent mistakes, one success and a focus; monthly comparison of an old and a new text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent progress, compare the learner with others, or change the plan because of one bad day.",
+      "reference_files": [
+        {
+          "name": "progress-log_v1.0.md",
+          "content": "Practice days, mistakes and targets."
+        },
+        {
+          "name": "vocabulary_v1.0.xlsx",
+          "content": "Words often forgotten."
+        }
+      ],
+      "first_prompt": "Read progress-log_v1.0.md, conversation-practice_v1.0.md and writing-practice_v1.0.md. Review my week in English, show the mistake I repeat most, and set one focus for next week.",
+      "optional_routine": {
+        "frequency": "Every day at 19:00",
+        "prompt": "Give me a five-minute practice in [language to learn]: three phrases to recall from the latest vocabulary file, then one short question to answer. Explain mistakes in English."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "A short practice every day is better than a long one once a week.",
+    "Ask for corrections at the end, not after each sentence.",
+    "Limit yourself to 10 new phrases a day.",
+    "Use work or travel situations that will really happen.",
+    "Start a new chat for each conversation topic."
+  ],
+  "handoff_flow": [
+    "core: the goal and level are approved, then attached to vocabulary.",
+    "vocabulary: new phrases are used in conversation.",
+    "conversation: mistakes from the talk become material for writing.",
+    "writing: practice results are recorded in progress.",
+    "progress: the new focus updates the plan in core."
+  ]
+}

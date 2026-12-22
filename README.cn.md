@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md) | **简体中文**
 
-AiCI 制作的五十七个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
+AiCI 制作的七十三个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。各文件夹内的模板按工作类型分组。三个版本的编号和结构相同。
 
@@ -99,6 +99,22 @@ AiCI 制作的五十七个 Claude Duet 频道组模板，提供印尼语、英�
 | 3 | [学生研究 / 毕业论文](templates-cn/教育培训/3-学生研究与论文_v1.0.json) | 本科生、硕士生或博士生 | core、sources、method、manuscript、revisions |
 | 10 | [学习与备考](templates-cn/教育培训/10-学习与备考_v1.0.json) | 中小学生、大学生，或参加入学考试和资格认证考试的人 | core、schedule、summaries、practice、review |
 | 11 | [教师与教学资料](templates-cn/教育培训/11-教师与教学资料_v1.0.json) | 学校教师或课外辅导老师 | core、lesson-modules、questions、assessment、parent-updates |
+| 57 | [题库与测评](templates-cn/教育培训/57-题库与测评_v1.0.json) | 教师团队、命题人员或考试组织者 | core、blueprint、writing、review、analysis |
+| 58 | [课程与教学大纲](templates-cn/教育培训/58-课程与教学大纲_v1.0.json) | 校长、课程团队、大学教师或培训机构负责人 | core、outcomes、map、syllabus、evaluation |
+| 59 | [互动教学媒体](templates-cn/教育培训/59-互动教学媒体_v1.0.json) | 教师、教学媒体开发者或教育专业学生 | core、design、content、building、trial |
+| 60 | [学校行政](templates-cn/教育培训/60-学校行政_v1.0.json) | 校长、行政人员或承担行政工作的教师 | core、calendar、letters、meetings、reports |
+| 61 | [课堂行动研究](templates-cn/教育培训/61-课堂行动研究_v1.0.json) | 教师、校长或师范生 | core、references、action、data、report |
+| 62 | [在线课程](templates-cn/教育培训/62-在线课程_v1.0.json) | 制作自学课程的教师、专家或机构 | core、modules、scripts、tasks、support |
+| 63 | [学校信息与招生](templates-cn/教育培训/63-学校信息与招生_v1.0.json) | 招生委员会、学校宣传人员或教育机构管理者 | core、information、publicity、service、summary |
+| 64 | [企业内部培训](templates-cn/教育培训/64-企业内部培训_v1.0.json) | 人力资源团队、培训部门或自行培训团队的经理 | core、programme、materials、delivery、evaluation |
+| 65 | [领导力与软技能](templates-cn/教育培训/65-领导力与软技能_v1.0.json) | 培训师、教练、经理或组织负责人 | core、modules、role-play、practice、review |
+| 66 | [数字与 AI 素养](templates-cn/教育培训/66-数字与AI素养_v1.0.json) | 教授 AI 使用的培训师、教师、志愿者或机构 | core、sessions、exercises、safety、evaluation |
+| 67 | [职业技能课程](templates-cn/教育培训/67-职业技能课程_v1.0.json) | 培训机构、技能讲师或培训中心 | core、plan、job-sheets、assessment、job-ready |
+| 68 | [外语学习](templates-cn/教育培训/68-外语学习_v1.0.json) | 自学者、职场人士、求职者或语言教师 | core、vocabulary、conversation、writing、progress |
+| 69 | [学术论文与期刊发表](templates-cn/教育培训/69-学术论文发表_v1.0.json) | 大学教师、研究人员或研究生 | core、literature、manuscript、journal、revision |
+| 70 | [奖学金与深造](templates-cn/教育培训/70-奖学金与深造_v1.0.json) | 希望继续深造的学生、职场人士或教师 | core、options、documents、essays、interview |
+| 71 | [家教与课外辅导](templates-cn/教育培训/71-家教与课外辅导_v1.0.json) | 家教、大学生辅导老师或小型辅导机构负责人 | core、diagnosis、lessons、practice、reports |
+| 72 | [居家学习与在家教育](templates-cn/教育培训/72-居家学习与在家教育_v1.0.json) | 家长、监护人或在家教育社群 | core、plan、activities、portfolio、review |
 
 ### [技术](templates-cn/技术)
 

@@ -1,0 +1,110 @@
+{
+  "group_name": "Administrasi: [nama sekolah] - [tahun ajaran]",
+  "group_purpose": "Merapikan surat, rapat, program kerja, dan laporan [nama sekolah] selama tahun ajaran [tahun ajaran].",
+  "target_user": "Kepala sekolah, tata usaha, atau guru yang mendapat tugas administrasi",
+  "channels": [
+    {
+      "name": "sekolah-inti",
+      "topic": "Struktur, tugas, format dokumen, dan kerahasiaan.",
+      "instructions": "Goal: record how [nama sekolah] works so that every document follows the same rules. Audience: teachers, staff, parents and officials who read documents from [nama sekolah]. Tone: polite, formal Indonesian that stays short and clear. Output: one-page profile with roles without personal data, letter format and numbering, approval steps, storage folders, confidentiality rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent official numbers or rules, store identity numbers, health data or grades here, or sign on anyone's behalf.",
+      "reference_files": [
+        {
+          "name": "profil-administrasi_v1.0.md",
+          "content": "Peran, format, penomoran, dan alur persetujuan."
+        },
+        {
+          "name": "kalender-sekolah_v1.0.xlsx",
+          "content": "Kalender yang sedang berlaku."
+        }
+      ],
+      "first_prompt": "Help me organise the administration of [nama sekolah]. Ask me up to seven questions about roles, letter format and approvals, then write profil-administrasi_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "sekolah-kalender",
+      "topic": "Program kerja, tenggat, dan penanggung jawab.",
+      "instructions": "Goal: keep the year's activities and reporting deadlines in one place. Audience: teachers, staff, parents and officials who read documents from [nama sekolah]. Tone: polite, formal Indonesian that stays short and clear. Output: calendar table with date, activity, person in charge by role, preparation start, document needed and status; warnings for clashes and busy weeks. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess official holidays or reporting dates, or change a date without approval. Ask for the official calendar.",
+      "reference_files": [
+        {
+          "name": "kalender-sekolah_v1.0.xlsx",
+          "content": "Tanggal, kegiatan, peran, dan status."
+        },
+        {
+          "name": "profil-administrasi_v1.0.md",
+          "content": "Peran dan alur persetujuan."
+        }
+      ],
+      "first_prompt": "Read profil-administrasi_v1.0.md. I will paste our plans and the official calendar for [tahun ajaran]. Combine them in an Indonesian table and show clashes and weeks with too much work.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 07.00",
+        "prompt": "Read the latest kalender-sekolah file. List in Indonesian this week's activities, deadlines in the next 14 days and documents not yet ready. Do not send any letter."
+      }
+    },
+    {
+      "name": "sekolah-surat",
+      "topic": "Undangan, pemberitahuan, permohonan, dan balasan.",
+      "instructions": "Goal: draft letters that are correct, polite and ready for [jabatan penanda tangan] to check. Audience: teachers, staff, parents and officials who read documents from [nama sekolah]. Tone: polite, formal Indonesian that stays short and clear. Output: letter in the school's format with placeholders for number, date and signature; short message version for chat; reusable pattern for similar letters. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent a letter number, decree or legal basis, send letters, or include more personal data than needed.",
+      "reference_files": [
+        {
+          "name": "arsip-surat_v1.0.md",
+          "content": "Pola surat dan daftar nomor."
+        },
+        {
+          "name": "profil-administrasi_v1.0.md",
+          "content": "Format dan penanda tangan."
+        }
+      ],
+      "first_prompt": "Read profil-administrasi_v1.0.md. Draft a letter in Indonesian to parents about [nama kegiatan], to be signed by [jabatan penanda tangan], plus a short chat version. Leave unknown details in brackets.",
+      "optional_routine": null
+    },
+    {
+      "name": "sekolah-rapat",
+      "topic": "Agenda, notulen, dan tindak lanjut keputusan.",
+      "instructions": "Goal: make meetings short and their decisions easy to follow. Audience: teachers, staff, parents and officials who read documents from [nama sekolah]. Tone: polite, formal Indonesian that stays short and clear. Output: agenda with time and purpose; minutes with decisions, task, person in charge by role and due date; list of unfinished tasks from earlier meetings. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not record private opinions about people, invent a decision, or treat a discussion as an agreement.",
+      "reference_files": [
+        {
+          "name": "notulen_v1.0.md",
+          "content": "Agenda, keputusan, tugas, dan tenggat."
+        },
+        {
+          "name": "kalender-sekolah_v1.0.xlsx",
+          "content": "Kegiatan yang akan dibahas."
+        }
+      ],
+      "first_prompt": "I will paste rough notes from our teachers' meeting. Write tidy minutes in Indonesian with a task table, and list anything that was not clearly decided.",
+      "optional_routine": null
+    },
+    {
+      "name": "sekolah-laporan",
+      "topic": "Laporan kegiatan, lampiran, dan evaluasi program.",
+      "instructions": "Goal: write honest reports that are easy to check. Audience: teachers, staff, parents and officials who read documents from [nama sekolah]. Tone: polite, formal Indonesian that stays short and clear. Output: report with background, activity, participants in numbers, result, budget table from real receipts, problems, suggestions and a list of attachments. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, attendance or photos, change a spending figure, or hide a difference between plan and result.",
+      "reference_files": [
+        {
+          "name": "laporan-kegiatan_v1.0.md",
+          "content": "Kegiatan, hasil, biaya, dan lampiran."
+        },
+        {
+          "name": "notulen_v1.0.md",
+          "content": "Keputusan yang terkait."
+        }
+      ],
+      "first_prompt": "Read kalender-sekolah_v1.0.xlsx. Write a report on [nama kegiatan] in Indonesian from the notes and figures I paste. Add up the costs and show every number that does not match.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Isi format surat sekali di inti, lalu rujuk filenya.",
+    "Simpan pola surat yang sering dipakai.",
+    "Tempel catatan rapat mentah segera setelah rapat.",
+    "Ganti nama siswa dengan jumlah atau kode.",
+    "Perbarui satu kalender untuk semua bagian."
+  ],
+  "handoff_flow": [
+    "inti: format dan peran disetujui, lalu dilampirkan ke semua channel.",
+    "kalender: kegiatan dari kalender menjadi bahan surat dan rapat.",
+    "surat: surat diperiksa dan ditandatangani, lalu dikirim oleh sekolah.",
+    "rapat: keputusan rapat memperbarui kalender.",
+    "laporan: hasil kegiatan ditulis di laporan dan pelajarannya dicatat di inti."
+  ]
+}

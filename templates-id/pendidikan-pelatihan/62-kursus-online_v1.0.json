@@ -1,0 +1,110 @@
+{
+  "group_name": "Kursus: [judul kursus]",
+  "group_purpose": "Membuat kursus online [judul kursus] untuk [calon peserta], dari rancangan sampai pendampingan peserta.",
+  "target_user": "Pengajar, pakar, atau lembaga yang membuat kelas belajar mandiri",
+  "channels": [
+    {
+      "name": "kursus-inti",
+      "topic": "Janji kursus, peserta, hasil akhir, dan syarat awal.",
+      "instructions": "Goal: agree on the change learners will see in themselves after [judul kursus]. Audience: [calon peserta] who study alone and may be busy. Tone: warm, encouraging Indonesian, as if speaking to one person. Output: one-page design with learner, starting level, one final project, promise, study time, what is not covered and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise a job, income or certificate that is not confirmed, or cover everything the expert knows.",
+      "reference_files": [
+        {
+          "name": "rancangan-kursus_v1.0.md",
+          "content": "Peserta, janji, proyek akhir, dan batas isi."
+        },
+        {
+          "name": "perkembangan-peserta_v1.0.xlsx",
+          "content": "Hasil kelas sebelumnya tanpa nama."
+        }
+      ],
+      "first_prompt": "I want to make [judul kursus] for [calon peserta], about [lama belajar] of study. Ask me up to seven questions, then write rancangan-kursus_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "kursus-modul",
+      "topic": "Urutan modul, tujuan, dan ukuran tiap pelajaran.",
+      "instructions": "Goal: divide the course into small steps that lead to the final project. Audience: [calon peserta] who study alone and may be busy. Tone: warm, encouraging Indonesian, as if speaking to one person. Output: outline table with module, lesson, goal, type, minutes, task and material; check that every lesson helps the project; free sample lesson. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not make lessons longer than needed, add modules for completeness only, or exceed [lama belajar].",
+      "reference_files": [
+        {
+          "name": "kerangka-modul_v1.0.md",
+          "content": "Modul, tujuan, durasi, dan tugas."
+        },
+        {
+          "name": "rancangan-kursus_v1.0.md",
+          "content": "Proyek akhir dan peserta."
+        }
+      ],
+      "first_prompt": "Read rancangan-kursus_v1.0.md. Make the module outline in Indonesian, starting from the final project and working backwards, then tell me what to leave out.",
+      "optional_routine": null
+    },
+    {
+      "name": "kursus-naskah",
+      "topic": "Naskah video, slide, dan lembar pendukung.",
+      "instructions": "Goal: write lessons that explain one idea at a time with a real example. Audience: [calon peserta] who study alone and may be busy. Tone: warm, encouraging Indonesian, as if speaking to one person. Output: per lesson: opening question, explanation, example, what appears on screen, summary and next step; one-page handout; places where the expert must add experience. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent the expert's stories or results, use materials without permission, or fill a video by reading slides aloud.",
+      "reference_files": [
+        {
+          "name": "naskah-video_v1.0.md",
+          "content": "Teks bicara, layar, dan contoh."
+        },
+        {
+          "name": "kerangka-modul_v1.0.md",
+          "content": "Tujuan dan durasi pelajaran."
+        }
+      ],
+      "first_prompt": "Read kerangka-modul_v1.0.md. Write the script of the first lesson in Indonesian, no longer than planned, and mark where I should add my own example.",
+      "optional_routine": null
+    },
+    {
+      "name": "kursus-tugas",
+      "topic": "Kuis, latihan, proyek, dan umpan balik.",
+      "instructions": "Goal: make learners practise and know whether they are ready to continue. Audience: [calon peserta] who study alone and may be busy. Tone: warm, encouraging Indonesian, as if speaking to one person. Output: quiz with explained answers; exercise with an example of good work; project rubric; feedback patterns; settings to prepare in [platform kursus]. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not test details that were not taught, give feedback without a next step, or assume functions of [platform kursus] without asking.",
+      "reference_files": [
+        {
+          "name": "tugas-dan-kuis_v1.0.md",
+          "content": "Kuis, latihan, dan rubrik proyek."
+        },
+        {
+          "name": "naskah-video_v1.0.md",
+          "content": "Isi yang sudah diajarkan."
+        }
+      ],
+      "first_prompt": "Read naskah-video_v1.0.md and kerangka-modul_v1.0.md. Make a short quiz, one exercise and a rubric for module 1 in Indonesian, with explanations for every answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "kursus-pendampingan",
+      "topic": "Pertanyaan peserta, pengingat, dan perbaikan kursus.",
+      "instructions": "Goal: help learners finish and use their difficulties to improve the course. Audience: [calon peserta] who study alone and may be busy. Tone: warm, encouraging Indonesian, as if speaking to one person. Output: welcome message, weekly reminder, FAQ; table with lesson, number who stopped and likely reason; three improvements in order of effect. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send messages, share a learner's data or work without permission, or blame learners who stop.",
+      "reference_files": [
+        {
+          "name": "perkembangan-peserta_v1.0.xlsx",
+          "content": "Penyelesaian tiap pelajaran tanpa nama."
+        },
+        {
+          "name": "tugas-dan-kuis_v1.0.md",
+          "content": "Bagian yang sering salah."
+        }
+      ],
+      "first_prompt": "Read perkembangan-peserta_v1.0.xlsx. Show in Indonesian where learners stop most often, explain what we know and do not know, then draft a friendly reminder and one improvement.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00, selama kelas berjalan",
+        "prompt": "Read the latest perkembangan-peserta file. Summarise progress in Indonesian in at most six lines and draft one reminder for learners who are behind. Do not send it."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tentukan proyek akhir dulu, lalu buang pelajaran yang tidak mendukungnya.",
+    "Uji satu modul ke beberapa orang sebelum membuat semuanya.",
+    "Minta naskah per pelajaran, bukan seluruh kursus.",
+    "Pakai satu pola susunan untuk semua video.",
+    "Jadikan pertanyaan peserta sebagai tanya jawab tetap."
+  ],
+  "handoff_flow": [
+    "inti: rancangan disetujui, lalu dilampirkan ke modul.",
+    "modul: kerangka modul diteruskan ke naskah.",
+    "naskah: naskah yang selesai dilampirkan ke tugas.",
+    "tugas: pengajar merekam dan membuka kelas, lalu peserta dibantu di pendampingan.",
+    "pendampingan: kesulitan peserta kembali ke modul dan inti."
+  ]
+}

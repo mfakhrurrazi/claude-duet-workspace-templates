@@ -1,0 +1,110 @@
+{
+  "group_name": "奖学金：[奖学金名称] - [学位和专业]",
+  "group_purpose": "准备[奖学金名称]申请以攻读[学位和专业]，从择校到面试。",
+  "target_user": "希望继续深造的学生、职场人士或教师",
+  "channels": [
+    {
+      "name": "scholarship-core",
+      "topic": "学习目标、经历、优势和不足。",
+      "instructions": "Goal: understand why the applicant wants to study and what evidence supports it. Audience: scholarship and university selection committees. Tone: sincere, confident Simplified Chinese in the applicant's own voice; use the application language for final texts. Output: one-page profile with goal, true experiences with results, strengths, gaps to explain, plans after study and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent achievements, organisations or hardship, promise acceptance, or store identity numbers here.",
+      "reference_files": [
+        {
+          "name": "applicant-profile_v1.0.md",
+          "content": "目标、经历和毕业后计划。"
+        },
+        {
+          "name": "essays_v1.0.md",
+          "content": "以往文书（如有）。"
+        }
+      ],
+      "first_prompt": "I want to apply for [奖学金名称] to study [学位和专业]. Interview me with up to eight questions, one at a time, then write applicant-profile_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "scholarship-options",
+      "topic": "大学、专业、要求和匹配度。",
+      "instructions": "Goal: choose universities and scholarships that fit the applicant and are officially open. Audience: scholarship and university selection committees. Tone: sincere, confident Simplified Chinese in the applicant's own voice; use the application language for final texts. Output: comparison table with course, fit with goal, requirements, closing date, costs and official link with the date checked; one ambitious, one realistic and one safe choice. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state requirements or dates from memory, use unofficial blogs as the only source, or hide that the applicant does not meet a requirement.",
+      "reference_files": [
+        {
+          "name": "university-options_v1.0.xlsx",
+          "content": "要求、日期和官方链接。"
+        },
+        {
+          "name": "applicant-profile_v1.0.md",
+          "content": "申请人目标和优势。"
+        }
+      ],
+      "first_prompt": "Read applicant-profile_v1.0.md. Check the official pages of [奖学金名称] and suggest three universities in [目标国家] in an Simplified Chinese table, with links and requirements I do not meet yet.",
+      "optional_routine": null
+    },
+    {
+      "name": "scholarship-documents",
+      "topic": "文件、推荐信、考试和截止日期。",
+      "instructions": "Goal: make sure every document is ready well before [截止日期]. Audience: scholarship and university selection committees. Tone: sincere, confident Simplified Chinese in the applicant's own voice; use the application language for final texts. Output: table with document, official requirement, who provides it, due date and status; request for a recommendation letter with facts for the writer; weekly plan. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write a recommendation in someone's name without their agreement, change a document, or ask for scans with identity numbers.",
+      "reference_files": [
+        {
+          "name": "document-list_v1.0.xlsx",
+          "content": "文件、提供者、截止日期和状态。"
+        },
+        {
+          "name": "university-options_v1.0.xlsx",
+          "content": "所选方案的要求。"
+        }
+      ],
+      "first_prompt": "Read university-options_v1.0.xlsx. Make a document plan in Simplified Chinese that finishes one week before [截止日期], and draft a polite request for a recommendation letter.",
+      "optional_routine": {
+        "frequency": "每周日 19:00",
+        "prompt": "Read the latest document-list file. List in Simplified Chinese the documents due soon, those waiting for other people and the most important task this week. Do not contact anyone."
+      }
+    },
+    {
+      "name": "scholarship-essays",
+      "topic": "动机、学习计划和贡献。",
+      "instructions": "Goal: help the applicant write essays that only they could have written. Audience: scholarship and university selection committees. Tone: sincere, confident Simplified Chinese in the applicant's own voice; use the application language for final texts. Output: analysis of the question; outline built from true stories; feedback on the draft with reasons; check of word limit and links between past, study and plans. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write the whole essay in the applicant's place, invent a story, use empty praise, or copy a sample essay.",
+      "reference_files": [
+        {
+          "name": "essays_v1.0.md",
+          "content": "题目、提纲和草稿。"
+        },
+        {
+          "name": "applicant-profile_v1.0.md",
+          "content": "真实经历和依据。"
+        }
+      ],
+      "first_prompt": "Read applicant-profile_v1.0.md. I will paste the essay question. Explain in Simplified Chinese what the committee wants to know, then ask me for the stories we need before making an outline.",
+      "optional_routine": null
+    },
+    {
+      "name": "scholarship-interview",
+      "topic": "回答练习、反馈和最后准备。",
+      "instructions": "Goal: prepare honest, clear answers that match the application. Audience: scholarship and university selection committees. Tone: sincere, confident Simplified Chinese in the applicant's own voice; use the application language for final texts. Output: likely questions grouped by theme; mock interview one question at a time; feedback on content, example and length; short list of facts to remember. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not prepare false answers, claim to know the real questions, or make the applicant memorise long speeches.",
+      "reference_files": [
+        {
+          "name": "interview-practice_v1.0.md",
+          "content": "问题、回答笔记和改进。"
+        },
+        {
+          "name": "essays_v1.0.md",
+          "content": "可能被追问的内容。"
+        }
+      ],
+      "first_prompt": "Read applicant-profile_v1.0.md and essays_v1.0.md. Interview me for [奖学金名称] one question at a time. After five questions, give me feedback in Simplified Chinese with two strengths and two improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "一次完善个人资料，用于多个奖学金申请。",
+    "选择前先查看官方页面，确保要求准确。",
+    "按段落征求反馈，不要重写全文。",
+    "把经历和依据保存在一份简短清单中。",
+    "每次练习五个问题。"
+  ],
+  "handoff_flow": [
+    "core：个人资料确认后，附到 options。",
+    "options：根据选定的大学和奖学金确定 documents 的清单。",
+    "documents：文件时间表为 essays 确定截止日期。",
+    "essays：申请人提交文书和文件，然后用于 interview。",
+    "interview：结果和经验记录到 core，供下次申请使用。"
+  ]
+}

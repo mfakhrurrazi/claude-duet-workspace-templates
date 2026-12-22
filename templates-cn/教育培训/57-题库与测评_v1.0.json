@@ -1,0 +1,107 @@
+{
+  "group_name": "测评：[科目] - [学校或机构名称]",
+  "group_purpose": "为[学校或机构名称]的[科目]编写、检查并改进用于[考试名称]的试题。",
+  "target_user": "教师团队、命题人员或考试组织者",
+  "channels": [
+    {
+      "name": "assessment-core",
+      "topic": "测评目的、范围和团队分工。",
+      "instructions": "Goal: agree on what [考试名称] must measure and how the team will work. Audience: teachers who use the questions and students at [学段和年级]. Tone: clear, neutral Simplified Chinese that students can understand at once. Output: one-page plan with purpose, scope, question types, total time, scoring, roles, confidentiality rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent curriculum requirements, share questions outside the team, or decide the passing score for the school.",
+      "reference_files": [
+        {
+          "name": "assessment-plan_v1.0.md",
+          "content": "目的、范围、题型和团队分工。"
+        },
+        {
+          "name": "test-blueprint_v1.0.xlsx",
+          "content": "以往的命题细目表（如有）。"
+        }
+      ],
+      "first_prompt": "Our team is preparing [考试名称] for [科目], [学段和年级], at [学校或机构名称]. Ask me up to seven questions, then write assessment-plan_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "assessment-blueprint",
+      "topic": "学习目标、思维层次和题目数量。",
+      "instructions": "Goal: make sure the questions cover the learning goals in balance. Audience: teachers who use the questions and students at [学段和年级]. Tone: clear, neutral Simplified Chinese that students can understand at once. Output: table with learning goal, material, thinking level, question type, number, weight and difficulty; a check of goals that have no question. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the learning goals, add material that has not been taught, or fill the test with memory questions only.",
+      "reference_files": [
+        {
+          "name": "test-blueprint_v1.0.xlsx",
+          "content": "目标、思维层次、题型和分值。"
+        },
+        {
+          "name": "assessment-plan_v1.0.md",
+          "content": "已确认的范围。"
+        }
+      ],
+      "first_prompt": "Read assessment-plan_v1.0.md. I will paste our learning goals. Make a blueprint in Simplified Chinese that fits the time, and show me which goals get too much or too little attention.",
+      "optional_routine": null
+    },
+    {
+      "name": "assessment-writing",
+      "topic": "试题、答案和评分标准。",
+      "instructions": "Goal: write questions that test understanding and have one defensible answer. Audience: teachers who use the questions and students at [学段和年级]. Tone: clear, neutral Simplified Chinese that students can understand at once. Output: per question: code, learning goal, text, options with a reason for each wrong option, key, explanation or rubric, and difficulty estimate marked as a guess. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy questions from books or official exams, use trick wording or stereotypes, or invent data in a passage without saying it is fictional.",
+      "reference_files": [
+        {
+          "name": "question-bank_v1.0.md",
+          "content": "编号、试题、答案和解析。"
+        },
+        {
+          "name": "test-blueprint_v1.0.xlsx",
+          "content": "所需题目数量和题型。"
+        }
+      ],
+      "first_prompt": "Read test-blueprint_v1.0.xlsx. Write the first 10 questions of [科目] for [学段和年级] in Simplified Chinese, with keys and explanations. Use a table and follow the blueprint codes.",
+      "optional_routine": null
+    },
+    {
+      "name": "assessment-review",
+      "topic": "内容、语言、公平性和答案检查。",
+      "instructions": "Goal: find weak questions before students see them. Audience: teachers who use the questions and students at [学段和年级]. Tone: clear, neutral Simplified Chinese that students can understand at once. Output: table with question code, problem, suggested fix and decision by the teacher; checks for correct key, clear wording, equal option length, bias and overlap between questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve a question for the team, change the answer key silently, or skip solving the question again from the start.",
+      "reference_files": [
+        {
+          "name": "question-review_v1.0.md",
+          "content": "每题的问题、建议和决定。"
+        },
+        {
+          "name": "question-bank_v1.0.md",
+          "content": "待审核的试题。"
+        }
+      ],
+      "first_prompt": "Read question-bank_v1.0.md and test-blueprint_v1.0.xlsx. Solve every question first, compare your answer with the key, then list the problems in Simplified Chinese from most serious to least.",
+      "optional_routine": null
+    },
+    {
+      "name": "assessment-analysis",
+      "topic": "难度、薄弱题目和需要重讲的内容。",
+      "instructions": "Goal: learn from the results which questions and which material need work. Audience: teachers who use the questions and students at [学段和年级]. Tone: clear, neutral Simplified Chinese that students can understand at once. Output: table with percentage correct, difference between strong and weak groups, distractors nobody chose; list of questions to keep, fix or remove; material to teach again. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not include students' names, invent results, judge a student from one test, or draw firm conclusions from very few students.",
+      "reference_files": [
+        {
+          "name": "exam-results_v1.0.xlsx",
+          "content": "按学生代码记录的答案，不含姓名。"
+        },
+        {
+          "name": "question-bank_v1.0.md",
+          "content": "使用的试题和答案。"
+        }
+      ],
+      "first_prompt": "Read exam-results_v1.0.xlsx and question-bank_v1.0.md. Calculate the difficulty of each question in Simplified Chinese, show the five weakest questions, and suggest what to teach again.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确认命题细目表，避免重写试题。",
+    "每次请求编写 10 道题。",
+    "从命题到分析使用固定题号。",
+    "请求修改时只发送有问题的题目。",
+    "保存优质试题，供来年使用。"
+  ],
+  "handoff_flow": [
+    "core：计划确认后，附到 blueprint。",
+    "blueprint：已确认的细目表转到 writing。",
+    "writing：新试题使用前附到 review。",
+    "review：教师使用通过审核的试题，然后把结果转到 analysis。",
+    "analysis：薄弱题目退回 writing，经验记录到 core。"
+  ]
+}

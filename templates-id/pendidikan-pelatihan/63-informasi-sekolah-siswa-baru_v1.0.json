@@ -1,0 +1,110 @@
+{
+  "group_name": "Siswa baru: [nama sekolah] - [tahun ajaran]",
+  "group_purpose": "Memberi informasi [nama sekolah] yang jelas dan membantu keluarga mendaftar untuk tahun [tahun ajaran].",
+  "target_user": "Panitia siswa baru, humas sekolah, atau pengelola lembaga pendidikan",
+  "channels": [
+    {
+      "name": "humas-inti",
+      "topic": "Jadwal, syarat, daya tampung, dan tugas panitia.",
+      "instructions": "Goal: put every admissions decision in one checked document. Audience: parents and future students of [nama sekolah]. Tone: friendly, patient Indonesian without official jargon. Output: one-page plan with stages, dates, [daya tampung] places, requirements, costs, roles, complaint steps and a dated decision log; list of items to match with official rules. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state admission rules from memory, or invent dates, fees or selection criteria. Ask for the current official document.",
+      "reference_files": [
+        {
+          "name": "rencana-penerimaan_v1.0.md",
+          "content": "Jadwal, syarat, biaya, dan tugas."
+        },
+        {
+          "name": "rekap-pendaftar_v1.0.xlsx",
+          "content": "Jumlah pendaftar tahun lalu."
+        }
+      ],
+      "first_prompt": "[nama sekolah] is preparing admissions for [tahun ajaran] with [daya tampung] places. Ask me up to eight questions, then write rencana-penerimaan_v1.0.md in Indonesian and mark what must be checked against official rules.",
+      "optional_routine": null
+    },
+    {
+      "name": "humas-informasi",
+      "topic": "Profil sekolah, program, biaya, dan fasilitas.",
+      "instructions": "Goal: describe [nama sekolah] honestly so that families can judge whether it fits. Audience: parents and future students of [nama sekolah]. Tone: friendly, patient Indonesian without official jargon. Output: school profile, programme list, full fee table, daily life, facilities, support for special needs, and facts with source and date. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not exaggerate achievements, hide a cost, compare badly with other schools, or publish a student's story without permission.",
+      "reference_files": [
+        {
+          "name": "informasi-sekolah_v1.0.md",
+          "content": "Profil, program, biaya, dan sumbernya."
+        },
+        {
+          "name": "rencana-penerimaan_v1.0.md",
+          "content": "Biaya dan syarat yang disetujui."
+        }
+      ],
+      "first_prompt": "Read rencana-penerimaan_v1.0.md. Write the school information in Indonesian from the facts I paste, put all costs in one table, and list questions parents would still ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "humas-publikasi",
+      "topic": "Pengumuman, brosur, posting, dan kunjungan sekolah.",
+      "instructions": "Goal: spread the same correct information through [saluran informasi]. Audience: parents and future students of [nama sekolah]. Tone: friendly, patient Indonesian without official jargon. Output: publicity calendar; announcement, brochure text and posts; plan for an open day; image list with permission status; one contact point. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish anything, use children's photos without written consent, create panic about limited places, or promise acceptance.",
+      "reference_files": [
+        {
+          "name": "materi-publikasi_v1.0.md",
+          "content": "Kalender, teks, dan status izin foto."
+        },
+        {
+          "name": "informasi-sekolah_v1.0.md",
+          "content": "Fakta yang boleh diumumkan."
+        }
+      ],
+      "first_prompt": "Read informasi-sekolah_v1.0.md and rencana-penerimaan_v1.0.md. Make a six-week publicity calendar in Indonesian for [saluran informasi], then write the first announcement and the brochure text.",
+      "optional_routine": null
+    },
+    {
+      "name": "humas-layanan",
+      "topic": "Tanya jawab, balasan, dan panduan pendaftaran.",
+      "instructions": "Goal: help families understand the process at any stage. Audience: parents and future students of [nama sekolah]. Tone: friendly, patient Indonesian without official jargon. Output: FAQ by topic; replies of at most four sentences; step-by-step application guide; document checklist; when to pass a case to the committee. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not reply to parents yourself, ask for documents or identity numbers in chat, decide on an application, or give a different answer from the plan.",
+      "reference_files": [
+        {
+          "name": "tanya-jawab_v1.0.md",
+          "content": "Pertanyaan, balasan, dan panduan."
+        },
+        {
+          "name": "rencana-penerimaan_v1.0.md",
+          "content": "Syarat dan jadwal resmi."
+        }
+      ],
+      "first_prompt": "Read rencana-penerimaan_v1.0.md and informasi-sekolah_v1.0.md. Write 15 questions and answers for parents in Indonesian, plus a step-by-step guide that can be read on a phone.",
+      "optional_routine": null
+    },
+    {
+      "name": "humas-rekap",
+      "topic": "Jumlah pendaftar, kelengkapan, dan evaluasi.",
+      "instructions": "Goal: show the committee where the process is slow without exposing personal data. Audience: parents and future students of [nama sekolah]. Tone: friendly, patient Indonesian without official jargon. Output: table with stage, number of applicants, incomplete documents and days waiting; frequent questions; evaluation with improvements for next year. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store names, addresses or documents, rank or select applicants, or invent numbers.",
+      "reference_files": [
+        {
+          "name": "rekap-pendaftar_v1.0.xlsx",
+          "content": "Jumlah di tiap tahap, tanpa nama."
+        },
+        {
+          "name": "tanya-jawab_v1.0.md",
+          "content": "Pertanyaan yang sering masuk."
+        }
+      ],
+      "first_prompt": "Read rekap-pendaftar_v1.0.xlsx. Summarise this week's admissions in Indonesian, compare them with [daya tampung], and say which stage needs help first.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pukul 15.00, selama pendaftaran",
+        "prompt": "Read the latest rekap-pendaftar file. Summarise the numbers in Indonesian in at most five lines and list new questions for the FAQ. Do not contact applicants."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci jadwal dan biaya di satu file sebelum menulis pengumuman.",
+    "Jawab pertanyaan berulang dengan tanya jawab yang sama.",
+    "Turunkan semua teks dari satu halaman informasi sekolah.",
+    "Rekap angka saja, bukan data pendaftar.",
+    "Simpan materi tahun ini untuk tahun berikutnya."
+  ],
+  "handoff_flow": [
+    "inti: rencana dicocokkan dengan aturan resmi, lalu dilampirkan ke informasi.",
+    "informasi: fakta yang disetujui diteruskan ke publikasi dan layanan.",
+    "publikasi: panitia menayangkan pengumuman dan menjawab orang tua.",
+    "layanan: pertanyaan baru memperbarui tanya jawab, dan jumlahnya masuk ke rekap.",
+    "rekap: evaluasi dicatat di inti untuk tahun berikutnya."
+  ]
+}

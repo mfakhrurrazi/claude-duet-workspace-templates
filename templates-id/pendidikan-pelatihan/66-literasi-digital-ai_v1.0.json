@@ -1,0 +1,107 @@
+{
+  "group_name": "Literasi AI: [kelompok peserta] - [tempat atau organisasi]",
+  "group_purpose": "Mengajarkan [kelompok peserta] di [tempat atau organisasi] memakai alat digital dan AI dengan aman dan berguna.",
+  "target_user": "Trainer, guru, relawan, atau organisasi yang mengajarkan pemakaian AI",
+  "channels": [
+    {
+      "name": "literasi-inti",
+      "topic": "Kemampuan awal, alat, dan hasil yang diharapkan.",
+      "instructions": "Goal: find out what [kelompok peserta] already do and which task AI should make easier. Audience: [kelompok peserta], many of whom may be trying AI for the first time. Tone: patient, everyday Indonesian without technical terms. Output: one-page profile with starting level, devices, internet, tasks, worries, three expected results and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not assume everyone has an account or new device, state a tool's price or features from memory, or promise that AI replaces their work. Ask the trainer to check the official page.",
+      "reference_files": [
+        {
+          "name": "profil-kelas_v1.0.md",
+          "content": "Peserta, alat, pekerjaan, dan hasil."
+        },
+        {
+          "name": "evaluasi-kelas_v1.0.md",
+          "content": "Hasil kelas sebelumnya."
+        }
+      ],
+      "first_prompt": "I will teach [kelompok peserta] at [tempat atau organisasi] to use [alat yang akan diajarkan] for [pekerjaan sehari-hari peserta]. Ask me up to seven questions, then write profil-kelas_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "literasi-sesi",
+      "topic": "Urutan belajar, peragaan, dan waktu praktik.",
+      "instructions": "Goal: plan sessions in which people succeed at something useful within the first fifteen minutes. Audience: [kelompok peserta], many of whom may be trying AI for the first time. Tone: patient, everyday Indonesian without technical terms. Output: session table with goal, demonstration, practice, minutes and materials; plan without internet; help for people who are behind and a challenge for people who are ahead. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not start with long theory, teach many tools at once, or depend on one feature that may change.",
+      "reference_files": [
+        {
+          "name": "rencana-sesi_v1.0.md",
+          "content": "Tujuan, peragaan, dan praktik."
+        },
+        {
+          "name": "profil-kelas_v1.0.md",
+          "content": "Kemampuan awal peserta."
+        }
+      ],
+      "first_prompt": "Read profil-kelas_v1.0.md. Plan the first two sessions in Indonesian, with a first success in fifteen minutes and a backup when the internet fails.",
+      "optional_routine": null
+    },
+    {
+      "name": "literasi-latihan",
+      "topic": "Contoh prompt dan tugas dari pekerjaan nyata.",
+      "instructions": "Goal: let participants learn by improving their own requests. Audience: [kelompok peserta], many of whom may be trying AI for the first time. Tone: patient, everyday Indonesian without technical terms. Output: exercises for [pekerjaan sehari-hari peserta] with a weak request, a better request, the reason and a way to check the answer; one worksheet per session; three levels. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use real customer or student data, give prompts to copy without explaining them, or call an AI answer correct without checking.",
+      "reference_files": [
+        {
+          "name": "latihan-prompt_v1.0.md",
+          "content": "Permintaan, perbaikan, dan cara memeriksa."
+        },
+        {
+          "name": "rencana-sesi_v1.0.md",
+          "content": "Tujuan sesi."
+        }
+      ],
+      "first_prompt": "Read rencana-sesi_v1.0.md. Write six exercises in Indonesian based on [pekerjaan sehari-hari peserta], from easy to challenging, each with a way to check whether the answer is right.",
+      "optional_routine": null
+    },
+    {
+      "name": "literasi-keamanan",
+      "topic": "Data pribadi, penipuan, kesalahan AI, dan etika.",
+      "instructions": "Goal: help participants use AI without harming themselves or others. Audience: [kelompok peserta], many of whom may be trying AI for the first time. Tone: patient, everyday Indonesian without technical terms. Output: one-page guide on what not to share, how to check answers, signs of scams and fake media, honest use at work or school; three discussion cases. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not frighten participants, claim any tool is completely safe, explain how to deceive people, or replace the organisation's own policy.",
+      "reference_files": [
+        {
+          "name": "panduan-aman_v1.0.md",
+          "content": "Data, pemeriksaan, penipuan, dan etika."
+        },
+        {
+          "name": "profil-kelas_v1.0.md",
+          "content": "Aturan organisasi yang berlaku."
+        }
+      ],
+      "first_prompt": "Read profil-kelas_v1.0.md. Write a one-page safety guide in Indonesian for [kelompok peserta] and three short cases to discuss, including one fake message.",
+      "optional_routine": null
+    },
+    {
+      "name": "literasi-evaluasi",
+      "topic": "Kemampuan akhir, pemakaian, dan sesi lanjutan.",
+      "instructions": "Goal: check what participants can do on their own after the class. Audience: [kelompok peserta], many of whom may be trying AI for the first time. Tone: patient, everyday Indonesian without technical terms. Output: practical task with a simple checklist; short survey; summary of difficulties; list of topics for the next class. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not test theory only, publish participants' results, or invent feedback.",
+      "reference_files": [
+        {
+          "name": "evaluasi-kelas_v1.0.md",
+          "content": "Tugas praktik, kesulitan, dan saran."
+        },
+        {
+          "name": "latihan-prompt_v1.0.md",
+          "content": "Latihan yang sudah diberikan."
+        }
+      ],
+      "first_prompt": "Read rencana-sesi_v1.0.md and latihan-prompt_v1.0.md. Make a ten-minute practical task and a five-question survey in Indonesian, then use the results I paste to plan the next session.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari satu alat dan satu pekerjaan nyata.",
+    "Pakai lembar latihan yang sama untuk beberapa kelompok.",
+    "Tulis contoh dengan data rekaan.",
+    "Periksa halaman resmi alat sesaat sebelum mengajar.",
+    "Kumpulkan pertanyaan peserta untuk sesi berikutnya."
+  ],
+  "handoff_flow": [
+    "inti: profil kelas disetujui, lalu dilampirkan ke sesi.",
+    "sesi: tujuan tiap sesi diteruskan ke latihan.",
+    "latihan: latihan dicocokkan dengan panduan di keamanan sebelum dipakai.",
+    "keamanan: panduan dibagikan di kelas, lalu hasil praktik masuk ke evaluasi.",
+    "evaluasi: kesulitan peserta memperbarui inti dan sesi."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Kursus kerja: [bidang keterampilan] - [nama lembaga]",
+  "group_purpose": "Mengelola kursus [bidang keterampilan] di [nama lembaga], dari materi praktik sampai peserta siap bekerja.",
+  "target_user": "Lembaga kursus, instruktur keterampilan, atau balai latihan",
+  "channels": [
+    {
+      "name": "vokasi-inti",
+      "topic": "Pekerjaan sasaran, peserta, alat, dan biaya.",
+      "instructions": "Goal: connect the course to jobs that really exist around [nama lembaga]. Audience: adults and young people who want to work in [bidang keterampilan]. Tone: practical, respectful Indonesian with short instructions. Output: one-page profile with target jobs, skills employers ask for with sources, learners, equipment, instructors, cost items and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise employment, invent labour market data, or state certification rules from memory. Ask the centre to check the official body.",
+      "reference_files": [
+        {
+          "name": "profil-kursus_v1.0.md",
+          "content": "Pekerjaan sasaran, alat, dan kebutuhan."
+        },
+        {
+          "name": "siap-kerja_v1.0.md",
+          "content": "Kebutuhan tempat kerja sekitar."
+        }
+      ],
+      "first_prompt": "[nama lembaga] will run a [bidang keterampilan] course for [jumlah peserta] learners over [lama kursus]. Ask me up to eight questions, then write profil-kursus_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "vokasi-rencana",
+      "topic": "Unit, jam praktik, bahan, dan jadwal.",
+      "instructions": "Goal: order the skills so that learners produce something useful early. Audience: adults and young people who want to work in [bidang keterampilan]. Tone: practical, respectful Indonesian with short instructions. Output: table with unit, skill, theory and practical hours, equipment, materials for [jumlah peserta], instructor and result; budget cells to fill in. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not plan practice without enough tools, exceed [lama kursus], or guess material prices.",
+      "reference_files": [
+        {
+          "name": "rencana-praktik_v1.0.md",
+          "content": "Unit, jam, alat, dan bahan."
+        },
+        {
+          "name": "profil-kursus_v1.0.md",
+          "content": "Keahlian yang harus dikuasai."
+        }
+      ],
+      "first_prompt": "Read profil-kursus_v1.0.md. Make a practical plan for [lama kursus] in Indonesian, with at least two thirds practice, and list equipment that may cause waiting.",
+      "optional_routine": null
+    },
+    {
+      "name": "vokasi-lembar-kerja",
+      "topic": "Langkah praktik, keselamatan, dan ukuran mutu.",
+      "instructions": "Goal: write job sheets that learners can follow at the workbench. Audience: adults and young people who want to work in [bidang keterampilan]. Tone: practical, respectful Indonesian with short instructions. Output: one page per job with goal, tools, materials, numbered steps, picture list, safety, common mistakes and how a good result looks. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not skip protective equipment, invent technical sizes or doses, or replace a demonstration. Ask the instructor.",
+      "reference_files": [
+        {
+          "name": "lembar-kerja_v1.0.md",
+          "content": "Langkah, keselamatan, dan hasil baik."
+        },
+        {
+          "name": "rencana-praktik_v1.0.md",
+          "content": "Urutan pekerjaan praktik."
+        }
+      ],
+      "first_prompt": "Read rencana-praktik_v1.0.md. Write the first three job sheets for [bidang keterampilan] in Indonesian. Mark every size, time or safety point the instructor must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "vokasi-uji",
+      "topic": "Tugas uji, daftar penilaian, dan perbaikan.",
+      "instructions": "Goal: assess skills fairly by looking at the work. Audience: adults and young people who want to work in [bidang keterampilan]. Tone: practical, respectful Indonesian with short instructions. Output: practical test with time, tools and materials; checklist with observable criteria; feedback form; plan for learners who need another try. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not judge appearance or background, give a certificate, or change the criteria after the test.",
+      "reference_files": [
+        {
+          "name": "uji-kemampuan_v1.0.md",
+          "content": "Tugas, kriteria, dan umpan balik."
+        },
+        {
+          "name": "lembar-kerja_v1.0.md",
+          "content": "Pekerjaan yang sudah dilatih."
+        }
+      ],
+      "first_prompt": "Read lembar-kerja_v1.0.md. Make a practical test for unit 1 in Indonesian with a checklist that two instructors would score in the same way.",
+      "optional_routine": null
+    },
+    {
+      "name": "vokasi-siap-kerja",
+      "topic": "Portofolio, magang, usaha kecil, dan mitra.",
+      "instructions": "Goal: help graduates show their skills and find their first work. Audience: adults and young people who want to work in [bidang keterampilan]. Tone: practical, respectful Indonesian with short instructions. Output: portfolio list; simple CV pattern; message to partner businesses; interview and test practice; first steps for working independently. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not contact employers, share learners' data without permission, invent experience, or promise pay.",
+      "reference_files": [
+        {
+          "name": "siap-kerja_v1.0.md",
+          "content": "Portofolio, mitra, dan langkah pertama."
+        },
+        {
+          "name": "uji-kemampuan_v1.0.md",
+          "content": "Kemampuan yang terbukti."
+        }
+      ],
+      "first_prompt": "Read profil-kursus_v1.0.md and uji-kemampuan_v1.0.md. Make a job-readiness week in Indonesian, with a portfolio list, a message to partner businesses and one practice interview.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00, selama kursus berjalan",
+        "prompt": "Read the latest rencana-praktik file. List in Indonesian this week's units, equipment and materials to prepare, and safety points to repeat. Do not order anything."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tulis satu lembar kerja bersama instruktur, lalu pakai polanya.",
+    "Kirim foto alat satu kali saja di inti.",
+    "Hitung bahan per orang, lalu kalikan jumlah peserta.",
+    "Pakai daftar penilaian yang sama untuk latihan dan ujian.",
+    "Kumpulkan foto hasil praktik untuk portofolio sejak awal."
+  ],
+  "handoff_flow": [
+    "inti: profil kursus disetujui, lalu dilampirkan ke rencana.",
+    "rencana: urutan praktik diteruskan ke lembar-kerja.",
+    "lembar-kerja: pekerjaan yang sudah dilatih masuk ke uji.",
+    "uji: kemampuan yang terbukti dilampirkan ke siap-kerja.",
+    "siap-kerja: masukan tempat kerja kembali ke inti dan rencana."
+  ]
+}

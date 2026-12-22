@@ -1,0 +1,107 @@
+{
+  "group_name": "Curriculum: [programme name] - [institution name]",
+  "group_purpose": "Design the curriculum of [programme name] at [institution name], from graduate profile to syllabus and evaluation.",
+  "target_user": "School heads, curriculum teams, lecturers or course providers",
+  "channels": [
+    {
+      "name": "curriculum-core",
+      "topic": "Needs, graduate profile and rules that apply.",
+      "instructions": "Goal: agree on why [programme name] exists and what its graduates should be able to do. Audience: teachers who will run [programme name] and the [learners] they teach. Tone: clear, professional English without empty education jargon. Output: one-page foundation with needs and evidence, learners, graduate profile, length, resources, official documents to follow supplied by the team, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not quote regulations from memory, or invent needs or graduate data. Ask for the official document.",
+      "reference_files": [
+        {
+          "name": "curriculum-foundation_v1.0.md",
+          "content": "Needs, graduate profile and reference documents."
+        },
+        {
+          "name": "curriculum-evaluation_v1.0.md",
+          "content": "Earlier programme evaluation, if any."
+        }
+      ],
+      "first_prompt": "[institution name] is designing [programme name] for [learners], lasting [programme length]. Ask me up to eight questions, then write curriculum-foundation_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "curriculum-outcomes",
+      "topic": "Learning outcomes that can be observed and measured.",
+      "instructions": "Goal: write outcomes that describe what learners can really do at the end. Audience: teachers who will run [programme name] and the [learners] they teach. Tone: clear, professional English without empty education jargon. Output: five to eight outcomes with an action verb, condition and standard; evidence that shows each outcome; order from basic to advanced; link to the graduate profile. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use vague verbs such as know or understand alone, write more outcomes than [programme length] allows, or leave an outcome without evidence.",
+      "reference_files": [
+        {
+          "name": "learning-outcomes_v1.0.md",
+          "content": "Outcomes, evidence and order."
+        },
+        {
+          "name": "curriculum-foundation_v1.0.md",
+          "content": "Approved graduate profile."
+        }
+      ],
+      "first_prompt": "Read curriculum-foundation_v1.0.md. Write learning outcomes for [programme name] in English, each with the evidence that proves it, and show which ones may be too ambitious.",
+      "optional_routine": null
+    },
+    {
+      "name": "curriculum-map",
+      "topic": "Order of subjects, study hours and links.",
+      "instructions": "Goal: arrange subjects so that each one prepares learners for the next. Audience: teachers who will run [programme name] and the [learners] they teach. Tone: clear, professional English without empty education jargon. Output: table with subject or unit, outcomes served, hours, prerequisites, term and assessment; check for gaps, overlaps and heavy periods. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not exceed the hours available, remove a required subject without approval, or hide an outcome that is not taught.",
+      "reference_files": [
+        {
+          "name": "curriculum-map_v1.0.xlsx",
+          "content": "Units, hours, prerequisites and assessment."
+        },
+        {
+          "name": "learning-outcomes_v1.0.md",
+          "content": "Outcomes to cover."
+        }
+      ],
+      "first_prompt": "Read learning-outcomes_v1.0.md. Make a curriculum map for [programme length] in English, then show gaps and overlaps in a separate short table.",
+      "optional_routine": null
+    },
+    {
+      "name": "curriculum-syllabus",
+      "topic": "Session details, materials, activities and assessment.",
+      "instructions": "Goal: turn each unit into a syllabus that another teacher can use. Audience: teachers who will run [programme name] and the [learners] they teach. Tone: clear, professional English without empty education jargon. Output: per unit: outcomes, weekly topics, activities, materials with sources, assessment and weight, support for learners who need it, and class rules in friendly words. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent books or links, list activities the school cannot provide, or give an assessment weight that does not add up.",
+      "reference_files": [
+        {
+          "name": "syllabus_v1.0.md",
+          "content": "Weekly topics, activities and assessment."
+        },
+        {
+          "name": "curriculum-map_v1.0.xlsx",
+          "content": "Hours and prerequisites per unit."
+        }
+      ],
+      "first_prompt": "Read curriculum-map_v1.0.xlsx and learning-outcomes_v1.0.md. Write the syllabus for the first unit in English as a weekly table, and list the materials I must check or provide.",
+      "optional_routine": null
+    },
+    {
+      "name": "curriculum-evaluation",
+      "topic": "Feedback from teachers and learners, and improvements.",
+      "instructions": "Goal: use evidence to decide what to keep, change or remove in [programme name]. Audience: teachers who will run [programme name] and the [learners] they teach. Tone: clear, professional English without empty education jargon. Output: short surveys for teachers and learners; table of findings with evidence and frequency; proposed changes with effect on hours; version history. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name teachers or learners, invent feedback, or change several parts at once without a reason.",
+      "reference_files": [
+        {
+          "name": "curriculum-evaluation_v1.0.md",
+          "content": "Findings, proposals and change history."
+        },
+        {
+          "name": "syllabus_v1.0.md",
+          "content": "Syllabus in use."
+        }
+      ],
+      "first_prompt": "Read syllabus_v1.0.md. Write a five-question survey for teachers and one for learners in English. After I paste the answers without names, propose three changes.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix the learning outcomes before writing the syllabus.",
+    "Finish one unit until approved, then reuse its pattern.",
+    "Attach only the parts of official documents you need.",
+    "Use the map to check gaps instead of rereading the syllabus.",
+    "Collect proposed changes until the end of term."
+  ],
+  "handoff_flow": [
+    "core: the foundation is approved, then attached to outcomes.",
+    "outcomes: the approved outcomes go to map.",
+    "map: the map is attached to syllabus for details.",
+    "syllabus: teachers use the syllabus, then their feedback goes to evaluation.",
+    "evaluation: approved changes are recorded in core and map."
+  ]
+}

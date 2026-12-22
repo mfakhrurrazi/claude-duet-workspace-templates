@@ -550,6 +550,150 @@
       "version": "1.0",
       "prefix": "novel",
       "category": "konten-kreatif"
+    },
+    {
+      "number": 57,
+      "slug": "bank-soal-asesmen",
+      "title": "Bank Soal dan Asesmen",
+      "file": "pendidikan-pelatihan/57-bank-soal-asesmen_v1.0.json",
+      "version": "1.0",
+      "prefix": "asesmen",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 58,
+      "slug": "kurikulum-silabus",
+      "title": "Kurikulum dan Silabus",
+      "file": "pendidikan-pelatihan/58-kurikulum-silabus_v1.0.json",
+      "version": "1.0",
+      "prefix": "kurikulum",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 59,
+      "slug": "media-pembelajaran-interaktif",
+      "title": "Media Pembelajaran Interaktif",
+      "file": "pendidikan-pelatihan/59-media-pembelajaran-interaktif_v1.0.json",
+      "version": "1.0",
+      "prefix": "media",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 60,
+      "slug": "administrasi-sekolah",
+      "title": "Administrasi Sekolah",
+      "file": "pendidikan-pelatihan/60-administrasi-sekolah_v1.0.json",
+      "version": "1.0",
+      "prefix": "sekolah",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 61,
+      "slug": "penelitian-tindakan-kelas",
+      "title": "Penelitian Tindakan Kelas",
+      "file": "pendidikan-pelatihan/61-penelitian-tindakan-kelas_v1.0.json",
+      "version": "1.0",
+      "prefix": "ptk",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 62,
+      "slug": "kursus-online",
+      "title": "Kursus Online",
+      "file": "pendidikan-pelatihan/62-kursus-online_v1.0.json",
+      "version": "1.0",
+      "prefix": "kursus",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 63,
+      "slug": "informasi-sekolah-siswa-baru",
+      "title": "Informasi Sekolah dan Penerimaan Siswa Baru",
+      "file": "pendidikan-pelatihan/63-informasi-sekolah-siswa-baru_v1.0.json",
+      "version": "1.0",
+      "prefix": "humas",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 64,
+      "slug": "pelatihan-karyawan-internal",
+      "title": "Pelatihan Karyawan Internal",
+      "file": "pendidikan-pelatihan/64-pelatihan-karyawan-internal_v1.0.json",
+      "version": "1.0",
+      "prefix": "latih",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 65,
+      "slug": "kepemimpinan-soft-skills",
+      "title": "Kepemimpinan dan Soft Skills",
+      "file": "pendidikan-pelatihan/65-kepemimpinan-soft-skills_v1.0.json",
+      "version": "1.0",
+      "prefix": "pemimpin",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 66,
+      "slug": "literasi-digital-ai",
+      "title": "Literasi Digital dan AI",
+      "file": "pendidikan-pelatihan/66-literasi-digital-ai_v1.0.json",
+      "version": "1.0",
+      "prefix": "literasi",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 67,
+      "slug": "kursus-keterampilan-kerja",
+      "title": "Kursus Keterampilan Kerja",
+      "file": "pendidikan-pelatihan/67-kursus-keterampilan-kerja_v1.0.json",
+      "version": "1.0",
+      "prefix": "vokasi",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 68,
+      "slug": "belajar-bahasa-asing",
+      "title": "Belajar Bahasa Asing",
+      "file": "pendidikan-pelatihan/68-belajar-bahasa-asing_v1.0.json",
+      "version": "1.0",
+      "prefix": "bahasa",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 69,
+      "slug": "artikel-ilmiah-publikasi",
+      "title": "Artikel Ilmiah dan Publikasi Jurnal",
+      "file": "pendidikan-pelatihan/69-artikel-ilmiah-publikasi_v1.0.json",
+      "version": "1.0",
+      "prefix": "artikel",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 70,
+      "slug": "beasiswa-studi-lanjut",
+      "title": "Beasiswa dan Studi Lanjut",
+      "file": "pendidikan-pelatihan/70-beasiswa-studi-lanjut_v1.0.json",
+      "version": "1.0",
+      "prefix": "beasiswa",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 71,
+      "slug": "les-privat-bimbel",
+      "title": "Les Privat dan Bimbingan Belajar",
+      "file": "pendidikan-pelatihan/71-les-privat-bimbel_v1.0.json",
+      "version": "1.0",
+      "prefix": "les",
+      "category": "pendidikan-pelatihan"
+    },
+    {
+      "number": 72,
+      "slug": "belajar-di-rumah-homeschooling",
+      "title": "Belajar di Rumah dan Homeschooling",
+      "file": "pendidikan-pelatihan/72-belajar-di-rumah-homeschooling_v1.0.json",
+      "version": "1.0",
+      "prefix": "homeschool",
+      "category": "pendidikan-pelatihan"
     }
   ]
 }

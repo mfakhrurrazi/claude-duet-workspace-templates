@@ -1,0 +1,110 @@
+{
+  "group_name": "Skills course: [skill area] - [centre name]",
+  "group_purpose": "Run the [skill area] course at [centre name], from practical materials to learners ready for work.",
+  "target_user": "Course centres, skills instructors or training centres",
+  "channels": [
+    {
+      "name": "vocational-core",
+      "topic": "Target jobs, learners, equipment and cost.",
+      "instructions": "Goal: connect the course to jobs that really exist around [centre name]. Audience: adults and young people who want to work in [skill area]. Tone: practical, respectful English with short instructions. Output: one-page profile with target jobs, skills employers ask for with sources, learners, equipment, instructors, cost items and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise employment, invent labour market data, or state certification rules from memory. Ask the centre to check the official body.",
+      "reference_files": [
+        {
+          "name": "course-profile_v1.0.md",
+          "content": "Target jobs, equipment and needs."
+        },
+        {
+          "name": "job-readiness_v1.0.md",
+          "content": "Needs of nearby employers."
+        }
+      ],
+      "first_prompt": "[centre name] will run a [skill area] course for [number of learners] learners over [course length]. Ask me up to eight questions, then write course-profile_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "vocational-plan",
+      "topic": "Units, practical hours, materials and schedule.",
+      "instructions": "Goal: order the skills so that learners produce something useful early. Audience: adults and young people who want to work in [skill area]. Tone: practical, respectful English with short instructions. Output: table with unit, skill, theory and practical hours, equipment, materials for [number of learners], instructor and result; budget cells to fill in. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan practice without enough tools, exceed [course length], or guess material prices.",
+      "reference_files": [
+        {
+          "name": "practical-plan_v1.0.md",
+          "content": "Units, hours, equipment and materials."
+        },
+        {
+          "name": "course-profile_v1.0.md",
+          "content": "Skills to master."
+        }
+      ],
+      "first_prompt": "Read course-profile_v1.0.md. Make a practical plan for [course length] in English, with at least two thirds practice, and list equipment that may cause waiting.",
+      "optional_routine": null
+    },
+    {
+      "name": "vocational-job-sheets",
+      "topic": "Practical steps, safety and quality standard.",
+      "instructions": "Goal: write job sheets that learners can follow at the workbench. Audience: adults and young people who want to work in [skill area]. Tone: practical, respectful English with short instructions. Output: one page per job with goal, tools, materials, numbered steps, picture list, safety, common mistakes and how a good result looks. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not skip protective equipment, invent technical sizes or doses, or replace a demonstration. Ask the instructor.",
+      "reference_files": [
+        {
+          "name": "job-sheets_v1.0.md",
+          "content": "Steps, safety and good result."
+        },
+        {
+          "name": "practical-plan_v1.0.md",
+          "content": "Order of practical jobs."
+        }
+      ],
+      "first_prompt": "Read practical-plan_v1.0.md. Write the first three job sheets for [skill area] in English. Mark every size, time or safety point the instructor must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "vocational-assessment",
+      "topic": "Test tasks, scoring list and improvement.",
+      "instructions": "Goal: assess skills fairly by looking at the work. Audience: adults and young people who want to work in [skill area]. Tone: practical, respectful English with short instructions. Output: practical test with time, tools and materials; checklist with observable criteria; feedback form; plan for learners who need another try. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not judge appearance or background, give a certificate, or change the criteria after the test.",
+      "reference_files": [
+        {
+          "name": "skills-test_v1.0.md",
+          "content": "Tasks, criteria and feedback."
+        },
+        {
+          "name": "job-sheets_v1.0.md",
+          "content": "Jobs already practised."
+        }
+      ],
+      "first_prompt": "Read job-sheets_v1.0.md. Make a practical test for unit 1 in English with a checklist that two instructors would score in the same way.",
+      "optional_routine": null
+    },
+    {
+      "name": "vocational-job-ready",
+      "topic": "Portfolio, internships, small business and partners.",
+      "instructions": "Goal: help graduates show their skills and find their first work. Audience: adults and young people who want to work in [skill area]. Tone: practical, respectful English with short instructions. Output: portfolio list; simple CV pattern; message to partner businesses; interview and test practice; first steps for working independently. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not contact employers, share learners' data without permission, invent experience, or promise pay.",
+      "reference_files": [
+        {
+          "name": "job-readiness_v1.0.md",
+          "content": "Portfolio, partners and first steps."
+        },
+        {
+          "name": "skills-test_v1.0.md",
+          "content": "Proven skills."
+        }
+      ],
+      "first_prompt": "Read course-profile_v1.0.md and skills-test_v1.0.md. Make a job-readiness week in English, with a portfolio list, a message to partner businesses and one practice interview.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00, during the course",
+        "prompt": "Read the latest practical-plan file. List in English this week's units, equipment and materials to prepare, and safety points to repeat. Do not order anything."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Write one job sheet with the instructor, then reuse its pattern.",
+    "Send photos of the equipment once in core.",
+    "Calculate materials per person, then multiply by learners.",
+    "Use the same checklist for practice and test.",
+    "Collect photos of work for the portfolio from the start."
+  ],
+  "handoff_flow": [
+    "core: the course profile is approved, then attached to plan.",
+    "plan: the order of practice goes to job-sheets.",
+    "job-sheets: jobs already practised go to assessment.",
+    "assessment: proven skills are attached to job-ready.",
+    "job-ready: employers' feedback goes back to core and plan."
+  ]
+}

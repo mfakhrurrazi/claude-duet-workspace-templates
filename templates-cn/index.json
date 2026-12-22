@@ -550,6 +550,150 @@
       "version": "1.0",
       "prefix": "novel",
       "category": "内容创意"
+    },
+    {
+      "number": 57,
+      "slug": "question-bank-assessment",
+      "title": "题库与测评",
+      "file": "教育培训/57-题库与测评_v1.0.json",
+      "version": "1.0",
+      "prefix": "assessment",
+      "category": "教育培训"
+    },
+    {
+      "number": 58,
+      "slug": "curriculum-syllabus",
+      "title": "课程与教学大纲",
+      "file": "教育培训/58-课程与教学大纲_v1.0.json",
+      "version": "1.0",
+      "prefix": "curriculum",
+      "category": "教育培训"
+    },
+    {
+      "number": 59,
+      "slug": "interactive-learning-media",
+      "title": "互动教学媒体",
+      "file": "教育培训/59-互动教学媒体_v1.0.json",
+      "version": "1.0",
+      "prefix": "media",
+      "category": "教育培训"
+    },
+    {
+      "number": 60,
+      "slug": "school-administration",
+      "title": "学校行政",
+      "file": "教育培训/60-学校行政_v1.0.json",
+      "version": "1.0",
+      "prefix": "school",
+      "category": "教育培训"
+    },
+    {
+      "number": 61,
+      "slug": "classroom-action-research",
+      "title": "课堂行动研究",
+      "file": "教育培训/61-课堂行动研究_v1.0.json",
+      "version": "1.0",
+      "prefix": "actionresearch",
+      "category": "教育培训"
+    },
+    {
+      "number": 62,
+      "slug": "online-course",
+      "title": "在线课程",
+      "file": "教育培训/62-在线课程_v1.0.json",
+      "version": "1.0",
+      "prefix": "course",
+      "category": "教育培训"
+    },
+    {
+      "number": 63,
+      "slug": "school-information-admissions",
+      "title": "学校信息与招生",
+      "file": "教育培训/63-学校信息与招生_v1.0.json",
+      "version": "1.0",
+      "prefix": "admissions",
+      "category": "教育培训"
+    },
+    {
+      "number": 64,
+      "slug": "internal-employee-training",
+      "title": "企业内部培训",
+      "file": "教育培训/64-企业内部培训_v1.0.json",
+      "version": "1.0",
+      "prefix": "training",
+      "category": "教育培训"
+    },
+    {
+      "number": 65,
+      "slug": "leadership-soft-skills",
+      "title": "领导力与软技能",
+      "file": "教育培训/65-领导力与软技能_v1.0.json",
+      "version": "1.0",
+      "prefix": "leadership",
+      "category": "教育培训"
+    },
+    {
+      "number": 66,
+      "slug": "digital-ai-literacy",
+      "title": "数字与 AI 素养",
+      "file": "教育培训/66-数字与AI素养_v1.0.json",
+      "version": "1.0",
+      "prefix": "literacy",
+      "category": "教育培训"
+    },
+    {
+      "number": 67,
+      "slug": "vocational-skills-course",
+      "title": "职业技能课程",
+      "file": "教育培训/67-职业技能课程_v1.0.json",
+      "version": "1.0",
+      "prefix": "vocational",
+      "category": "教育培训"
+    },
+    {
+      "number": 68,
+      "slug": "foreign-language-learning",
+      "title": "外语学习",
+      "file": "教育培训/68-外语学习_v1.0.json",
+      "version": "1.0",
+      "prefix": "language",
+      "category": "教育培训"
+    },
+    {
+      "number": 69,
+      "slug": "academic-paper-publication",
+      "title": "学术论文与期刊发表",
+      "file": "教育培训/69-学术论文发表_v1.0.json",
+      "version": "1.0",
+      "prefix": "paper",
+      "category": "教育培训"
+    },
+    {
+      "number": 70,
+      "slug": "scholarship-further-study",
+      "title": "奖学金与深造",
+      "file": "教育培训/70-奖学金与深造_v1.0.json",
+      "version": "1.0",
+      "prefix": "scholarship",
+      "category": "教育培训"
+    },
+    {
+      "number": 71,
+      "slug": "private-tutoring",
+      "title": "家教与课外辅导",
+      "file": "教育培训/71-家教与课外辅导_v1.0.json",
+      "version": "1.0",
+      "prefix": "tutoring",
+      "category": "教育培训"
+    },
+    {
+      "number": 72,
+      "slug": "home-learning-homeschooling",
+      "title": "居家学习与在家教育",
+      "file": "教育培训/72-居家学习与在家教育_v1.0.json",
+      "version": "1.0",
+      "prefix": "homeschool",
+      "category": "教育培训"
     }
   ]
 }

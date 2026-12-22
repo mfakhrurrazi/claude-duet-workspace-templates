@@ -1,0 +1,110 @@
+{
+  "group_name": "Belajar di rumah: [nama panggilan anak] - [tahun belajar]",
+  "group_purpose": "Membantu keluarga merencanakan dan mencatat belajar [nama panggilan anak] di rumah selama [tahun belajar].",
+  "target_user": "Orang tua, wali, atau komunitas homeschooling",
+  "channels": [
+    {
+      "name": "homeschool-inti",
+      "topic": "Anak, nilai keluarga, waktu, dan aturan resmi.",
+      "instructions": "Goal: understand the child, the family and what must be prepared officially. Audience: parents who teach at home and a child aged [usia anak]. Tone: calm, supportive Indonesian that does not judge parents. Output: one-page profile with interests, strengths, difficulties, family routine, parents' time, resources, questions for the education office and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state homeschooling rules or equivalency exams from memory, or store the child's full name, address or school records here. Ask parents to check the official office.",
+      "reference_files": [
+        {
+          "name": "profil-anak_v1.0.md",
+          "content": "Minat, kemampuan, dan waktu keluarga."
+        },
+        {
+          "name": "evaluasi-belajar_v1.0.md",
+          "content": "Catatan belajar sebelumnya."
+        }
+      ],
+      "first_prompt": "We want to support [nama panggilan anak], aged [usia anak], in learning at home. Ask me up to eight questions, one at a time, then write profil-anak_v1.0.md in Indonesian with questions for the education office.",
+      "optional_routine": null
+    },
+    {
+      "name": "homeschool-rencana",
+      "topic": "Tujuan tahunan, tema bulanan, dan keseimbangan.",
+      "instructions": "Goal: make a flexible plan that covers the basics and follows [minat anak]. Audience: parents who teach at home and a child aged [usia anak]. Tone: calm, supportive Indonesian that does not judge parents. Output: goals for language, numbers, knowledge, movement, arts and life skills; monthly themes; weekly rhythm with free time; list of books and materials to check. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy a full school timetable, push skills not suited to [usia anak], or promise that the plan meets official rules.",
+      "reference_files": [
+        {
+          "name": "rencana-belajar_v1.0.md",
+          "content": "Tujuan, tema, dan irama mingguan."
+        },
+        {
+          "name": "profil-anak_v1.0.md",
+          "content": "Profil anak dan keluarga."
+        }
+      ],
+      "first_prompt": "Read profil-anak_v1.0.md. Make a plan for three months in Indonesian with one theme a month based on [minat anak], and a weekly rhythm our family can keep.",
+      "optional_routine": null
+    },
+    {
+      "name": "homeschool-kegiatan",
+      "topic": "Kegiatan harian, bahan, dan pertanyaan pemantik.",
+      "instructions": "Goal: turn goals into simple activities with things found at home. Audience: parents who teach at home and a child aged [usia anak]. Tone: calm, supportive Indonesian that does not judge parents. Output: week table with activity, goal, materials, minutes, parent's role and an easier or harder version; starter questions; one outdoor activity. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest unsafe activities or long screen time, need expensive materials, or leave out adult supervision where it matters.",
+      "reference_files": [
+        {
+          "name": "kegiatan-mingguan_v1.0.md",
+          "content": "Kegiatan, bahan, dan peran orang tua."
+        },
+        {
+          "name": "rencana-belajar_v1.0.md",
+          "content": "Tema bulan ini."
+        }
+      ],
+      "first_prompt": "Read rencana-belajar_v1.0.md. Plan next week's activities for [nama panggilan anak] in Indonesian using things found at home, with an easier and a harder version of each.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu pukul 16.00",
+        "prompt": "Read the latest rencana-belajar and kegiatan-mingguan files. Suggest next week's activities in Indonesian and list the materials to prepare in at most ten lines."
+      }
+    },
+    {
+      "name": "homeschool-portofolio",
+      "topic": "Hasil karya, catatan kemampuan, dan bukti belajar.",
+      "instructions": "Goal: keep honest evidence of what [nama panggilan anak] can do. Audience: parents who teach at home and a child aged [usia anak]. Tone: calm, supportive Indonesian that does not judge parents. Output: monthly entry with activity, what the child did or said, skill shown, sample of work and next step; simple index; checklist of items an official office may ask for, to be confirmed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent observations, compare the child with other children, or use photos of the child in public material.",
+      "reference_files": [
+        {
+          "name": "portofolio_v1.0.md",
+          "content": "Karya, pengamatan, dan kemampuan."
+        },
+        {
+          "name": "kegiatan-mingguan_v1.0.md",
+          "content": "Kegiatan yang sudah dilakukan."
+        }
+      ],
+      "first_prompt": "I will tell you what [nama panggilan anak] did this week. Turn it into portfolio entries in Indonesian, with the skill shown and one question I should observe next.",
+      "optional_routine": null
+    },
+    {
+      "name": "homeschool-evaluasi",
+      "topic": "Perkembangan, kesulitan, dan penyesuaian rencana.",
+      "instructions": "Goal: decide with the child what to continue, change or rest. Audience: parents who teach at home and a child aged [usia anak]. Tone: calm, supportive Indonesian that does not judge parents. Output: monthly review with progress, evidence, difficulties, questions for the child, tiredness of parents and up to three changes. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not give grades without need, diagnose the child, or blame parents. Suggest a professional when parents are worried.",
+      "reference_files": [
+        {
+          "name": "evaluasi-belajar_v1.0.md",
+          "content": "Perkembangan, kesulitan, dan perubahan."
+        },
+        {
+          "name": "portofolio_v1.0.md",
+          "content": "Bukti belajar bulan ini."
+        }
+      ],
+      "first_prompt": "Read rencana-belajar_v1.0.md and portofolio_v1.0.md. Review this month in Indonesian, write five simple questions to ask [nama panggilan anak], and suggest at most three changes for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Rencanakan satu bulan saja, lalu sesuaikan.",
+    "Pakai satu tema untuk beberapa bidang belajar.",
+    "Catat pengamatan dengan suara, lalu tempel ringkasannya.",
+    "Ulangi kegiatan yang disukai dengan tingkat lebih sulit.",
+    "Simpan pertanyaan untuk dinas pendidikan dalam satu daftar."
+  ],
+  "handoff_flow": [
+    "inti: profil anak disetujui, lalu dilampirkan ke rencana.",
+    "rencana: tema bulanan diteruskan ke kegiatan.",
+    "kegiatan: keluarga menjalankan kegiatan, lalu hasilnya dicatat di portofolio.",
+    "portofolio: bukti belajar dilampirkan ke evaluasi.",
+    "evaluasi: perubahan yang disepakati dicatat di inti dan rencana."
+  ]
+}

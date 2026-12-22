@@ -1,0 +1,110 @@
+{
+  "group_name": "学校行政：[学校名称] - [学年]",
+  "group_purpose": "整理[学校名称]在[学年]学年的信函、会议、工作计划和报告。",
+  "target_user": "校长、行政人员或承担行政工作的教师",
+  "channels": [
+    {
+      "name": "school-core",
+      "topic": "组织结构、职责、文件格式和保密规定。",
+      "instructions": "Goal: record how [学校名称] works so that every document follows the same rules. Audience: teachers, staff, parents and officials who read documents from [学校名称]. Tone: polite, formal Simplified Chinese that stays short and clear. Output: one-page profile with roles without personal data, letter format and numbering, approval steps, storage folders, confidentiality rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent official numbers or rules, store identity numbers, health data or grades here, or sign on anyone's behalf.",
+      "reference_files": [
+        {
+          "name": "administration-profile_v1.0.md",
+          "content": "角色、格式、编号和审批流程。"
+        },
+        {
+          "name": "school-calendar_v1.0.xlsx",
+          "content": "现行校历。"
+        }
+      ],
+      "first_prompt": "Help me organise the administration of [学校名称]. Ask me up to seven questions about roles, letter format and approvals, then write administration-profile_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "school-calendar",
+      "topic": "工作计划、截止日期和负责人。",
+      "instructions": "Goal: keep the year's activities and reporting deadlines in one place. Audience: teachers, staff, parents and officials who read documents from [学校名称]. Tone: polite, formal Simplified Chinese that stays short and clear. Output: calendar table with date, activity, person in charge by role, preparation start, document needed and status; warnings for clashes and busy weeks. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess official holidays or reporting dates, or change a date without approval. Ask for the official calendar.",
+      "reference_files": [
+        {
+          "name": "school-calendar_v1.0.xlsx",
+          "content": "日期、活动、角色和状态。"
+        },
+        {
+          "name": "administration-profile_v1.0.md",
+          "content": "角色和审批流程。"
+        }
+      ],
+      "first_prompt": "Read administration-profile_v1.0.md. I will paste our plans and the official calendar for [学年]. Combine them in an Simplified Chinese table and show clashes and weeks with too much work.",
+      "optional_routine": {
+        "frequency": "每周一 07:00",
+        "prompt": "Read the latest school-calendar file. List in Simplified Chinese this week's activities, deadlines in the next 14 days and documents not yet ready. Do not send any letter."
+      }
+    },
+    {
+      "name": "school-letters",
+      "topic": "邀请函、通知、申请和回复。",
+      "instructions": "Goal: draft letters that are correct, polite and ready for [签署人职务] to check. Audience: teachers, staff, parents and officials who read documents from [学校名称]. Tone: polite, formal Simplified Chinese that stays short and clear. Output: letter in the school's format with placeholders for number, date and signature; short message version for chat; reusable pattern for similar letters. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a letter number, decree or legal basis, send letters, or include more personal data than needed.",
+      "reference_files": [
+        {
+          "name": "letter-archive_v1.0.md",
+          "content": "信函模板和编号清单。"
+        },
+        {
+          "name": "administration-profile_v1.0.md",
+          "content": "格式和签署人。"
+        }
+      ],
+      "first_prompt": "Read administration-profile_v1.0.md. Draft a letter in Simplified Chinese to parents about [活动名称], to be signed by [签署人职务], plus a short chat version. Leave unknown details in brackets.",
+      "optional_routine": null
+    },
+    {
+      "name": "school-meetings",
+      "topic": "议程、会议纪要和决议跟进。",
+      "instructions": "Goal: make meetings short and their decisions easy to follow. Audience: teachers, staff, parents and officials who read documents from [学校名称]. Tone: polite, formal Simplified Chinese that stays short and clear. Output: agenda with time and purpose; minutes with decisions, task, person in charge by role and due date; list of unfinished tasks from earlier meetings. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not record private opinions about people, invent a decision, or treat a discussion as an agreement.",
+      "reference_files": [
+        {
+          "name": "meeting-minutes_v1.0.md",
+          "content": "议程、决议、任务和截止日期。"
+        },
+        {
+          "name": "school-calendar_v1.0.xlsx",
+          "content": "待讨论的活动。"
+        }
+      ],
+      "first_prompt": "I will paste rough notes from our teachers' meeting. Write tidy minutes in Simplified Chinese with a task table, and list anything that was not clearly decided.",
+      "optional_routine": null
+    },
+    {
+      "name": "school-reports",
+      "topic": "活动报告、附件和项目评估。",
+      "instructions": "Goal: write honest reports that are easy to check. Audience: teachers, staff, parents and officials who read documents from [学校名称]. Tone: polite, formal Simplified Chinese that stays short and clear. Output: report with background, activity, participants in numbers, result, budget table from real receipts, problems, suggestions and a list of attachments. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, attendance or photos, change a spending figure, or hide a difference between plan and result.",
+      "reference_files": [
+        {
+          "name": "activity-report_v1.0.md",
+          "content": "活动、结果、费用和附件。"
+        },
+        {
+          "name": "meeting-minutes_v1.0.md",
+          "content": "相关决议。"
+        }
+      ],
+      "first_prompt": "Read school-calendar_v1.0.xlsx. Write a report on [活动名称] in Simplified Chinese from the notes and figures I paste. Add up the costs and show every number that does not match.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "在 core 中一次设定信函格式，之后引用文件。",
+    "保存常用信函模板。",
+    "会后立即粘贴原始记录。",
+    "用数量或代码代替学生姓名。",
+    "所有部门更新同一份日历。"
+  ],
+  "handoff_flow": [
+    "core：格式和角色确认后，附到各频道。",
+    "calendar：日历中的活动用于 letters 和 meetings。",
+    "letters：信函经核对签署后，由学校发送。",
+    "meetings：会议决议更新到 calendar。",
+    "reports：活动结果写入 reports，经验记录到 core。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Les: [mata pelajaran] - [nama pengajar atau bimbel]",
+  "group_purpose": "Mengelola les [mata pelajaran] dari [nama pengajar atau bimbel], dari kemampuan awal siswa sampai laporan ke orang tua.",
+  "target_user": "Guru les, mahasiswa pengajar, atau pemilik bimbingan belajar kecil",
+  "channels": [
+    {
+      "name": "les-inti",
+      "topic": "Layanan, siswa, jadwal, dan aturan belajar.",
+      "instructions": "Goal: record how [nama pengajar atau bimbel] teaches and works with families. Audience: students at [kelas siswa] and their parents. Tone: patient, encouraging Indonesian. Output: one-page profile with subjects, grades, lesson length, fees set by the tutor, rules for changes and absence, safety rules for lessons with children and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not set fees for the tutor, promise grades, or store children's full names, addresses or phone numbers here.",
+      "reference_files": [
+        {
+          "name": "profil-layanan_v1.0.md",
+          "content": "Layanan, jadwal, biaya, dan aturan."
+        },
+        {
+          "name": "laporan-siswa_v1.0.md",
+          "content": "Pola laporan yang dipakai."
+        }
+      ],
+      "first_prompt": "I teach [mata pelajaran] for [kelas siswa] as [nama pengajar atau bimbel], [jadwal les]. Ask me up to seven questions, then write profil-layanan_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "les-kemampuan",
+      "topic": "Tes awal, kesulitan, dan target tiap siswa.",
+      "instructions": "Goal: find the first gap that stops a student from understanding. Audience: students at [kelas siswa] and their parents. Tone: patient, encouraging Indonesian. Output: ten-question starting test from basic to current level; skills map by student code; likely cause of mistakes; one target for four weeks. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not label a student as lazy or unable, diagnose a learning disorder, or decide from one wrong answer.",
+      "reference_files": [
+        {
+          "name": "peta-kemampuan_v1.0.md",
+          "content": "Kode siswa, celah, dan target."
+        },
+        {
+          "name": "profil-layanan_v1.0.md",
+          "content": "Mata pelajaran dan kelas."
+        }
+      ],
+      "first_prompt": "Read profil-layanan_v1.0.md. Make a starting test for [mata pelajaran], [kelas siswa], in Indonesian. I will send the answers of student A, and you find the first gap to work on.",
+      "optional_routine": null
+    },
+    {
+      "name": "les-rencana",
+      "topic": "Tujuan pertemuan, penjelasan, dan contoh.",
+      "instructions": "Goal: plan lessons in which the student thinks and talks more than the tutor. Audience: students at [kelas siswa] and their parents. Tone: patient, encouraging Indonesian. Output: plan with warm-up, one goal, explanation in two ways, examples, guided practice, exit question and notes for next time. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not do the student's homework, move on before the basics are clear, or plan more than one main goal per lesson.",
+      "reference_files": [
+        {
+          "name": "rencana-les_v1.0.md",
+          "content": "Tujuan, contoh, dan pertanyaan akhir."
+        },
+        {
+          "name": "peta-kemampuan_v1.0.md",
+          "content": "Celah yang dikerjakan."
+        }
+      ],
+      "first_prompt": "Read peta-kemampuan_v1.0.md. Plan the next lesson for student A in Indonesian, explaining the same idea in two different ways, with three questions I can ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "les-latihan",
+      "topic": "Latihan bertahap, petunjuk, dan pembahasan.",
+      "instructions": "Goal: give practice at the right level that builds confidence. Audience: students at [kelas siswa] and their parents. Tone: patient, encouraging Indonesian. Output: eight questions from easy to challenging; hints separate from solutions; common mistakes; short weekly review of old material. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy questions from paid books, give answers before the student tries, or give too much homework.",
+      "reference_files": [
+        {
+          "name": "latihan-siswa_v1.0.md",
+          "content": "Soal, petunjuk, dan pembahasan."
+        },
+        {
+          "name": "rencana-les_v1.0.md",
+          "content": "Materi yang baru dibahas."
+        }
+      ],
+      "first_prompt": "Read rencana-les_v1.0.md. Write eight practice questions in Indonesian for student A with hints on one page and solutions on another.",
+      "optional_routine": null
+    },
+    {
+      "name": "les-laporan",
+      "topic": "Kehadiran, perkembangan, dan pesan ke orang tua.",
+      "instructions": "Goal: tell parents honestly what is improving and how they can help. Audience: students at [kelas siswa] and their parents. Tone: patient, encouraging Indonesian. Output: monthly report with goal, progress and example, difficulty, next goal and one tip for home; attendance and fee table by code; polite schedule or fee reminder. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send messages, compare students, blame the child or parents, or invent progress.",
+      "reference_files": [
+        {
+          "name": "laporan-siswa_v1.0.md",
+          "content": "Perkembangan, kehadiran, dan target."
+        },
+        {
+          "name": "peta-kemampuan_v1.0.md",
+          "content": "Titik awal siswa."
+        }
+      ],
+      "first_prompt": "Read peta-kemampuan_v1.0.md and my lesson notes. Write a short monthly report for the parents of student A in Indonesian, with one example of progress and one next goal.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu pukul 18.00",
+        "prompt": "Read the latest rencana-les and laporan-siswa files. List in Indonesian this week's lessons by student code, what to prepare and which reports are due. Do not message parents."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai kode siswa yang sama di semua channel.",
+    "Simpan tes awal untuk siswa baru di kelas yang sama.",
+    "Minta latihan untuk dua pertemuan sekaligus.",
+    "Tulis catatan les dalam tiga poin setelah mengajar.",
+    "Pakai satu pola laporan untuk semua orang tua."
+  ],
+  "handoff_flow": [
+    "inti: aturan layanan disetujui, lalu siswa baru masuk ke kemampuan.",
+    "kemampuan: celah pertama diteruskan ke rencana.",
+    "rencana: materi yang diajarkan dilampirkan ke latihan.",
+    "latihan: hasil latihan dan catatan les masuk ke laporan.",
+    "laporan: masukan orang tua dan target baru dicatat di inti."
+  ]
+}

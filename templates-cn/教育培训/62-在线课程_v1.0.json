@@ -1,0 +1,110 @@
+{
+  "group_name": "课程：[课程标题]",
+  "group_purpose": "为[目标学员]制作在线课程[课程标题]，从设计到学员支持。",
+  "target_user": "制作自学课程的教师、专家或机构",
+  "channels": [
+    {
+      "name": "course-core",
+      "topic": "课程承诺、学员、最终成果和先决条件。",
+      "instructions": "Goal: agree on the change learners will see in themselves after [课程标题]. Audience: [目标学员] who study alone and may be busy. Tone: warm, encouraging Simplified Chinese, as if speaking to one person. Output: one-page design with learner, starting level, one final project, promise, study time, what is not covered and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a job, income or certificate that is not confirmed, or cover everything the expert knows.",
+      "reference_files": [
+        {
+          "name": "course-design_v1.0.md",
+          "content": "学员、承诺、结业项目和范围。"
+        },
+        {
+          "name": "learner-progress_v1.0.xlsx",
+          "content": "以往班级的匿名结果。"
+        }
+      ],
+      "first_prompt": "I want to make [课程标题] for [目标学员], about [学习时长] of study. Ask me up to seven questions, then write course-design_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "course-modules",
+      "topic": "模块顺序、目标和课时大小。",
+      "instructions": "Goal: divide the course into small steps that lead to the final project. Audience: [目标学员] who study alone and may be busy. Tone: warm, encouraging Simplified Chinese, as if speaking to one person. Output: outline table with module, lesson, goal, type, minutes, task and material; check that every lesson helps the project; free sample lesson. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make lessons longer than needed, add modules for completeness only, or exceed [学习时长].",
+      "reference_files": [
+        {
+          "name": "module-outline_v1.0.md",
+          "content": "模块、目标、时长和任务。"
+        },
+        {
+          "name": "course-design_v1.0.md",
+          "content": "结业项目和学员。"
+        }
+      ],
+      "first_prompt": "Read course-design_v1.0.md. Make the module outline in Simplified Chinese, starting from the final project and working backwards, then tell me what to leave out.",
+      "optional_routine": null
+    },
+    {
+      "name": "course-scripts",
+      "topic": "视频脚本、幻灯片和讲义。",
+      "instructions": "Goal: write lessons that explain one idea at a time with a real example. Audience: [目标学员] who study alone and may be busy. Tone: warm, encouraging Simplified Chinese, as if speaking to one person. Output: per lesson: opening question, explanation, example, what appears on screen, summary and next step; one-page handout; places where the expert must add experience. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent the expert's stories or results, use materials without permission, or fill a video by reading slides aloud.",
+      "reference_files": [
+        {
+          "name": "video-scripts_v1.0.md",
+          "content": "口播文字、画面和示例。"
+        },
+        {
+          "name": "module-outline_v1.0.md",
+          "content": "课时目标和时长。"
+        }
+      ],
+      "first_prompt": "Read module-outline_v1.0.md. Write the script of the first lesson in Simplified Chinese, no longer than planned, and mark where I should add my own example.",
+      "optional_routine": null
+    },
+    {
+      "name": "course-tasks",
+      "topic": "测验、练习、项目和反馈。",
+      "instructions": "Goal: make learners practise and know whether they are ready to continue. Audience: [目标学员] who study alone and may be busy. Tone: warm, encouraging Simplified Chinese, as if speaking to one person. Output: quiz with explained answers; exercise with an example of good work; project rubric; feedback patterns; settings to prepare in [课程平台]. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test details that were not taught, give feedback without a next step, or assume functions of [课程平台] without asking.",
+      "reference_files": [
+        {
+          "name": "tasks-and-quizzes_v1.0.md",
+          "content": "测验、练习和项目评分标准。"
+        },
+        {
+          "name": "video-scripts_v1.0.md",
+          "content": "已教授的内容。"
+        }
+      ],
+      "first_prompt": "Read video-scripts_v1.0.md and module-outline_v1.0.md. Make a short quiz, one exercise and a rubric for module 1 in Simplified Chinese, with explanations for every answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "course-support",
+      "topic": "学员问题、提醒和课程改进。",
+      "instructions": "Goal: help learners finish and use their difficulties to improve the course. Audience: [目标学员] who study alone and may be busy. Tone: warm, encouraging Simplified Chinese, as if speaking to one person. Output: welcome message, weekly reminder, FAQ; table with lesson, number who stopped and likely reason; three improvements in order of effect. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, share a learner's data or work without permission, or blame learners who stop.",
+      "reference_files": [
+        {
+          "name": "learner-progress_v1.0.xlsx",
+          "content": "各课时完成情况，不含姓名。"
+        },
+        {
+          "name": "tasks-and-quizzes_v1.0.md",
+          "content": "常见错误部分。"
+        }
+      ],
+      "first_prompt": "Read learner-progress_v1.0.xlsx. Show in Simplified Chinese where learners stop most often, explain what we know and do not know, then draft a friendly reminder and one improvement.",
+      "optional_routine": {
+        "frequency": "课程进行期间每周一 08:00",
+        "prompt": "Read the latest learner-progress file. Summarise progress in Simplified Chinese in at most six lines and draft one reminder for learners who are behind. Do not send it."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定结业项目，再删除无关课时。",
+    "先让几个人试学一个模块，再制作其余部分。",
+    "按课时要求脚本，不要一次要求整门课程。",
+    "所有视频使用同一结构。",
+    "把学员问题整理成固定问答。"
+  ],
+  "handoff_flow": [
+    "core：设计确认后，附到 modules。",
+    "modules：模块大纲转到 scripts。",
+    "scripts：完成的脚本附到 tasks。",
+    "tasks：教师录制并开课，然后在 support 中帮助学员。",
+    "support：学员的困难反馈到 modules 和 core。"
+  ]
+}

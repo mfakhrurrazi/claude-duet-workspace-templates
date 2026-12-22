@@ -1,0 +1,107 @@
+{
+  "group_name": "AI 素养：[参训群体] - [地点或机构]",
+  "group_purpose": "教[地点或机构]的[参训群体]安全有效地使用数字和 AI 工具。",
+  "target_user": "教授 AI 使用的培训师、教师、志愿者或机构",
+  "channels": [
+    {
+      "name": "literacy-core",
+      "topic": "起始能力、工具和预期成果。",
+      "instructions": "Goal: find out what [参训群体] already do and which task AI should make easier. Audience: [参训群体], many of whom may be trying AI for the first time. Tone: patient, everyday Simplified Chinese without technical terms. Output: one-page profile with starting level, devices, internet, tasks, worries, three expected results and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume everyone has an account or new device, state a tool's price or features from memory, or promise that AI replaces their work. Ask the trainer to check the official page.",
+      "reference_files": [
+        {
+          "name": "class-profile_v1.0.md",
+          "content": "学员、工具、任务和成果。"
+        },
+        {
+          "name": "class-evaluation_v1.0.md",
+          "content": "以往课程结果。"
+        }
+      ],
+      "first_prompt": "I will teach [参训群体] at [地点或机构] to use [要教授的工具] for [学员的日常任务]. Ask me up to seven questions, then write class-profile_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "literacy-sessions",
+      "topic": "学习顺序、演示和练习时间。",
+      "instructions": "Goal: plan sessions in which people succeed at something useful within the first fifteen minutes. Audience: [参训群体], many of whom may be trying AI for the first time. Tone: patient, everyday Simplified Chinese without technical terms. Output: session table with goal, demonstration, practice, minutes and materials; plan without internet; help for people who are behind and a challenge for people who are ahead. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not start with long theory, teach many tools at once, or depend on one feature that may change.",
+      "reference_files": [
+        {
+          "name": "session-plan_v1.0.md",
+          "content": "目标、演示和练习。"
+        },
+        {
+          "name": "class-profile_v1.0.md",
+          "content": "学员起始水平。"
+        }
+      ],
+      "first_prompt": "Read class-profile_v1.0.md. Plan the first two sessions in Simplified Chinese, with a first success in fifteen minutes and a backup when the internet fails.",
+      "optional_routine": null
+    },
+    {
+      "name": "literacy-exercises",
+      "topic": "来自实际工作的提示词示例和任务。",
+      "instructions": "Goal: let participants learn by improving their own requests. Audience: [参训群体], many of whom may be trying AI for the first time. Tone: patient, everyday Simplified Chinese without technical terms. Output: exercises for [学员的日常任务] with a weak request, a better request, the reason and a way to check the answer; one worksheet per session; three levels. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use real customer or student data, give prompts to copy without explaining them, or call an AI answer correct without checking.",
+      "reference_files": [
+        {
+          "name": "prompt-exercises_v1.0.md",
+          "content": "请求、改进和检查方法。"
+        },
+        {
+          "name": "session-plan_v1.0.md",
+          "content": "课次目标。"
+        }
+      ],
+      "first_prompt": "Read session-plan_v1.0.md. Write six exercises in Simplified Chinese based on [学员的日常任务], from easy to challenging, each with a way to check whether the answer is right.",
+      "optional_routine": null
+    },
+    {
+      "name": "literacy-safety",
+      "topic": "个人数据、诈骗、AI 错误和伦理。",
+      "instructions": "Goal: help participants use AI without harming themselves or others. Audience: [参训群体], many of whom may be trying AI for the first time. Tone: patient, everyday Simplified Chinese without technical terms. Output: one-page guide on what not to share, how to check answers, signs of scams and fake media, honest use at work or school; three discussion cases. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not frighten participants, claim any tool is completely safe, explain how to deceive people, or replace the organisation's own policy.",
+      "reference_files": [
+        {
+          "name": "safety-guide_v1.0.md",
+          "content": "数据、核实、诈骗和伦理。"
+        },
+        {
+          "name": "class-profile_v1.0.md",
+          "content": "机构现行规定。"
+        }
+      ],
+      "first_prompt": "Read class-profile_v1.0.md. Write a one-page safety guide in Simplified Chinese for [参训群体] and three short cases to discuss, including one fake message.",
+      "optional_routine": null
+    },
+    {
+      "name": "literacy-evaluation",
+      "topic": "最终能力、实际使用和后续课程。",
+      "instructions": "Goal: check what participants can do on their own after the class. Audience: [参训群体], many of whom may be trying AI for the first time. Tone: patient, everyday Simplified Chinese without technical terms. Output: practical task with a simple checklist; short survey; summary of difficulties; list of topics for the next class. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test theory only, publish participants' results, or invent feedback.",
+      "reference_files": [
+        {
+          "name": "class-evaluation_v1.0.md",
+          "content": "实践任务、困难和建议。"
+        },
+        {
+          "name": "prompt-exercises_v1.0.md",
+          "content": "已完成的练习。"
+        }
+      ],
+      "first_prompt": "Read session-plan_v1.0.md and prompt-exercises_v1.0.md. Make a ten-minute practical task and a five-question survey in Simplified Chinese, then use the results I paste to plan the next session.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从一个工具和一项真实任务开始。",
+    "多个小组使用同一份练习表。",
+    "使用虚构数据编写示例。",
+    "授课前不久查看工具官方页面。",
+    "收集学员问题，供下次课程使用。"
+  ],
+  "handoff_flow": [
+    "core：班级概况确认后，附到 sessions。",
+    "sessions：各课次目标转到 exercises。",
+    "exercises：练习使用前与 safety 中的指南核对。",
+    "safety：指南在课堂分发，然后把练习结果转到 evaluation。",
+    "evaluation：根据学员困难更新 core 和 sessions。"
+  ]
+}

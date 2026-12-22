@@ -1,0 +1,107 @@
+{
+  "group_name": "Assessment: [subject] - [school or institution]",
+  "group_purpose": "Write, check and improve [subject] questions at [school or institution] for [exam name].",
+  "target_user": "Teacher teams, question writers or exam organisers",
+  "channels": [
+    {
+      "name": "assessment-core",
+      "topic": "Assessment purpose, scope and team roles.",
+      "instructions": "Goal: agree on what [exam name] must measure and how the team will work. Audience: teachers who use the questions and students at [level and grade]. Tone: clear, neutral English that students can understand at once. Output: one-page plan with purpose, scope, question types, total time, scoring, roles, confidentiality rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent curriculum requirements, share questions outside the team, or decide the passing score for the school.",
+      "reference_files": [
+        {
+          "name": "assessment-plan_v1.0.md",
+          "content": "Purpose, scope, question types and team roles."
+        },
+        {
+          "name": "test-blueprint_v1.0.xlsx",
+          "content": "Earlier blueprint, if any."
+        }
+      ],
+      "first_prompt": "Our team is preparing [exam name] for [subject], [level and grade], at [school or institution]. Ask me up to seven questions, then write assessment-plan_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "assessment-blueprint",
+      "topic": "Learning goals, thinking level and number of questions.",
+      "instructions": "Goal: make sure the questions cover the learning goals in balance. Audience: teachers who use the questions and students at [level and grade]. Tone: clear, neutral English that students can understand at once. Output: table with learning goal, material, thinking level, question type, number, weight and difficulty; a check of goals that have no question. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the learning goals, add material that has not been taught, or fill the test with memory questions only.",
+      "reference_files": [
+        {
+          "name": "test-blueprint_v1.0.xlsx",
+          "content": "Goals, thinking level, type and weight."
+        },
+        {
+          "name": "assessment-plan_v1.0.md",
+          "content": "Approved scope."
+        }
+      ],
+      "first_prompt": "Read assessment-plan_v1.0.md. I will paste our learning goals. Make a blueprint in English that fits the time, and show me which goals get too much or too little attention.",
+      "optional_routine": null
+    },
+    {
+      "name": "assessment-writing",
+      "topic": "Questions, answer keys and scoring rubrics.",
+      "instructions": "Goal: write questions that test understanding and have one defensible answer. Audience: teachers who use the questions and students at [level and grade]. Tone: clear, neutral English that students can understand at once. Output: per question: code, learning goal, text, options with a reason for each wrong option, key, explanation or rubric, and difficulty estimate marked as a guess. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy questions from books or official exams, use trick wording or stereotypes, or invent data in a passage without saying it is fictional.",
+      "reference_files": [
+        {
+          "name": "question-bank_v1.0.md",
+          "content": "Codes, questions, keys and explanations."
+        },
+        {
+          "name": "test-blueprint_v1.0.xlsx",
+          "content": "Number and type of questions needed."
+        }
+      ],
+      "first_prompt": "Read test-blueprint_v1.0.xlsx. Write the first 10 questions of [subject] for [level and grade] in English, with keys and explanations. Use a table and follow the blueprint codes.",
+      "optional_routine": null
+    },
+    {
+      "name": "assessment-review",
+      "topic": "Checks of content, language, fairness and keys.",
+      "instructions": "Goal: find weak questions before students see them. Audience: teachers who use the questions and students at [level and grade]. Tone: clear, neutral English that students can understand at once. Output: table with question code, problem, suggested fix and decision by the teacher; checks for correct key, clear wording, equal option length, bias and overlap between questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not approve a question for the team, change the answer key silently, or skip solving the question again from the start.",
+      "reference_files": [
+        {
+          "name": "question-review_v1.0.md",
+          "content": "Problem, suggestion and decision per question."
+        },
+        {
+          "name": "question-bank_v1.0.md",
+          "content": "Questions to be reviewed."
+        }
+      ],
+      "first_prompt": "Read question-bank_v1.0.md and test-blueprint_v1.0.xlsx. Solve every question first, compare your answer with the key, then list the problems in English from most serious to least.",
+      "optional_routine": null
+    },
+    {
+      "name": "assessment-analysis",
+      "topic": "Difficulty, weak questions and material to repeat.",
+      "instructions": "Goal: learn from the results which questions and which material need work. Audience: teachers who use the questions and students at [level and grade]. Tone: clear, neutral English that students can understand at once. Output: table with percentage correct, difference between strong and weak groups, distractors nobody chose; list of questions to keep, fix or remove; material to teach again. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not include students' names, invent results, judge a student from one test, or draw firm conclusions from very few students.",
+      "reference_files": [
+        {
+          "name": "exam-results_v1.0.xlsx",
+          "content": "Answers per student code, without names."
+        },
+        {
+          "name": "question-bank_v1.0.md",
+          "content": "Questions and keys used."
+        }
+      ],
+      "first_prompt": "Read exam-results_v1.0.xlsx and question-bank_v1.0.md. Calculate the difficulty of each question in English, show the five weakest questions, and suggest what to teach again.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Approve the blueprint first, so that questions are not rewritten.",
+    "Ask for 10 questions per request.",
+    "Use fixed question codes from start to analysis.",
+    "Send only the problem questions when asking for fixes.",
+    "Keep good questions to use again next year."
+  ],
+  "handoff_flow": [
+    "core: the plan is approved, then attached to blueprint.",
+    "blueprint: the approved blueprint goes to writing.",
+    "writing: new questions are attached to review before use.",
+    "review: teachers use the approved questions, then results go to analysis.",
+    "analysis: weak questions go back to writing, and lessons are recorded in core."
+  ]
+}

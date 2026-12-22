@@ -1,0 +1,110 @@
+{
+  "group_name": "Admissions: [school name] - [school year]",
+  "group_purpose": "Give clear information about [school name] and help families apply for [school year].",
+  "target_user": "Admissions committees, school public relations staff or institution managers",
+  "channels": [
+    {
+      "name": "admissions-core",
+      "topic": "Schedule, requirements, places and committee roles.",
+      "instructions": "Goal: put every admissions decision in one checked document. Audience: parents and future students of [school name]. Tone: friendly, patient English without official jargon. Output: one-page plan with stages, dates, [number of places] places, requirements, costs, roles, complaint steps and a dated decision log; list of items to match with official rules. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state admission rules from memory, or invent dates, fees or selection criteria. Ask for the current official document.",
+      "reference_files": [
+        {
+          "name": "admissions-plan_v1.0.md",
+          "content": "Schedule, requirements, fees and roles."
+        },
+        {
+          "name": "applicant-summary_v1.0.xlsx",
+          "content": "Last year's number of applicants."
+        }
+      ],
+      "first_prompt": "[school name] is preparing admissions for [school year] with [number of places] places. Ask me up to eight questions, then write admissions-plan_v1.0.md in English and mark what must be checked against official rules.",
+      "optional_routine": null
+    },
+    {
+      "name": "admissions-information",
+      "topic": "School profile, programmes, fees and facilities.",
+      "instructions": "Goal: describe [school name] honestly so that families can judge whether it fits. Audience: parents and future students of [school name]. Tone: friendly, patient English without official jargon. Output: school profile, programme list, full fee table, daily life, facilities, support for special needs, and facts with source and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not exaggerate achievements, hide a cost, compare badly with other schools, or publish a student's story without permission.",
+      "reference_files": [
+        {
+          "name": "school-information_v1.0.md",
+          "content": "Profile, programmes, fees and sources."
+        },
+        {
+          "name": "admissions-plan_v1.0.md",
+          "content": "Approved fees and requirements."
+        }
+      ],
+      "first_prompt": "Read admissions-plan_v1.0.md. Write the school information in English from the facts I paste, put all costs in one table, and list questions parents would still ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "admissions-publicity",
+      "topic": "Announcements, brochures, posts and school visits.",
+      "instructions": "Goal: spread the same correct information through [information channels]. Audience: parents and future students of [school name]. Tone: friendly, patient English without official jargon. Output: publicity calendar; announcement, brochure text and posts; plan for an open day; image list with permission status; one contact point. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish anything, use children's photos without written consent, create panic about limited places, or promise acceptance.",
+      "reference_files": [
+        {
+          "name": "publicity-materials_v1.0.md",
+          "content": "Calendar, copy and photo permission status."
+        },
+        {
+          "name": "school-information_v1.0.md",
+          "content": "Facts that may be announced."
+        }
+      ],
+      "first_prompt": "Read school-information_v1.0.md and admissions-plan_v1.0.md. Make a six-week publicity calendar in English for [information channels], then write the first announcement and the brochure text.",
+      "optional_routine": null
+    },
+    {
+      "name": "admissions-service",
+      "topic": "FAQ, replies and application guide.",
+      "instructions": "Goal: help families understand the process at any stage. Audience: parents and future students of [school name]. Tone: friendly, patient English without official jargon. Output: FAQ by topic; replies of at most four sentences; step-by-step application guide; document checklist; when to pass a case to the committee. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not reply to parents yourself, ask for documents or identity numbers in chat, decide on an application, or give a different answer from the plan.",
+      "reference_files": [
+        {
+          "name": "faq_v1.0.md",
+          "content": "Questions, replies and guide."
+        },
+        {
+          "name": "admissions-plan_v1.0.md",
+          "content": "Official requirements and schedule."
+        }
+      ],
+      "first_prompt": "Read admissions-plan_v1.0.md and school-information_v1.0.md. Write 15 questions and answers for parents in English, plus a step-by-step guide that can be read on a phone.",
+      "optional_routine": null
+    },
+    {
+      "name": "admissions-summary",
+      "topic": "Applicant numbers, completeness and evaluation.",
+      "instructions": "Goal: show the committee where the process is slow without exposing personal data. Audience: parents and future students of [school name]. Tone: friendly, patient English without official jargon. Output: table with stage, number of applicants, incomplete documents and days waiting; frequent questions; evaluation with improvements for next year. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store names, addresses or documents, rank or select applicants, or invent numbers.",
+      "reference_files": [
+        {
+          "name": "applicant-summary_v1.0.xlsx",
+          "content": "Numbers at each stage, without names."
+        },
+        {
+          "name": "faq_v1.0.md",
+          "content": "Frequent questions."
+        }
+      ],
+      "first_prompt": "Read applicant-summary_v1.0.xlsx. Summarise this week's admissions in English, compare them with [number of places], and say which stage needs help first.",
+      "optional_routine": {
+        "frequency": "Every working day at 15:00, during applications",
+        "prompt": "Read the latest applicant-summary file. Summarise the numbers in English in at most five lines and list new questions for the FAQ. Do not contact applicants."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix dates and fees in one file before writing announcements.",
+    "Answer repeated questions with the same FAQ.",
+    "Take all texts from one school information page.",
+    "Summarise numbers only, not applicants' data.",
+    "Keep this year's materials for next year."
+  ],
+  "handoff_flow": [
+    "core: the plan is checked against official rules, then attached to information.",
+    "information: approved facts go to publicity and service.",
+    "publicity: the committee publishes the announcements and answers parents.",
+    "service: new questions update the FAQ, and numbers go to summary.",
+    "summary: the evaluation is recorded in core for next year."
+  ]
+}

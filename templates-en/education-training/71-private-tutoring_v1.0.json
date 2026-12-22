@@ -1,0 +1,110 @@
+{
+  "group_name": "Tutoring: [subject] - [tutor or centre name]",
+  "group_purpose": "Run [subject] tutoring by [tutor or centre name], from the student's starting level to reports for parents.",
+  "target_user": "Private tutors, student tutors or owners of small tutoring centres",
+  "channels": [
+    {
+      "name": "tutoring-core",
+      "topic": "Service, students, schedule and rules.",
+      "instructions": "Goal: record how [tutor or centre name] teaches and works with families. Audience: students at [student's grade] and their parents. Tone: patient, encouraging English. Output: one-page profile with subjects, grades, lesson length, fees set by the tutor, rules for changes and absence, safety rules for lessons with children and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not set fees for the tutor, promise grades, or store children's full names, addresses or phone numbers here.",
+      "reference_files": [
+        {
+          "name": "service-profile_v1.0.md",
+          "content": "Service, schedule, fees and rules."
+        },
+        {
+          "name": "student-reports_v1.0.md",
+          "content": "Report format in use."
+        }
+      ],
+      "first_prompt": "I teach [subject] for [student's grade] as [tutor or centre name], [lesson schedule]. Ask me up to seven questions, then write service-profile_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "tutoring-diagnosis",
+      "topic": "Starting test, difficulties and target per student.",
+      "instructions": "Goal: find the first gap that stops a student from understanding. Audience: students at [student's grade] and their parents. Tone: patient, encouraging English. Output: ten-question starting test from basic to current level; skills map by student code; likely cause of mistakes; one target for four weeks. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not label a student as lazy or unable, diagnose a learning disorder, or decide from one wrong answer.",
+      "reference_files": [
+        {
+          "name": "skills-map_v1.0.md",
+          "content": "Student code, gaps and target."
+        },
+        {
+          "name": "service-profile_v1.0.md",
+          "content": "Subject and grade."
+        }
+      ],
+      "first_prompt": "Read service-profile_v1.0.md. Make a starting test for [subject], [student's grade], in English. I will send the answers of student A, and you find the first gap to work on.",
+      "optional_routine": null
+    },
+    {
+      "name": "tutoring-lessons",
+      "topic": "Goal of each lesson, explanations and examples.",
+      "instructions": "Goal: plan lessons in which the student thinks and talks more than the tutor. Audience: students at [student's grade] and their parents. Tone: patient, encouraging English. Output: plan with warm-up, one goal, explanation in two ways, examples, guided practice, exit question and notes for next time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not do the student's homework, move on before the basics are clear, or plan more than one main goal per lesson.",
+      "reference_files": [
+        {
+          "name": "lesson-plan_v1.0.md",
+          "content": "Goal, examples and exit question."
+        },
+        {
+          "name": "skills-map_v1.0.md",
+          "content": "Gap being worked on."
+        }
+      ],
+      "first_prompt": "Read skills-map_v1.0.md. Plan the next lesson for student A in English, explaining the same idea in two different ways, with three questions I can ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "tutoring-practice",
+      "topic": "Step-by-step practice, hints and solutions.",
+      "instructions": "Goal: give practice at the right level that builds confidence. Audience: students at [student's grade] and their parents. Tone: patient, encouraging English. Output: eight questions from easy to challenging; hints separate from solutions; common mistakes; short weekly review of old material. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy questions from paid books, give answers before the student tries, or give too much homework.",
+      "reference_files": [
+        {
+          "name": "student-exercises_v1.0.md",
+          "content": "Questions, hints and solutions."
+        },
+        {
+          "name": "lesson-plan_v1.0.md",
+          "content": "Material just taught."
+        }
+      ],
+      "first_prompt": "Read lesson-plan_v1.0.md. Write eight practice questions in English for student A with hints on one page and solutions on another.",
+      "optional_routine": null
+    },
+    {
+      "name": "tutoring-reports",
+      "topic": "Attendance, progress and messages to parents.",
+      "instructions": "Goal: tell parents honestly what is improving and how they can help. Audience: students at [student's grade] and their parents. Tone: patient, encouraging English. Output: monthly report with goal, progress and example, difficulty, next goal and one tip for home; attendance and fee table by code; polite schedule or fee reminder. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, compare students, blame the child or parents, or invent progress.",
+      "reference_files": [
+        {
+          "name": "student-reports_v1.0.md",
+          "content": "Progress, attendance and targets."
+        },
+        {
+          "name": "skills-map_v1.0.md",
+          "content": "Student's starting point."
+        }
+      ],
+      "first_prompt": "Read skills-map_v1.0.md and my lesson notes. Write a short monthly report for the parents of student A in English, with one example of progress and one next goal.",
+      "optional_routine": {
+        "frequency": "Every Sunday at 18:00",
+        "prompt": "Read the latest lesson-plan and student-reports files. List in English this week's lessons by student code, what to prepare and which reports are due. Do not message parents."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use the same student codes in every channel.",
+    "Keep the starting test for new students in the same grade.",
+    "Ask for practice for two lessons at once.",
+    "Write three short notes after each lesson.",
+    "Use one report format for all parents."
+  ],
+  "handoff_flow": [
+    "core: the service rules are approved, then a new student goes to diagnosis.",
+    "diagnosis: the first gap goes to lessons.",
+    "lessons: the material taught is attached to practice.",
+    "practice: practice results and lesson notes go to reports.",
+    "reports: parents' feedback and new targets are recorded in core."
+  ]
+}

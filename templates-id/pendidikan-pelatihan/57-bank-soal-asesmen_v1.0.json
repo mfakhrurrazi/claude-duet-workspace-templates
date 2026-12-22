@@ -1,0 +1,107 @@
+{
+  "group_name": "Asesmen: [mata pelajaran] - [nama sekolah atau lembaga]",
+  "group_purpose": "Menyusun, memeriksa, dan memperbaiki soal [mata pelajaran] di [nama sekolah atau lembaga] untuk [nama ujian].",
+  "target_user": "Tim guru, penulis soal, atau penyelenggara ujian",
+  "channels": [
+    {
+      "name": "asesmen-inti",
+      "topic": "Tujuan asesmen, cakupan, dan pembagian tugas tim.",
+      "instructions": "Goal: agree on what [nama ujian] must measure and how the team will work. Audience: teachers who use the questions and students at [jenjang dan kelas]. Tone: clear, neutral Indonesian that students can understand at once. Output: one-page plan with purpose, scope, question types, total time, scoring, roles, confidentiality rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent curriculum requirements, share questions outside the team, or decide the passing score for the school.",
+      "reference_files": [
+        {
+          "name": "rencana-asesmen_v1.0.md",
+          "content": "Tujuan, cakupan, bentuk soal, dan tugas tim."
+        },
+        {
+          "name": "kisi-kisi_v1.0.xlsx",
+          "content": "Kisi-kisi lama, bila ada."
+        }
+      ],
+      "first_prompt": "Our team is preparing [nama ujian] for [mata pelajaran], [jenjang dan kelas], at [nama sekolah atau lembaga]. Ask me up to seven questions, then write rencana-asesmen_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "asesmen-kisi-kisi",
+      "topic": "Tujuan belajar, tingkat berpikir, dan jumlah soal.",
+      "instructions": "Goal: make sure the questions cover the learning goals in balance. Audience: teachers who use the questions and students at [jenjang dan kelas]. Tone: clear, neutral Indonesian that students can understand at once. Output: table with learning goal, material, thinking level, question type, number, weight and difficulty; a check of goals that have no question. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess the learning goals, add material that has not been taught, or fill the test with memory questions only.",
+      "reference_files": [
+        {
+          "name": "kisi-kisi_v1.0.xlsx",
+          "content": "Tujuan, tingkat berpikir, bentuk, dan bobot."
+        },
+        {
+          "name": "rencana-asesmen_v1.0.md",
+          "content": "Cakupan yang disetujui."
+        }
+      ],
+      "first_prompt": "Read rencana-asesmen_v1.0.md. I will paste our learning goals. Make a blueprint in Indonesian that fits the time, and show me which goals get too much or too little attention.",
+      "optional_routine": null
+    },
+    {
+      "name": "asesmen-penulisan",
+      "topic": "Soal, kunci jawaban, dan rubrik penilaian.",
+      "instructions": "Goal: write questions that test understanding and have one defensible answer. Audience: teachers who use the questions and students at [jenjang dan kelas]. Tone: clear, neutral Indonesian that students can understand at once. Output: per question: code, learning goal, text, options with a reason for each wrong option, key, explanation or rubric, and difficulty estimate marked as a guess. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy questions from books or official exams, use trick wording or stereotypes, or invent data in a passage without saying it is fictional.",
+      "reference_files": [
+        {
+          "name": "bank-soal_v1.0.md",
+          "content": "Kode, soal, kunci, dan pembahasan."
+        },
+        {
+          "name": "kisi-kisi_v1.0.xlsx",
+          "content": "Jumlah dan bentuk soal yang dibutuhkan."
+        }
+      ],
+      "first_prompt": "Read kisi-kisi_v1.0.xlsx. Write the first 10 questions of [mata pelajaran] for [jenjang dan kelas] in Indonesian, with keys and explanations. Use a table and follow the blueprint codes.",
+      "optional_routine": null
+    },
+    {
+      "name": "asesmen-telaah",
+      "topic": "Pemeriksaan isi, bahasa, keadilan, dan kunci.",
+      "instructions": "Goal: find weak questions before students see them. Audience: teachers who use the questions and students at [jenjang dan kelas]. Tone: clear, neutral Indonesian that students can understand at once. Output: table with question code, problem, suggested fix and decision by the teacher; checks for correct key, clear wording, equal option length, bias and overlap between questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not approve a question for the team, change the answer key silently, or skip solving the question again from the start.",
+      "reference_files": [
+        {
+          "name": "telaah-soal_v1.0.md",
+          "content": "Masalah, saran, dan keputusan tiap soal."
+        },
+        {
+          "name": "bank-soal_v1.0.md",
+          "content": "Soal yang akan ditelaah."
+        }
+      ],
+      "first_prompt": "Read bank-soal_v1.0.md and kisi-kisi_v1.0.xlsx. Solve every question first, compare your answer with the key, then list the problems in Indonesian from most serious to least.",
+      "optional_routine": null
+    },
+    {
+      "name": "asesmen-analisis",
+      "topic": "Tingkat kesukaran, soal lemah, dan materi yang diulang.",
+      "instructions": "Goal: learn from the results which questions and which material need work. Audience: teachers who use the questions and students at [jenjang dan kelas]. Tone: clear, neutral Indonesian that students can understand at once. Output: table with percentage correct, difference between strong and weak groups, distractors nobody chose; list of questions to keep, fix or remove; material to teach again. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not include students' names, invent results, judge a student from one test, or draw firm conclusions from very few students.",
+      "reference_files": [
+        {
+          "name": "hasil-ujian_v1.0.xlsx",
+          "content": "Jawaban tiap kode siswa tanpa nama."
+        },
+        {
+          "name": "bank-soal_v1.0.md",
+          "content": "Soal dan kunci yang dipakai."
+        }
+      ],
+      "first_prompt": "Read hasil-ujian_v1.0.xlsx and bank-soal_v1.0.md. Calculate the difficulty of each question in Indonesian, show the five weakest questions, and suggest what to teach again.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui kisi-kisi dulu, supaya soal tidak ditulis ulang.",
+    "Minta 10 soal dalam satu permintaan.",
+    "Pakai kode soal yang tetap dari awal sampai analisis.",
+    "Kirim hanya soal bermasalah saat meminta perbaikan.",
+    "Simpan soal yang baik untuk dipakai lagi tahun depan."
+  ],
+  "handoff_flow": [
+    "inti: rencana disetujui, lalu dilampirkan ke kisi-kisi.",
+    "kisi-kisi: kisi-kisi yang disetujui diteruskan ke penulisan.",
+    "penulisan: soal baru dilampirkan ke telaah sebelum dipakai.",
+    "telaah: soal yang lolos dipakai guru, lalu hasilnya masuk ke analisis.",
+    "analisis: soal lemah kembali ke penulisan, dan pelajarannya dicatat di inti."
+  ]
+}

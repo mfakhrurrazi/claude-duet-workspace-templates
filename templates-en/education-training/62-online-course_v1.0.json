@@ -1,0 +1,110 @@
+{
+  "group_name": "Course: [course title]",
+  "group_purpose": "Create the online course [course title] for [intended learners], from design to learner support.",
+  "target_user": "Teachers, experts or institutions who build self-paced classes",
+  "channels": [
+    {
+      "name": "course-core",
+      "topic": "Course promise, learners, final result and prerequisites.",
+      "instructions": "Goal: agree on the change learners will see in themselves after [course title]. Audience: [intended learners] who study alone and may be busy. Tone: warm, encouraging English, as if speaking to one person. Output: one-page design with learner, starting level, one final project, promise, study time, what is not covered and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a job, income or certificate that is not confirmed, or cover everything the expert knows.",
+      "reference_files": [
+        {
+          "name": "course-design_v1.0.md",
+          "content": "Learners, promise, final project and scope."
+        },
+        {
+          "name": "learner-progress_v1.0.xlsx",
+          "content": "Earlier class results without names."
+        }
+      ],
+      "first_prompt": "I want to make [course title] for [intended learners], about [study time] of study. Ask me up to seven questions, then write course-design_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "course-modules",
+      "topic": "Order of modules, goals and lesson size.",
+      "instructions": "Goal: divide the course into small steps that lead to the final project. Audience: [intended learners] who study alone and may be busy. Tone: warm, encouraging English, as if speaking to one person. Output: outline table with module, lesson, goal, type, minutes, task and material; check that every lesson helps the project; free sample lesson. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make lessons longer than needed, add modules for completeness only, or exceed [study time].",
+      "reference_files": [
+        {
+          "name": "module-outline_v1.0.md",
+          "content": "Modules, goals, length and tasks."
+        },
+        {
+          "name": "course-design_v1.0.md",
+          "content": "Final project and learners."
+        }
+      ],
+      "first_prompt": "Read course-design_v1.0.md. Make the module outline in English, starting from the final project and working backwards, then tell me what to leave out.",
+      "optional_routine": null
+    },
+    {
+      "name": "course-scripts",
+      "topic": "Video scripts, slides and handouts.",
+      "instructions": "Goal: write lessons that explain one idea at a time with a real example. Audience: [intended learners] who study alone and may be busy. Tone: warm, encouraging English, as if speaking to one person. Output: per lesson: opening question, explanation, example, what appears on screen, summary and next step; one-page handout; places where the expert must add experience. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent the expert's stories or results, use materials without permission, or fill a video by reading slides aloud.",
+      "reference_files": [
+        {
+          "name": "video-scripts_v1.0.md",
+          "content": "Spoken text, screen and examples."
+        },
+        {
+          "name": "module-outline_v1.0.md",
+          "content": "Lesson goals and length."
+        }
+      ],
+      "first_prompt": "Read module-outline_v1.0.md. Write the script of the first lesson in English, no longer than planned, and mark where I should add my own example.",
+      "optional_routine": null
+    },
+    {
+      "name": "course-tasks",
+      "topic": "Quizzes, exercises, project and feedback.",
+      "instructions": "Goal: make learners practise and know whether they are ready to continue. Audience: [intended learners] who study alone and may be busy. Tone: warm, encouraging English, as if speaking to one person. Output: quiz with explained answers; exercise with an example of good work; project rubric; feedback patterns; settings to prepare in [course platform]. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test details that were not taught, give feedback without a next step, or assume functions of [course platform] without asking.",
+      "reference_files": [
+        {
+          "name": "tasks-and-quizzes_v1.0.md",
+          "content": "Quizzes, exercises and project rubric."
+        },
+        {
+          "name": "video-scripts_v1.0.md",
+          "content": "Content already taught."
+        }
+      ],
+      "first_prompt": "Read video-scripts_v1.0.md and module-outline_v1.0.md. Make a short quiz, one exercise and a rubric for module 1 in English, with explanations for every answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "course-support",
+      "topic": "Learners' questions, reminders and course improvements.",
+      "instructions": "Goal: help learners finish and use their difficulties to improve the course. Audience: [intended learners] who study alone and may be busy. Tone: warm, encouraging English, as if speaking to one person. Output: welcome message, weekly reminder, FAQ; table with lesson, number who stopped and likely reason; three improvements in order of effect. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, share a learner's data or work without permission, or blame learners who stop.",
+      "reference_files": [
+        {
+          "name": "learner-progress_v1.0.xlsx",
+          "content": "Completion per lesson, without names."
+        },
+        {
+          "name": "tasks-and-quizzes_v1.0.md",
+          "content": "Parts with frequent mistakes."
+        }
+      ],
+      "first_prompt": "Read learner-progress_v1.0.xlsx. Show in English where learners stop most often, explain what we know and do not know, then draft a friendly reminder and one improvement.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00, while the class is running",
+        "prompt": "Read the latest learner-progress file. Summarise progress in English in at most six lines and draft one reminder for learners who are behind. Do not send it."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Choose the final project first, then drop lessons that do not support it.",
+    "Try one module with a few people before making the rest.",
+    "Ask for scripts by lesson, not for the whole course.",
+    "Use one structure for all videos.",
+    "Turn learners' questions into a permanent FAQ."
+  ],
+  "handoff_flow": [
+    "core: the design is approved, then attached to modules.",
+    "modules: the module outline goes to scripts.",
+    "scripts: finished scripts are attached to tasks.",
+    "tasks: the teacher records and opens the class, then learners are helped in support.",
+    "support: learners' difficulties go back to modules and core."
+  ]
+}

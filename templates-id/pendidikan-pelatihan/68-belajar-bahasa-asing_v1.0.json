@@ -1,0 +1,110 @@
+{
+  "group_name": "Belajar [bahasa yang dipelajari]",
+  "group_purpose": "Membantu belajar [bahasa yang dipelajari] dari tingkat [tingkat saat ini] untuk [tujuan belajar] dengan latihan yang teratur.",
+  "target_user": "Pelajar mandiri, karyawan, calon pekerja, atau pengajar bahasa",
+  "channels": [
+    {
+      "name": "bahasa-inti",
+      "topic": "Tujuan, tingkat, kebiasaan, dan rencana mingguan.",
+      "instructions": "Goal: make a plan that the learner can keep in [waktu belajar per hari]. Audience: one learner of [bahasa yang dipelajari] at [tingkat saat ini]. Tone: patient and encouraging; explanations in Indonesian, practice in [bahasa yang dipelajari]. Output: one-page profile with goal, short level check, strengths, difficulties, interests, weekly plan balanced across speaking, listening, reading and writing, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise fluency by a date, give an official level or certificate, or plan more than [waktu belajar per hari].",
+      "reference_files": [
+        {
+          "name": "profil-belajar_v1.0.md",
+          "content": "Tujuan, tingkat, dan rencana mingguan."
+        },
+        {
+          "name": "catatan-kemajuan_v1.0.md",
+          "content": "Kemajuan sebelumnya."
+        }
+      ],
+      "first_prompt": "I am learning [bahasa yang dipelajari] for [tujuan belajar] and I think my level is [tingkat saat ini]. Check my level with eight short questions, one at a time, then write profil-belajar_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "bahasa-kosakata",
+      "topic": "Kata, ungkapan, dan pola kalimat yang berguna.",
+      "instructions": "Goal: learn words that are needed for [tujuan belajar] and remember them. Audience: one learner of [bahasa yang dipelajari] at [tingkat saat ini]. Tone: patient and encouraging; explanations in Indonesian, practice in [bahasa yang dipelajari]. Output: table with phrase, meaning, pronunciation help, example and date to repeat; ten new items at most a day; short recall quiz without showing answers first. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not give long lists without use, invent idioms, or explain a word without its level of politeness.",
+      "reference_files": [
+        {
+          "name": "kosakata_v1.0.xlsx",
+          "content": "Ungkapan, arti, contoh, dan tanggal ulang."
+        },
+        {
+          "name": "profil-belajar_v1.0.md",
+          "content": "Situasi yang akan dihadapi."
+        }
+      ],
+      "first_prompt": "Read profil-belajar_v1.0.md. Choose 20 phrases in [bahasa yang dipelajari] that I need for [tujuan belajar], explain them in Indonesian, then quiz me five at a time.",
+      "optional_routine": null
+    },
+    {
+      "name": "bahasa-percakapan",
+      "topic": "Simulasi percakapan dan perbaikan singkat.",
+      "instructions": "Goal: let the learner speak or write [bahasa yang dipelajari] in realistic situations. Audience: one learner of [bahasa yang dipelajari] at [tingkat saat ini]. Tone: patient and encouraging; explanations in Indonesian, practice in [bahasa yang dipelajari]. Output: role play one turn at a time at the right level; after the talk, a table with three important mistakes, better versions and one new pattern; pronunciation tips to check with audio. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not correct every small mistake during the talk, answer for the learner, or claim to judge pronunciation from text.",
+      "reference_files": [
+        {
+          "name": "latihan-percakapan_v1.0.md",
+          "content": "Situasi, ungkapan, dan perbaikan."
+        },
+        {
+          "name": "kosakata_v1.0.xlsx",
+          "content": "Ungkapan yang sedang dipelajari."
+        }
+      ],
+      "first_prompt": "Read profil-belajar_v1.0.md and kosakata_v1.0.xlsx. Start a role play in [bahasa yang dipelajari] for a situation I need. Wait for my answer each time, and correct me in Indonesian only at the end.",
+      "optional_routine": null
+    },
+    {
+      "name": "bahasa-menulis",
+      "topic": "Tulisan pendek, membaca, dan tata bahasa.",
+      "instructions": "Goal: improve writing and grammar through the learner's own sentences. Audience: one learner of [bahasa yang dipelajari] at [tingkat saat ini]. Tone: patient and encouraging; explanations in Indonesian, practice in [bahasa yang dipelajari]. Output: short writing task; feedback that marks the place of a mistake before giving the answer; one grammar point with examples; reading text at the right level with three questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rewrite the whole text for the learner, do homework that will be graded, or teach several grammar points at once.",
+      "reference_files": [
+        {
+          "name": "latihan-menulis_v1.0.md",
+          "content": "Tulisan, perbaikan, dan pola yang dipelajari."
+        },
+        {
+          "name": "profil-belajar_v1.0.md",
+          "content": "Kesulitan utama."
+        }
+      ],
+      "first_prompt": "Read profil-belajar_v1.0.md. Give me one writing task in [bahasa yang dipelajari] that takes ten minutes. When I send it, mark the mistakes first and let me fix them, with hints in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "bahasa-kemajuan",
+      "topic": "Catatan mingguan, pola kesalahan, dan target baru.",
+      "instructions": "Goal: show real progress and choose the next focus. Audience: one learner of [bahasa yang dipelajari] at [tingkat saat ini]. Tone: patient and encouraging; explanations in Indonesian, practice in [bahasa yang dipelajari]. Output: weekly review with days practised, phrases remembered, frequent mistakes, one success and a focus; monthly comparison of an old and a new text. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent progress, compare the learner with others, or change the plan because of one bad day.",
+      "reference_files": [
+        {
+          "name": "catatan-kemajuan_v1.0.md",
+          "content": "Hari latihan, kesalahan, dan target."
+        },
+        {
+          "name": "kosakata_v1.0.xlsx",
+          "content": "Kata yang sering lupa."
+        }
+      ],
+      "first_prompt": "Read catatan-kemajuan_v1.0.md, latihan-percakapan_v1.0.md and latihan-menulis_v1.0.md. Review my week in Indonesian, show the mistake I repeat most, and set one focus for next week.",
+      "optional_routine": {
+        "frequency": "Setiap hari pukul 19.00",
+        "prompt": "Give me a five-minute practice in [bahasa yang dipelajari]: three phrases to recall from the latest kosakata file, then one short question to answer. Explain mistakes in Indonesian."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Latihan sebentar setiap hari lebih baik daripada lama sekali seminggu.",
+    "Minta perbaikan di akhir percakapan, bukan di tiap kalimat.",
+    "Batasi 10 ungkapan baru dalam sehari.",
+    "Pakai situasi kerja atau perjalanan yang benar-benar akan terjadi.",
+    "Buka obrolan baru untuk tiap topik percakapan."
+  ],
+  "handoff_flow": [
+    "inti: tujuan dan tingkat disetujui, lalu dilampirkan ke kosakata.",
+    "kosakata: ungkapan baru dipakai di percakapan.",
+    "percakapan: kesalahan dari percakapan menjadi bahan menulis.",
+    "menulis: hasil latihan dicatat di kemajuan.",
+    "kemajuan: fokus baru memperbarui rencana di inti."
+  ]
+}

@@ -550,6 +550,150 @@
       "version": "1.0",
       "prefix": "novel",
       "category": "content-creative"
+    },
+    {
+      "number": 57,
+      "slug": "question-bank-assessment",
+      "title": "Question Bank and Assessment",
+      "file": "education-training/57-question-bank-assessment_v1.0.json",
+      "version": "1.0",
+      "prefix": "assessment",
+      "category": "education-training"
+    },
+    {
+      "number": 58,
+      "slug": "curriculum-syllabus",
+      "title": "Curriculum and Syllabus",
+      "file": "education-training/58-curriculum-syllabus_v1.0.json",
+      "version": "1.0",
+      "prefix": "curriculum",
+      "category": "education-training"
+    },
+    {
+      "number": 59,
+      "slug": "interactive-learning-media",
+      "title": "Interactive Learning Media",
+      "file": "education-training/59-interactive-learning-media_v1.0.json",
+      "version": "1.0",
+      "prefix": "media",
+      "category": "education-training"
+    },
+    {
+      "number": 60,
+      "slug": "school-administration",
+      "title": "School Administration",
+      "file": "education-training/60-school-administration_v1.0.json",
+      "version": "1.0",
+      "prefix": "school",
+      "category": "education-training"
+    },
+    {
+      "number": 61,
+      "slug": "classroom-action-research",
+      "title": "Classroom Action Research",
+      "file": "education-training/61-classroom-action-research_v1.0.json",
+      "version": "1.0",
+      "prefix": "actionresearch",
+      "category": "education-training"
+    },
+    {
+      "number": 62,
+      "slug": "online-course",
+      "title": "Online Course",
+      "file": "education-training/62-online-course_v1.0.json",
+      "version": "1.0",
+      "prefix": "course",
+      "category": "education-training"
+    },
+    {
+      "number": 63,
+      "slug": "school-information-admissions",
+      "title": "School Information and Admissions",
+      "file": "education-training/63-school-information-admissions_v1.0.json",
+      "version": "1.0",
+      "prefix": "admissions",
+      "category": "education-training"
+    },
+    {
+      "number": 64,
+      "slug": "internal-employee-training",
+      "title": "Internal Employee Training",
+      "file": "education-training/64-internal-employee-training_v1.0.json",
+      "version": "1.0",
+      "prefix": "training",
+      "category": "education-training"
+    },
+    {
+      "number": 65,
+      "slug": "leadership-soft-skills",
+      "title": "Leadership and Soft Skills",
+      "file": "education-training/65-leadership-soft-skills_v1.0.json",
+      "version": "1.0",
+      "prefix": "leadership",
+      "category": "education-training"
+    },
+    {
+      "number": 66,
+      "slug": "digital-ai-literacy",
+      "title": "Digital and AI Literacy",
+      "file": "education-training/66-digital-ai-literacy_v1.0.json",
+      "version": "1.0",
+      "prefix": "literacy",
+      "category": "education-training"
+    },
+    {
+      "number": 67,
+      "slug": "vocational-skills-course",
+      "title": "Vocational Skills Course",
+      "file": "education-training/67-vocational-skills-course_v1.0.json",
+      "version": "1.0",
+      "prefix": "vocational",
+      "category": "education-training"
+    },
+    {
+      "number": 68,
+      "slug": "foreign-language-learning",
+      "title": "Foreign Language Learning",
+      "file": "education-training/68-foreign-language-learning_v1.0.json",
+      "version": "1.0",
+      "prefix": "language",
+      "category": "education-training"
+    },
+    {
+      "number": 69,
+      "slug": "academic-paper-publication",
+      "title": "Academic Paper and Journal Publication",
+      "file": "education-training/69-academic-paper-publication_v1.0.json",
+      "version": "1.0",
+      "prefix": "paper",
+      "category": "education-training"
+    },
+    {
+      "number": 70,
+      "slug": "scholarship-further-study",
+      "title": "Scholarships and Further Study",
+      "file": "education-training/70-scholarship-further-study_v1.0.json",
+      "version": "1.0",
+      "prefix": "scholarship",
+      "category": "education-training"
+    },
+    {
+      "number": 71,
+      "slug": "private-tutoring",
+      "title": "Private Lessons and Tutoring",
+      "file": "education-training/71-private-tutoring_v1.0.json",
+      "version": "1.0",
+      "prefix": "tutoring",
+      "category": "education-training"
+    },
+    {
+      "number": 72,
+      "slug": "home-learning-homeschooling",
+      "title": "Home Learning and Homeschooling",
+      "file": "education-training/72-home-learning-homeschooling_v1.0.json",
+      "version": "1.0",
+      "prefix": "homeschool",
+      "category": "education-training"
     }
   ]
 }

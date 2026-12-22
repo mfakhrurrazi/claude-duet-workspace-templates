@@ -1,0 +1,110 @@
+{
+  "group_name": "招生：[学校名称] - [学年]",
+  "group_purpose": "提供[学校名称]的清晰信息，帮助家庭申请[学年]入学。",
+  "target_user": "招生委员会、学校宣传人员或教育机构管理者",
+  "channels": [
+    {
+      "name": "admissions-core",
+      "topic": "时间安排、条件、名额和委员会分工。",
+      "instructions": "Goal: put every admissions decision in one checked document. Audience: parents and future students of [学校名称]. Tone: friendly, patient Simplified Chinese without official jargon. Output: one-page plan with stages, dates, [招生名额] places, requirements, costs, roles, complaint steps and a dated decision log; list of items to match with official rules. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state admission rules from memory, or invent dates, fees or selection criteria. Ask for the current official document.",
+      "reference_files": [
+        {
+          "name": "admissions-plan_v1.0.md",
+          "content": "时间、条件、费用和分工。"
+        },
+        {
+          "name": "applicant-summary_v1.0.xlsx",
+          "content": "去年的申请人数。"
+        }
+      ],
+      "first_prompt": "[学校名称] is preparing admissions for [学年] with [招生名额] places. Ask me up to eight questions, then write admissions-plan_v1.0.md in Simplified Chinese and mark what must be checked against official rules.",
+      "optional_routine": null
+    },
+    {
+      "name": "admissions-information",
+      "topic": "学校简介、课程、费用和设施。",
+      "instructions": "Goal: describe [学校名称] honestly so that families can judge whether it fits. Audience: parents and future students of [学校名称]. Tone: friendly, patient Simplified Chinese without official jargon. Output: school profile, programme list, full fee table, daily life, facilities, support for special needs, and facts with source and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not exaggerate achievements, hide a cost, compare badly with other schools, or publish a student's story without permission.",
+      "reference_files": [
+        {
+          "name": "school-information_v1.0.md",
+          "content": "简介、课程、费用和来源。"
+        },
+        {
+          "name": "admissions-plan_v1.0.md",
+          "content": "已确认的费用和条件。"
+        }
+      ],
+      "first_prompt": "Read admissions-plan_v1.0.md. Write the school information in Simplified Chinese from the facts I paste, put all costs in one table, and list questions parents would still ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "admissions-publicity",
+      "topic": "公告、宣传册、帖子和参观活动。",
+      "instructions": "Goal: spread the same correct information through [信息渠道]. Audience: parents and future students of [学校名称]. Tone: friendly, patient Simplified Chinese without official jargon. Output: publicity calendar; announcement, brochure text and posts; plan for an open day; image list with permission status; one contact point. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish anything, use children's photos without written consent, create panic about limited places, or promise acceptance.",
+      "reference_files": [
+        {
+          "name": "publicity-materials_v1.0.md",
+          "content": "日历、文案和照片授权状态。"
+        },
+        {
+          "name": "school-information_v1.0.md",
+          "content": "可公布的信息。"
+        }
+      ],
+      "first_prompt": "Read school-information_v1.0.md and admissions-plan_v1.0.md. Make a six-week publicity calendar in Simplified Chinese for [信息渠道], then write the first announcement and the brochure text.",
+      "optional_routine": null
+    },
+    {
+      "name": "admissions-service",
+      "topic": "常见问题、回复和报名指南。",
+      "instructions": "Goal: help families understand the process at any stage. Audience: parents and future students of [学校名称]. Tone: friendly, patient Simplified Chinese without official jargon. Output: FAQ by topic; replies of at most four sentences; step-by-step application guide; document checklist; when to pass a case to the committee. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not reply to parents yourself, ask for documents or identity numbers in chat, decide on an application, or give a different answer from the plan.",
+      "reference_files": [
+        {
+          "name": "faq_v1.0.md",
+          "content": "问题、回复和指南。"
+        },
+        {
+          "name": "admissions-plan_v1.0.md",
+          "content": "正式条件和时间安排。"
+        }
+      ],
+      "first_prompt": "Read admissions-plan_v1.0.md and school-information_v1.0.md. Write 15 questions and answers for parents in Simplified Chinese, plus a step-by-step guide that can be read on a phone.",
+      "optional_routine": null
+    },
+    {
+      "name": "admissions-summary",
+      "topic": "申请人数、材料完整度和评估。",
+      "instructions": "Goal: show the committee where the process is slow without exposing personal data. Audience: parents and future students of [学校名称]. Tone: friendly, patient Simplified Chinese without official jargon. Output: table with stage, number of applicants, incomplete documents and days waiting; frequent questions; evaluation with improvements for next year. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store names, addresses or documents, rank or select applicants, or invent numbers.",
+      "reference_files": [
+        {
+          "name": "applicant-summary_v1.0.xlsx",
+          "content": "各阶段人数，不含姓名。"
+        },
+        {
+          "name": "faq_v1.0.md",
+          "content": "常见问题。"
+        }
+      ],
+      "first_prompt": "Read applicant-summary_v1.0.xlsx. Summarise this week's admissions in Simplified Chinese, compare them with [招生名额], and say which stage needs help first.",
+      "optional_routine": {
+        "frequency": "报名期间每个工作日 15:00",
+        "prompt": "Read the latest applicant-summary file. Summarise the numbers in Simplified Chinese in at most five lines and list new questions for the FAQ. Do not contact applicants."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先在一个文件中确定日期和费用，再写公告。",
+    "用同一份问答回复重复的问题。",
+    "所有文字都取自同一份学校信息。",
+    "只汇总数字，不要粘贴申请人资料。",
+    "保存今年的材料，供来年使用。"
+  ],
+  "handoff_flow": [
+    "core：计划与官方规定核对后，附到 information。",
+    "information：已确认的信息转到 publicity 和 service。",
+    "publicity：委员会发布公告并回复家长。",
+    "service：新问题更新问答，人数记录到 summary。",
+    "summary：评估结果记录到 core，供来年参考。"
+  ]
+}

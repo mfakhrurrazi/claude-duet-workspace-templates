@@ -1,0 +1,110 @@
+{
+  "group_name": "培训：[公司名称] - [培训项目名称]",
+  "group_purpose": "为[公司名称]的[目标员工]设计并实施[培训项目名称]，衡量其效果。",
+  "target_user": "人力资源团队、培训部门或自行培训团队的经理",
+  "channels": [
+    {
+      "name": "training-core",
+      "topic": "工作问题、需求和成果指标。",
+      "instructions": "Goal: find out whether training is the right answer and what must change at work. Audience: [目标员工] and their managers at [公司名称]. Tone: practical, respectful Simplified Chinese tied to daily work. Output: one-page needs summary with work problem, evidence, causes that training cannot fix, target behaviour, measure, budget owner and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume training solves every problem, name employees who perform badly, or invent performance data.",
+      "reference_files": [
+        {
+          "name": "training-needs_v1.0.md",
+          "content": "问题、原因和目标行为。"
+        },
+        {
+          "name": "training-evaluation_v1.0.md",
+          "content": "以往培训结果。"
+        }
+      ],
+      "first_prompt": "[公司名称] wants [培训项目名称] for [目标员工]. Ask me up to eight questions about the work problem and evidence, then write training-needs_v1.0.md in Simplified Chinese and say honestly whether training is enough.",
+      "optional_routine": null
+    },
+    {
+      "name": "training-programme",
+      "topic": "目标、学习形式、课次和时间表。",
+      "instructions": "Goal: design a programme that fits work schedules and leads to practice. Audience: [目标员工] and their managers at [公司名称]. Tone: practical, respectful Simplified Chinese tied to daily work. Output: goals; session table with activity, minutes, format and trainer; practice at work between sessions; role of the manager; cost items to fill in. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not exceed [可用时间], plan only lectures, or make company policy.",
+      "reference_files": [
+        {
+          "name": "programme-plan_v1.0.md",
+          "content": "目标、课次、实践和经理角色。"
+        },
+        {
+          "name": "training-needs_v1.0.md",
+          "content": "希望改变的行为。"
+        }
+      ],
+      "first_prompt": "Read training-needs_v1.0.md. Design [培训项目名称] in Simplified Chinese for [可用时间], with practice at work and a clear role for managers. Offer one shorter alternative.",
+      "optional_routine": null
+    },
+    {
+      "name": "training-materials",
+      "topic": "幻灯片、案例、练习和工作指南。",
+      "instructions": "Goal: make materials that use real situations at [公司名称]. Audience: [目标员工] and their managers at [公司名称]. Tone: practical, respectful Simplified Chinese tied to daily work. Output: slide outline, two case studies with changed names, exercise with answer notes, one-page job aid, and trainer's guide. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not include confidential data, customers or real employees, copy paid materials, or state legal duties without a source checked by the company.",
+      "reference_files": [
+        {
+          "name": "training-materials_v1.0.md",
+          "content": "幻灯片大纲、案例和指南。"
+        },
+        {
+          "name": "programme-plan_v1.0.md",
+          "content": "各课次目标。"
+        }
+      ],
+      "first_prompt": "Read programme-plan_v1.0.md. Make the materials for session 1 in Simplified Chinese: slide outline, one case from our daily work, an exercise and a one-page job aid.",
+      "optional_routine": null
+    },
+    {
+      "name": "training-delivery",
+      "topic": "邀请、参训人员、场地和任务清单。",
+      "instructions": "Goal: make every session ready on time and easy to join. Audience: [目标员工] and their managers at [公司名称]. Tone: practical, respectful Simplified Chinese tied to daily work. Output: task table with due date and person in charge; invitation, reminder and follow-up message; checklist for room or online meeting; attendance as numbers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages, book rooms, make attendance public, or share a participant's test result with others.",
+      "reference_files": [
+        {
+          "name": "delivery-plan_v1.0.xlsx",
+          "content": "任务、截止日期和状态。"
+        },
+        {
+          "name": "programme-plan_v1.0.md",
+          "content": "课次时间表。"
+        }
+      ],
+      "first_prompt": "Read programme-plan_v1.0.md. Make a delivery checklist and three messages for [目标员工] in Simplified Chinese: invitation, reminder and follow-up with one practice task.",
+      "optional_routine": {
+        "frequency": "项目进行期间每周一 08:00",
+        "prompt": "Read the latest delivery-plan file. List in Simplified Chinese this week's sessions, tasks not yet done and what the trainer needs. Do not send invitations."
+      }
+    },
+    {
+      "name": "training-evaluation",
+      "topic": "参训者意见、技能和工作变化。",
+      "instructions": "Goal: check whether people use what they learned. Audience: [目标员工] and their managers at [公司名称]. Tone: practical, respectful Simplified Chinese tied to daily work. Output: short survey; skill check before and after; question list for managers after 30 days; one-page report with result against measure and next step. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim financial benefit without data, publish individual scores, or judge the training by satisfaction alone.",
+      "reference_files": [
+        {
+          "name": "training-evaluation_v1.0.md",
+          "content": "意见、测试结果和工作变化。"
+        },
+        {
+          "name": "training-needs_v1.0.md",
+          "content": "约定的指标。"
+        }
+      ],
+      "first_prompt": "Read training-needs_v1.0.md and programme-plan_v1.0.md. Make a survey, a skill check and five questions for managers in Simplified Chinese. Then use the summary I paste to write a one-page evaluation.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确认问题确实可以通过培训解决。",
+    "先确认一次课程，再制作其余部分。",
+    "一个案例用于多个练习。",
+    "粘贴调查摘要，不要粘贴全部答案。",
+    "工作指南也可用于新员工入职。"
+  ],
+  "handoff_flow": [
+    "core：需求确认后，附到 programme。",
+    "programme：课次设计转到 materials。",
+    "materials：已确认的材料在 delivery 中准备。",
+    "delivery：团队实施培训，然后把结果转到 evaluation。",
+    "evaluation：发现记录到 core，供下一个项目使用。"
+  ]
+}

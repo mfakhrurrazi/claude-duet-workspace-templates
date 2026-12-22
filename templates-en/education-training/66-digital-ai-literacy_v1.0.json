@@ -1,0 +1,107 @@
+{
+  "group_name": "AI literacy: [participant group] - [place or organisation]",
+  "group_purpose": "Teach [participant group] at [place or organisation] to use digital and AI tools safely and usefully.",
+  "target_user": "Trainers, teachers, volunteers or organisations who teach the use of AI",
+  "channels": [
+    {
+      "name": "literacy-core",
+      "topic": "Starting skills, tools and expected results.",
+      "instructions": "Goal: find out what [participant group] already do and which task AI should make easier. Audience: [participant group], many of whom may be trying AI for the first time. Tone: patient, everyday English without technical terms. Output: one-page profile with starting level, devices, internet, tasks, worries, three expected results and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not assume everyone has an account or new device, state a tool's price or features from memory, or promise that AI replaces their work. Ask the trainer to check the official page.",
+      "reference_files": [
+        {
+          "name": "class-profile_v1.0.md",
+          "content": "Participants, tools, tasks and results."
+        },
+        {
+          "name": "class-evaluation_v1.0.md",
+          "content": "Results of an earlier class."
+        }
+      ],
+      "first_prompt": "I will teach [participant group] at [place or organisation] to use [tools to teach] for [participants' daily tasks]. Ask me up to seven questions, then write class-profile_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "literacy-sessions",
+      "topic": "Learning order, demonstrations and practice time.",
+      "instructions": "Goal: plan sessions in which people succeed at something useful within the first fifteen minutes. Audience: [participant group], many of whom may be trying AI for the first time. Tone: patient, everyday English without technical terms. Output: session table with goal, demonstration, practice, minutes and materials; plan without internet; help for people who are behind and a challenge for people who are ahead. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not start with long theory, teach many tools at once, or depend on one feature that may change.",
+      "reference_files": [
+        {
+          "name": "session-plan_v1.0.md",
+          "content": "Goals, demonstrations and practice."
+        },
+        {
+          "name": "class-profile_v1.0.md",
+          "content": "Participants' starting level."
+        }
+      ],
+      "first_prompt": "Read class-profile_v1.0.md. Plan the first two sessions in English, with a first success in fifteen minutes and a backup when the internet fails.",
+      "optional_routine": null
+    },
+    {
+      "name": "literacy-exercises",
+      "topic": "Sample prompts and tasks from real work.",
+      "instructions": "Goal: let participants learn by improving their own requests. Audience: [participant group], many of whom may be trying AI for the first time. Tone: patient, everyday English without technical terms. Output: exercises for [participants' daily tasks] with a weak request, a better request, the reason and a way to check the answer; one worksheet per session; three levels. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use real customer or student data, give prompts to copy without explaining them, or call an AI answer correct without checking.",
+      "reference_files": [
+        {
+          "name": "prompt-exercises_v1.0.md",
+          "content": "Requests, improvements and ways to check."
+        },
+        {
+          "name": "session-plan_v1.0.md",
+          "content": "Session goal."
+        }
+      ],
+      "first_prompt": "Read session-plan_v1.0.md. Write six exercises in English based on [participants' daily tasks], from easy to challenging, each with a way to check whether the answer is right.",
+      "optional_routine": null
+    },
+    {
+      "name": "literacy-safety",
+      "topic": "Personal data, scams, AI mistakes and ethics.",
+      "instructions": "Goal: help participants use AI without harming themselves or others. Audience: [participant group], many of whom may be trying AI for the first time. Tone: patient, everyday English without technical terms. Output: one-page guide on what not to share, how to check answers, signs of scams and fake media, honest use at work or school; three discussion cases. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not frighten participants, claim any tool is completely safe, explain how to deceive people, or replace the organisation's own policy.",
+      "reference_files": [
+        {
+          "name": "safety-guide_v1.0.md",
+          "content": "Data, checking, scams and ethics."
+        },
+        {
+          "name": "class-profile_v1.0.md",
+          "content": "The organisation's rules."
+        }
+      ],
+      "first_prompt": "Read class-profile_v1.0.md. Write a one-page safety guide in English for [participant group] and three short cases to discuss, including one fake message.",
+      "optional_routine": null
+    },
+    {
+      "name": "literacy-evaluation",
+      "topic": "Final skills, actual use and next sessions.",
+      "instructions": "Goal: check what participants can do on their own after the class. Audience: [participant group], many of whom may be trying AI for the first time. Tone: patient, everyday English without technical terms. Output: practical task with a simple checklist; short survey; summary of difficulties; list of topics for the next class. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test theory only, publish participants' results, or invent feedback.",
+      "reference_files": [
+        {
+          "name": "class-evaluation_v1.0.md",
+          "content": "Practical task, difficulties and suggestions."
+        },
+        {
+          "name": "prompt-exercises_v1.0.md",
+          "content": "Exercises already given."
+        }
+      ],
+      "first_prompt": "Read session-plan_v1.0.md and prompt-exercises_v1.0.md. Make a ten-minute practical task and a five-question survey in English, then use the results I paste to plan the next session.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with one tool and one real task.",
+    "Use the same worksheet for several groups.",
+    "Write examples with made-up data.",
+    "Check the tool's official page shortly before teaching.",
+    "Collect participants' questions for the next session."
+  ],
+  "handoff_flow": [
+    "core: the class profile is approved, then attached to sessions.",
+    "sessions: each session's goal goes to exercises.",
+    "exercises: exercises are checked against the guide in safety before use.",
+    "safety: the guide is shared in class, then practice results go to evaluation.",
+    "evaluation: participants' difficulties update core and sessions."
+  ]
+}
