@@ -1,39 +1,39 @@
 {
   "categories": [
     {
-      "folder": "pemasaran-digital",
+      "folder": "digital-marketing",
       "title": "Digital Marketing"
     },
     {
-      "folder": "bisnis-online",
+      "folder": "online-business",
       "title": "Online Business and Sales"
     },
     {
-      "folder": "konten-kreatif",
+      "folder": "content-creative",
       "title": "Content and Creative Work"
     },
     {
-      "folder": "sdm-karier",
+      "folder": "hr-career",
       "title": "HR and Career"
     },
     {
-      "folder": "keuangan",
+      "folder": "finance",
       "title": "Finance"
     },
     {
-      "folder": "pendidikan-pelatihan",
+      "folder": "education-training",
       "title": "Education and Training"
     },
     {
-      "folder": "teknologi",
+      "folder": "technology",
       "title": "Technology"
     },
     {
-      "folder": "operasional-event",
+      "folder": "operations-events",
       "title": "Operations and Events"
     },
     {
-      "folder": "pribadi-kesehatan",
+      "folder": "personal-health",
       "title": "Personal Life and Health"
     }
   ],
@@ -42,181 +42,181 @@
       "number": 0,
       "slug": "knowledge-product",
       "title": "Knowledge Product",
-      "file": "konten-kreatif/0-knowledge-product_v1.0.json",
+      "file": "content-creative/0-knowledge-product_v1.0.json",
       "version": "1.0",
       "prefix": "product",
-      "category": "konten-kreatif"
+      "category": "content-creative"
     },
     {
       "number": 1,
       "slug": "client-project",
       "title": "Client Project (Corporate Training)",
-      "file": "pendidikan-pelatihan/1-client-project_v1.0.json",
+      "file": "education-training/1-client-project_v1.0.json",
       "version": "1.0",
       "prefix": "client",
-      "category": "pendidikan-pelatihan"
+      "category": "education-training"
     },
     {
       "number": 2,
       "slug": "small-business-online-shop",
       "title": "Small Business Online Shop",
-      "file": "bisnis-online/2-small-business-online-shop_v1.0.json",
+      "file": "online-business/2-small-business-online-shop_v1.0.json",
       "version": "1.0",
       "prefix": "shop",
-      "category": "bisnis-online"
+      "category": "online-business"
     },
     {
       "number": 3,
       "slug": "research-thesis",
       "title": "Student Research / Thesis",
-      "file": "pendidikan-pelatihan/3-research-thesis_v1.0.json",
+      "file": "education-training/3-research-thesis_v1.0.json",
       "version": "1.0",
       "prefix": "research",
-      "category": "pendidikan-pelatihan"
+      "category": "education-training"
     },
     {
       "number": 4,
       "slug": "household-project",
       "title": "Household Project (Moving / Renovation)",
-      "file": "pribadi-kesehatan/4-household-project_v1.0.json",
+      "file": "personal-health/4-household-project_v1.0.json",
       "version": "1.0",
       "prefix": "home",
-      "category": "pribadi-kesehatan"
+      "category": "personal-health"
     },
     {
       "number": 5,
       "slug": "hr-recruitment",
       "title": "HR Recruitment",
-      "file": "sdm-karier/5-hr-recruitment_v1.0.json",
+      "file": "hr-career/5-hr-recruitment_v1.0.json",
       "version": "1.0",
       "prefix": "hiring",
-      "category": "sdm-karier"
+      "category": "hr-career"
     },
     {
       "number": 6,
       "slug": "event-webinar",
       "title": "Event / Seminar / Webinar",
-      "file": "operasional-event/6-event-webinar_v1.0.json",
+      "file": "operations-events/6-event-webinar_v1.0.json",
       "version": "1.0",
       "prefix": "event",
-      "category": "operasional-event"
+      "category": "operations-events"
     },
     {
       "number": 7,
       "slug": "content-creator",
       "title": "Content Creator",
-      "file": "konten-kreatif/7-content-creator_v1.0.json",
+      "file": "content-creative/7-content-creator_v1.0.json",
       "version": "1.0",
       "prefix": "creator",
-      "category": "konten-kreatif"
+      "category": "content-creative"
     },
     {
       "number": 8,
       "slug": "personal-productivity",
       "title": "Personal Productivity",
-      "file": "pribadi-kesehatan/8-personal-productivity_v1.0.json",
+      "file": "personal-health/8-personal-productivity_v1.0.json",
       "version": "1.0",
       "prefix": "personal",
-      "category": "pribadi-kesehatan"
+      "category": "personal-health"
     },
     {
       "number": 9,
       "slug": "operations-sop",
       "title": "Business Operations and SOPs",
-      "file": "operasional-event/9-operations-sop_v1.0.json",
+      "file": "operations-events/9-operations-sop_v1.0.json",
       "version": "1.0",
       "prefix": "operations",
-      "category": "operasional-event"
+      "category": "operations-events"
     },
     {
       "number": 10,
       "slug": "study-exam-preparation",
       "title": "Study and Exam Preparation",
-      "file": "pendidikan-pelatihan/10-study-exam-preparation_v1.0.json",
+      "file": "education-training/10-study-exam-preparation_v1.0.json",
       "version": "1.0",
       "prefix": "study",
-      "category": "pendidikan-pelatihan"
+      "category": "education-training"
     },
     {
       "number": 11,
       "slug": "teacher-teaching-materials",
       "title": "Teachers and Teaching Materials",
-      "file": "pendidikan-pelatihan/11-teacher-teaching-materials_v1.0.json",
+      "file": "education-training/11-teacher-teaching-materials_v1.0.json",
       "version": "1.0",
       "prefix": "teacher",
-      "category": "pendidikan-pelatihan"
+      "category": "education-training"
     },
     {
       "number": 12,
       "slug": "app-website",
       "title": "App and Website Development",
-      "file": "teknologi/12-app-website_v1.0.json",
+      "file": "technology/12-app-website_v1.0.json",
       "version": "1.0",
       "prefix": "app",
-      "category": "teknologi"
+      "category": "technology"
     },
     {
       "number": 13,
       "slug": "marketing-campaign",
       "title": "Marketing Campaign",
-      "file": "pemasaran-digital/13-marketing-campaign_v1.0.json",
+      "file": "digital-marketing/13-marketing-campaign_v1.0.json",
       "version": "1.0",
       "prefix": "campaign",
-      "category": "pemasaran-digital"
+      "category": "digital-marketing"
     },
     {
       "number": 14,
       "slug": "family-finance",
       "title": "Personal and Family Finance",
-      "file": "keuangan/14-family-finance_v1.0.json",
+      "file": "finance/14-family-finance_v1.0.json",
       "version": "1.0",
       "prefix": "finance",
-      "category": "keuangan"
+      "category": "finance"
     },
     {
       "number": 15,
       "slug": "sales-customers",
       "title": "Sales and Customer Data",
-      "file": "bisnis-online/15-sales-customers_v1.0.json",
+      "file": "online-business/15-sales-customers_v1.0.json",
       "version": "1.0",
       "prefix": "sales",
-      "category": "bisnis-online"
+      "category": "online-business"
     },
     {
       "number": 16,
       "slug": "job-application-career",
       "title": "Job Applications and Career",
-      "file": "sdm-karier/16-job-application-career_v1.0.json",
+      "file": "hr-career/16-job-application-career_v1.0.json",
       "version": "1.0",
       "prefix": "career",
-      "category": "sdm-karier"
+      "category": "hr-career"
     },
     {
       "number": 17,
       "slug": "business-bookkeeping",
       "title": "Business Finance and Bookkeeping",
-      "file": "keuangan/17-business-bookkeeping_v1.0.json",
+      "file": "finance/17-business-bookkeeping_v1.0.json",
       "version": "1.0",
       "prefix": "bookkeeping",
-      "category": "keuangan"
+      "category": "finance"
     },
     {
       "number": 18,
       "slug": "starting-a-business",
       "title": "Starting a New Business",
-      "file": "bisnis-online/18-starting-a-business_v1.0.json",
+      "file": "online-business/18-starting-a-business_v1.0.json",
       "version": "1.0",
       "prefix": "startup",
-      "category": "bisnis-online"
+      "category": "online-business"
     },
     {
       "number": 19,
       "slug": "health-fitness",
       "title": "Health and Fitness",
-      "file": "pribadi-kesehatan/19-health-fitness_v1.0.json",
+      "file": "personal-health/19-health-fitness_v1.0.json",
       "version": "1.0",
       "prefix": "health",
-      "category": "pribadi-kesehatan"
+      "category": "personal-health"
     }
   ]
 }
