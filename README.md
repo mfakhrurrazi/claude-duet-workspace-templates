@@ -1,6 +1,6 @@
-# contoh-apps
+# duet-workspace-templates
 
-Kumpulan contoh aplikasi dan template AiCI.
+Template siap salin untuk grup channel Claude Duet, dari AiCI.
 
 ## Halaman template grup channel Claude Duet
 
