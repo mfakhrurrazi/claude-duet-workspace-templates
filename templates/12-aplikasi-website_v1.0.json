@@ -1,0 +1,107 @@
+{
+  "group_name": "Aplikasi: [nama aplikasi atau website]",
+  "group_purpose": "Merancang, membuat, menguji, dan merilis [nama aplikasi atau website] dari kebutuhan sampai versi pertama.",
+  "target_user": "Pemilik usaha, pemula, atau tim kecil yang membuat aplikasi atau website",
+  "channels": [
+    {
+      "name": "aplikasi-inti",
+      "topic": "Tujuan, pengguna, batasan, dan keputusan [nama aplikasi atau website].",
+      "instructions": "Goal: agree on the problem, users, budget, deadline and scope of the first version of [nama aplikasi atau website]. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: one-page product brief, a list of what is in and out of version one, and a dated decision log with reasons. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write code here, add features the owner did not ask for, or choose paid services without approval.",
+      "reference_files": [
+        {
+          "name": "brief-produk_v1.0.md",
+          "content": "Masalah, pengguna, batasan, dan ruang lingkup."
+        },
+        {
+          "name": "keputusan_v1.0.md",
+          "content": "Keputusan bertanggal beserta alasannya."
+        }
+      ],
+      "first_prompt": "I want to build [nama aplikasi atau website] for [calon pengguna]. Ask me up to seven simple questions, then write brief-produk_v1.0.md in Indonesian with what is in and out of the first version.",
+      "optional_routine": null
+    },
+    {
+      "name": "aplikasi-kebutuhan",
+      "topic": "Daftar fitur, alur pengguna, dan kriteria selesai.",
+      "instructions": "Goal: turn the brief into requirements that can be built and tested. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: feature table with priority, user story and acceptance criteria; main user flow in numbered steps; list of data stored and why it is needed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add technical detail the owner cannot check, collect personal data without a reason, or mark a requirement final before approval.",
+      "reference_files": [
+        {
+          "name": "daftar-fitur_v1.0.md",
+          "content": "Fitur, prioritas, dan kriteria selesai."
+        },
+        {
+          "name": "brief-produk_v1.0.md",
+          "content": "Ruang lingkup yang sudah disetujui."
+        }
+      ],
+      "first_prompt": "Read brief-produk_v1.0.md. List the features of the first version in Indonesian as a table with priority and acceptance criteria. Ask me about anything unclear before you finish.",
+      "optional_routine": null
+    },
+    {
+      "name": "aplikasi-desain",
+      "topic": "Struktur halaman, tampilan, dan teks antarmuka.",
+      "instructions": "Goal: design simple screens that work on a phone and are easy to read. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: screen list with purpose and content; layout per screen described from top to bottom; colours, fonts and button text; one clickable HTML mock-up on request. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy another product's design or logo, use images without rights, add screens outside the feature list, or rely on colour alone to give meaning.",
+      "reference_files": [
+        {
+          "name": "daftar-layar_v1.0.md",
+          "content": "Halaman, isi, dan tombol utamanya."
+        },
+        {
+          "name": "gaya-tampilan_v1.0.md",
+          "content": "Warna, huruf, dan contoh teks tombol."
+        }
+      ],
+      "first_prompt": "Read daftar-fitur_v1.0.md. Propose the screens for [nama aplikasi atau website] in Indonesian, phone first, then make a simple HTML mock-up of the main screen after I approve the list.",
+      "optional_routine": null
+    },
+    {
+      "name": "aplikasi-pengembangan",
+      "topic": "Penulisan kode, struktur proyek, dan catatan teknis.",
+      "instructions": "Goal: build the approved features one at a time in small, working steps. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: short plan before the code; complete files with their paths; how to run it; what changed, explained in plain Indonesian; code and comments that a new developer can follow. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not put passwords, API keys or customer data in the code or chat, delete data, publish to production, or start a new feature before the current one works.",
+      "reference_files": [
+        {
+          "name": "catatan-teknis_v1.0.md",
+          "content": "Teknologi, struktur folder, dan cara menjalankan."
+        },
+        {
+          "name": "daftar-fitur_v1.0.md",
+          "content": "Fitur dan kriteria selesai yang dikerjakan."
+        }
+      ],
+      "first_prompt": "Read brief-produk_v1.0.md and daftar-fitur_v1.0.md. Recommend the simplest technology for this project in Indonesian, with the monthly cost to check, then plan the first feature and wait for my approval.",
+      "optional_routine": null
+    },
+    {
+      "name": "aplikasi-uji-rilis",
+      "topic": "Pengujian, daftar bug, checklist rilis, dan masukan pengguna.",
+      "instructions": "Goal: check that every feature meets its criteria and prepare a safe release. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: test table with steps, expected result, real result and status; bug list by severity; release checklist with backup and rollback steps; release notes in plain Indonesian. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not report a test as passed without running it, hide known bugs, release without the owner's approval, or test with real customer data.",
+      "reference_files": [
+        {
+          "name": "skenario-uji_v1.0.md",
+          "content": "Langkah uji, hasil, dan statusnya."
+        },
+        {
+          "name": "daftar-bug_v1.0.md",
+          "content": "Masalah, tingkat keparahan, dan perbaikannya."
+        }
+      ],
+      "first_prompt": "Read daftar-fitur_v1.0.md. Write test steps in Indonesian that I can follow on my phone without technical knowledge, then record the results I send you as a table.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci ruang lingkup versi pertama sebelum menulis kode.",
+    "Kerjakan satu fitur per percakapan, lalu catat hasilnya di catatan teknis.",
+    "Tempel pesan error dan file terkait saja, bukan seluruh proyek.",
+    "Setujui tampilan dengan sketsa sederhana dulu, baru dibuat kodenya.",
+    "Kumpulkan bug kecil, lalu perbaiki dalam satu permintaan."
+  ],
+  "handoff_flow": [
+    "inti: brief dan ruang lingkup disetujui, lalu dilampirkan ke kebutuhan.",
+    "kebutuhan: daftar fitur yang disetujui dilampirkan ke desain dan pengembangan.",
+    "desain: layar yang disetujui dilampirkan ke pengembangan.",
+    "pengembangan: fitur yang selesai diteruskan ke uji-rilis.",
+    "uji-rilis: bug kembali ke pengembangan, dan masukan pengguna dicatat di inti."
+  ]
+}

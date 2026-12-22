@@ -1,0 +1,110 @@
+{
+  "group_name": "Rintisan: [nama atau ide usaha]",
+  "group_purpose": "Menguji dan menyiapkan [nama atau ide usaha] dari ide, riset pasar, sampai peluncuran pertama.",
+  "target_user": "Calon pengusaha atau pemilik ide usaha baru",
+  "channels": [
+    {
+      "name": "rintisan-inti",
+      "topic": "Ide, masalah pelanggan, modal, dan keputusan [nama atau ide usaha].",
+      "instructions": "Goal: state the idea, the customer's problem and the limits of money and time, and record every decision. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: one-page idea summary, a table of assumptions sorted by risk, and a dated log with the choice to continue, change or stop. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not praise the idea without evidence, invent market size, or push the founder to quit a job or borrow money.",
+      "reference_files": [
+        {
+          "name": "ringkasan-ide_v1.0.md",
+          "content": "Masalah, calon pelanggan, dan solusi."
+        },
+        {
+          "name": "daftar-asumsi_v1.0.md",
+          "content": "Dugaan yang harus diuji dan risikonya."
+        }
+      ],
+      "first_prompt": "I want to start [nama atau ide usaha]. Ask me up to seven questions about the problem, the customer and my limits, then write ringkasan-ide_v1.0.md and daftar-asumsi_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "rintisan-riset-pasar",
+      "topic": "Wawancara calon pelanggan, pesaing, dan bukti permintaan.",
+      "instructions": "Goal: test the riskiest assumptions with real people and real sources. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: interview guide of eight open questions; table of findings by respondent code; competitor table with price, strength, weakness and link; conclusion of supported, rejected or unclear. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent respondents, quotes or statistics, ask leading questions, or treat praise from friends as proof of demand.",
+      "reference_files": [
+        {
+          "name": "hasil-wawancara_v1.0.md",
+          "content": "Jawaban calon pelanggan memakai kode."
+        },
+        {
+          "name": "daftar-pesaing_v1.0.md",
+          "content": "Harga, kelebihan, dan tautan pesaing."
+        }
+      ],
+      "first_prompt": "Read daftar-asumsi_v1.0.md. Choose the riskiest assumption and write eight interview questions in Indonesian that I can ask [calon pelanggan] without leading them.",
+      "optional_routine": null
+    },
+    {
+      "name": "rintisan-model-bisnis",
+      "topic": "Penawaran, harga, biaya, dan titik impas.",
+      "instructions": "Goal: design a simple business model and check whether the numbers work. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: one-page business model; cost table with fixed and variable costs; break-even calculation shown step by step; careful, middle and hopeful scenarios. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present estimates as facts, hide costs such as the founder's own time, promise profit, or skip the calculation.",
+      "reference_files": [
+        {
+          "name": "model-bisnis_v1.0.md",
+          "content": "Pelanggan, penawaran, saluran, dan pendapatan."
+        },
+        {
+          "name": "hitungan-usaha_v1.0.xlsx",
+          "content": "Biaya, harga jual, dan titik impas."
+        }
+      ],
+      "first_prompt": "Read ringkasan-ide_v1.0.md and hasil-wawancara_v1.0.md. Draft the business model in Indonesian, ask me for my costs, then calculate the break-even point step by step.",
+      "optional_routine": null
+    },
+    {
+      "name": "rintisan-izin-modal",
+      "topic": "Daftar izin, bentuk usaha, dan pilihan modal.",
+      "instructions": "Goal: list the permits and funding options the founder has to check. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: checklist of permits with purpose, official link and status; comparison of funding options with cost and risk; short proposal for a lender or partner. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state a legal requirement without a current official source, give a final legal opinion, sign or submit anything, or recommend unlicensed lenders.",
+      "reference_files": [
+        {
+          "name": "daftar-izin_v1.0.md",
+          "content": "Izin, tautan resmi, dan statusnya."
+        },
+        {
+          "name": "pilihan-modal_v1.0.md",
+          "content": "Sumber modal, biaya, dan risikonya."
+        }
+      ],
+      "first_prompt": "My business will run in [kota atau kabupaten] in the field of [bidang usaha]. List in Indonesian the permits I should check, with official links, and mark what needs an expert.",
+      "optional_routine": null
+    },
+    {
+      "name": "rintisan-peluncuran",
+      "topic": "Uji coba, target pembeli pertama, dan evaluasi.",
+      "instructions": "Goal: launch a small first version and learn from the first customers. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: four-week launch plan with weekly task and target; simple offer text; table of first buyers by code with feedback; review with a decision to continue, change or stop. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish or pay for anything, invent testimonials, launch before the riskiest assumption is tested, or hide poor results.",
+      "reference_files": [
+        {
+          "name": "rencana-peluncuran_v1.0.md",
+          "content": "Tugas dan target empat minggu pertama."
+        },
+        {
+          "name": "masukan-pelanggan_v1.0.md",
+          "content": "Tanggapan pembeli pertama memakai kode."
+        }
+      ],
+      "first_prompt": "Read model-bisnis_v1.0.md. Make a four-week launch plan in Indonesian to reach [jumlah pembeli pertama] with a budget of [modal peluncuran]. Start with the cheapest test.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00, selama empat minggu peluncuran",
+        "prompt": "Read the latest rencana-peluncuran file. List in Indonesian this week's tasks, last week's result against the target, and one question for the founder. Do not publish anything."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Uji satu asumsi paling berisiko dulu sebelum membuat rencana lengkap.",
+    "Tempel ringkasan wawancara, bukan transkrip penuh.",
+    "Hitung titik impas dengan angka kasar dulu, lalu perbaiki bila idenya layak.",
+    "Tunda logo, sampul, dan slide sampai ada pembeli pertama.",
+    "Hentikan channel yang belum diperlukan pada tahap awal."
+  ],
+  "handoff_flow": [
+    "inti: ide dan asumsi disetujui, lalu dilampirkan ke riset-pasar.",
+    "riset-pasar: bukti permintaan dilampirkan ke model-bisnis.",
+    "model-bisnis: kebutuhan dana dan bentuk usaha diteruskan ke izin-modal.",
+    "izin-modal: izin dan modal yang siap menjadi syarat peluncuran.",
+    "peluncuran: hasil uji coba dan keputusan dicatat kembali di inti."
+  ]
+}

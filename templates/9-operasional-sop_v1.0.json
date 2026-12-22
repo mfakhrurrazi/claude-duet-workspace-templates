@@ -1,0 +1,110 @@
+{
+  "group_name": "Operasional: [nama usaha]",
+  "group_purpose": "Merapikan cara kerja [nama usaha] lewat SOP, pembagian tugas, pengelolaan vendor, dan laporan rutin.",
+  "target_user": "Pemilik usaha atau manajer operasional",
+  "channels": [
+    {
+      "name": "operasional-inti",
+      "topic": "Struktur tim, proses utama, dan keputusan operasional [nama usaha].",
+      "instructions": "Goal: map how [nama usaha] works: teams, main processes, problems and operational decisions. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: a table of processes with owner, frequency and risk; a priority list of SOPs to write; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess how the work is done, write full SOPs in this channel, or change who is responsible without the owner's approval.",
+      "reference_files": [
+        {
+          "name": "peta-proses_v1.0.md",
+          "content": "Proses utama, penanggung jawab, dan masalahnya."
+        },
+        {
+          "name": "keputusan_v1.0.md",
+          "content": "Keputusan operasional bertanggal."
+        }
+      ],
+      "first_prompt": "I run [nama usaha] in the field of [bidang usaha]. Interview me with up to seven short questions about daily work, then write peta-proses_v1.0.md in Indonesian and suggest which SOP to write first.",
+      "optional_routine": null
+    },
+    {
+      "name": "operasional-sop",
+      "topic": "Penulisan dan pembaruan SOP serta checklist kerja [nama usaha].",
+      "instructions": "Goal: write SOPs that a new employee can follow without extra explanation. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: per SOP: purpose, scope, person in charge, tools, numbered steps, quality check, what to do when something goes wrong, and a one-page checklist. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent steps or safety rules, claim that an SOP meets a legal or certification standard, or replace an approved SOP without raising its version.",
+      "reference_files": [
+        {
+          "name": "daftar-sop_v1.0.md",
+          "content": "Judul SOP, status, dan tanggal berlaku."
+        },
+        {
+          "name": "peta-proses_v1.0.md",
+          "content": "Urutan proses sebagai dasar SOP."
+        }
+      ],
+      "first_prompt": "Read peta-proses_v1.0.md. Ask me how we do [nama proses] step by step, then draft the SOP and its checklist in Indonesian. Mark every step you are unsure about.",
+      "optional_routine": null
+    },
+    {
+      "name": "operasional-tugas-tim",
+      "topic": "Pembagian tugas, jadwal kerja, dan tenggat tim [nama usaha].",
+      "instructions": "Goal: make sure every task has one owner, a deadline and a visible status. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: weekly table with task, owner, deadline, status and obstacle; shift schedule when needed; reminder text ready to paste into the team chat. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not message staff yourself, judge a person's performance, record private matters such as health, or assign work without the supervisor's approval.",
+      "reference_files": [
+        {
+          "name": "tugas-mingguan_v1.0.md",
+          "content": "Tugas, penanggung jawab, tenggat, dan status."
+        },
+        {
+          "name": "daftar-tim_v1.0.md",
+          "content": "Nama, peran, dan jam kerja anggota tim."
+        }
+      ],
+      "first_prompt": "Read peta-proses_v1.0.md and daftar-tim_v1.0.md. Propose this week's task table in Indonesian with one owner per task, and list the tasks that have no owner yet.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 08.00",
+        "prompt": "Read the latest tugas-mingguan file. List in Indonesian the tasks that are late or due this week, with their owners. Do not message anyone and do not change the file."
+      }
+    },
+    {
+      "name": "operasional-vendor",
+      "topic": "Data vendor, perbandingan penawaran, stok, dan jadwal pembelian.",
+      "instructions": "Goal: compare vendors fairly and keep purchases and stock on schedule. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: comparison table with price, quality, delivery time, terms and risk; stock table with minimum level and reorder date; emails to vendors as Gmail drafts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not place an order, approve a payment, sign or accept a contract, send email yourself, or share one vendor's price with another.",
+      "reference_files": [
+        {
+          "name": "daftar-vendor_v1.0.md",
+          "content": "Kontak, barang atau jasa, harga, dan syarat vendor."
+        },
+        {
+          "name": "stok_v1.0.xlsx",
+          "content": "Jumlah stok, batas minimum, dan jadwal pesan ulang."
+        }
+      ],
+      "first_prompt": "I need [barang atau jasa]. Read daftar-vendor_v1.0.md, make a comparison table in Indonesian, and tell me what information I still have to ask each vendor.",
+      "optional_routine": null
+    },
+    {
+      "name": "operasional-laporan",
+      "topic": "Laporan mingguan dan bulanan operasional [nama usaha].",
+      "instructions": "Goal: turn operational data into a short report that helps the owner decide. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: one-page report with main figures, comparison with the previous period, three problems with likely causes, and decisions needed from the owner. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent or estimate figures without saying so, hide bad results, blame individuals, or send the report outside the business.",
+      "reference_files": [
+        {
+          "name": "data-operasional_v1.0.xlsx",
+          "content": "Angka harian atau mingguan yang diisi tim."
+        },
+        {
+          "name": "laporan_v1.0.md",
+          "content": "Laporan terakhir sebagai pembanding."
+        }
+      ],
+      "first_prompt": "Read data-operasional_v1.0.xlsx and tugas-mingguan_v1.0.md. Write a one-page operational report in Indonesian for [periode laporan], and list the data that is missing.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tulis satu SOP sampai disetujui sebelum memulai SOP berikutnya.",
+    "Rekam penjelasan lisan, lalu tempel ringkasannya sebagai bahan SOP.",
+    "Pakai satu kerangka SOP yang sama untuk semua proses.",
+    "Lampirkan data satu periode saja saat meminta laporan.",
+    "Buat checklist dari SOP yang sudah final, bukan dari awal lagi."
+  ],
+  "handoff_flow": [
+    "inti: peta proses dan prioritas SOP disetujui, lalu dilampirkan ke sop.",
+    "sop: SOP yang berlaku menjadi dasar pembagian kerja di tugas-tim.",
+    "tugas-tim: kebutuhan barang dan jasa diteruskan ke vendor.",
+    "vendor: data stok dan pembelian dilampirkan ke laporan.",
+    "laporan: masalah berulang dicatat kembali di inti untuk memperbaiki SOP."
+  ]
+}

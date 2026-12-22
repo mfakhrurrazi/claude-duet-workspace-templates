@@ -1,0 +1,110 @@
+{
+  "group_name": "Belajar: [nama ujian atau mata pelajaran]",
+  "group_purpose": "Mempersiapkan [nama ujian atau mata pelajaran] sampai [tanggal ujian] lewat jadwal, rangkuman, latihan, dan evaluasi.",
+  "target_user": "Pelajar, mahasiswa, atau peserta ujian masuk dan sertifikasi",
+  "channels": [
+    {
+      "name": "belajar-inti",
+      "topic": "Target nilai, cakupan materi, dan kemampuan awal untuk [nama ujian atau mata pelajaran].",
+      "instructions": "Goal: define the target, the topics covered and the learner's starting level for [nama ujian atau mata pelajaran]. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: a topic table with weight, current level from 1 to 5 and priority; exam date and rules; a dated decision list. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess the official exam content, promise a score, or treat old exam rules as current without telling the learner to check the official source.",
+      "reference_files": [
+        {
+          "name": "peta-materi_v1.0.md",
+          "content": "Daftar topik, bobot, dan tingkat penguasaan."
+        },
+        {
+          "name": "info-ujian_v1.0.md",
+          "content": "Tanggal, bentuk soal, dan aturan dari sumber resmi."
+        }
+      ],
+      "first_prompt": "I am preparing for [nama ujian atau mata pelajaran] on [tanggal ujian]. Ask me up to five questions about my target and weak topics, then write peta-materi_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "belajar-jadwal",
+      "topic": "Jadwal belajar mingguan sampai [tanggal ujian].",
+      "instructions": "Goal: build a study schedule that fits the learner's real free time until the exam. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: weekly table with day, topic, duration and activity; repeated review of old topics; one rest day; a lighter final week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not plan more hours than the learner has, remove rest or sleep, or add calendar entries without approval.",
+      "reference_files": [
+        {
+          "name": "jadwal-belajar_v1.0.md",
+          "content": "Rencana belajar per minggu dan statusnya."
+        },
+        {
+          "name": "peta-materi_v1.0.md",
+          "content": "Prioritas topik untuk menyusun jadwal."
+        }
+      ],
+      "first_prompt": "I can study [jam belajar per minggu]. Read peta-materi_v1.0.md and make a weekly schedule in Indonesian until [tanggal ujian], starting with my weakest topics.",
+      "optional_routine": {
+        "frequency": "Setiap hari pukul 18.00",
+        "prompt": "Read the latest jadwal-belajar file. Tell me in Indonesian, in at most five lines, what to study today and which old topic to review. Do not change the schedule."
+      }
+    },
+    {
+      "name": "belajar-rangkuman",
+      "topic": "Rangkuman, peta konsep, dan kartu hafalan per topik.",
+      "instructions": "Goal: explain and summarise each topic so that the learner understands it, not only memorises it. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: per topic: a one-page summary, one everyday example, common mistakes, and ten question-and-answer flashcards, each linked to its source. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add facts that are not in the source without marking them, copy long passages from a book, or move on before the learner can explain the idea.",
+      "reference_files": [
+        {
+          "name": "rangkuman-topik_v1.0.md",
+          "content": "Ringkasan dan contoh untuk tiap topik."
+        },
+        {
+          "name": "sumber-belajar_v1.0.md",
+          "content": "Daftar buku, catatan, dan tautan yang dipakai."
+        }
+      ],
+      "first_prompt": "Explain [nama topik] in simple Indonesian with one everyday example. Then ask me to explain it back, correct me, and write the summary with ten flashcards.",
+      "optional_routine": null
+    },
+    {
+      "name": "belajar-latihan-soal",
+      "topic": "Latihan soal, pembahasan, dan simulasi ujian.",
+      "instructions": "Goal: train the learner with questions at the right level and explain every mistake. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: sets of ten questions in the exam's format, given one at a time; after each answer, the correct answer with its reasoning; a table of mistakes by topic. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not show the answer before the learner tries, help during a real exam or graded test, present invented questions as official past papers, or skip checking calculations.",
+      "reference_files": [
+        {
+          "name": "bank-soal_v1.0.md",
+          "content": "Soal latihan per topik beserta kuncinya."
+        },
+        {
+          "name": "catatan-kesalahan_v1.0.md",
+          "content": "Soal yang salah dan penyebabnya."
+        }
+      ],
+      "first_prompt": "Read peta-materi_v1.0.md. Give me ten practice questions about [nama topik] in Indonesian, one at a time, and explain my mistakes after each answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "belajar-evaluasi",
+      "topic": "Perkembangan nilai, topik lemah, dan perbaikan cara belajar.",
+      "instructions": "Goal: show the learner's progress and decide what to change in the study plan. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: a weekly page with scores by topic, the change since last week, three weak topics, and one change to the study method. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not compare the learner with other people, invent scores, use harsh words, or change the schedule without agreement.",
+      "reference_files": [
+        {
+          "name": "rekap-nilai_v1.0.md",
+          "content": "Hasil latihan per tanggal dan topik."
+        },
+        {
+          "name": "catatan-kesalahan_v1.0.md",
+          "content": "Pola kesalahan sebagai bahan evaluasi."
+        }
+      ],
+      "first_prompt": "Read rekap-nilai_v1.0.md and catatan-kesalahan_v1.0.md. Tell me in Indonesian which three topics need the most work and propose one change to my study schedule.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Belajar satu topik per percakapan, lalu simpan rangkumannya.",
+    "Lampirkan halaman yang dipelajari saja, bukan satu buku penuh.",
+    "Minta sepuluh soal sekali jalan, lalu jawab satu per satu.",
+    "Simpan soal yang salah supaya tidak perlu membuat soal baru.",
+    "Pakai lagi kartu hafalan lama untuk mengulang materi."
+  ],
+  "handoff_flow": [
+    "inti: peta materi dan target disetujui, lalu dilampirkan ke jadwal.",
+    "jadwal: topik minggu ini diteruskan ke rangkuman.",
+    "rangkuman: topik yang sudah dipahami dilatih di latihan-soal.",
+    "latihan-soal: hasil dan kesalahan dilampirkan ke evaluasi.",
+    "evaluasi: topik lemah dicatat kembali di inti dan jadwal."
+  ]
+}

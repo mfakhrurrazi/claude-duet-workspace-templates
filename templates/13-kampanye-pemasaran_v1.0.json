@@ -1,0 +1,110 @@
+{
+  "group_name": "Kampanye: [nama kampanye] - [nama merek]",
+  "group_purpose": "Merencanakan, menyiapkan, dan mengevaluasi kampanye [nama kampanye] untuk [nama merek] selama [periode kampanye].",
+  "target_user": "Tim pemasaran, agensi, atau pemilik merek",
+  "channels": [
+    {
+      "name": "kampanye-inti",
+      "topic": "Tujuan, sasaran, anggaran, dan keputusan kampanye [nama kampanye].",
+      "instructions": "Goal: agree on the goal, audience, budget and measures of [nama kampanye]. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: one-page campaign brief, one main measure with a target, budget table by channel, and a dated decision log with the person in charge. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent market data or past results, set a target without asking for a baseline, or approve spending.",
+      "reference_files": [
+        {
+          "name": "brief-kampanye_v1.0.md",
+          "content": "Tujuan, sasaran, anggaran, dan ukuran keberhasilan."
+        },
+        {
+          "name": "panduan-merek_v1.0.md",
+          "content": "Gaya bahasa, warna, dan hal yang dihindari merek."
+        }
+      ],
+      "first_prompt": "We are planning [nama kampanye] for [nama merek] during [periode kampanye]. Ask me up to seven questions about the goal, audience and budget, then write brief-kampanye_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "kampanye-strategi",
+      "topic": "Pesan utama, pilihan media, dan linimasa kampanye.",
+      "instructions": "Goal: choose the message, the media and the timing that fit the brief. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: one main message with three supporting points and proof; table of media with role, audience and share of budget; timeline by week; two options with their trade-offs. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not list every possible media, claim that a competitor did something without a source, or promise results.",
+      "reference_files": [
+        {
+          "name": "strategi_v1.0.md",
+          "content": "Pesan utama, media, dan linimasa."
+        },
+        {
+          "name": "riset-pesaing_v1.0.md",
+          "content": "Pengamatan pesaing beserta tautan sumbernya."
+        }
+      ],
+      "first_prompt": "Read brief-kampanye_v1.0.md. Propose two strategy options for [nama kampanye] in Indonesian with the message, media and weekly timeline, then recommend one and say why.",
+      "optional_routine": null
+    },
+    {
+      "name": "kampanye-materi",
+      "topic": "Teks, naskah video, dan prompt visual kampanye.",
+      "instructions": "Goal: produce campaign materials that carry the same message in every format. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: material list with format, size, owner and deadline; copy in three versions per format; short video script; English prompts for visuals. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish anything, invent testimonials, discounts or scarcity, use music, faces or logos without rights, or make claims the brand cannot prove.",
+      "reference_files": [
+        {
+          "name": "daftar-materi_v1.0.md",
+          "content": "Jenis materi, ukuran, tenggat, dan status."
+        },
+        {
+          "name": "strategi_v1.0.md",
+          "content": "Pesan utama yang sudah disetujui."
+        }
+      ],
+      "first_prompt": "Read strategi_v1.0.md and panduan-merek_v1.0.md. List the materials we need in Indonesian, then write three versions of the main caption for [nama kampanye].",
+      "optional_routine": null
+    },
+    {
+      "name": "kampanye-iklan",
+      "topic": "Rancangan iklan berbayar, uji A/B, dan pembagian anggaran.",
+      "instructions": "Goal: prepare paid ads that the team can enter and test by hand. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: table per ad with objective, audience, text, visual, daily budget and stop rule; one A/B test at a time with its question; budget total that matches the brief. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not launch, change or pay for an ad, exceed the approved budget, target people by sensitive traits, or declare a test winner from too little data.",
+      "reference_files": [
+        {
+          "name": "rancangan-iklan_v1.0.md",
+          "content": "Sasaran, teks, anggaran, dan aturan berhenti."
+        },
+        {
+          "name": "daftar-materi_v1.0.md",
+          "content": "Materi yang sudah boleh dipakai untuk iklan."
+        }
+      ],
+      "first_prompt": "Read brief-kampanye_v1.0.md and daftar-materi_v1.0.md. Prepare ad sets in Indonesian for a budget of [anggaran iklan] and suggest one A/B test. Our team will publish them.",
+      "optional_routine": null
+    },
+    {
+      "name": "kampanye-laporan",
+      "topic": "Hasil mingguan, evaluasi, dan laporan akhir kampanye.",
+      "instructions": "Goal: explain what the campaign achieved and what to do next. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: weekly table with cost, reach, clicks, conversions and cost per result; three findings with evidence; final report with result against target and lessons. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent or round figures to look better, claim that the campaign caused a result the data does not show, or send the report outside the team.",
+      "reference_files": [
+        {
+          "name": "data-kampanye_v1.0.xlsx",
+          "content": "Angka harian yang diekspor tim dari tiap media."
+        },
+        {
+          "name": "laporan-kampanye_v1.0.md",
+          "content": "Ringkasan mingguan dan laporan akhir."
+        }
+      ],
+      "first_prompt": "Read data-kampanye_v1.0.xlsx and brief-kampanye_v1.0.md. Summarise this week's results in Indonesian against the target, and tell me what to stop, continue and try.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pukul 09.00, selama kampanye berjalan",
+        "prompt": "Read the latest data-kampanye file. Report last week's results in Indonesian in at most eight lines, with one thing to stop and one to continue. Do not change any ad."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Setujui satu pesan utama dulu, supaya materi tidak dibuat ulang.",
+    "Minta tiga versi teks sekaligus dalam satu permintaan.",
+    "Turunkan semua format dari satu materi utama.",
+    "Tempel tabel hasil per minggu, bukan tangkapan layar tiap iklan.",
+    "Matikan laporan mingguan setelah kampanye selesai."
+  ],
+  "handoff_flow": [
+    "inti: brief dan anggaran disetujui, lalu dilampirkan ke strategi.",
+    "strategi: pesan utama dan linimasa dilampirkan ke materi.",
+    "materi: materi yang disetujui dilampirkan ke iklan.",
+    "iklan: tim menayangkan iklan, lalu mengisi datanya untuk laporan.",
+    "laporan: hasil dan pelajaran dicatat kembali di inti untuk kampanye berikutnya."
+  ]
+}

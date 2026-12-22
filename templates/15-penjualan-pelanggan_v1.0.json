@@ -1,0 +1,110 @@
+{
+  "group_name": "Penjualan: [nama usaha] - [produk atau jasa]",
+  "group_purpose": "Mengelola calon pelanggan, penawaran, dan tindak lanjut penjualan [produk atau jasa] dari [nama usaha].",
+  "target_user": "Tenaga penjual atau pemilik usaha yang menjual langsung ke pelanggan",
+  "channels": [
+    {
+      "name": "penjualan-inti",
+      "topic": "Profil pelanggan ideal, target, dan aturan penjualan [nama usaha].",
+      "instructions": "Goal: define who to sell to, the sales target and the rules every offer follows. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: one-page ideal customer profile, sales stages with a clear exit condition, price and discount rules, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent customers, market figures or product benefits, or change a price or discount limit without approval.",
+      "reference_files": [
+        {
+          "name": "profil-pelanggan_v1.0.md",
+          "content": "Ciri pelanggan ideal, kebutuhan, dan alasan membeli."
+        },
+        {
+          "name": "aturan-penjualan_v1.0.md",
+          "content": "Harga, batas diskon, dan tahap penjualan."
+        }
+      ],
+      "first_prompt": "I sell [produk atau jasa] from [nama usaha]. Ask me up to six questions about my customers and sales process, then write profil-pelanggan_v1.0.md in Indonesian with clear sales stages.",
+      "optional_routine": null
+    },
+    {
+      "name": "penjualan-prospek",
+      "topic": "Daftar calon pelanggan, sumber, dan tahapnya.",
+      "instructions": "Goal: keep a clean list of prospects and show which ones deserve attention first. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: table with prospect code, source, need, stage, estimated value and next step; priority of high, medium or low with a reason. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not scrape or buy personal data, add people who did not agree to be contacted, guess a budget, or paste phone numbers and addresses into the chat.",
+      "reference_files": [
+        {
+          "name": "daftar-prospek_v1.0.xlsx",
+          "content": "Kode prospek, tahap, nilai, dan langkah berikutnya."
+        },
+        {
+          "name": "profil-pelanggan_v1.0.md",
+          "content": "Ukuran untuk menentukan prioritas."
+        }
+      ],
+      "first_prompt": "Read profil-pelanggan_v1.0.md. I will paste my prospects: [daftar prospek]. Sort them by stage and priority in Indonesian and explain the top three.",
+      "optional_routine": null
+    },
+    {
+      "name": "penjualan-penawaran",
+      "topic": "Surat penawaran, presentasi, dan jawaban keberatan.",
+      "instructions": "Goal: write offers that answer the customer's need with approved prices. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: one-page offer with need, solution, contents, price, validity and next step; short presentation outline; honest answers to common objections. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices, discounts, references or guarantees, criticise competitors, or send an offer; every email stays a Gmail draft.",
+      "reference_files": [
+        {
+          "name": "template-penawaran_v1.0.md",
+          "content": "Kerangka surat penawaran."
+        },
+        {
+          "name": "aturan-penjualan_v1.0.md",
+          "content": "Harga dan batas diskon yang berlaku."
+        }
+      ],
+      "first_prompt": "Read aturan-penjualan_v1.0.md and template-penawaran_v1.0.md. Draft an offer in Indonesian for a customer who needs [kebutuhan pelanggan], and list what I must confirm first.",
+      "optional_routine": null
+    },
+    {
+      "name": "penjualan-tindak-lanjut",
+      "topic": "Jadwal kontak, pesan pengingat, dan catatan percakapan.",
+      "instructions": "Goal: make sure no prospect is forgotten and every follow-up is useful. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: follow-up table with prospect code, last contact, next date and purpose; messages of at most five sentences; a polite closing message when there is no reply. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send messages yourself, contact someone who asked to stop, use false urgency, or schedule more than one follow-up per prospect in the same week.",
+      "reference_files": [
+        {
+          "name": "jadwal-tindak-lanjut_v1.0.md",
+          "content": "Tanggal kontak berikutnya dan tujuannya."
+        },
+        {
+          "name": "daftar-prospek_v1.0.xlsx",
+          "content": "Tahap dan status tiap prospek."
+        }
+      ],
+      "first_prompt": "Read daftar-prospek_v1.0.xlsx. List in Indonesian who I should contact this week and why, then write one short message for each of the first three.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pukul 08.30",
+        "prompt": "Read the latest jadwal-tindak-lanjut file. List in Indonesian today's and overdue follow-ups by prospect code, with the purpose of each. Do not send any message."
+      }
+    },
+    {
+      "name": "penjualan-laporan",
+      "topic": "Laporan penjualan, perkiraan, dan pelajaran dari hasil.",
+      "instructions": "Goal: show where sales stand and what to improve. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: monthly page with new prospects, offers, wins and losses, conversion per stage, reasons for lost deals, and a forecast that states its assumptions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, present a forecast as certain, include customer contact data, or rank salespeople publicly.",
+      "reference_files": [
+        {
+          "name": "data-penjualan_v1.0.xlsx",
+          "content": "Penawaran, hasil, dan nilainya per bulan."
+        },
+        {
+          "name": "laporan-penjualan_v1.0.md",
+          "content": "Laporan terakhir sebagai pembanding."
+        }
+      ],
+      "first_prompt": "Read data-penjualan_v1.0.xlsx and daftar-prospek_v1.0.xlsx. Summarise sales for [bulan laporan] in Indonesian and name the stage where we lose most prospects.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Isi profil pelanggan dan aturan harga sekali, lalu lampirkan.",
+    "Tempel daftar prospek dalam satu tabel, bukan satu pesan per orang.",
+    "Pakai satu kerangka penawaran, lalu ganti bagian kebutuhan dan harga.",
+    "Minta pesan tindak lanjut untuk beberapa prospek sekaligus.",
+    "Ringkas percakapan pelanggan sebelum ditempel."
+  ],
+  "handoff_flow": [
+    "inti: profil pelanggan dan aturan harga disetujui, lalu dilampirkan ke prospek.",
+    "prospek: calon pelanggan prioritas diteruskan ke penawaran.",
+    "penawaran: penawaran yang sudah dikirim pemilik dicatat di tindak-lanjut.",
+    "tindak-lanjut: hasil menang atau kalah dilampirkan ke laporan.",
+    "laporan: alasan kalah dan pelajaran dicatat kembali di inti."
+  ]
+}

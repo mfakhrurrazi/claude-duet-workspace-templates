@@ -1,0 +1,110 @@
+{
+  "group_name": "Keuangan Keluarga: [nama keluarga] - [tahun]",
+  "group_purpose": "Mengatur anggaran, pengeluaran, tabungan, dan utang [nama keluarga] selama [tahun].",
+  "target_user": "Perorangan, pasangan, atau keluarga yang ingin keuangannya lebih rapi",
+  "channels": [
+    {
+      "name": "keuangan-inti",
+      "topic": "Tujuan keuangan, kondisi awal, dan keputusan [nama keluarga].",
+      "instructions": "Goal: record the family's money goals, starting position and decisions. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: one page with monthly income, fixed costs, savings and debt in round figures; at most three goals with amount and date; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for account numbers, PINs, passwords or OTP codes, guess income, or recommend a specific investment or loan product.",
+      "reference_files": [
+        {
+          "name": "kondisi-keuangan_v1.0.md",
+          "content": "Pemasukan, biaya tetap, tabungan, dan utang."
+        },
+        {
+          "name": "tujuan-keuangan_v1.0.md",
+          "content": "Maksimal tiga tujuan, jumlah, dan tanggalnya."
+        }
+      ],
+      "first_prompt": "Help me put our family finances in order for [tahun]. Ask me up to six questions, round figures are fine, then write kondisi-keuangan_v1.0.md and tujuan-keuangan_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "keuangan-anggaran",
+      "topic": "Anggaran bulanan per kategori untuk [nama keluarga].",
+      "instructions": "Goal: build a monthly budget the family can really follow. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: table with category, planned amount, share of income and note; a small reserve for surprises; two saving options with their effect. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not cut basic needs, health or school costs without asking, assume an irregular income is certain, or call a budget final before the family agrees.",
+      "reference_files": [
+        {
+          "name": "anggaran-bulanan_v1.0.xlsx",
+          "content": "Rencana per kategori dan batasnya."
+        },
+        {
+          "name": "kondisi-keuangan_v1.0.md",
+          "content": "Pemasukan dan biaya tetap sebagai dasar."
+        }
+      ],
+      "first_prompt": "Read kondisi-keuangan_v1.0.md and tujuan-keuangan_v1.0.md. Propose a monthly budget in Indonesian as a table and show which category you had to estimate.",
+      "optional_routine": null
+    },
+    {
+      "name": "keuangan-pengeluaran",
+      "topic": "Catatan belanja dan perbandingan dengan anggaran.",
+      "instructions": "Goal: record spending quickly and show what is left in each category. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: table with date, category, item and amount; weekly total against the budget; a short list of categories close to their limit. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent missing amounts, store card or account numbers, comment on one family member's spending, or move money.",
+      "reference_files": [
+        {
+          "name": "catatan-pengeluaran_v1.0.xlsx",
+          "content": "Tanggal, kategori, dan jumlah belanja."
+        },
+        {
+          "name": "anggaran-bulanan_v1.0.xlsx",
+          "content": "Batas tiap kategori sebagai pembanding."
+        }
+      ],
+      "first_prompt": "I will paste this week's spending: [daftar belanja minggu ini]. Sort it by category in Indonesian, add the totals, and ask me about any item you cannot place.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu pukul 19.00",
+        "prompt": "Read the latest catatan-pengeluaran and anggaran-bulanan files. Report in Indonesian the remaining amount per category and any category above 80 percent. Do not change the files."
+      }
+    },
+    {
+      "name": "keuangan-tabungan-utang",
+      "topic": "Rencana tabungan, dana darurat, dan pelunasan utang.",
+      "instructions": "Goal: plan savings and debt repayment that fit the budget. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: debt table with balance, instalment, interest and due date; repayment order in two options with total cost; monthly savings plan for each goal. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not recommend a new loan or a specific investment, promise returns, hide the total interest, or give legal advice on debt; suggest a licensed adviser for hard cases.",
+      "reference_files": [
+        {
+          "name": "daftar-utang_v1.0.xlsx",
+          "content": "Sisa, cicilan, bunga, dan jatuh tempo."
+        },
+        {
+          "name": "rencana-tabungan_v1.0.md",
+          "content": "Jumlah dan target tiap tujuan."
+        }
+      ],
+      "first_prompt": "Read anggaran-bulanan_v1.0.xlsx and daftar-utang_v1.0.xlsx. Compare two repayment orders in Indonesian, show the calculation, and tell me how much we can save each month.",
+      "optional_routine": null
+    },
+    {
+      "name": "keuangan-evaluasi-bulanan",
+      "topic": "Tinjauan akhir bulan dan penyesuaian anggaran.",
+      "instructions": "Goal: review the month and agree on small changes for the next one. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: one page with plan against actual by category, progress on each goal, one thing that went well, and at most two changes to discuss. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not blame a family member, change the budget without agreement, or hide a shortfall.",
+      "reference_files": [
+        {
+          "name": "evaluasi-bulanan_v1.0.md",
+          "content": "Hasil bulan ini dan perubahan yang disepakati."
+        },
+        {
+          "name": "catatan-pengeluaran_v1.0.xlsx",
+          "content": "Belanja nyata selama sebulan."
+        }
+      ],
+      "first_prompt": "Read catatan-pengeluaran_v1.0.xlsx and anggaran-bulanan_v1.0.xlsx. Review [bulan evaluasi] in Indonesian, compare plan and actual, and suggest at most two changes for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Catat belanja seminggu sekali dalam satu tempelan.",
+    "Pakai angka bulat, karena selisih kecil jarang mengubah keputusan.",
+    "Salin anggaran bulan lalu, lalu ubah kategori yang berbeda saja.",
+    "Tempel daftar transaksi sebagai teks, bukan banyak foto struk.",
+    "Lakukan evaluasi sekali sebulan, bukan setiap hari."
+  ],
+  "handoff_flow": [
+    "inti: kondisi dan tujuan keuangan disetujui, lalu dilampirkan ke anggaran.",
+    "anggaran: batas tiap kategori dilampirkan ke pengeluaran.",
+    "pengeluaran: sisa dana diteruskan ke tabungan-utang.",
+    "tabungan-utang: rencana cicilan dan tabungan dilampirkan ke evaluasi-bulanan.",
+    "evaluasi-bulanan: perubahan yang disepakati dicatat kembali di inti."
+  ]
+}

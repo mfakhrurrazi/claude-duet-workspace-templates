@@ -1,0 +1,110 @@
+{
+  "group_name": "Karier: [nama Anda] - [posisi yang dituju]",
+  "group_purpose": "Membantu [nama Anda] mencari, melamar, dan mempersiapkan diri untuk posisi [posisi yang dituju].",
+  "target_user": "Pencari kerja, lulusan baru, atau karyawan yang ingin pindah karier",
+  "channels": [
+    {
+      "name": "karier-inti",
+      "topic": "Profil, kekuatan, dan target karier [nama Anda].",
+      "instructions": "Goal: collect the facts about the applicant's experience and agree on the target job. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: one-page profile with experience, measurable results, skills, preferred location and salary range; a list of target roles; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not exaggerate or invent experience, degrees or results, or store ID numbers and full address here.",
+      "reference_files": [
+        {
+          "name": "profil-karier_v1.0.md",
+          "content": "Pengalaman, hasil kerja, dan keahlian yang benar."
+        },
+        {
+          "name": "target-karier_v1.0.md",
+          "content": "Posisi, lokasi, dan kisaran gaji yang dicari."
+        }
+      ],
+      "first_prompt": "I am looking for work as [posisi yang dituju]. Interview me with up to eight questions about my experience and results, one at a time, then write profil-karier_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "karier-lowongan",
+      "topic": "Daftar lowongan, kecocokan, dan status lamaran.",
+      "instructions": "Goal: compare vacancies with the applicant's profile and track every application. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: table with company, role, link, deadline, match, gaps and status; a short list of the three best vacancies with reasons; warning signs of fake vacancies. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not apply on the applicant's behalf, invent vacancies, call a match high without evidence, or recommend an employer that asks applicants to pay.",
+      "reference_files": [
+        {
+          "name": "daftar-lowongan_v1.0.md",
+          "content": "Perusahaan, tautan, tenggat, dan status."
+        },
+        {
+          "name": "profil-karier_v1.0.md",
+          "content": "Dasar untuk menilai kecocokan."
+        }
+      ],
+      "first_prompt": "Read profil-karier_v1.0.md. Here is a vacancy: [teks lowongan]. Compare it with my profile in Indonesian, list what matches and what is missing, and flag anything suspicious.",
+      "optional_routine": {
+        "frequency": "Setiap Senin dan Kamis pukul 08.00",
+        "prompt": "Read the latest daftar-lowongan file. List in Indonesian the applications with a deadline this week and those that need a follow-up. Do not apply or send anything."
+      }
+    },
+    {
+      "name": "karier-cv-surat",
+      "topic": "CV, surat lamaran, dan profil LinkedIn per lowongan.",
+      "instructions": "Goal: adapt the CV and cover letter to one vacancy while keeping every fact true. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: one- or two-page CV in simple text that software can read; cover letter of at most 200 words; LinkedIn summary; a list of what changed and why. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add skills or results that are not in the profile, copy the vacancy text word for word, or send the application email; leave it as a draft.",
+      "reference_files": [
+        {
+          "name": "cv-induk_v1.0.md",
+          "content": "CV lengkap sebagai sumber semua versi."
+        },
+        {
+          "name": "profil-karier_v1.0.md",
+          "content": "Fakta pengalaman yang boleh dipakai."
+        }
+      ],
+      "first_prompt": "Read profil-karier_v1.0.md and the vacancy I attach. Write a CV in Indonesian for this vacancy, then a short cover letter. Mark any claim I need to prove.",
+      "optional_routine": null
+    },
+    {
+      "name": "karier-wawancara",
+      "topic": "Latihan pertanyaan, jawaban, dan negosiasi gaji.",
+      "instructions": "Goal: prepare the applicant for interviews through realistic practice. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: ten likely questions; practice one question at a time with feedback on content and length; answers built from situation, action and result; questions to ask the employer. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write answers based on invented stories, coach the applicant to lie, give live help during a real interview, or state salary figures without a source.",
+      "reference_files": [
+        {
+          "name": "bank-jawaban_v1.0.md",
+          "content": "Pertanyaan dan cerita pengalaman yang sudah dilatih."
+        },
+        {
+          "name": "profil-perusahaan_v1.0.md",
+          "content": "Fakta perusahaan beserta tautan sumbernya."
+        }
+      ],
+      "first_prompt": "I have an interview at [nama perusahaan] for [posisi yang dituju]. Act as the interviewer in Indonesian, ask one question at a time, and give me short feedback after each answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "karier-pengembangan-diri",
+      "topic": "Rencana belajar dan portofolio untuk menutup kekurangan.",
+      "instructions": "Goal: close the skill gaps that appear most often in target vacancies. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: gap table with evidence from vacancies; an eight-week learning plan with weekly tasks; one portfolio project with a clear result. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise a job, recommend expensive courses first, invent certificates, or plan more hours than the applicant has.",
+      "reference_files": [
+        {
+          "name": "rencana-belajar_v1.0.md",
+          "content": "Keahlian, tugas mingguan, dan kemajuannya."
+        },
+        {
+          "name": "daftar-lowongan_v1.0.md",
+          "content": "Syarat yang sering muncul di lowongan."
+        }
+      ],
+      "first_prompt": "Read profil-karier_v1.0.md and daftar-lowongan_v1.0.md. Name the three skills I lack most often, then make an eight-week learning plan in Indonesian for [jam belajar per minggu].",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Lengkapi profil karier sekali, lalu turunkan semua CV dari sana.",
+    "Tempel teks lowongan, bukan tangkapan layarnya.",
+    "Ubah bagian CV yang berbeda saja untuk tiap lowongan.",
+    "Latih wawancara satu posisi per percakapan.",
+    "Simpan jawaban yang sudah bagus untuk dipakai di wawancara lain."
+  ],
+  "handoff_flow": [
+    "inti: profil dan target disetujui, lalu dilampirkan ke lowongan.",
+    "lowongan: lowongan terpilih diteruskan ke cv-surat.",
+    "cv-surat: CV yang dikirim dilampirkan ke wawancara.",
+    "wawancara: pertanyaan yang sulit dijawab diteruskan ke pengembangan-diri.",
+    "pengembangan-diri: keahlian dan hasil baru dicatat kembali di inti."
+  ]
+}

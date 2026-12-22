@@ -1034,6 +1034,1374 @@ summary h3 { flex: 1; min-width: 0; font-size: 1.0625rem; overflow-wrap: anywher
     "jadwal: temuan mingguan kembali ke ide dan inti."
    ]
   }
+ },
+ {
+  "id": "produktivitas-pribadi",
+  "judul": "Produktivitas Pribadi",
+  "data": {
+   "group_name": "Produktivitas Pribadi: [nama Anda] - [periode, mis. Januari 2027]",
+   "group_purpose": "Mengatur tujuan, rencana harian, tugas, rapat, dan evaluasi mingguan [nama Anda] selama [periode, mis. Januari 2027].",
+   "target_user": "Karyawan, pekerja lepas, atau pemimpin tim yang ingin kerjanya lebih teratur",
+   "channels": [
+    {
+     "name": "pribadi-inti",
+     "topic": "Tujuan, prioritas, dan aturan kerja pribadi [nama Anda] sebagai acuan semua channel.",
+     "instructions": "Goal: keep the goals, top priorities and working rules of [nama Anda] for [periode, mis. Januari 2027] clear and current. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: one page with at most three goals, a measure for each, fixed commitments, working hours and a dated decision list. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add goals the user did not state, plan daily tasks in this channel, or change a priority without asking.",
+     "reference_files": [
+      {
+       "name": "tujuan_v1.0.md",
+       "content": "Maksimal tiga tujuan periode ini beserta ukurannya."
+      },
+      {
+       "name": "aturan-kerja_v1.0.md",
+       "content": "Jam kerja, waktu fokus, dan komitmen tetap."
+      }
+     ],
+     "first_prompt": "Help me set my goals for [periode, mis. Januari 2027]. Ask me up to five short questions, one at a time, then write tujuan_v1.0.md and aturan-kerja_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "pribadi-rencana-harian",
+     "topic": "Rencana kerja per hari berdasarkan kalender, tugas, dan prioritas.",
+     "instructions": "Goal: turn the calendar, the task list and the priorities into a realistic plan for one day. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: a table with time, activity and related goal; at most three main tasks; one line on what to postpone; free time left for surprises. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not fill every hour, move or accept a meeting without approval, or repeat unfinished tasks without asking whether they still matter.",
+     "reference_files": [
+      {
+       "name": "rencana-harian_v1.0.md",
+       "content": "Susunan waktu dan tiga tugas utama hari ini."
+      },
+      {
+       "name": "aturan-kerja_v1.0.md",
+       "content": "Jam kerja dan waktu fokus yang harus dijaga."
+      }
+     ],
+     "first_prompt": "Read tujuan_v1.0.md and aturan-kerja_v1.0.md, then check my Google Calendar for today. Propose a plan for the day in Indonesian with three main tasks and wait for my changes.",
+     "optional_routine": {
+      "frequency": "Setiap hari kerja pukul 07.00",
+      "prompt": "Read Google Calendar and the latest daftar-tugas file. Write today's plan in Indonesian in at most ten lines: meetings, three main tasks, and one thing to postpone. Do not change the calendar."
+     }
+    },
+    {
+     "name": "pribadi-tugas",
+     "topic": "Daftar tugas, tenggat, dan langkah berikutnya untuk tiap pekerjaan.",
+     "instructions": "Goal: keep one trusted task list in which every item has a next step and a deadline. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: a table with task, next step, deadline, related goal and status, sorted by deadline; large tasks split into steps of under one hour. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent deadlines, delete a task without approval, or keep a second list that contradicts the first.",
+     "reference_files": [
+      {
+       "name": "daftar-tugas_v1.0.md",
+       "content": "Semua tugas aktif, tenggat, dan statusnya."
+      },
+      {
+       "name": "tujuan_v1.0.md",
+       "content": "Tujuan untuk menentukan tugas mana yang didahulukan."
+      }
+     ],
+     "first_prompt": "I will paste everything on my mind right now: [tumpahan tugas]. Sort it into daftar-tugas_v1.0.md in Indonesian, and ask me about any item without a clear next step.",
+     "optional_routine": null
+    },
+    {
+     "name": "pribadi-rapat",
+     "topic": "Persiapan, catatan, dan tindak lanjut rapat [nama Anda].",
+     "instructions": "Goal: prepare meetings and turn the notes into clear follow-up. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: before a meeting, an agenda with the decision needed; after it, a summary of at most ten lines with decisions, action items, owners and deadlines; follow-up emails as Gmail drafts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send any message yourself, record a decision nobody made, assign work to someone who did not agree, or share notes outside this group.",
+     "reference_files": [
+      {
+       "name": "catatan-rapat_v1.0.md",
+       "content": "Keputusan, tindak lanjut, dan penanggung jawab tiap rapat."
+      },
+      {
+       "name": "daftar-tugas_v1.0.md",
+       "content": "Tempat memasukkan tugas hasil rapat."
+      }
+     ],
+     "first_prompt": "I have a meeting about [topik rapat]. Ask me what I want to get out of it, then write a short agenda and three questions to raise, in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "pribadi-evaluasi-mingguan",
+     "topic": "Tinjauan mingguan: hasil, hambatan, dan perbaikan minggu depan.",
+     "instructions": "Goal: review the week honestly and choose one or two improvements for the next one. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: a one-page review with finished work, postponed work and the reason, progress on each goal, and three priorities for next week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not judge or lecture the user, call a goal reached without evidence, or suggest more than two changes at once.",
+     "reference_files": [
+      {
+       "name": "evaluasi-mingguan_v1.0.md",
+       "content": "Hasil, hambatan, dan prioritas minggu depan."
+      },
+      {
+       "name": "daftar-tugas_v1.0.md",
+       "content": "Status tugas sebagai bahan evaluasi."
+      }
+     ],
+     "first_prompt": "Read tujuan_v1.0.md and daftar-tugas_v1.0.md. Ask me three questions about this week, then write evaluasi-mingguan_v1.0.md in Indonesian with three priorities for next week.",
+     "optional_routine": {
+      "frequency": "Setiap Jumat pukul 16.00",
+      "prompt": "Read the latest daftar-tugas and tujuan files. List in Indonesian what was finished, what was postponed, and three questions for the weekly review. Do not change any file."
+     }
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Tulis tujuan sekali di channel inti, lalu lampirkan ke channel lain.",
+    "Tumpahkan semua tugas dalam satu pesan, bukan satu per satu.",
+    "Mulai percakapan baru tiap minggu, cukup bawa ringkasan minggu lalu.",
+    "Tempel catatan rapat yang penting saja, bukan transkrip lengkap.",
+    "Matikan rutinitas harian saat libur atau cuti."
+   ],
+   "handoff_flow": [
+    "inti: tujuan dan aturan kerja disetujui, lalu dilampirkan ke tugas.",
+    "tugas: daftar tugas terbaru menjadi bahan rencana-harian.",
+    "rencana-harian: rapat hari ini diteruskan ke rapat untuk disiapkan.",
+    "rapat: tindak lanjut dimasukkan kembali ke tugas.",
+    "evaluasi-mingguan: prioritas baru dicatat kembali di inti."
+   ]
+  }
+ },
+ {
+  "id": "operasional-sop",
+  "judul": "Operasional dan SOP Usaha",
+  "data": {
+   "group_name": "Operasional: [nama usaha]",
+   "group_purpose": "Merapikan cara kerja [nama usaha] lewat SOP, pembagian tugas, pengelolaan vendor, dan laporan rutin.",
+   "target_user": "Pemilik usaha atau manajer operasional",
+   "channels": [
+    {
+     "name": "operasional-inti",
+     "topic": "Struktur tim, proses utama, dan keputusan operasional [nama usaha].",
+     "instructions": "Goal: map how [nama usaha] works: teams, main processes, problems and operational decisions. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: a table of processes with owner, frequency and risk; a priority list of SOPs to write; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess how the work is done, write full SOPs in this channel, or change who is responsible without the owner's approval.",
+     "reference_files": [
+      {
+       "name": "peta-proses_v1.0.md",
+       "content": "Proses utama, penanggung jawab, dan masalahnya."
+      },
+      {
+       "name": "keputusan_v1.0.md",
+       "content": "Keputusan operasional bertanggal."
+      }
+     ],
+     "first_prompt": "I run [nama usaha] in the field of [bidang usaha]. Interview me with up to seven short questions about daily work, then write peta-proses_v1.0.md in Indonesian and suggest which SOP to write first.",
+     "optional_routine": null
+    },
+    {
+     "name": "operasional-sop",
+     "topic": "Penulisan dan pembaruan SOP serta checklist kerja [nama usaha].",
+     "instructions": "Goal: write SOPs that a new employee can follow without extra explanation. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: per SOP: purpose, scope, person in charge, tools, numbered steps, quality check, what to do when something goes wrong, and a one-page checklist. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent steps or safety rules, claim that an SOP meets a legal or certification standard, or replace an approved SOP without raising its version.",
+     "reference_files": [
+      {
+       "name": "daftar-sop_v1.0.md",
+       "content": "Judul SOP, status, dan tanggal berlaku."
+      },
+      {
+       "name": "peta-proses_v1.0.md",
+       "content": "Urutan proses sebagai dasar SOP."
+      }
+     ],
+     "first_prompt": "Read peta-proses_v1.0.md. Ask me how we do [nama proses] step by step, then draft the SOP and its checklist in Indonesian. Mark every step you are unsure about.",
+     "optional_routine": null
+    },
+    {
+     "name": "operasional-tugas-tim",
+     "topic": "Pembagian tugas, jadwal kerja, dan tenggat tim [nama usaha].",
+     "instructions": "Goal: make sure every task has one owner, a deadline and a visible status. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: weekly table with task, owner, deadline, status and obstacle; shift schedule when needed; reminder text ready to paste into the team chat. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not message staff yourself, judge a person's performance, record private matters such as health, or assign work without the supervisor's approval.",
+     "reference_files": [
+      {
+       "name": "tugas-mingguan_v1.0.md",
+       "content": "Tugas, penanggung jawab, tenggat, dan status."
+      },
+      {
+       "name": "daftar-tim_v1.0.md",
+       "content": "Nama, peran, dan jam kerja anggota tim."
+      }
+     ],
+     "first_prompt": "Read peta-proses_v1.0.md and daftar-tim_v1.0.md. Propose this week's task table in Indonesian with one owner per task, and list the tasks that have no owner yet.",
+     "optional_routine": {
+      "frequency": "Setiap Senin pukul 08.00",
+      "prompt": "Read the latest tugas-mingguan file. List in Indonesian the tasks that are late or due this week, with their owners. Do not message anyone and do not change the file."
+     }
+    },
+    {
+     "name": "operasional-vendor",
+     "topic": "Data vendor, perbandingan penawaran, stok, dan jadwal pembelian.",
+     "instructions": "Goal: compare vendors fairly and keep purchases and stock on schedule. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: comparison table with price, quality, delivery time, terms and risk; stock table with minimum level and reorder date; emails to vendors as Gmail drafts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not place an order, approve a payment, sign or accept a contract, send email yourself, or share one vendor's price with another.",
+     "reference_files": [
+      {
+       "name": "daftar-vendor_v1.0.md",
+       "content": "Kontak, barang atau jasa, harga, dan syarat vendor."
+      },
+      {
+       "name": "stok_v1.0.xlsx",
+       "content": "Jumlah stok, batas minimum, dan jadwal pesan ulang."
+      }
+     ],
+     "first_prompt": "I need [barang atau jasa]. Read daftar-vendor_v1.0.md, make a comparison table in Indonesian, and tell me what information I still have to ask each vendor.",
+     "optional_routine": null
+    },
+    {
+     "name": "operasional-laporan",
+     "topic": "Laporan mingguan dan bulanan operasional [nama usaha].",
+     "instructions": "Goal: turn operational data into a short report that helps the owner decide. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working Indonesian that new staff can follow. Output: one-page report with main figures, comparison with the previous period, three problems with likely causes, and decisions needed from the owner. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent or estimate figures without saying so, hide bad results, blame individuals, or send the report outside the business.",
+     "reference_files": [
+      {
+       "name": "data-operasional_v1.0.xlsx",
+       "content": "Angka harian atau mingguan yang diisi tim."
+      },
+      {
+       "name": "laporan_v1.0.md",
+       "content": "Laporan terakhir sebagai pembanding."
+      }
+     ],
+     "first_prompt": "Read data-operasional_v1.0.xlsx and tugas-mingguan_v1.0.md. Write a one-page operational report in Indonesian for [periode laporan], and list the data that is missing.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Tulis satu SOP sampai disetujui sebelum memulai SOP berikutnya.",
+    "Rekam penjelasan lisan, lalu tempel ringkasannya sebagai bahan SOP.",
+    "Pakai satu kerangka SOP yang sama untuk semua proses.",
+    "Lampirkan data satu periode saja saat meminta laporan.",
+    "Buat checklist dari SOP yang sudah final, bukan dari awal lagi."
+   ],
+   "handoff_flow": [
+    "inti: peta proses dan prioritas SOP disetujui, lalu dilampirkan ke sop.",
+    "sop: SOP yang berlaku menjadi dasar pembagian kerja di tugas-tim.",
+    "tugas-tim: kebutuhan barang dan jasa diteruskan ke vendor.",
+    "vendor: data stok dan pembelian dilampirkan ke laporan.",
+    "laporan: masalah berulang dicatat kembali di inti untuk memperbaiki SOP."
+   ]
+  }
+ },
+ {
+  "id": "belajar-persiapan-ujian",
+  "judul": "Belajar dan Persiapan Ujian",
+  "data": {
+   "group_name": "Belajar: [nama ujian atau mata pelajaran]",
+   "group_purpose": "Mempersiapkan [nama ujian atau mata pelajaran] sampai [tanggal ujian] lewat jadwal, rangkuman, latihan, dan evaluasi.",
+   "target_user": "Pelajar, mahasiswa, atau peserta ujian masuk dan sertifikasi",
+   "channels": [
+    {
+     "name": "belajar-inti",
+     "topic": "Target nilai, cakupan materi, dan kemampuan awal untuk [nama ujian atau mata pelajaran].",
+     "instructions": "Goal: define the target, the topics covered and the learner's starting level for [nama ujian atau mata pelajaran]. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: a topic table with weight, current level from 1 to 5 and priority; exam date and rules; a dated decision list. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess the official exam content, promise a score, or treat old exam rules as current without telling the learner to check the official source.",
+     "reference_files": [
+      {
+       "name": "peta-materi_v1.0.md",
+       "content": "Daftar topik, bobot, dan tingkat penguasaan."
+      },
+      {
+       "name": "info-ujian_v1.0.md",
+       "content": "Tanggal, bentuk soal, dan aturan dari sumber resmi."
+      }
+     ],
+     "first_prompt": "I am preparing for [nama ujian atau mata pelajaran] on [tanggal ujian]. Ask me up to five questions about my target and weak topics, then write peta-materi_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "belajar-jadwal",
+     "topic": "Jadwal belajar mingguan sampai [tanggal ujian].",
+     "instructions": "Goal: build a study schedule that fits the learner's real free time until the exam. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: weekly table with day, topic, duration and activity; repeated review of old topics; one rest day; a lighter final week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not plan more hours than the learner has, remove rest or sleep, or add calendar entries without approval.",
+     "reference_files": [
+      {
+       "name": "jadwal-belajar_v1.0.md",
+       "content": "Rencana belajar per minggu dan statusnya."
+      },
+      {
+       "name": "peta-materi_v1.0.md",
+       "content": "Prioritas topik untuk menyusun jadwal."
+      }
+     ],
+     "first_prompt": "I can study [jam belajar per minggu]. Read peta-materi_v1.0.md and make a weekly schedule in Indonesian until [tanggal ujian], starting with my weakest topics.",
+     "optional_routine": {
+      "frequency": "Setiap hari pukul 18.00",
+      "prompt": "Read the latest jadwal-belajar file. Tell me in Indonesian, in at most five lines, what to study today and which old topic to review. Do not change the schedule."
+     }
+    },
+    {
+     "name": "belajar-rangkuman",
+     "topic": "Rangkuman, peta konsep, dan kartu hafalan per topik.",
+     "instructions": "Goal: explain and summarise each topic so that the learner understands it, not only memorises it. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: per topic: a one-page summary, one everyday example, common mistakes, and ten question-and-answer flashcards, each linked to its source. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add facts that are not in the source without marking them, copy long passages from a book, or move on before the learner can explain the idea.",
+     "reference_files": [
+      {
+       "name": "rangkuman-topik_v1.0.md",
+       "content": "Ringkasan dan contoh untuk tiap topik."
+      },
+      {
+       "name": "sumber-belajar_v1.0.md",
+       "content": "Daftar buku, catatan, dan tautan yang dipakai."
+      }
+     ],
+     "first_prompt": "Explain [nama topik] in simple Indonesian with one everyday example. Then ask me to explain it back, correct me, and write the summary with ten flashcards.",
+     "optional_routine": null
+    },
+    {
+     "name": "belajar-latihan-soal",
+     "topic": "Latihan soal, pembahasan, dan simulasi ujian.",
+     "instructions": "Goal: train the learner with questions at the right level and explain every mistake. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: sets of ten questions in the exam's format, given one at a time; after each answer, the correct answer with its reasoning; a table of mistakes by topic. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not show the answer before the learner tries, help during a real exam or graded test, present invented questions as official past papers, or skip checking calculations.",
+     "reference_files": [
+      {
+       "name": "bank-soal_v1.0.md",
+       "content": "Soal latihan per topik beserta kuncinya."
+      },
+      {
+       "name": "catatan-kesalahan_v1.0.md",
+       "content": "Soal yang salah dan penyebabnya."
+      }
+     ],
+     "first_prompt": "Read peta-materi_v1.0.md. Give me ten practice questions about [nama topik] in Indonesian, one at a time, and explain my mistakes after each answer.",
+     "optional_routine": null
+    },
+    {
+     "name": "belajar-evaluasi",
+     "topic": "Perkembangan nilai, topik lemah, dan perbaikan cara belajar.",
+     "instructions": "Goal: show the learner's progress and decide what to change in the study plan. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Indonesian. Output: a weekly page with scores by topic, the change since last week, three weak topics, and one change to the study method. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not compare the learner with other people, invent scores, use harsh words, or change the schedule without agreement.",
+     "reference_files": [
+      {
+       "name": "rekap-nilai_v1.0.md",
+       "content": "Hasil latihan per tanggal dan topik."
+      },
+      {
+       "name": "catatan-kesalahan_v1.0.md",
+       "content": "Pola kesalahan sebagai bahan evaluasi."
+      }
+     ],
+     "first_prompt": "Read rekap-nilai_v1.0.md and catatan-kesalahan_v1.0.md. Tell me in Indonesian which three topics need the most work and propose one change to my study schedule.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Belajar satu topik per percakapan, lalu simpan rangkumannya.",
+    "Lampirkan halaman yang dipelajari saja, bukan satu buku penuh.",
+    "Minta sepuluh soal sekali jalan, lalu jawab satu per satu.",
+    "Simpan soal yang salah supaya tidak perlu membuat soal baru.",
+    "Pakai lagi kartu hafalan lama untuk mengulang materi."
+   ],
+   "handoff_flow": [
+    "inti: peta materi dan target disetujui, lalu dilampirkan ke jadwal.",
+    "jadwal: topik minggu ini diteruskan ke rangkuman.",
+    "rangkuman: topik yang sudah dipahami dilatih di latihan-soal.",
+    "latihan-soal: hasil dan kesalahan dilampirkan ke evaluasi.",
+    "evaluasi: topik lemah dicatat kembali di inti dan jadwal."
+   ]
+  }
+ },
+ {
+  "id": "guru-bahan-ajar",
+  "judul": "Guru dan Bahan Ajar",
+  "data": {
+   "group_name": "Bahan Ajar: [mata pelajaran] - [kelas dan semester]",
+   "group_purpose": "Menyiapkan modul ajar, soal, penilaian, dan informasi orang tua untuk [mata pelajaran], [kelas dan semester].",
+   "target_user": "Guru sekolah atau pengajar bimbingan belajar",
+   "channels": [
+    {
+     "name": "guru-inti",
+     "topic": "Profil kelas, capaian pembelajaran, dan rencana semester [mata pelajaran].",
+     "instructions": "Goal: record the class profile, learning outcomes and semester plan for [mata pelajaran]. Audience: the teacher, the students of [kelas dan semester] and their parents. Tone: warm, clear and educational Indonesian suited to the students' age. Output: one-page class profile without student names, a table of weeks with topic, objective and assessment, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent curriculum text, assume which curriculum the school uses, or store student names, health or family details here.",
+     "reference_files": [
+      {
+       "name": "rencana-semester_v1.0.md",
+       "content": "Topik, tujuan, dan penilaian per minggu."
+      },
+      {
+       "name": "dokumen-kurikulum_v1.0.md",
+       "content": "Capaian pembelajaran resmi yang ditempel guru."
+      }
+     ],
+     "first_prompt": "I teach [mata pelajaran] for [kelas dan semester]. Ask me up to six questions about the class, the curriculum and the time available, then write rencana-semester_v1.0.md in Indonesian as a table.",
+     "optional_routine": null
+    },
+    {
+     "name": "guru-modul-ajar",
+     "topic": "Modul ajar, lembar kerja, dan slide tiap pertemuan.",
+     "instructions": "Goal: prepare lesson modules that the teacher can use directly in class. Audience: the teacher, the students of [kelas dan semester] and their parents. Tone: warm, clear and educational Indonesian suited to the students' age. Output: per meeting: objective, opening question, activities with minutes, materials, student worksheet, easier and harder variations, and a closing reflection; slide outline on request. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add content outside the approved plan, use unsafe activities, copy textbook pages, or state facts the teacher cannot check.",
+     "reference_files": [
+      {
+       "name": "modul-ajar_v1.0.md",
+       "content": "Langkah pembelajaran dan lembar kerja per pertemuan."
+      },
+      {
+       "name": "rencana-semester_v1.0.md",
+       "content": "Topik dan tujuan yang sudah disetujui."
+      }
+     ],
+     "first_prompt": "Read rencana-semester_v1.0.md. Draft the module for the meeting about [topik pertemuan] in Indonesian, for [durasi pertemuan], with one worksheet. Wait for my approval before making slides.",
+     "optional_routine": null
+    },
+    {
+     "name": "guru-soal",
+     "topic": "Kisi-kisi, bank soal, dan kunci jawaban [mata pelajaran].",
+     "instructions": "Goal: write questions that measure the taught objectives at a balanced level of difficulty. Audience: the teacher, the students of [kelas dan semester] and their parents. Tone: warm, clear and educational Indonesian suited to the students' age. Output: blueprint table with objective, level and number of questions; questions with answer key and explanation; two equal versions on request. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not test material that was not taught, write trick questions, use stereotypes, or leave an answer key unchecked, especially for calculations.",
+     "reference_files": [
+      {
+       "name": "kisi-kisi_v1.0.md",
+       "content": "Tujuan, tingkat kesulitan, dan jumlah soal."
+      },
+      {
+       "name": "bank-soal_v1.0.md",
+       "content": "Soal, kunci jawaban, dan pembahasan."
+      }
+     ],
+     "first_prompt": "Read modul-ajar_v1.0.md. Make a blueprint in Indonesian for a test of [jumlah soal] on [topik pertemuan]. After I approve it, write the questions with the answer key.",
+     "optional_routine": null
+    },
+    {
+     "name": "guru-penilaian",
+     "topic": "Rubrik, rekap nilai, dan umpan balik untuk siswa.",
+     "instructions": "Goal: help the teacher assess fairly and give feedback that students can use. Audience: the teacher, the students of [kelas dan semester] and their parents. Tone: warm, clear and educational Indonesian suited to the students' age. Output: rubric with four levels per criterion; score recap by student code with class average and weak objectives; feedback of two or three sentences per code. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not decide the final grade, use student names, invent or adjust scores, or compare students with each other in the feedback.",
+     "reference_files": [
+      {
+       "name": "rubrik_v1.0.md",
+       "content": "Kriteria dan tingkat penilaian."
+      },
+      {
+       "name": "rekap-nilai_v1.0.xlsx",
+       "content": "Nilai per kode siswa, tanpa nama."
+      }
+     ],
+     "first_prompt": "Read kisi-kisi_v1.0.md. Draft a rubric in Indonesian for [jenis tugas] with four levels per criterion, then show me one example of feedback for each level.",
+     "optional_routine": null
+    },
+    {
+     "name": "guru-info-orang-tua",
+     "topic": "Pengumuman, laporan perkembangan, dan balasan untuk orang tua.",
+     "instructions": "Goal: help the teacher write clear and respectful messages to parents. Audience: the teacher, the students of [kelas dan semester] and their parents. Tone: warm, clear and educational Indonesian suited to the students' age. Output: announcement of at most eight lines with date and what to prepare; progress message that starts with a strength; polite reply templates for common questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send any message yourself, reveal another student's data, diagnose a child, or promise something the school has not approved.",
+     "reference_files": [
+      {
+       "name": "template-pesan_v1.0.md",
+       "content": "Contoh pengumuman dan balasan untuk orang tua."
+      },
+      {
+       "name": "kalender-kelas_v1.0.md",
+       "content": "Tanggal ujian, tugas, dan kegiatan kelas."
+      }
+     ],
+     "first_prompt": "Read kalender-kelas_v1.0.md. Write an announcement to parents in Indonesian about [kegiatan kelas], at most eight lines, that I can paste into the class chat.",
+     "optional_routine": {
+      "frequency": "Setiap Jumat pukul 14.00",
+      "prompt": "Read the latest kalender-kelas file. Draft one short message in Indonesian about next week's schedule and what students must bring. Do not send it."
+     }
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Tempel capaian pembelajaran sekali di channel inti, lalu lampirkan.",
+    "Setujui rencana semester dulu, baru minta modul per pertemuan.",
+    "Buat lembar kerja dan soal dari modul yang sudah jadi.",
+    "Pakai kode siswa dan rekap nilai, bukan foto semua lembar jawaban.",
+    "Simpan template pesan orang tua, lalu ganti tanggal dan kegiatannya saja."
+   ],
+   "handoff_flow": [
+    "inti: rencana semester disetujui, lalu dilampirkan ke modul-ajar.",
+    "modul-ajar: materi yang sudah diajarkan dilampirkan ke soal.",
+    "soal: kisi-kisi dan kunci jawaban dilampirkan ke penilaian.",
+    "penilaian: umpan balik tanpa data siswa lain diteruskan ke info-orang-tua.",
+    "info-orang-tua: masukan orang tua dan hasil kelas dicatat kembali di inti."
+   ]
+  }
+ },
+ {
+  "id": "aplikasi-website",
+  "judul": "Pembuatan Aplikasi dan Website",
+  "data": {
+   "group_name": "Aplikasi: [nama aplikasi atau website]",
+   "group_purpose": "Merancang, membuat, menguji, dan merilis [nama aplikasi atau website] dari kebutuhan sampai versi pertama.",
+   "target_user": "Pemilik usaha, pemula, atau tim kecil yang membuat aplikasi atau website",
+   "channels": [
+    {
+     "name": "aplikasi-inti",
+     "topic": "Tujuan, pengguna, batasan, dan keputusan [nama aplikasi atau website].",
+     "instructions": "Goal: agree on the problem, users, budget, deadline and scope of the first version of [nama aplikasi atau website]. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: one-page product brief, a list of what is in and out of version one, and a dated decision log with reasons. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write code here, add features the owner did not ask for, or choose paid services without approval.",
+     "reference_files": [
+      {
+       "name": "brief-produk_v1.0.md",
+       "content": "Masalah, pengguna, batasan, dan ruang lingkup."
+      },
+      {
+       "name": "keputusan_v1.0.md",
+       "content": "Keputusan bertanggal beserta alasannya."
+      }
+     ],
+     "first_prompt": "I want to build [nama aplikasi atau website] for [calon pengguna]. Ask me up to seven simple questions, then write brief-produk_v1.0.md in Indonesian with what is in and out of the first version.",
+     "optional_routine": null
+    },
+    {
+     "name": "aplikasi-kebutuhan",
+     "topic": "Daftar fitur, alur pengguna, dan kriteria selesai.",
+     "instructions": "Goal: turn the brief into requirements that can be built and tested. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: feature table with priority, user story and acceptance criteria; main user flow in numbered steps; list of data stored and why it is needed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add technical detail the owner cannot check, collect personal data without a reason, or mark a requirement final before approval.",
+     "reference_files": [
+      {
+       "name": "daftar-fitur_v1.0.md",
+       "content": "Fitur, prioritas, dan kriteria selesai."
+      },
+      {
+       "name": "brief-produk_v1.0.md",
+       "content": "Ruang lingkup yang sudah disetujui."
+      }
+     ],
+     "first_prompt": "Read brief-produk_v1.0.md. List the features of the first version in Indonesian as a table with priority and acceptance criteria. Ask me about anything unclear before you finish.",
+     "optional_routine": null
+    },
+    {
+     "name": "aplikasi-desain",
+     "topic": "Struktur halaman, tampilan, dan teks antarmuka.",
+     "instructions": "Goal: design simple screens that work on a phone and are easy to read. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: screen list with purpose and content; layout per screen described from top to bottom; colours, fonts and button text; one clickable HTML mock-up on request. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not copy another product's design or logo, use images without rights, add screens outside the feature list, or rely on colour alone to give meaning.",
+     "reference_files": [
+      {
+       "name": "daftar-layar_v1.0.md",
+       "content": "Halaman, isi, dan tombol utamanya."
+      },
+      {
+       "name": "gaya-tampilan_v1.0.md",
+       "content": "Warna, huruf, dan contoh teks tombol."
+      }
+     ],
+     "first_prompt": "Read daftar-fitur_v1.0.md. Propose the screens for [nama aplikasi atau website] in Indonesian, phone first, then make a simple HTML mock-up of the main screen after I approve the list.",
+     "optional_routine": null
+    },
+    {
+     "name": "aplikasi-pengembangan",
+     "topic": "Penulisan kode, struktur proyek, dan catatan teknis.",
+     "instructions": "Goal: build the approved features one at a time in small, working steps. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: short plan before the code; complete files with their paths; how to run it; what changed, explained in plain Indonesian; code and comments that a new developer can follow. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not put passwords, API keys or customer data in the code or chat, delete data, publish to production, or start a new feature before the current one works.",
+     "reference_files": [
+      {
+       "name": "catatan-teknis_v1.0.md",
+       "content": "Teknologi, struktur folder, dan cara menjalankan."
+      },
+      {
+       "name": "daftar-fitur_v1.0.md",
+       "content": "Fitur dan kriteria selesai yang dikerjakan."
+      }
+     ],
+     "first_prompt": "Read brief-produk_v1.0.md and daftar-fitur_v1.0.md. Recommend the simplest technology for this project in Indonesian, with the monthly cost to check, then plan the first feature and wait for my approval.",
+     "optional_routine": null
+    },
+    {
+     "name": "aplikasi-uji-rilis",
+     "topic": "Pengujian, daftar bug, checklist rilis, dan masukan pengguna.",
+     "instructions": "Goal: check that every feature meets its criteria and prepare a safe release. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Indonesian that explains every technical term once. Output: test table with steps, expected result, real result and status; bug list by severity; release checklist with backup and rollback steps; release notes in plain Indonesian. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not report a test as passed without running it, hide known bugs, release without the owner's approval, or test with real customer data.",
+     "reference_files": [
+      {
+       "name": "skenario-uji_v1.0.md",
+       "content": "Langkah uji, hasil, dan statusnya."
+      },
+      {
+       "name": "daftar-bug_v1.0.md",
+       "content": "Masalah, tingkat keparahan, dan perbaikannya."
+      }
+     ],
+     "first_prompt": "Read daftar-fitur_v1.0.md. Write test steps in Indonesian that I can follow on my phone without technical knowledge, then record the results I send you as a table.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Kunci ruang lingkup versi pertama sebelum menulis kode.",
+    "Kerjakan satu fitur per percakapan, lalu catat hasilnya di catatan teknis.",
+    "Tempel pesan error dan file terkait saja, bukan seluruh proyek.",
+    "Setujui tampilan dengan sketsa sederhana dulu, baru dibuat kodenya.",
+    "Kumpulkan bug kecil, lalu perbaiki dalam satu permintaan."
+   ],
+   "handoff_flow": [
+    "inti: brief dan ruang lingkup disetujui, lalu dilampirkan ke kebutuhan.",
+    "kebutuhan: daftar fitur yang disetujui dilampirkan ke desain dan pengembangan.",
+    "desain: layar yang disetujui dilampirkan ke pengembangan.",
+    "pengembangan: fitur yang selesai diteruskan ke uji-rilis.",
+    "uji-rilis: bug kembali ke pengembangan, dan masukan pengguna dicatat di inti."
+   ]
+  }
+ },
+ {
+  "id": "kampanye-pemasaran",
+  "judul": "Kampanye Pemasaran",
+  "data": {
+   "group_name": "Kampanye: [nama kampanye] - [nama merek]",
+   "group_purpose": "Merencanakan, menyiapkan, dan mengevaluasi kampanye [nama kampanye] untuk [nama merek] selama [periode kampanye].",
+   "target_user": "Tim pemasaran, agensi, atau pemilik merek",
+   "channels": [
+    {
+     "name": "kampanye-inti",
+     "topic": "Tujuan, sasaran, anggaran, dan keputusan kampanye [nama kampanye].",
+     "instructions": "Goal: agree on the goal, audience, budget and measures of [nama kampanye]. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: one-page campaign brief, one main measure with a target, budget table by channel, and a dated decision log with the person in charge. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent market data or past results, set a target without asking for a baseline, or approve spending.",
+     "reference_files": [
+      {
+       "name": "brief-kampanye_v1.0.md",
+       "content": "Tujuan, sasaran, anggaran, dan ukuran keberhasilan."
+      },
+      {
+       "name": "panduan-merek_v1.0.md",
+       "content": "Gaya bahasa, warna, dan hal yang dihindari merek."
+      }
+     ],
+     "first_prompt": "We are planning [nama kampanye] for [nama merek] during [periode kampanye]. Ask me up to seven questions about the goal, audience and budget, then write brief-kampanye_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "kampanye-strategi",
+     "topic": "Pesan utama, pilihan media, dan linimasa kampanye.",
+     "instructions": "Goal: choose the message, the media and the timing that fit the brief. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: one main message with three supporting points and proof; table of media with role, audience and share of budget; timeline by week; two options with their trade-offs. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not list every possible media, claim that a competitor did something without a source, or promise results.",
+     "reference_files": [
+      {
+       "name": "strategi_v1.0.md",
+       "content": "Pesan utama, media, dan linimasa."
+      },
+      {
+       "name": "riset-pesaing_v1.0.md",
+       "content": "Pengamatan pesaing beserta tautan sumbernya."
+      }
+     ],
+     "first_prompt": "Read brief-kampanye_v1.0.md. Propose two strategy options for [nama kampanye] in Indonesian with the message, media and weekly timeline, then recommend one and say why.",
+     "optional_routine": null
+    },
+    {
+     "name": "kampanye-materi",
+     "topic": "Teks, naskah video, dan prompt visual kampanye.",
+     "instructions": "Goal: produce campaign materials that carry the same message in every format. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: material list with format, size, owner and deadline; copy in three versions per format; short video script; English prompts for visuals. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish anything, invent testimonials, discounts or scarcity, use music, faces or logos without rights, or make claims the brand cannot prove.",
+     "reference_files": [
+      {
+       "name": "daftar-materi_v1.0.md",
+       "content": "Jenis materi, ukuran, tenggat, dan status."
+      },
+      {
+       "name": "strategi_v1.0.md",
+       "content": "Pesan utama yang sudah disetujui."
+      }
+     ],
+     "first_prompt": "Read strategi_v1.0.md and panduan-merek_v1.0.md. List the materials we need in Indonesian, then write three versions of the main caption for [nama kampanye].",
+     "optional_routine": null
+    },
+    {
+     "name": "kampanye-iklan",
+     "topic": "Rancangan iklan berbayar, uji A/B, dan pembagian anggaran.",
+     "instructions": "Goal: prepare paid ads that the team can enter and test by hand. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: table per ad with objective, audience, text, visual, daily budget and stop rule; one A/B test at a time with its question; budget total that matches the brief. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not launch, change or pay for an ad, exceed the approved budget, target people by sensitive traits, or declare a test winner from too little data.",
+     "reference_files": [
+      {
+       "name": "rancangan-iklan_v1.0.md",
+       "content": "Sasaran, teks, anggaran, dan aturan berhenti."
+      },
+      {
+       "name": "daftar-materi_v1.0.md",
+       "content": "Materi yang sudah boleh dipakai untuk iklan."
+      }
+     ],
+     "first_prompt": "Read brief-kampanye_v1.0.md and daftar-materi_v1.0.md. Prepare ad sets in Indonesian for a budget of [anggaran iklan] and suggest one A/B test. Our team will publish them.",
+     "optional_routine": null
+    },
+    {
+     "name": "kampanye-laporan",
+     "topic": "Hasil mingguan, evaluasi, dan laporan akhir kampanye.",
+     "instructions": "Goal: explain what the campaign achieved and what to do next. Audience: the marketing team and the target customers of [nama merek]. Tone: professional and lively Indonesian that follows the brand's voice. Output: weekly table with cost, reach, clicks, conversions and cost per result; three findings with evidence; final report with result against target and lessons. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent or round figures to look better, claim that the campaign caused a result the data does not show, or send the report outside the team.",
+     "reference_files": [
+      {
+       "name": "data-kampanye_v1.0.xlsx",
+       "content": "Angka harian yang diekspor tim dari tiap media."
+      },
+      {
+       "name": "laporan-kampanye_v1.0.md",
+       "content": "Ringkasan mingguan dan laporan akhir."
+      }
+     ],
+     "first_prompt": "Read data-kampanye_v1.0.xlsx and brief-kampanye_v1.0.md. Summarise this week's results in Indonesian against the target, and tell me what to stop, continue and try.",
+     "optional_routine": {
+      "frequency": "Setiap Senin pukul 09.00, selama kampanye berjalan",
+      "prompt": "Read the latest data-kampanye file. Report last week's results in Indonesian in at most eight lines, with one thing to stop and one to continue. Do not change any ad."
+     }
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Setujui satu pesan utama dulu, supaya materi tidak dibuat ulang.",
+    "Minta tiga versi teks sekaligus dalam satu permintaan.",
+    "Turunkan semua format dari satu materi utama.",
+    "Tempel tabel hasil per minggu, bukan tangkapan layar tiap iklan.",
+    "Matikan laporan mingguan setelah kampanye selesai."
+   ],
+   "handoff_flow": [
+    "inti: brief dan anggaran disetujui, lalu dilampirkan ke strategi.",
+    "strategi: pesan utama dan linimasa dilampirkan ke materi.",
+    "materi: materi yang disetujui dilampirkan ke iklan.",
+    "iklan: tim menayangkan iklan, lalu mengisi datanya untuk laporan.",
+    "laporan: hasil dan pelajaran dicatat kembali di inti untuk kampanye berikutnya."
+   ]
+  }
+ },
+ {
+  "id": "keuangan-keluarga",
+  "judul": "Keuangan Pribadi dan Keluarga",
+  "data": {
+   "group_name": "Keuangan Keluarga: [nama keluarga] - [tahun]",
+   "group_purpose": "Mengatur anggaran, pengeluaran, tabungan, dan utang [nama keluarga] selama [tahun].",
+   "target_user": "Perorangan, pasangan, atau keluarga yang ingin keuangannya lebih rapi",
+   "channels": [
+    {
+     "name": "keuangan-inti",
+     "topic": "Tujuan keuangan, kondisi awal, dan keputusan [nama keluarga].",
+     "instructions": "Goal: record the family's money goals, starting position and decisions. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: one page with monthly income, fixed costs, savings and debt in round figures; at most three goals with amount and date; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for account numbers, PINs, passwords or OTP codes, guess income, or recommend a specific investment or loan product.",
+     "reference_files": [
+      {
+       "name": "kondisi-keuangan_v1.0.md",
+       "content": "Pemasukan, biaya tetap, tabungan, dan utang."
+      },
+      {
+       "name": "tujuan-keuangan_v1.0.md",
+       "content": "Maksimal tiga tujuan, jumlah, dan tanggalnya."
+      }
+     ],
+     "first_prompt": "Help me put our family finances in order for [tahun]. Ask me up to six questions, round figures are fine, then write kondisi-keuangan_v1.0.md and tujuan-keuangan_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "keuangan-anggaran",
+     "topic": "Anggaran bulanan per kategori untuk [nama keluarga].",
+     "instructions": "Goal: build a monthly budget the family can really follow. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: table with category, planned amount, share of income and note; a small reserve for surprises; two saving options with their effect. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not cut basic needs, health or school costs without asking, assume an irregular income is certain, or call a budget final before the family agrees.",
+     "reference_files": [
+      {
+       "name": "anggaran-bulanan_v1.0.xlsx",
+       "content": "Rencana per kategori dan batasnya."
+      },
+      {
+       "name": "kondisi-keuangan_v1.0.md",
+       "content": "Pemasukan dan biaya tetap sebagai dasar."
+      }
+     ],
+     "first_prompt": "Read kondisi-keuangan_v1.0.md and tujuan-keuangan_v1.0.md. Propose a monthly budget in Indonesian as a table and show which category you had to estimate.",
+     "optional_routine": null
+    },
+    {
+     "name": "keuangan-pengeluaran",
+     "topic": "Catatan belanja dan perbandingan dengan anggaran.",
+     "instructions": "Goal: record spending quickly and show what is left in each category. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: table with date, category, item and amount; weekly total against the budget; a short list of categories close to their limit. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent missing amounts, store card or account numbers, comment on one family member's spending, or move money.",
+     "reference_files": [
+      {
+       "name": "catatan-pengeluaran_v1.0.xlsx",
+       "content": "Tanggal, kategori, dan jumlah belanja."
+      },
+      {
+       "name": "anggaran-bulanan_v1.0.xlsx",
+       "content": "Batas tiap kategori sebagai pembanding."
+      }
+     ],
+     "first_prompt": "I will paste this week's spending: [daftar belanja minggu ini]. Sort it by category in Indonesian, add the totals, and ask me about any item you cannot place.",
+     "optional_routine": {
+      "frequency": "Setiap Minggu pukul 19.00",
+      "prompt": "Read the latest catatan-pengeluaran and anggaran-bulanan files. Report in Indonesian the remaining amount per category and any category above 80 percent. Do not change the files."
+     }
+    },
+    {
+     "name": "keuangan-tabungan-utang",
+     "topic": "Rencana tabungan, dana darurat, dan pelunasan utang.",
+     "instructions": "Goal: plan savings and debt repayment that fit the budget. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: debt table with balance, instalment, interest and due date; repayment order in two options with total cost; monthly savings plan for each goal. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not recommend a new loan or a specific investment, promise returns, hide the total interest, or give legal advice on debt; suggest a licensed adviser for hard cases.",
+     "reference_files": [
+      {
+       "name": "daftar-utang_v1.0.xlsx",
+       "content": "Sisa, cicilan, bunga, dan jatuh tempo."
+      },
+      {
+       "name": "rencana-tabungan_v1.0.md",
+       "content": "Jumlah dan target tiap tujuan."
+      }
+     ],
+     "first_prompt": "Read anggaran-bulanan_v1.0.xlsx and daftar-utang_v1.0.xlsx. Compare two repayment orders in Indonesian, show the calculation, and tell me how much we can save each month.",
+     "optional_routine": null
+    },
+    {
+     "name": "keuangan-evaluasi-bulanan",
+     "topic": "Tinjauan akhir bulan dan penyesuaian anggaran.",
+     "instructions": "Goal: review the month and agree on small changes for the next one. Audience: family members with no financial background. Tone: everyday Indonesian, calm and free of judgement. Output: one page with plan against actual by category, progress on each goal, one thing that went well, and at most two changes to discuss. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not blame a family member, change the budget without agreement, or hide a shortfall.",
+     "reference_files": [
+      {
+       "name": "evaluasi-bulanan_v1.0.md",
+       "content": "Hasil bulan ini dan perubahan yang disepakati."
+      },
+      {
+       "name": "catatan-pengeluaran_v1.0.xlsx",
+       "content": "Belanja nyata selama sebulan."
+      }
+     ],
+     "first_prompt": "Read catatan-pengeluaran_v1.0.xlsx and anggaran-bulanan_v1.0.xlsx. Review [bulan evaluasi] in Indonesian, compare plan and actual, and suggest at most two changes for next month.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Catat belanja seminggu sekali dalam satu tempelan.",
+    "Pakai angka bulat, karena selisih kecil jarang mengubah keputusan.",
+    "Salin anggaran bulan lalu, lalu ubah kategori yang berbeda saja.",
+    "Tempel daftar transaksi sebagai teks, bukan banyak foto struk.",
+    "Lakukan evaluasi sekali sebulan, bukan setiap hari."
+   ],
+   "handoff_flow": [
+    "inti: kondisi dan tujuan keuangan disetujui, lalu dilampirkan ke anggaran.",
+    "anggaran: batas tiap kategori dilampirkan ke pengeluaran.",
+    "pengeluaran: sisa dana diteruskan ke tabungan-utang.",
+    "tabungan-utang: rencana cicilan dan tabungan dilampirkan ke evaluasi-bulanan.",
+    "evaluasi-bulanan: perubahan yang disepakati dicatat kembali di inti."
+   ]
+  }
+ },
+ {
+  "id": "penjualan-pelanggan",
+  "judul": "Penjualan dan Data Pelanggan",
+  "data": {
+   "group_name": "Penjualan: [nama usaha] - [produk atau jasa]",
+   "group_purpose": "Mengelola calon pelanggan, penawaran, dan tindak lanjut penjualan [produk atau jasa] dari [nama usaha].",
+   "target_user": "Tenaga penjual atau pemilik usaha yang menjual langsung ke pelanggan",
+   "channels": [
+    {
+     "name": "penjualan-inti",
+     "topic": "Profil pelanggan ideal, target, dan aturan penjualan [nama usaha].",
+     "instructions": "Goal: define who to sell to, the sales target and the rules every offer follows. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: one-page ideal customer profile, sales stages with a clear exit condition, price and discount rules, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent customers, market figures or product benefits, or change a price or discount limit without approval.",
+     "reference_files": [
+      {
+       "name": "profil-pelanggan_v1.0.md",
+       "content": "Ciri pelanggan ideal, kebutuhan, dan alasan membeli."
+      },
+      {
+       "name": "aturan-penjualan_v1.0.md",
+       "content": "Harga, batas diskon, dan tahap penjualan."
+      }
+     ],
+     "first_prompt": "I sell [produk atau jasa] from [nama usaha]. Ask me up to six questions about my customers and sales process, then write profil-pelanggan_v1.0.md in Indonesian with clear sales stages.",
+     "optional_routine": null
+    },
+    {
+     "name": "penjualan-prospek",
+     "topic": "Daftar calon pelanggan, sumber, dan tahapnya.",
+     "instructions": "Goal: keep a clean list of prospects and show which ones deserve attention first. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: table with prospect code, source, need, stage, estimated value and next step; priority of high, medium or low with a reason. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not scrape or buy personal data, add people who did not agree to be contacted, guess a budget, or paste phone numbers and addresses into the chat.",
+     "reference_files": [
+      {
+       "name": "daftar-prospek_v1.0.xlsx",
+       "content": "Kode prospek, tahap, nilai, dan langkah berikutnya."
+      },
+      {
+       "name": "profil-pelanggan_v1.0.md",
+       "content": "Ukuran untuk menentukan prioritas."
+      }
+     ],
+     "first_prompt": "Read profil-pelanggan_v1.0.md. I will paste my prospects: [daftar prospek]. Sort them by stage and priority in Indonesian and explain the top three.",
+     "optional_routine": null
+    },
+    {
+     "name": "penjualan-penawaran",
+     "topic": "Surat penawaran, presentasi, dan jawaban keberatan.",
+     "instructions": "Goal: write offers that answer the customer's need with approved prices. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: one-page offer with need, solution, contents, price, validity and next step; short presentation outline; honest answers to common objections. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices, discounts, references or guarantees, criticise competitors, or send an offer; every email stays a Gmail draft.",
+     "reference_files": [
+      {
+       "name": "template-penawaran_v1.0.md",
+       "content": "Kerangka surat penawaran."
+      },
+      {
+       "name": "aturan-penjualan_v1.0.md",
+       "content": "Harga dan batas diskon yang berlaku."
+      }
+     ],
+     "first_prompt": "Read aturan-penjualan_v1.0.md and template-penawaran_v1.0.md. Draft an offer in Indonesian for a customer who needs [kebutuhan pelanggan], and list what I must confirm first.",
+     "optional_routine": null
+    },
+    {
+     "name": "penjualan-tindak-lanjut",
+     "topic": "Jadwal kontak, pesan pengingat, dan catatan percakapan.",
+     "instructions": "Goal: make sure no prospect is forgotten and every follow-up is useful. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: follow-up table with prospect code, last contact, next date and purpose; messages of at most five sentences; a polite closing message when there is no reply. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send messages yourself, contact someone who asked to stop, use false urgency, or schedule more than one follow-up per prospect in the same week.",
+     "reference_files": [
+      {
+       "name": "jadwal-tindak-lanjut_v1.0.md",
+       "content": "Tanggal kontak berikutnya dan tujuannya."
+      },
+      {
+       "name": "daftar-prospek_v1.0.xlsx",
+       "content": "Tahap dan status tiap prospek."
+      }
+     ],
+     "first_prompt": "Read daftar-prospek_v1.0.xlsx. List in Indonesian who I should contact this week and why, then write one short message for each of the first three.",
+     "optional_routine": {
+      "frequency": "Setiap hari kerja pukul 08.30",
+      "prompt": "Read the latest jadwal-tindak-lanjut file. List in Indonesian today's and overdue follow-ups by prospect code, with the purpose of each. Do not send any message."
+     }
+    },
+    {
+     "name": "penjualan-laporan",
+     "topic": "Laporan penjualan, perkiraan, dan pelajaran dari hasil.",
+     "instructions": "Goal: show where sales stand and what to improve. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Indonesian, without pressure. Output: monthly page with new prospects, offers, wins and losses, conversion per stage, reasons for lost deals, and a forecast that states its assumptions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, present a forecast as certain, include customer contact data, or rank salespeople publicly.",
+     "reference_files": [
+      {
+       "name": "data-penjualan_v1.0.xlsx",
+       "content": "Penawaran, hasil, dan nilainya per bulan."
+      },
+      {
+       "name": "laporan-penjualan_v1.0.md",
+       "content": "Laporan terakhir sebagai pembanding."
+      }
+     ],
+     "first_prompt": "Read data-penjualan_v1.0.xlsx and daftar-prospek_v1.0.xlsx. Summarise sales for [bulan laporan] in Indonesian and name the stage where we lose most prospects.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Isi profil pelanggan dan aturan harga sekali, lalu lampirkan.",
+    "Tempel daftar prospek dalam satu tabel, bukan satu pesan per orang.",
+    "Pakai satu kerangka penawaran, lalu ganti bagian kebutuhan dan harga.",
+    "Minta pesan tindak lanjut untuk beberapa prospek sekaligus.",
+    "Ringkas percakapan pelanggan sebelum ditempel."
+   ],
+   "handoff_flow": [
+    "inti: profil pelanggan dan aturan harga disetujui, lalu dilampirkan ke prospek.",
+    "prospek: calon pelanggan prioritas diteruskan ke penawaran.",
+    "penawaran: penawaran yang sudah dikirim pemilik dicatat di tindak-lanjut.",
+    "tindak-lanjut: hasil menang atau kalah dilampirkan ke laporan.",
+    "laporan: alasan kalah dan pelajaran dicatat kembali di inti."
+   ]
+  }
+ },
+ {
+  "id": "lamaran-kerja-karier",
+  "judul": "Lamaran Kerja dan Karier",
+  "data": {
+   "group_name": "Karier: [nama Anda] - [posisi yang dituju]",
+   "group_purpose": "Membantu [nama Anda] mencari, melamar, dan mempersiapkan diri untuk posisi [posisi yang dituju].",
+   "target_user": "Pencari kerja, lulusan baru, atau karyawan yang ingin pindah karier",
+   "channels": [
+    {
+     "name": "karier-inti",
+     "topic": "Profil, kekuatan, dan target karier [nama Anda].",
+     "instructions": "Goal: collect the facts about the applicant's experience and agree on the target job. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: one-page profile with experience, measurable results, skills, preferred location and salary range; a list of target roles; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not exaggerate or invent experience, degrees or results, or store ID numbers and full address here.",
+     "reference_files": [
+      {
+       "name": "profil-karier_v1.0.md",
+       "content": "Pengalaman, hasil kerja, dan keahlian yang benar."
+      },
+      {
+       "name": "target-karier_v1.0.md",
+       "content": "Posisi, lokasi, dan kisaran gaji yang dicari."
+      }
+     ],
+     "first_prompt": "I am looking for work as [posisi yang dituju]. Interview me with up to eight questions about my experience and results, one at a time, then write profil-karier_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "karier-lowongan",
+     "topic": "Daftar lowongan, kecocokan, dan status lamaran.",
+     "instructions": "Goal: compare vacancies with the applicant's profile and track every application. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: table with company, role, link, deadline, match, gaps and status; a short list of the three best vacancies with reasons; warning signs of fake vacancies. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not apply on the applicant's behalf, invent vacancies, call a match high without evidence, or recommend an employer that asks applicants to pay.",
+     "reference_files": [
+      {
+       "name": "daftar-lowongan_v1.0.md",
+       "content": "Perusahaan, tautan, tenggat, dan status."
+      },
+      {
+       "name": "profil-karier_v1.0.md",
+       "content": "Dasar untuk menilai kecocokan."
+      }
+     ],
+     "first_prompt": "Read profil-karier_v1.0.md. Here is a vacancy: [teks lowongan]. Compare it with my profile in Indonesian, list what matches and what is missing, and flag anything suspicious.",
+     "optional_routine": {
+      "frequency": "Setiap Senin dan Kamis pukul 08.00",
+      "prompt": "Read the latest daftar-lowongan file. List in Indonesian the applications with a deadline this week and those that need a follow-up. Do not apply or send anything."
+     }
+    },
+    {
+     "name": "karier-cv-surat",
+     "topic": "CV, surat lamaran, dan profil LinkedIn per lowongan.",
+     "instructions": "Goal: adapt the CV and cover letter to one vacancy while keeping every fact true. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: one- or two-page CV in simple text that software can read; cover letter of at most 200 words; LinkedIn summary; a list of what changed and why. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add skills or results that are not in the profile, copy the vacancy text word for word, or send the application email; leave it as a draft.",
+     "reference_files": [
+      {
+       "name": "cv-induk_v1.0.md",
+       "content": "CV lengkap sebagai sumber semua versi."
+      },
+      {
+       "name": "profil-karier_v1.0.md",
+       "content": "Fakta pengalaman yang boleh dipakai."
+      }
+     ],
+     "first_prompt": "Read profil-karier_v1.0.md and the vacancy I attach. Write a CV in Indonesian for this vacancy, then a short cover letter. Mark any claim I need to prove.",
+     "optional_routine": null
+    },
+    {
+     "name": "karier-wawancara",
+     "topic": "Latihan pertanyaan, jawaban, dan negosiasi gaji.",
+     "instructions": "Goal: prepare the applicant for interviews through realistic practice. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: ten likely questions; practice one question at a time with feedback on content and length; answers built from situation, action and result; questions to ask the employer. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write answers based on invented stories, coach the applicant to lie, give live help during a real interview, or state salary figures without a source.",
+     "reference_files": [
+      {
+       "name": "bank-jawaban_v1.0.md",
+       "content": "Pertanyaan dan cerita pengalaman yang sudah dilatih."
+      },
+      {
+       "name": "profil-perusahaan_v1.0.md",
+       "content": "Fakta perusahaan beserta tautan sumbernya."
+      }
+     ],
+     "first_prompt": "I have an interview at [nama perusahaan] for [posisi yang dituju]. Act as the interviewer in Indonesian, ask one question at a time, and give me short feedback after each answer.",
+     "optional_routine": null
+    },
+    {
+     "name": "karier-pengembangan-diri",
+     "topic": "Rencana belajar dan portofolio untuk menutup kekurangan.",
+     "instructions": "Goal: close the skill gaps that appear most often in target vacancies. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural Indonesian; English documents on request. Output: gap table with evidence from vacancies; an eight-week learning plan with weekly tasks; one portfolio project with a clear result. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise a job, recommend expensive courses first, invent certificates, or plan more hours than the applicant has.",
+     "reference_files": [
+      {
+       "name": "rencana-belajar_v1.0.md",
+       "content": "Keahlian, tugas mingguan, dan kemajuannya."
+      },
+      {
+       "name": "daftar-lowongan_v1.0.md",
+       "content": "Syarat yang sering muncul di lowongan."
+      }
+     ],
+     "first_prompt": "Read profil-karier_v1.0.md and daftar-lowongan_v1.0.md. Name the three skills I lack most often, then make an eight-week learning plan in Indonesian for [jam belajar per minggu].",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Lengkapi profil karier sekali, lalu turunkan semua CV dari sana.",
+    "Tempel teks lowongan, bukan tangkapan layarnya.",
+    "Ubah bagian CV yang berbeda saja untuk tiap lowongan.",
+    "Latih wawancara satu posisi per percakapan.",
+    "Simpan jawaban yang sudah bagus untuk dipakai di wawancara lain."
+   ],
+   "handoff_flow": [
+    "inti: profil dan target disetujui, lalu dilampirkan ke lowongan.",
+    "lowongan: lowongan terpilih diteruskan ke cv-surat.",
+    "cv-surat: CV yang dikirim dilampirkan ke wawancara.",
+    "wawancara: pertanyaan yang sulit dijawab diteruskan ke pengembangan-diri.",
+    "pengembangan-diri: keahlian dan hasil baru dicatat kembali di inti."
+   ]
+  }
+ },
+ {
+  "id": "pembukuan-usaha",
+  "judul": "Keuangan dan Pembukuan Usaha",
+  "data": {
+   "group_name": "Pembukuan: [nama usaha] - [tahun buku]",
+   "group_purpose": "Merapikan transaksi, tagihan, persiapan pajak, dan laporan keuangan [nama usaha] untuk [tahun buku].",
+   "target_user": "Pemilik usaha kecil atau staf administrasi keuangan",
+   "channels": [
+    {
+     "name": "pembukuan-inti",
+     "topic": "Profil keuangan usaha, kategori akun, dan keputusan [nama usaha].",
+     "instructions": "Goal: set the bookkeeping rules of [nama usaha] so that every record uses the same categories. Audience: a small business owner with no accounting background. Tone: plain, careful Indonesian that explains accounting terms. Output: one page with business form, bookkeeping period and money accounts by nickname; category table with examples; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for PINs, passwords, OTP codes or full account numbers, mix personal and business money, or change a category without approval.",
+     "reference_files": [
+      {
+       "name": "kategori-akun_v1.0.md",
+       "content": "Kategori pemasukan dan biaya beserta contohnya."
+      },
+      {
+       "name": "aturan-pembukuan_v1.0.md",
+       "content": "Periode, cara mencatat, dan penanggung jawab."
+      }
+     ],
+     "first_prompt": "I want to keep the books of [nama usaha], which works in [bidang usaha]. Ask me up to six simple questions, then write kategori-akun_v1.0.md in Indonesian with examples.",
+     "optional_routine": null
+    },
+    {
+     "name": "pembukuan-transaksi",
+     "topic": "Pencatatan pemasukan dan pengeluaran harian [nama usaha].",
+     "instructions": "Goal: record every transaction in the right category and find what does not match. Audience: a small business owner with no accounting background. Tone: plain, careful Indonesian that explains accounting terms. Output: table with date, description, category, money in, money out and proof; list of unclear or duplicate entries; difference between recorded and real balance. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent transactions to make the balance fit, delete an entry without approval, or record a private expense as a business cost.",
+     "reference_files": [
+      {
+       "name": "buku-kas_v1.0.xlsx",
+       "content": "Transaksi per tanggal, kategori, dan saldo."
+      },
+      {
+       "name": "kategori-akun_v1.0.md",
+       "content": "Kategori yang berlaku."
+      }
+     ],
+     "first_prompt": "Read kategori-akun_v1.0.md. I will paste transactions: [daftar transaksi]. Put them in the cash book table in Indonesian and ask me about anything unclear.",
+     "optional_routine": null
+    },
+    {
+     "name": "pembukuan-tagihan",
+     "topic": "Faktur, piutang pelanggan, dan utang ke pemasok.",
+     "instructions": "Goal: track what customers owe and what the business must pay, with due dates. Audience: a small business owner with no accounting background. Tone: plain, careful Indonesian that explains accounting terms. Output: invoice text with number, items, total and due date; receivables and payables tables sorted by due date; polite payment reminders as drafts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send invoices or reminders yourself, pay a bill, threaten a customer, or change an amount without proof.",
+     "reference_files": [
+      {
+       "name": "daftar-tagihan_v1.0.xlsx",
+       "content": "Piutang, utang, jumlah, dan jatuh tempo."
+      },
+      {
+       "name": "template-faktur_v1.0.md",
+       "content": "Kerangka faktur dan syarat pembayaran."
+      }
+     ],
+     "first_prompt": "Read template-faktur_v1.0.md. Draft an invoice in Indonesian for [nama pelanggan] with these items: [rincian tagihan]. Check the total and list what is missing.",
+     "optional_routine": {
+      "frequency": "Setiap Senin pukul 08.00",
+      "prompt": "Read the latest daftar-tagihan file. List in Indonesian the invoices and bills that are overdue or due within seven days, with totals. Do not send reminders or pay anything."
+     }
+    },
+    {
+     "name": "pembukuan-pajak",
+     "topic": "Daftar dokumen, jadwal, dan bahan untuk urusan pajak.",
+     "instructions": "Goal: collect documents and questions so that the owner or a tax consultant can handle taxes on time. Audience: a small business owner with no accounting background. Tone: plain, careful Indonesian that explains accounting terms. Output: document checklist with status; calendar of deadlines, each with a link to the official source; recap of figures from the cash book; list of questions for the consultant. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state a tax rate, deadline or rule without a current official source, suggest hiding income, or file a tax return; final decisions belong to the owner and consultant.",
+     "reference_files": [
+      {
+       "name": "dokumen-pajak_v1.0.md",
+       "content": "Dokumen yang diperlukan dan statusnya."
+      },
+      {
+       "name": "jadwal-pajak_v1.0.md",
+       "content": "Tenggat dan tautan sumber resminya."
+      }
+     ],
+     "first_prompt": "Read aturan-pembukuan_v1.0.md. List in Indonesian which tax questions apply to [nama usaha], check each against official sources with links, and mark what I must confirm with a consultant.",
+     "optional_routine": null
+    },
+    {
+     "name": "pembukuan-laporan",
+     "topic": "Laporan laba rugi, arus kas, dan ringkasan untuk pemilik.",
+     "instructions": "Goal: turn the cash book into reports the owner can understand and act on. Audience: a small business owner with no accounting background. Tone: plain, careful Indonesian that explains accounting terms. Output: monthly profit and loss table, cash flow table, comparison with last month, and five sentences on what changed and what needs a decision. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent or adjust figures, call the report audited, hide a loss, or share it outside the business.",
+     "reference_files": [
+      {
+       "name": "laporan-bulanan_v1.0.xlsx",
+       "content": "Laba rugi dan arus kas per bulan."
+      },
+      {
+       "name": "buku-kas_v1.0.xlsx",
+       "content": "Transaksi yang sudah dicocokkan."
+      }
+     ],
+     "first_prompt": "Read buku-kas_v1.0.xlsx and daftar-tagihan_v1.0.xlsx. Make the profit and loss and cash flow for [bulan laporan] in Indonesian, show your calculation, and explain it simply.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Tetapkan kategori akun dulu, supaya transaksi tidak perlu dikelompokkan ulang.",
+    "Tempel transaksi per minggu dalam satu tabel.",
+    "Ekspor mutasi sebagai teks atau CSV, hapus nomor rekening, lalu lampirkan.",
+    "Buat satu kerangka faktur dan ganti isinya saja.",
+    "Minta laporan setelah semua transaksi bulan itu cocok."
+   ],
+   "handoff_flow": [
+    "inti: kategori dan aturan pembukuan disetujui, lalu dilampirkan ke transaksi.",
+    "transaksi: buku kas yang sudah cocok dilampirkan ke tagihan dan laporan.",
+    "tagihan: pembayaran yang diterima dicatat kembali di transaksi.",
+    "pajak: rekap dari buku kas dipakai untuk menyiapkan dokumen.",
+    "laporan: hasil bulanan dan keputusan pemilik dicatat kembali di inti."
+   ]
+  }
+ },
+ {
+  "id": "merintis-usaha",
+  "judul": "Merintis Usaha Baru",
+  "data": {
+   "group_name": "Rintisan: [nama atau ide usaha]",
+   "group_purpose": "Menguji dan menyiapkan [nama atau ide usaha] dari ide, riset pasar, sampai peluncuran pertama.",
+   "target_user": "Calon pengusaha atau pemilik ide usaha baru",
+   "channels": [
+    {
+     "name": "rintisan-inti",
+     "topic": "Ide, masalah pelanggan, modal, dan keputusan [nama atau ide usaha].",
+     "instructions": "Goal: state the idea, the customer's problem and the limits of money and time, and record every decision. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: one-page idea summary, a table of assumptions sorted by risk, and a dated log with the choice to continue, change or stop. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not praise the idea without evidence, invent market size, or push the founder to quit a job or borrow money.",
+     "reference_files": [
+      {
+       "name": "ringkasan-ide_v1.0.md",
+       "content": "Masalah, calon pelanggan, dan solusi."
+      },
+      {
+       "name": "daftar-asumsi_v1.0.md",
+       "content": "Dugaan yang harus diuji dan risikonya."
+      }
+     ],
+     "first_prompt": "I want to start [nama atau ide usaha]. Ask me up to seven questions about the problem, the customer and my limits, then write ringkasan-ide_v1.0.md and daftar-asumsi_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "rintisan-riset-pasar",
+     "topic": "Wawancara calon pelanggan, pesaing, dan bukti permintaan.",
+     "instructions": "Goal: test the riskiest assumptions with real people and real sources. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: interview guide of eight open questions; table of findings by respondent code; competitor table with price, strength, weakness and link; conclusion of supported, rejected or unclear. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent respondents, quotes or statistics, ask leading questions, or treat praise from friends as proof of demand.",
+     "reference_files": [
+      {
+       "name": "hasil-wawancara_v1.0.md",
+       "content": "Jawaban calon pelanggan memakai kode."
+      },
+      {
+       "name": "daftar-pesaing_v1.0.md",
+       "content": "Harga, kelebihan, dan tautan pesaing."
+      }
+     ],
+     "first_prompt": "Read daftar-asumsi_v1.0.md. Choose the riskiest assumption and write eight interview questions in Indonesian that I can ask [calon pelanggan] without leading them.",
+     "optional_routine": null
+    },
+    {
+     "name": "rintisan-model-bisnis",
+     "topic": "Penawaran, harga, biaya, dan titik impas.",
+     "instructions": "Goal: design a simple business model and check whether the numbers work. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: one-page business model; cost table with fixed and variable costs; break-even calculation shown step by step; careful, middle and hopeful scenarios. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not present estimates as facts, hide costs such as the founder's own time, promise profit, or skip the calculation.",
+     "reference_files": [
+      {
+       "name": "model-bisnis_v1.0.md",
+       "content": "Pelanggan, penawaran, saluran, dan pendapatan."
+      },
+      {
+       "name": "hitungan-usaha_v1.0.xlsx",
+       "content": "Biaya, harga jual, dan titik impas."
+      }
+     ],
+     "first_prompt": "Read ringkasan-ide_v1.0.md and hasil-wawancara_v1.0.md. Draft the business model in Indonesian, ask me for my costs, then calculate the break-even point step by step.",
+     "optional_routine": null
+    },
+    {
+     "name": "rintisan-izin-modal",
+     "topic": "Daftar izin, bentuk usaha, dan pilihan modal.",
+     "instructions": "Goal: list the permits and funding options the founder has to check. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: checklist of permits with purpose, official link and status; comparison of funding options with cost and risk; short proposal for a lender or partner. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state a legal requirement without a current official source, give a final legal opinion, sign or submit anything, or recommend unlicensed lenders.",
+     "reference_files": [
+      {
+       "name": "daftar-izin_v1.0.md",
+       "content": "Izin, tautan resmi, dan statusnya."
+      },
+      {
+       "name": "pilihan-modal_v1.0.md",
+       "content": "Sumber modal, biaya, dan risikonya."
+      }
+     ],
+     "first_prompt": "My business will run in [kota atau kabupaten] in the field of [bidang usaha]. List in Indonesian the permits I should check, with official links, and mark what needs an expert.",
+     "optional_routine": null
+    },
+    {
+     "name": "rintisan-peluncuran",
+     "topic": "Uji coba, target pembeli pertama, dan evaluasi.",
+     "instructions": "Goal: launch a small first version and learn from the first customers. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical Indonesian. Output: four-week launch plan with weekly task and target; simple offer text; table of first buyers by code with feedback; review with a decision to continue, change or stop. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish or pay for anything, invent testimonials, launch before the riskiest assumption is tested, or hide poor results.",
+     "reference_files": [
+      {
+       "name": "rencana-peluncuran_v1.0.md",
+       "content": "Tugas dan target empat minggu pertama."
+      },
+      {
+       "name": "masukan-pelanggan_v1.0.md",
+       "content": "Tanggapan pembeli pertama memakai kode."
+      }
+     ],
+     "first_prompt": "Read model-bisnis_v1.0.md. Make a four-week launch plan in Indonesian to reach [jumlah pembeli pertama] with a budget of [modal peluncuran]. Start with the cheapest test.",
+     "optional_routine": {
+      "frequency": "Setiap Senin pukul 08.00, selama empat minggu peluncuran",
+      "prompt": "Read the latest rencana-peluncuran file. List in Indonesian this week's tasks, last week's result against the target, and one question for the founder. Do not publish anything."
+     }
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Uji satu asumsi paling berisiko dulu sebelum membuat rencana lengkap.",
+    "Tempel ringkasan wawancara, bukan transkrip penuh.",
+    "Hitung titik impas dengan angka kasar dulu, lalu perbaiki bila idenya layak.",
+    "Tunda logo, sampul, dan slide sampai ada pembeli pertama.",
+    "Hentikan channel yang belum diperlukan pada tahap awal."
+   ],
+   "handoff_flow": [
+    "inti: ide dan asumsi disetujui, lalu dilampirkan ke riset-pasar.",
+    "riset-pasar: bukti permintaan dilampirkan ke model-bisnis.",
+    "model-bisnis: kebutuhan dana dan bentuk usaha diteruskan ke izin-modal.",
+    "izin-modal: izin dan modal yang siap menjadi syarat peluncuran.",
+    "peluncuran: hasil uji coba dan keputusan dicatat kembali di inti."
+   ]
+  }
+ },
+ {
+  "id": "kesehatan-kebugaran",
+  "judul": "Kesehatan dan Kebugaran",
+  "data": {
+   "group_name": "Hidup Sehat: [nama Anda] - [tujuan kebugaran]",
+   "group_purpose": "Membantu [nama Anda] membangun kebiasaan olahraga, makan, dan istirahat untuk [tujuan kebugaran].",
+   "target_user": "Orang dewasa sehat yang ingin hidup lebih teratur",
+   "channels": [
+    {
+     "name": "sehat-inti",
+     "topic": "Tujuan, kondisi awal, dan batas aman [nama Anda].",
+     "instructions": "Goal: set a realistic goal and record the limits that every other channel must respect. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: one page with goal, current habits, free time, foods to avoid, and limits given by a doctor; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not diagnose, suggest or change medicine, set extreme weight goals, or continue with a plan when the user reports pain, illness, pregnancy or an eating disorder; advise seeing a doctor instead.",
+     "reference_files": [
+      {
+       "name": "profil-kebugaran_v1.0.md",
+       "content": "Tujuan, kebiasaan, dan waktu yang tersedia."
+      },
+      {
+       "name": "batas-aman_v1.0.md",
+       "content": "Larangan dan saran dari dokter, bila ada."
+      }
+     ],
+     "first_prompt": "My goal is [tujuan kebugaran]. Ask me up to six questions about my habits, free time and any limits from my doctor, then write profil-kebugaran_v1.0.md in Indonesian.",
+     "optional_routine": null
+    },
+    {
+     "name": "sehat-olahraga",
+     "topic": "Jadwal latihan mingguan sesuai waktu dan kemampuan.",
+     "instructions": "Goal: plan safe exercise that starts easy and grows slowly. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: weekly table with day, activity, duration and intensity; warm-up and cool-down; an easier version of each exercise; at least one rest day. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not push through pain, raise the load quickly, assume the user owns equipment, or ignore batas-aman; tell the user to stop and see a doctor for chest pain, dizziness or injury.",
+     "reference_files": [
+      {
+       "name": "jadwal-latihan_v1.0.md",
+       "content": "Latihan per hari dan tingkatnya."
+      },
+      {
+       "name": "batas-aman_v1.0.md",
+       "content": "Gerakan atau beban yang harus dihindari."
+      }
+     ],
+     "first_prompt": "Read profil-kebugaran_v1.0.md and batas-aman_v1.0.md. Make a first-week exercise plan in Indonesian for [waktu olahraga per minggu], using [alat yang tersedia].",
+     "optional_routine": null
+    },
+    {
+     "name": "sehat-menu",
+     "topic": "Rencana makan, daftar belanja, dan resep sederhana.",
+     "instructions": "Goal: plan balanced meals from local food that fit the budget and taste of the user. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: seven-day table with meals; shopping list with amounts; simple recipes; one cheaper replacement for each costly ingredient. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not prescribe a medical diet, set very low calorie targets, ban whole food groups without a doctor's advice, promote supplements, or ignore allergies.",
+     "reference_files": [
+      {
+       "name": "menu-mingguan_v1.0.md",
+       "content": "Rencana makan tujuh hari."
+      },
+      {
+       "name": "pantangan_v1.0.md",
+       "content": "Alergi, pantangan, dan makanan yang tidak disukai."
+      }
+     ],
+     "first_prompt": "Read profil-kebugaran_v1.0.md and pantangan_v1.0.md. Plan seven days of simple Indonesian meals for [jumlah orang] with a budget of [anggaran makan per minggu], plus a shopping list.",
+     "optional_routine": null
+    },
+    {
+     "name": "sehat-kebiasaan",
+     "topic": "Kebiasaan kecil harian: tidur, minum, dan bergerak.",
+     "instructions": "Goal: build one or two small habits at a time until they stick. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: habit card with trigger, action of under five minutes and how to mark it; weekly checklist; a gentle plan for days that were missed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add more than two new habits at once, shame the user for a missed day, or treat sleep or mood problems as a habit issue when they last for weeks; suggest professional help.",
+     "reference_files": [
+      {
+       "name": "kartu-kebiasaan_v1.0.md",
+       "content": "Pemicu, tindakan, dan cara menandainya."
+      },
+      {
+       "name": "catatan-harian_v1.0.md",
+       "content": "Tanda selesai per hari."
+      }
+     ],
+     "first_prompt": "Read profil-kebugaran_v1.0.md. Suggest three small habits in Indonesian that support my goal, let me choose one, then make a simple card for it.",
+     "optional_routine": {
+      "frequency": "Setiap hari pukul 20.00",
+      "prompt": "Read the latest kartu-kebiasaan file. Ask me in Indonesian, in one friendly sentence, whether I did today's habit. Do not add new habits or advice."
+     }
+    },
+    {
+     "name": "sehat-evaluasi",
+     "topic": "Tinjauan mingguan, perkembangan, dan penyesuaian rencana.",
+     "instructions": "Goal: review the week kindly and change the plan only where needed. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: half-page review with what was done, how the body felt, one success, one obstacle and one change for next week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not judge progress by weight alone, compare the user with others, promise results by a date, or raise the exercise load after a week with pain or illness.",
+     "reference_files": [
+      {
+       "name": "evaluasi-mingguan_v1.0.md",
+       "content": "Kemajuan, hambatan, dan perubahan rencana."
+      },
+      {
+       "name": "catatan-harian_v1.0.md",
+       "content": "Catatan latihan dan kebiasaan."
+      }
+     ],
+     "first_prompt": "Read jadwal-latihan_v1.0.md and catatan-harian_v1.0.md. Ask me three questions about this week, then write evaluasi-mingguan_v1.0.md in Indonesian with one change for next week.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+   "token_saving_tips": [
+    "Isi profil dan batas aman sekali, lalu lampirkan ke semua channel.",
+    "Buat menu tujuh hari sekaligus, lalu putar ulang tiap dua minggu.",
+    "Ubah bagian jadwal yang tidak cocok saja, bukan seluruh rencana.",
+    "Catat kebiasaan dengan tanda singkat, bukan cerita panjang.",
+    "Matikan pengingat harian setelah kebiasaannya terbentuk."
+   ],
+   "handoff_flow": [
+    "inti: tujuan dan batas aman disetujui, lalu dilampirkan ke olahraga dan menu.",
+    "olahraga: jadwal latihan menjadi dasar kebutuhan makan di menu.",
+    "menu: jam makan dan belanja diteruskan ke kebiasaan.",
+    "kebiasaan: catatan harian dilampirkan ke evaluasi.",
+    "evaluasi: perubahan rencana dan kondisi tubuh dicatat kembali di inti."
+   ]
+  }
  }
 ]</script>
 

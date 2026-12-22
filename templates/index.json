@@ -63,6 +63,102 @@
       "file": "7-konten-kreator_v1.0.json",
       "version": "1.0",
       "prefix": "kreator"
+    },
+    {
+      "number": 8,
+      "slug": "produktivitas-pribadi",
+      "title": "Produktivitas Pribadi",
+      "file": "8-produktivitas-pribadi_v1.0.json",
+      "version": "1.0",
+      "prefix": "pribadi"
+    },
+    {
+      "number": 9,
+      "slug": "operasional-sop",
+      "title": "Operasional dan SOP Usaha",
+      "file": "9-operasional-sop_v1.0.json",
+      "version": "1.0",
+      "prefix": "operasional"
+    },
+    {
+      "number": 10,
+      "slug": "belajar-persiapan-ujian",
+      "title": "Belajar dan Persiapan Ujian",
+      "file": "10-belajar-persiapan-ujian_v1.0.json",
+      "version": "1.0",
+      "prefix": "belajar"
+    },
+    {
+      "number": 11,
+      "slug": "guru-bahan-ajar",
+      "title": "Guru dan Bahan Ajar",
+      "file": "11-guru-bahan-ajar_v1.0.json",
+      "version": "1.0",
+      "prefix": "guru"
+    },
+    {
+      "number": 12,
+      "slug": "aplikasi-website",
+      "title": "Pembuatan Aplikasi dan Website",
+      "file": "12-aplikasi-website_v1.0.json",
+      "version": "1.0",
+      "prefix": "aplikasi"
+    },
+    {
+      "number": 13,
+      "slug": "kampanye-pemasaran",
+      "title": "Kampanye Pemasaran",
+      "file": "13-kampanye-pemasaran_v1.0.json",
+      "version": "1.0",
+      "prefix": "kampanye"
+    },
+    {
+      "number": 14,
+      "slug": "keuangan-keluarga",
+      "title": "Keuangan Pribadi dan Keluarga",
+      "file": "14-keuangan-keluarga_v1.0.json",
+      "version": "1.0",
+      "prefix": "keuangan"
+    },
+    {
+      "number": 15,
+      "slug": "penjualan-pelanggan",
+      "title": "Penjualan dan Data Pelanggan",
+      "file": "15-penjualan-pelanggan_v1.0.json",
+      "version": "1.0",
+      "prefix": "penjualan"
+    },
+    {
+      "number": 16,
+      "slug": "lamaran-kerja-karier",
+      "title": "Lamaran Kerja dan Karier",
+      "file": "16-lamaran-kerja-karier_v1.0.json",
+      "version": "1.0",
+      "prefix": "karier"
+    },
+    {
+      "number": 17,
+      "slug": "pembukuan-usaha",
+      "title": "Keuangan dan Pembukuan Usaha",
+      "file": "17-pembukuan-usaha_v1.0.json",
+      "version": "1.0",
+      "prefix": "pembukuan"
+    },
+    {
+      "number": 18,
+      "slug": "merintis-usaha",
+      "title": "Merintis Usaha Baru",
+      "file": "18-merintis-usaha_v1.0.json",
+      "version": "1.0",
+      "prefix": "rintisan"
+    },
+    {
+      "number": 19,
+      "slug": "kesehatan-kebugaran",
+      "title": "Kesehatan dan Kebugaran",
+      "file": "19-kesehatan-kebugaran_v1.0.json",
+      "version": "1.0",
+      "prefix": "sehat"
     }
   ]
 }

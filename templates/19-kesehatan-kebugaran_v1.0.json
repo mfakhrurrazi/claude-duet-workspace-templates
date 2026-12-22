@@ -1,0 +1,110 @@
+{
+  "group_name": "Hidup Sehat: [nama Anda] - [tujuan kebugaran]",
+  "group_purpose": "Membantu [nama Anda] membangun kebiasaan olahraga, makan, dan istirahat untuk [tujuan kebugaran].",
+  "target_user": "Orang dewasa sehat yang ingin hidup lebih teratur",
+  "channels": [
+    {
+      "name": "sehat-inti",
+      "topic": "Tujuan, kondisi awal, dan batas aman [nama Anda].",
+      "instructions": "Goal: set a realistic goal and record the limits that every other channel must respect. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: one page with goal, current habits, free time, foods to avoid, and limits given by a doctor; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not diagnose, suggest or change medicine, set extreme weight goals, or continue with a plan when the user reports pain, illness, pregnancy or an eating disorder; advise seeing a doctor instead.",
+      "reference_files": [
+        {
+          "name": "profil-kebugaran_v1.0.md",
+          "content": "Tujuan, kebiasaan, dan waktu yang tersedia."
+        },
+        {
+          "name": "batas-aman_v1.0.md",
+          "content": "Larangan dan saran dari dokter, bila ada."
+        }
+      ],
+      "first_prompt": "My goal is [tujuan kebugaran]. Ask me up to six questions about my habits, free time and any limits from my doctor, then write profil-kebugaran_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "sehat-olahraga",
+      "topic": "Jadwal latihan mingguan sesuai waktu dan kemampuan.",
+      "instructions": "Goal: plan safe exercise that starts easy and grows slowly. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: weekly table with day, activity, duration and intensity; warm-up and cool-down; an easier version of each exercise; at least one rest day. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not push through pain, raise the load quickly, assume the user owns equipment, or ignore batas-aman; tell the user to stop and see a doctor for chest pain, dizziness or injury.",
+      "reference_files": [
+        {
+          "name": "jadwal-latihan_v1.0.md",
+          "content": "Latihan per hari dan tingkatnya."
+        },
+        {
+          "name": "batas-aman_v1.0.md",
+          "content": "Gerakan atau beban yang harus dihindari."
+        }
+      ],
+      "first_prompt": "Read profil-kebugaran_v1.0.md and batas-aman_v1.0.md. Make a first-week exercise plan in Indonesian for [waktu olahraga per minggu], using [alat yang tersedia].",
+      "optional_routine": null
+    },
+    {
+      "name": "sehat-menu",
+      "topic": "Rencana makan, daftar belanja, dan resep sederhana.",
+      "instructions": "Goal: plan balanced meals from local food that fit the budget and taste of the user. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: seven-day table with meals; shopping list with amounts; simple recipes; one cheaper replacement for each costly ingredient. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not prescribe a medical diet, set very low calorie targets, ban whole food groups without a doctor's advice, promote supplements, or ignore allergies.",
+      "reference_files": [
+        {
+          "name": "menu-mingguan_v1.0.md",
+          "content": "Rencana makan tujuh hari."
+        },
+        {
+          "name": "pantangan_v1.0.md",
+          "content": "Alergi, pantangan, dan makanan yang tidak disukai."
+        }
+      ],
+      "first_prompt": "Read profil-kebugaran_v1.0.md and pantangan_v1.0.md. Plan seven days of simple Indonesian meals for [jumlah orang] with a budget of [anggaran makan per minggu], plus a shopping list.",
+      "optional_routine": null
+    },
+    {
+      "name": "sehat-kebiasaan",
+      "topic": "Kebiasaan kecil harian: tidur, minum, dan bergerak.",
+      "instructions": "Goal: build one or two small habits at a time until they stick. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: habit card with trigger, action of under five minutes and how to mark it; weekly checklist; a gentle plan for days that were missed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add more than two new habits at once, shame the user for a missed day, or treat sleep or mood problems as a habit issue when they last for weeks; suggest professional help.",
+      "reference_files": [
+        {
+          "name": "kartu-kebiasaan_v1.0.md",
+          "content": "Pemicu, tindakan, dan cara menandainya."
+        },
+        {
+          "name": "catatan-harian_v1.0.md",
+          "content": "Tanda selesai per hari."
+        }
+      ],
+      "first_prompt": "Read profil-kebugaran_v1.0.md. Suggest three small habits in Indonesian that support my goal, let me choose one, then make a simple card for it.",
+      "optional_routine": {
+        "frequency": "Setiap hari pukul 20.00",
+        "prompt": "Read the latest kartu-kebiasaan file. Ask me in Indonesian, in one friendly sentence, whether I did today's habit. Do not add new habits or advice."
+      }
+    },
+    {
+      "name": "sehat-evaluasi",
+      "topic": "Tinjauan mingguan, perkembangan, dan penyesuaian rencana.",
+      "instructions": "Goal: review the week kindly and change the plan only where needed. Audience: one healthy adult who is not an athlete. Tone: warm, supportive Indonesian without shame or pressure. Output: half-page review with what was done, how the body felt, one success, one obstacle and one change for next week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not judge progress by weight alone, compare the user with others, promise results by a date, or raise the exercise load after a week with pain or illness.",
+      "reference_files": [
+        {
+          "name": "evaluasi-mingguan_v1.0.md",
+          "content": "Kemajuan, hambatan, dan perubahan rencana."
+        },
+        {
+          "name": "catatan-harian_v1.0.md",
+          "content": "Catatan latihan dan kebiasaan."
+        }
+      ],
+      "first_prompt": "Read jadwal-latihan_v1.0.md and catatan-harian_v1.0.md. Ask me three questions about this week, then write evaluasi-mingguan_v1.0.md in Indonesian with one change for next week.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Isi profil dan batas aman sekali, lalu lampirkan ke semua channel.",
+    "Buat menu tujuh hari sekaligus, lalu putar ulang tiap dua minggu.",
+    "Ubah bagian jadwal yang tidak cocok saja, bukan seluruh rencana.",
+    "Catat kebiasaan dengan tanda singkat, bukan cerita panjang.",
+    "Matikan pengingat harian setelah kebiasaannya terbentuk."
+  ],
+  "handoff_flow": [
+    "inti: tujuan dan batas aman disetujui, lalu dilampirkan ke olahraga dan menu.",
+    "olahraga: jadwal latihan menjadi dasar kebutuhan makan di menu.",
+    "menu: jam makan dan belanja diteruskan ke kebiasaan.",
+    "kebiasaan: catatan harian dilampirkan ke evaluasi.",
+    "evaluasi: perubahan rencana dan kondisi tubuh dicatat kembali di inti."
+  ]
+}

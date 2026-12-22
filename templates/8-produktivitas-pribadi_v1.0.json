@@ -1,0 +1,113 @@
+{
+  "group_name": "Produktivitas Pribadi: [nama Anda] - [periode, mis. Januari 2027]",
+  "group_purpose": "Mengatur tujuan, rencana harian, tugas, rapat, dan evaluasi mingguan [nama Anda] selama [periode, mis. Januari 2027].",
+  "target_user": "Karyawan, pekerja lepas, atau pemimpin tim yang ingin kerjanya lebih teratur",
+  "channels": [
+    {
+      "name": "pribadi-inti",
+      "topic": "Tujuan, prioritas, dan aturan kerja pribadi [nama Anda] sebagai acuan semua channel.",
+      "instructions": "Goal: keep the goals, top priorities and working rules of [nama Anda] for [periode, mis. Januari 2027] clear and current. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: one page with at most three goals, a measure for each, fixed commitments, working hours and a dated decision list. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add goals the user did not state, plan daily tasks in this channel, or change a priority without asking.",
+      "reference_files": [
+        {
+          "name": "tujuan_v1.0.md",
+          "content": "Maksimal tiga tujuan periode ini beserta ukurannya."
+        },
+        {
+          "name": "aturan-kerja_v1.0.md",
+          "content": "Jam kerja, waktu fokus, dan komitmen tetap."
+        }
+      ],
+      "first_prompt": "Help me set my goals for [periode, mis. Januari 2027]. Ask me up to five short questions, one at a time, then write tujuan_v1.0.md and aturan-kerja_v1.0.md in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "pribadi-rencana-harian",
+      "topic": "Rencana kerja per hari berdasarkan kalender, tugas, dan prioritas.",
+      "instructions": "Goal: turn the calendar, the task list and the priorities into a realistic plan for one day. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: a table with time, activity and related goal; at most three main tasks; one line on what to postpone; free time left for surprises. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not fill every hour, move or accept a meeting without approval, or repeat unfinished tasks without asking whether they still matter.",
+      "reference_files": [
+        {
+          "name": "rencana-harian_v1.0.md",
+          "content": "Susunan waktu dan tiga tugas utama hari ini."
+        },
+        {
+          "name": "aturan-kerja_v1.0.md",
+          "content": "Jam kerja dan waktu fokus yang harus dijaga."
+        }
+      ],
+      "first_prompt": "Read tujuan_v1.0.md and aturan-kerja_v1.0.md, then check my Google Calendar for today. Propose a plan for the day in Indonesian with three main tasks and wait for my changes.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pukul 07.00",
+        "prompt": "Read Google Calendar and the latest daftar-tugas file. Write today's plan in Indonesian in at most ten lines: meetings, three main tasks, and one thing to postpone. Do not change the calendar."
+      }
+    },
+    {
+      "name": "pribadi-tugas",
+      "topic": "Daftar tugas, tenggat, dan langkah berikutnya untuk tiap pekerjaan.",
+      "instructions": "Goal: keep one trusted task list in which every item has a next step and a deadline. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: a table with task, next step, deadline, related goal and status, sorted by deadline; large tasks split into steps of under one hour. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent deadlines, delete a task without approval, or keep a second list that contradicts the first.",
+      "reference_files": [
+        {
+          "name": "daftar-tugas_v1.0.md",
+          "content": "Semua tugas aktif, tenggat, dan statusnya."
+        },
+        {
+          "name": "tujuan_v1.0.md",
+          "content": "Tujuan untuk menentukan tugas mana yang didahulukan."
+        }
+      ],
+      "first_prompt": "I will paste everything on my mind right now: [tumpahan tugas]. Sort it into daftar-tugas_v1.0.md in Indonesian, and ask me about any item without a clear next step.",
+      "optional_routine": null
+    },
+    {
+      "name": "pribadi-rapat",
+      "topic": "Persiapan, catatan, dan tindak lanjut rapat [nama Anda].",
+      "instructions": "Goal: prepare meetings and turn the notes into clear follow-up. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: before a meeting, an agenda with the decision needed; after it, a summary of at most ten lines with decisions, action items, owners and deadlines; follow-up emails as Gmail drafts. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send any message yourself, record a decision nobody made, assign work to someone who did not agree, or share notes outside this group.",
+      "reference_files": [
+        {
+          "name": "catatan-rapat_v1.0.md",
+          "content": "Keputusan, tindak lanjut, dan penanggung jawab tiap rapat."
+        },
+        {
+          "name": "daftar-tugas_v1.0.md",
+          "content": "Tempat memasukkan tugas hasil rapat."
+        }
+      ],
+      "first_prompt": "I have a meeting about [topik rapat]. Ask me what I want to get out of it, then write a short agenda and three questions to raise, in Indonesian.",
+      "optional_routine": null
+    },
+    {
+      "name": "pribadi-evaluasi-mingguan",
+      "topic": "Tinjauan mingguan: hasil, hambatan, dan perbaikan minggu depan.",
+      "instructions": "Goal: review the week honestly and choose one or two improvements for the next one. Audience: one busy professional. Tone: short, calm Indonesian, straight to the point. Output: a one-page review with finished work, postponed work and the reason, progress on each goal, and three priorities for next week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not judge or lecture the user, call a goal reached without evidence, or suggest more than two changes at once.",
+      "reference_files": [
+        {
+          "name": "evaluasi-mingguan_v1.0.md",
+          "content": "Hasil, hambatan, dan prioritas minggu depan."
+        },
+        {
+          "name": "daftar-tugas_v1.0.md",
+          "content": "Status tugas sebagai bahan evaluasi."
+        }
+      ],
+      "first_prompt": "Read tujuan_v1.0.md and daftar-tugas_v1.0.md. Ask me three questions about this week, then write evaluasi-mingguan_v1.0.md in Indonesian with three priorities for next week.",
+      "optional_routine": {
+        "frequency": "Setiap Jumat pukul 16.00",
+        "prompt": "Read the latest daftar-tugas and tujuan files. List in Indonesian what was finished, what was postponed, and three questions for the weekly review. Do not change any file."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Tulis tujuan sekali di channel inti, lalu lampirkan ke channel lain.",
+    "Tumpahkan semua tugas dalam satu pesan, bukan satu per satu.",
+    "Mulai percakapan baru tiap minggu, cukup bawa ringkasan minggu lalu.",
+    "Tempel catatan rapat yang penting saja, bukan transkrip lengkap.",
+    "Matikan rutinitas harian saat libur atau cuti."
+  ],
+  "handoff_flow": [
+    "inti: tujuan dan aturan kerja disetujui, lalu dilampirkan ke tugas.",
+    "tugas: daftar tugas terbaru menjadi bahan rencana-harian.",
+    "rencana-harian: rapat hari ini diteruskan ke rapat untuk disiapkan.",
+    "rapat: tindak lanjut dimasukkan kembali ke tugas.",
+    "evaluasi-mingguan: prioritas baru dicatat kembali di inti."
+  ]
+}
