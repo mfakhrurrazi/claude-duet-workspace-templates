@@ -1,0 +1,479 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
+<title>Template Grup Channel Claude Duet</title>
+<style>
+:root {
+  --latar: #e9edf2; --lembar: #ffffff; --tinta: #17202c; --redup: #566273; --garis: #cbd3dd;
+  --pulpen: #1d40b8; --pulpen-muda: #e6ebfb; --stabilo: #ffe96b; --di-stabilo: #2b2600; --beres: #17693f;
+  color-scheme: light dark;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --latar: #10151c; --lembar: #1a212b; --tinta: #e8ecf2; --redup: #a0abba; --garis: #354050;
+    --pulpen: #a3b8ff; --pulpen-muda: #263250; --stabilo: #5e5410; --di-stabilo: #fff3a8; --beres: #7fd6a5;
+  }
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0; background: var(--latar); color: var(--tinta);
+  font: 16px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+h1, h2, h3, p, ul, ol, fieldset { margin: 0; padding: 0; }
+fieldset { border: 0; min-width: 0; }
+button, input { font: inherit; color: inherit; }
+:focus-visible { outline: 3px solid var(--pulpen); outline-offset: 2px; }
+
+.halaman { max-width: 1160px; margin: 0 auto; padding: 20px 16px 96px; }
+.kepala { margin-bottom: 20px; }
+.kepala h1 { font-size: 1.125rem; }
+.kepala p { color: var(--redup); max-width: 62ch; }
+.panel { min-width: 0; }
+.panel h2, legend { font-size: 1rem; font-weight: 700; padding: 0; }
+
+.pilihan { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin: 8px 0 24px; }
+.pilihan label { position: relative; display: block; cursor: pointer; }
+.pilihan input { position: absolute; opacity: 0; inset: 0; width: 100%; height: 100%; margin: 0; cursor: pointer; }
+.pilihan span {
+  display: flex; align-items: center; min-height: 48px; height: 100%; padding: 6px 12px; line-height: 1.3;
+  background: var(--lembar); border: 1px solid var(--garis); border-radius: 6px;
+}
+.pilihan input:checked + span { border-color: var(--pulpen); box-shadow: inset 0 0 0 1px var(--pulpen); color: var(--pulpen); font-weight: 650; }
+.pilihan input:focus-visible + span { outline: 3px solid var(--pulpen); outline-offset: 2px; }
+
+.isian { margin: 4px 0 28px; }
+.isian label { display: block; margin-top: 14px; }
+.isian .petunjuk { color: var(--redup); font-size: .875rem; }
+.isian input {
+  display: block; width: 100%; min-height: 44px; padding: 6px 2px; border: 0; border-bottom: 2px solid var(--garis);
+  background: transparent; color: var(--pulpen); border-radius: 0;
+}
+.isian input:focus { outline: 0; border-bottom-color: var(--pulpen); background: var(--pulpen-muda); }
+.catatan { color: var(--redup); font-size: .875rem; }
+.polos { min-height: 44px; padding: 0; border: 0; background: none; color: var(--pulpen); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+
+.contoh { background: var(--stabilo); color: var(--di-stabilo); padding: 10px 14px; border-radius: 6px; margin-bottom: 16px; }
+.lembar { background: var(--lembar); border: 1px solid var(--garis); border-radius: 8px; margin-bottom: 12px; }
+.lembar > .isi { padding: 0 16px 8px; }
+.judul-grup .bidang:first-child .teks { font-size: clamp(1.375rem, 1.1rem + 1.6vw, 2rem); line-height: 1.25; font-weight: 700; text-wrap: balance; }
+.untuk { padding: 12px 0; border-top: 1px solid var(--garis); color: var(--redup); font-size: .9375rem; }
+
+summary { display: flex; align-items: center; gap: 12px; min-height: 56px; padding: 10px 16px; cursor: pointer; list-style: none; }
+summary::-webkit-details-marker { display: none; }
+summary::before { content: ""; flex: none; width: 8px; height: 8px; border: solid var(--redup); border-width: 0 2px 2px 0; transform: rotate(-45deg); }
+details[open] > summary::before { transform: rotate(45deg); }
+summary h3 { flex: 1; min-width: 0; font-size: 1.0625rem; overflow-wrap: anywhere; }
+.hitung { flex: none; color: var(--redup); font-size: .875rem; font-variant-numeric: tabular-nums; }
+.hitung.penuh { color: var(--beres); font-weight: 650; }
+
+.bidang { padding: 12px 0; border-top: 1px solid var(--garis); }
+.judul-grup .bidang:first-child { border-top: 0; }
+.bidang-atas { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.bidang h4 { margin: 0; font-size: .875rem; font-weight: 600; color: var(--redup); }
+.teks { white-space: pre-wrap; overflow-wrap: anywhere; max-width: 72ch; }
+.salin {
+  flex: none; min-width: 92px; min-height: 44px; padding: 6px 14px; cursor: pointer;
+  border: 1px solid var(--pulpen); border-radius: 6px; background: transparent; color: var(--pulpen); font-weight: 600;
+}
+@media (hover: hover) { .salin:hover { background: var(--pulpen-muda); } }
+.salin.sudah { border-color: transparent; color: var(--beres); }
+.kosong { background: var(--stabilo); color: var(--di-stabilo); border-radius: 3px; padding: 0 3px; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+.terisi { color: var(--pulpen); }
+
+.kabar {
+  position: fixed; left: 50%; bottom: 16px; transform: translateX(-50%); width: max-content; max-width: calc(100vw - 32px);
+  padding: 10px 16px; border-radius: 6px; background: var(--tinta); color: var(--lembar);
+}
+.kabar:empty { display: none; }
+
+@media (min-width: 900px) {
+  .halaman { padding: 32px 24px 96px; }
+  .kerja { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 32px; align-items: start; }
+  .samping { position: sticky; top: 16px; max-height: calc(100vh - 32px); overflow-y: auto; padding: 4px; }
+  .pilihan { grid-template-columns: 1fr; gap: 4px; }
+  .pilihan span { min-height: 40px; }
+}
+</style>
+</head>
+<body>
+<div class="halaman">
+  <header class="kepala">
+    <h1>Template Grup Channel Claude Duet</h1>
+    <p>Pilih template, isi bagian yang kosong, lalu salin tiap bagian ke Claude Duet.</p>
+  </header>
+  <div class="kerja">
+    <div class="samping">
+      <fieldset>
+        <legend>Pilih template</legend>
+        <div class="pilihan" id="pilihan"></div>
+      </fieldset>
+      <section class="panel isian" aria-labelledby="judul-isian">
+        <h2 id="judul-isian">Isi bagian kosong</h2>
+        <div id="isian"></div>
+        <button class="polos" id="kosongkan" type="button">Kosongkan isian template ini</button>
+        <p class="catatan">Isian hanya tersimpan di browser ini dan tidak dikirim ke mana pun.</p>
+      </section>
+    </div>
+    <main class="panel" id="hasil"></main>
+  </div>
+</div>
+<div class="kabar" id="kabar" role="status"></div>
+
+<!-- Diisi oleh gabung-template.mjs. Jangan diubah dengan tangan. -->
+<script type="application/json" id="data-template">[
+ {
+  "id": "proyek-klien",
+  "judul": "Proyek Klien",
+  "contoh": true,
+  "data": {
+   "group_name": "[nama klien] - [judul training]",
+   "group_purpose": "Mengelola satu proyek training perusahaan dari brief sampai laporan akhir di satu grup channel.",
+   "target_user": "Penyelenggara training korporat",
+   "channels": [
+    {
+     "name": "[nama-klien]-inti",
+     "topic": "Brief klien, kontak, dan semua keputusan proyek [judul training].",
+     "instructions": "Tujuan: menjadi pusat brief, kontak, dan keputusan untuk training [judul training] bagi [nama klien]. Audiens: tim penyelenggara. Gaya: Indonesia formal korporat, ringkas, langsung ke pokok. Format keluaran: catatan keputusan berisi tanggal, isi keputusan, penanggung jawab, dan tenggat; brief disimpan sebagai satu dokumen. Aturan versi: setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya brief v1.0 dan catatan 1.0. Jangan mengarang data klien; tandai yang belum ada sebagai \"perlu konfirmasi\". Jangan membagikan data klien ke luar grup. Jangan mengirim email langsung ke klien; selalu buat draft lebih dulu. Baca file rujukan sebelum menjawab, dan jangan mengulang isinya.",
+     "reference_files": [
+      {
+       "name": "brief-klien_v1.0.md",
+       "content": "Tujuan training, profil peserta, jumlah peserta, tanggal, lokasi, dan batas anggaran dari klien."
+      },
+      {
+       "name": "kontak-klien_v1.0.md",
+       "content": "Nama, jabatan, dan peran setiap kontak klien beserta jalur komunikasinya."
+      },
+      {
+       "name": "keputusan_v1.0.md",
+       "content": "Daftar keputusan proyek: tanggal, isi, penanggung jawab, tenggat."
+      }
+     ],
+     "first_prompt": "Read brief-klien_v1.0.md. Summarize the [judul training] project for [nama klien] in at most 10 bullet points, list every missing item as \"perlu konfirmasi\", and propose the 5 decisions we must make first. Answer in formal Indonesian.",
+     "optional_routine": {
+      "frequency": "mingguan, Senin pagi",
+      "prompt": "Summarize last week's decisions and this week's deadlines in at most 8 lines, in Indonesian."
+     }
+    },
+    {
+     "name": "[nama-klien]-proposal",
+     "topic": "TOR, RAB, dan surat penawaran untuk [nama klien].",
+     "instructions": "Tujuan: menyusun TOR, RAB, dan penawaran training [judul training] sampai disetujui [nama klien]. Audiens: HRD dan pengambil keputusan di pihak klien. Gaya: Indonesia formal korporat, meyakinkan tanpa berlebihan. Format keluaran: naskah proposal dengan latar belakang, tujuan, metode, jadwal, RAB dalam tabel, dan syarat pembayaran. Aturan versi: proposal dan catatan perubahannya memakai nomor versi yang sama, misalnya v1.0 dan catatan 1.0. Jangan mengarang harga, pengalaman, atau testimoni; pakai angka dari file rujukan. Jangan membuat ulang PDF kecuali diminta; revisi cukup naskah dan catatan versi. Email penawaran ke klien wajib berupa draft.",
+     "reference_files": [
+      {
+       "name": "daftar-harga_v1.0.md",
+       "content": "Harga per hari, biaya trainer, modul, dan biaya lain yang boleh dipakai di RAB."
+      },
+      {
+       "name": "profil-penyelenggara_v1.0.md",
+       "content": "Profil resmi penyelenggara dan trainer untuk dilampirkan di proposal."
+      }
+     ],
+     "first_prompt": "Using the brief and daftar-harga_v1.0.md, draft proposal v1.0 for [judul training] at [nama klien] for [jumlah peserta] participants: TOR first, then the RAB as a table. Do not invent prices; mark gaps as \"perlu konfirmasi\". Write in formal Indonesian. Text only, no PDF yet.",
+     "optional_routine": null
+    },
+    {
+     "name": "[nama-klien]-materi",
+     "topic": "Silabus, slide, modul, dan studi kasus sesuai bidang klien.",
+     "instructions": "Tujuan: menyiapkan silabus, slide, modul, dan studi kasus training [judul training] yang sesuai pekerjaan peserta dari [nama klien]. Audiens: karyawan klien dengan kemampuan awal yang beragam. Gaya: Indonesia formal tetapi mudah diikuti, dengan contoh dari pekerjaan sehari-hari. Format keluaran: silabus dalam tabel per sesi, slide satu gagasan per halaman, modul dengan langkah dan latihan. Aturan versi: setiap materi dan catatannya memakai nomor versi yang sama. Kerjakan silabus sampai disetujui sebelum membuat slide. Jangan memakai data rahasia klien di studi kasus; samarkan nama dan angka. Jangan membuat ulang seluruh deck untuk revisi kecil; ubah halaman yang disebut saja.",
+     "reference_files": [
+      {
+       "name": "silabus_v1.0.md",
+       "content": "Tujuan belajar, sesi, durasi, dan metode yang sudah disetujui klien."
+      },
+      {
+       "name": "gaya-slide_v1.0.md",
+       "content": "Aturan warna, huruf, dan susunan slide."
+      }
+     ],
+     "first_prompt": "Draft silabus v1.0 for [judul training]: a table with session, learning goal, duration, method, and exercise, tailored to participants from [nama klien]. Then propose 2 anonymized case studies. Write in formal Indonesian. Do not create slides until the syllabus is approved.",
+     "optional_routine": null
+    },
+    {
+     "name": "[nama-klien]-jadwal",
+     "topic": "Rundown, logistik, dan daftar peserta training.",
+     "instructions": "Tujuan: mengatur rundown, logistik, dan peserta training [judul training] pada [tanggal pelaksanaan]. Audiens: panitia, trainer, dan narahubung dari [nama klien]. Gaya: Indonesia formal, singkat, mudah dipindai dari ponsel. Format keluaran: rundown dalam tabel berisi jam, kegiatan, penanggung jawab, dan kebutuhan; logistik dalam daftar centang. Aturan versi: rundown dan catatannya memakai nomor versi yang sama, dan sebutkan apa yang berubah. Jangan mengubah tanggal atau lokasi tanpa keputusan di channel inti. Jangan membagikan data pribadi peserta. Undangan kalender dan email ke peserta disiapkan sebagai draft, lalu dikirim setelah disetujui.",
+     "reference_files": [
+      {
+       "name": "rundown_v1.0.md",
+       "content": "Jam, kegiatan, penanggung jawab, dan kebutuhan tiap sesi."
+      },
+      {
+       "name": "logistik_v1.0.md",
+       "content": "Daftar ruang, alat, konsumsi, cetakan, dan status masing-masing."
+      }
+     ],
+     "first_prompt": "Create rundown v1.0 for [judul training] on [tanggal pelaksanaan] with [jumlah peserta] participants, based on the approved syllabus. Use a table (time, activity, owner, needs), then add a logistics checklist with deadlines. Write in formal Indonesian.",
+     "optional_routine": {
+      "frequency": "harian, 7 hari sebelum pelaksanaan",
+      "prompt": "List unfinished logistics items and their owners, in Indonesian."
+     }
+    },
+    {
+     "name": "[nama-klien]-laporan",
+     "topic": "Evaluasi, absensi, laporan akhir, dan sertifikat peserta.",
+     "instructions": "Tujuan: menyusun evaluasi, rekap absensi, laporan akhir, dan data sertifikat training [judul training] untuk [nama klien]. Audiens: HRD dan pimpinan klien. Gaya: Indonesia formal korporat, berbasis data, dengan kesimpulan di awal. Format keluaran: laporan berisi ringkasan, pelaksanaan, hasil evaluasi dalam tabel, saran, dan lampiran. Aturan versi: laporan dan catatannya memakai nomor versi yang sama, misalnya v1.0 dan catatan 1.0. Jangan mengarang nilai, kehadiran, atau kutipan peserta; semua angka harus berasal dari file rujukan. Jangan menampilkan nilai perorangan kecuali diminta klien. Laporan dikirim ke klien lewat draft email.",
+     "reference_files": [
+      {
+       "name": "absensi_v1.0.md",
+       "content": "Nama peserta dan kehadiran tiap sesi."
+      },
+      {
+       "name": "hasil-evaluasi_v1.0.md",
+       "content": "Rekap jawaban kuesioner dan nilai tes awal serta tes akhir."
+      }
+     ],
+     "first_prompt": "Using absensi_v1.0.md and hasil-evaluasi_v1.0.md, draft laporan akhir v1.0 of [judul training] for [nama klien]: a half-page summary first, then attendance, evaluation tables, and 3 recommendations. Use only numbers from the files. Write in formal Indonesian.",
+     "optional_routine": null
+    }
+   ],
+   "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya proposal v1.0 dan catatan 1.0.",
+   "token_saving_tips": [
+    "Selesaikan brief di channel inti sebelum membuka channel lain, supaya proposal dan materi tidak ditulis ulang.",
+    "Setujui silabus dalam bentuk teks sebelum meminta slide.",
+    "Minta revisi per bagian, misalnya \"ubah RAB baris 3\", bukan seluruh proposal.",
+    "Buat PDF sekali saja, setelah naskah disetujui klien.",
+    "Simpan profil dan daftar harga di file rujukan agar tidak ditempel ulang di setiap obrolan."
+   ],
+   "handoff_flow": [
+    "[nama-klien]-inti: brief dan keputusan disetujui",
+    "[nama-klien]-proposal: TOR dan RAB disetujui klien",
+    "[nama-klien]-materi: silabus, lalu slide dan modul",
+    "[nama-klien]-jadwal: rundown, logistik, dan peserta",
+    "[nama-klien]-laporan: evaluasi dan laporan akhir, lalu kembali ke inti untuk arsip"
+   ]
+  }
+ }
+]</script>
+
+<script>
+"use strict";
+const TEMPLATE = JSON.parse(document.getElementById("data-template").textContent);
+const KUNCI = "template-duet";
+const $ = (id) => document.getElementById(id);
+
+// --- Simpanan di browser ---
+let simpanan = { aktif: null, isian: {}, salinan: {} };
+try { simpanan = Object.assign(simpanan, JSON.parse(localStorage.getItem(KUNCI))); } catch {}
+function simpan() {
+  try { localStorage.setItem(KUNCI, JSON.stringify(simpanan)); } catch {}
+}
+
+// --- Bagian kosong, misalnya [nama klien] ---
+const POLA = /\[(\p{L}[^\[\]\n]{1,98})\](?!\()/gu;
+const idIsian = (nama) => nama.toLowerCase().replace(/[-_\s]+/g, " ").trim();
+const jadiSlug = (nilai) => nilai.normalize("NFKD").replace(/\p{M}/gu, "").toLowerCase()
+  .replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-+|-+$/g, "");
+
+function kumpulkanIsian(template) {
+  const hasil = new Map();
+  (function telusuri(nilai) {
+    if (typeof nilai === "string") {
+      for (const [, nama] of nilai.matchAll(POLA)) {
+        // Bentuk berspasi lebih enak dibaca daripada bentuk nama channel, jadi dipakai sebagai label.
+        const id = idIsian(nama);
+        if (!hasil.has(id) || /\s/.test(nama) && !/\s/.test(hasil.get(id))) hasil.set(id, nama);
+      }
+    } else if (nilai && typeof nilai === "object") Object.values(nilai).forEach(telusuri);
+  })(template);
+  return hasil;
+}
+
+// Memecah teks menjadi potongan { teks, jenis }. Isian yang menempel pada tanda hubung,
+// seperti [nama klien]-inti, ditulis dalam bentuk nama channel: pt-maju-inti.
+function potong(teks, nilaiIsian) {
+  const potongan = [];
+  let akhir = 0;
+  for (const cocok of teks.matchAll(POLA)) {
+    const sebelum = teks[cocok.index - 1] || "", sesudah = teks[cocok.index + cocok[0].length] || "";
+    let nilai = (nilaiIsian[idIsian(cocok[1])] || "").trim();
+    if (nilai && (/[-_#]/.test(sebelum) || /[-_]/.test(sesudah))) nilai = jadiSlug(nilai);
+    potongan.push({ teks: teks.slice(akhir, cocok.index) });
+    potongan.push(nilai ? { teks: nilai, jenis: "terisi" } : { teks: cocok[0], jenis: "kosong" });
+    akhir = cocok.index + cocok[0].length;
+  }
+  potongan.push({ teks: teks.slice(akhir) });
+  return potongan;
+}
+
+// --- Pembuat elemen; semua teks lewat textContent ---
+function el(tag, kelas, teks) {
+  const e = document.createElement(tag);
+  if (kelas) e.className = kelas;
+  if (teks !== undefined) e.textContent = teks;
+  return e;
+}
+
+let aktif, bidang = [], kelompok = [];
+
+function buatBidang(id, label, teks, milik) {
+  const kotak = el("div", "bidang"), atas = el("div", "bidang-atas");
+  const tombol = el("button", "salin"), isi = el("div", "teks");
+  tombol.type = "button";
+  atas.append(el("h4", "", label), tombol);
+  kotak.append(atas, isi);
+  const b = { id, label, sumber: teks, isi, tombol, milik };
+  tombol.addEventListener("click", () => salin(b));
+  bidang.push(b);
+  return kotak;
+}
+
+function buatLembar(judul, terbuka) {
+  const lembar = el("details", "lembar"), ringkas = el("summary");
+  const nama = el("h3"), hitung = el("span", "hitung"), isi = el("div", "isi");
+  lembar.open = terbuka;
+  ringkas.append(nama, hitung);
+  lembar.append(ringkas, isi);
+  const k = { nama, hitung, judul };
+  kelompok.push(k);
+  return { lembar, isi, k };
+}
+
+const daftar = (nilai) => (Array.isArray(nilai) ? nilai : [nilai]).filter(Boolean);
+
+function tampilkan(template) {
+  aktif = template;
+  simpanan.aktif = template.id;
+  simpan();
+  bidang = [];
+  kelompok = [];
+  const t = template.data, hasil = $("hasil");
+  hasil.replaceChildren();
+  if (template.contoh) hasil.append(el("p", "contoh", "Ini contoh untuk mencoba halaman, belum template final."));
+
+  const grup = el("section", "lembar judul-grup"), isiGrup = el("div", "isi");
+  isiGrup.append(buatBidang("grup", "Nama grup", t.group_name), buatBidang("tujuan", "Tujuan grup", t.group_purpose));
+  isiGrup.append(el("p", "untuk", "Untuk: " + t.target_user));
+  grup.append(isiGrup);
+  hasil.append(grup);
+
+  t.channels.forEach((c, i) => {
+    const { lembar, isi, k } = buatLembar(c.name, i === 0);
+    const tambah = (kunci, label, teks) => teks && isi.append(buatBidang(`${i}.${kunci}`, label, teks, k));
+    tambah("nama", "Nama channel", c.name);
+    tambah("topik", "Topik", c.topic);
+    tambah("instruksi", "Instruksi", c.instructions);
+    tambah("file", "File rujukan", daftar(c.reference_files).map((f) => `- ${f.name}: ${f.content}`).join("\n"));
+    tambah("prompt", "Prompt pertama", c.first_prompt);
+    const r = c.optional_routine;
+    if (r) tambah("rutin", `Rutinitas opsional (${r.frequency})`, r.prompt);
+    hasil.append(lembar);
+  });
+
+  const { lembar, isi, k } = buatLembar("Aturan dan alur grup", false);
+  isi.append(
+    buatBidang("versi", "Aturan versi", t.version_rule, k),
+    buatBidang("alur", "Alur kerja antar-channel", daftar(t.handoff_flow).map((a, i) => `${i + 1}. ${a}`).join("\n"), k),
+    buatBidang("hemat", "Tips hemat token", daftar(t.token_saving_tips).map((a) => `- ${a}`).join("\n"), k),
+  );
+  hasil.append(lembar);
+
+  tampilkanIsian();
+  segarkan();
+}
+
+function tampilkanIsian() {
+  const nilai = simpanan.isian[aktif.id] ||= {};
+  const wadah = $("isian");
+  wadah.replaceChildren();
+  const semua = kumpulkanIsian(aktif.data);
+  for (const [id, nama] of semua) {
+    // "judul produk, mis. X" menjadi label "Judul produk" dan petunjuk "mis. X".
+    const [, pokok, petunjuk] = nama.match(/^(.*?)(?:,\s*(mis\..*|misalnya.*|contoh.*))?$/i);
+    const label = el("label"), masukan = el("input");
+    label.append(el("span", "", pokok[0].toUpperCase() + pokok.slice(1)));
+    if (petunjuk) label.append(el("span", "petunjuk", ` (${petunjuk})`));
+    masukan.type = "text";
+    masukan.autocomplete = "off";
+    masukan.value = nilai[id] || "";
+    masukan.addEventListener("input", () => { nilai[id] = masukan.value; simpan(); segarkan(); });
+    label.append(masukan);
+    wadah.append(label);
+  }
+  if (!semua.size) wadah.append(el("p", "catatan", "Template ini tidak punya bagian kosong. Langsung salin."));
+  $("kosongkan").hidden = !semua.size;
+}
+
+function segarkan() {
+  const nilai = simpanan.isian[aktif.id], salinan = simpanan.salinan[aktif.id] ||= {};
+  const pasang = (wadah, potongan) => wadah.replaceChildren(...potongan.map((p) => p.jenis ? el("span", p.jenis, p.teks) : p.teks));
+  for (const k of kelompok) { k.jumlah = k.sudah = 0; pasang(k.nama, potong(k.judul, nilai)); }
+  for (const b of bidang) {
+    const potongan = potong(b.sumber, nilai);
+    b.hasil = potongan.map((p) => p.teks).join("");
+    b.kosong = [...new Set(potongan.filter((p) => p.jenis === "kosong").map((p) => p.teks))];
+    pasang(b.isi, potongan);
+    // Tanda "Tersalin" gugur sendiri bila isian berubah setelah disalin.
+    const sudah = salinan[b.id] === b.hasil;
+    b.tombol.textContent = sudah ? "Tersalin" : "Salin";
+    b.tombol.classList.toggle("sudah", sudah);
+    b.tombol.setAttribute("aria-label", `${sudah ? "Tersalin, salin lagi" : "Salin"}: ${b.label}`);
+    if (b.milik) { b.milik.jumlah++; b.milik.sudah += sudah; }
+  }
+  for (const k of kelompok) {
+    k.hitung.textContent = `${k.sudah} dari ${k.jumlah} tersalin`;
+    k.hitung.classList.toggle("penuh", k.sudah === k.jumlah);
+  }
+}
+
+// --- Salin ---
+async function keClipboard(teks) {
+  try { await navigator.clipboard.writeText(teks); return true; } catch {}
+  // Cadangan untuk browser lama dan halaman yang dibuka tanpa https.
+  const kotak = el("textarea");
+  kotak.value = teks;
+  kotak.readOnly = true;
+  kotak.style.cssText = "position:fixed;top:0;left:0;opacity:0";
+  document.body.append(kotak);
+  kotak.select();
+  let berhasil = false;
+  try { berhasil = document.execCommand("copy"); } catch {}
+  kotak.remove();
+  return berhasil;
+}
+
+async function salin(b) {
+  const untuk = aktif.id, teks = b.hasil;
+  if (!await keClipboard(teks)) {
+    getSelection().selectAllChildren(b.isi);
+    return beriKabar("Browser menolak menyalin. Teksnya sudah dipilih, salin lewat menu browser.");
+  }
+  b.tombol.focus();
+  simpanan.salinan[untuk][b.id] = teks;
+  simpan();
+  segarkan();
+  beriKabar(b.kosong.length ? `${b.label} tersalin, tetapi ${b.kosong.join(", ")} belum diisi.` : `${b.label} tersalin.`);
+}
+
+let jeda;
+function beriKabar(teks) {
+  $("kabar").textContent = teks;
+  clearTimeout(jeda);
+  jeda = setTimeout(() => { $("kabar").textContent = ""; }, 5000);
+}
+
+$("kosongkan").addEventListener("click", () => {
+  simpanan.isian[aktif.id] = {};
+  simpanan.salinan[aktif.id] = {};
+  simpan();
+  tampilkanIsian();
+  segarkan();
+  beriKabar("Isian template ini sudah dikosongkan.");
+});
+
+for (const t of TEMPLATE) {
+  const label = el("label"), pilih = el("input");
+  pilih.type = "radio";
+  pilih.name = "template";
+  pilih.addEventListener("change", () => tampilkan(t));
+  t.pilih = pilih;
+  label.append(pilih, el("span", "", t.contoh ? `${t.judul} (contoh)` : t.judul));
+  $("pilihan").append(label);
+}
+const awal = TEMPLATE.find((t) => t.id === simpanan.aktif) || TEMPLATE[0];
+if (awal) { awal.pilih.checked = true; tampilkan(awal); }
+</script>
+</body>
+</html>
