@@ -6,13 +6,16 @@ Twenty Claude Duet channel-group templates by AiCI, in Indonesian, English and C
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). The numbering and structure are the same.
 
+![Page for choosing, filling in and copying a template](docs/halaman-laptop-en.png)
+
 ## How to use
 
-1. Open a template from the list below.
-2. Replace the blanks, for example `[client name]`, with your own details.
-3. Create the channels in Claude Duet, then copy the topic, instructions and first prompt into each one.
+1. Open [index.html](index.html), then press the download button (Download raw file).
+2. Open that file in a browser on your laptop or phone. No internet connection is needed.
+3. Choose English at the top, choose a template, then fill in the blanks, for example `[client name]`.
+4. Press Copy on each part, then paste it into Claude Duet.
 
-The copy page [index.html](index.html) contains the Indonesian version only for now.
+Your entries are stored only in the browser you use, separately for each language.
 
 ## Templates
 

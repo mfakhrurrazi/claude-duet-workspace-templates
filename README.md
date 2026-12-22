@@ -12,12 +12,10 @@ Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](t
 
 1. Buka [index.html](index.html), lalu tekan tombol unduh (Download raw file).
 2. Buka file itu di browser laptop atau ponsel. Tidak perlu internet.
-3. Pilih template dan isi bagian kosong, misalnya `[nama klien]`.
+3. Pilih bahasa di bagian atas, pilih template, lalu isi bagian kosong, misalnya `[nama klien]`.
 4. Tekan Salin di tiap bagian, lalu tempel ke Claude Duet.
 
-Halaman ini baru memuat versi Indonesia. Untuk versi Inggris dan Cina, salin langsung dari file di foldernya.
-
-Isian Anda hanya tersimpan di browser yang dipakai.
+Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 
 ## Daftar template
 

@@ -6,13 +6,16 @@ AiCI 制作的二十个 Claude Duet 频道组模板，提供印尼语、英语�
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。三个版本的编号和结构相同。
 
+![用于选择、填写和复制模板的页面](docs/halaman-laptop-cn.png)
+
 ## 使用方法
 
-1. 从下方列表打开一个模板。
-2. 把空白处（例如 `[客户名称]`）替换为您自己的信息。
-3. 在 Claude Duet 中创建频道，然后把主题、指令和首条提示词复制到各个频道。
+1. 打开 [index.html](index.html)，然后点击下载按钮（Download raw file）。
+2. 在电脑或手机的浏览器中打开该文件，无需联网。
+3. 在页面顶部选择简体中文，选择模板，然后填写空白处，例如 `[客户名称]`。
+4. 在各部分点击“复制”，然后粘贴到 Claude Duet。
 
-复制页面 [index.html](index.html) 目前只包含印尼语版本。
+填写内容只保存在您使用的浏览器中，并按语言分别保存。
 
 ## 模板列表
 
