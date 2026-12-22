@@ -90,7 +90,7 @@ Nama channel di Duet diberi awalan sesuai templatenya, misalnya `klien-inti` dan
 
 - Template ini versi 1.0 dan belum diuji di Claude Duet. Periksa hasilnya sebelum dipakai untuk pekerjaan penting.
 - File rujukan baru berupa nama dan keterangan satu baris. Isinya Anda buat sendiri.
-- Instruksi dan prompt ditulis dalam bahasa Inggris di semua versi. Bagian lainnya mengikuti bahasa foldernya, tetapi nama channel dan nama file di versi Cina memakai bahasa Inggris.
+- Instruksi dan prompt ditulis dalam bahasa Inggris di semua versi. Bagian lainnya mengikuti bahasa foldernya, tetapi nama channel dan nama file rujukan di versi Cina memakai bahasa Inggris.
 - Versi Inggris dan Cina belum diperiksa penutur asli.
 
 ## Mengubah template

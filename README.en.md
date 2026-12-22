@@ -92,4 +92,3 @@ Channel names in Duet start with the template's prefix, for example `client-core
 - The English version is a translation from Indonesian and has not been reviewed by a native speaker.
 - Reference files are only names with a one-line description. You write their contents yourself.
 - Some templates mention services such as Lynk.id, Gmail and Instagram. Replace them if you use others.
-- The notes in the `notes` folder are in Indonesian.

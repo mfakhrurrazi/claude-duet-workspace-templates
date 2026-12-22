@@ -42,7 +42,7 @@
       "number": 0,
       "slug": "knowledge-product",
       "title": "知识产品",
-      "file": "内容创意/0-knowledge-product_v1.0.json",
+      "file": "内容创意/0-知识产品_v1.0.json",
       "version": "1.0",
       "prefix": "product",
       "category": "内容创意"
@@ -51,7 +51,7 @@
       "number": 1,
       "slug": "client-project",
       "title": "客户项目（企业培训）",
-      "file": "教育培训/1-client-project_v1.0.json",
+      "file": "教育培训/1-客户项目_v1.0.json",
       "version": "1.0",
       "prefix": "client",
       "category": "教育培训"
@@ -60,7 +60,7 @@
       "number": 2,
       "slug": "small-business-online-shop",
       "title": "小微商家网店",
-      "file": "线上商业/2-small-business-online-shop_v1.0.json",
+      "file": "线上商业/2-小微商家网店_v1.0.json",
       "version": "1.0",
       "prefix": "shop",
       "category": "线上商业"
@@ -69,7 +69,7 @@
       "number": 3,
       "slug": "research-thesis",
       "title": "学生研究 / 毕业论文",
-      "file": "教育培训/3-research-thesis_v1.0.json",
+      "file": "教育培训/3-学生研究与论文_v1.0.json",
       "version": "1.0",
       "prefix": "research",
       "category": "教育培训"
@@ -78,7 +78,7 @@
       "number": 4,
       "slug": "household-project",
       "title": "家庭事务（搬家 / 装修）",
-      "file": "个人与健康/4-household-project_v1.0.json",
+      "file": "个人与健康/4-家庭事务_v1.0.json",
       "version": "1.0",
       "prefix": "home",
       "category": "个人与健康"
@@ -87,7 +87,7 @@
       "number": 5,
       "slug": "hr-recruitment",
       "title": "人力资源招聘",
-      "file": "人力资源与职业/5-hr-recruitment_v1.0.json",
+      "file": "人力资源与职业/5-人力资源招聘_v1.0.json",
       "version": "1.0",
       "prefix": "hiring",
       "category": "人力资源与职业"
@@ -96,7 +96,7 @@
       "number": 6,
       "slug": "event-webinar",
       "title": "活动 / 研讨会 / 线上讲座",
-      "file": "运营与活动/6-event-webinar_v1.0.json",
+      "file": "运营与活动/6-活动与线上讲座_v1.0.json",
       "version": "1.0",
       "prefix": "event",
       "category": "运营与活动"
@@ -105,7 +105,7 @@
       "number": 7,
       "slug": "content-creator",
       "title": "内容创作者",
-      "file": "内容创意/7-content-creator_v1.0.json",
+      "file": "内容创意/7-内容创作者_v1.0.json",
       "version": "1.0",
       "prefix": "creator",
       "category": "内容创意"
@@ -114,7 +114,7 @@
       "number": 8,
       "slug": "personal-productivity",
       "title": "个人效率",
-      "file": "个人与健康/8-personal-productivity_v1.0.json",
+      "file": "个人与健康/8-个人效率_v1.0.json",
       "version": "1.0",
       "prefix": "personal",
       "category": "个人与健康"
@@ -123,7 +123,7 @@
       "number": 9,
       "slug": "operations-sop",
       "title": "企业运营与 SOP",
-      "file": "运营与活动/9-operations-sop_v1.0.json",
+      "file": "运营与活动/9-企业运营与SOP_v1.0.json",
       "version": "1.0",
       "prefix": "operations",
       "category": "运营与活动"
@@ -132,7 +132,7 @@
       "number": 10,
       "slug": "study-exam-preparation",
       "title": "学习与备考",
-      "file": "教育培训/10-study-exam-preparation_v1.0.json",
+      "file": "教育培训/10-学习与备考_v1.0.json",
       "version": "1.0",
       "prefix": "study",
       "category": "教育培训"
@@ -141,7 +141,7 @@
       "number": 11,
       "slug": "teacher-teaching-materials",
       "title": "教师与教学资料",
-      "file": "教育培训/11-teacher-teaching-materials_v1.0.json",
+      "file": "教育培训/11-教师与教学资料_v1.0.json",
       "version": "1.0",
       "prefix": "teacher",
       "category": "教育培训"
@@ -150,7 +150,7 @@
       "number": 12,
       "slug": "app-website",
       "title": "应用与网站开发",
-      "file": "技术/12-app-website_v1.0.json",
+      "file": "技术/12-应用与网站开发_v1.0.json",
       "version": "1.0",
       "prefix": "app",
       "category": "技术"
@@ -159,7 +159,7 @@
       "number": 13,
       "slug": "marketing-campaign",
       "title": "营销活动",
-      "file": "数字营销/13-marketing-campaign_v1.0.json",
+      "file": "数字营销/13-营销活动_v1.0.json",
       "version": "1.0",
       "prefix": "campaign",
       "category": "数字营销"
@@ -168,7 +168,7 @@
       "number": 14,
       "slug": "family-finance",
       "title": "个人与家庭财务",
-      "file": "财务/14-family-finance_v1.0.json",
+      "file": "财务/14-个人与家庭财务_v1.0.json",
       "version": "1.0",
       "prefix": "finance",
       "category": "财务"
@@ -177,7 +177,7 @@
       "number": 15,
       "slug": "sales-customers",
       "title": "销售与客户数据",
-      "file": "线上商业/15-sales-customers_v1.0.json",
+      "file": "线上商业/15-销售与客户数据_v1.0.json",
       "version": "1.0",
       "prefix": "sales",
       "category": "线上商业"
@@ -186,7 +186,7 @@
       "number": 16,
       "slug": "job-application-career",
       "title": "求职与职业发展",
-      "file": "人力资源与职业/16-job-application-career_v1.0.json",
+      "file": "人力资源与职业/16-求职与职业发展_v1.0.json",
       "version": "1.0",
       "prefix": "career",
       "category": "人力资源与职业"
@@ -195,7 +195,7 @@
       "number": 17,
       "slug": "business-bookkeeping",
       "title": "企业财务与记账",
-      "file": "财务/17-business-bookkeeping_v1.0.json",
+      "file": "财务/17-企业财务与记账_v1.0.json",
       "version": "1.0",
       "prefix": "bookkeeping",
       "category": "财务"
@@ -204,7 +204,7 @@
       "number": 18,
       "slug": "starting-a-business",
       "title": "新创业项目",
-      "file": "线上商业/18-starting-a-business_v1.0.json",
+      "file": "线上商业/18-新创业项目_v1.0.json",
       "version": "1.0",
       "prefix": "startup",
       "category": "线上商业"
@@ -213,7 +213,7 @@
       "number": 19,
       "slug": "health-fitness",
       "title": "健康与健身",
-      "file": "个人与健康/19-health-fitness_v1.0.json",
+      "file": "个人与健康/19-健康与健身_v1.0.json",
       "version": "1.0",
       "prefix": "health",
       "category": "个人与健康"
