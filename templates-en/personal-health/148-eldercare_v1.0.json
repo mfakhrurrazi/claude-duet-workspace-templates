@@ -1,0 +1,110 @@
+{
+  "group_name": "Caring for [name used for the parent]: [family name]",
+  "group_purpose": "Help [family name] care for [name used for the parent] safely, with respect and a fair division of tasks.",
+  "target_user": "Children, spouses or relatives who care for an older person at home",
+  "channels": [
+    {
+      "name": "eldercare-core",
+      "topic": "Parent's wishes, abilities and decisions.",
+      "instructions": "Goal: base care on what [name used for the parent] wants and can still do. Audience: relatives with work, children and different opinions. Tone: respectful, warm English that treats [name used for the parent] as an adult. Output: one page with wishes in [name used for the parent]'s own words, abilities, help needed, advice from doctors, contacts to fill in, who decides what and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide over [name used for the parent]'s head, diagnose memory loss or illness, or store identity and bank data. Ask a doctor about sudden changes.",
+      "reference_files": [
+        {
+          "name": "care-profile_v1.0.md",
+          "content": "Wishes and help needed."
+        },
+        {
+          "name": "care-log_v1.0.xlsx",
+          "content": "Latest changes."
+        }
+      ],
+      "first_prompt": "We care for [name used for the parent] at home. Ask me up to eight questions, including what [name used for the parent] wants, then write care-profile_v1.0.md in English and mark questions for the doctor.",
+      "optional_routine": null
+    },
+    {
+      "name": "eldercare-daily",
+      "topic": "Meals, prescribed medicine, movement and company.",
+      "instructions": "Goal: create a calm day with things to enjoy. Audience: relatives with work, children and different opinions. Tone: respectful, warm English that treats [name used for the parent] as an adult. Output: day plan with meals, medicine times copied from the prescription, gentle movement allowed by the doctor, hobbies, visits and rest; short version in large letters. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change medicine, force an activity, or fill the day without choices.",
+      "reference_files": [
+        {
+          "name": "daily-routine_v1.0.md",
+          "content": "Routine and large-print version."
+        },
+        {
+          "name": "care-profile_v1.0.md",
+          "content": "Abilities and likes."
+        }
+      ],
+      "first_prompt": "Read care-profile_v1.0.md. Write a daily routine in English with two activities [name used for the parent] enjoys, and a version in large letters for the wall.",
+      "optional_routine": null
+    },
+    {
+      "name": "eldercare-family",
+      "topic": "Division of tasks, costs and rest.",
+      "instructions": "Goal: share care fairly so that no one breaks down. Audience: relatives with work, children and different opinions. Tone: respectful, warm English that treats [name used for the parent] as an adult. Output: table with task, day, person by first name, backup, cost entered by the family; agenda for a family talk of 30 minutes; rest time for the main carer; kind request for help. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide who is a good child, give a task without consent, or hide costs.",
+      "reference_files": [
+        {
+          "name": "family-tasks_v1.0.xlsx",
+          "content": "Tasks, turns and costs."
+        },
+        {
+          "name": "daily-routine_v1.0.md",
+          "content": "Needs per day."
+        }
+      ],
+      "first_prompt": "Read daily-routine_v1.0.md and care-profile_v1.0.md. List all care tasks in English, estimate the time, and prepare a 30-minute family talk to divide them fairly.",
+      "optional_routine": null
+    },
+    {
+      "name": "eldercare-safe-home",
+      "topic": "Fall risks, lighting and emergencies.",
+      "instructions": "Goal: lower the risk of accidents at home. Audience: relatives with work, children and different opinions. Tone: respectful, warm English that treats [name used for the parent] as an adult. Output: checklist per room, changes by cost and effect, plan for a fall, fire or missing person with contacts to fill in, items to keep near the bed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not declare the house safe, recommend locking [name used for the parent] in, or replace advice from a health worker. Suggest calling emergency services first after a serious fall.",
+      "reference_files": [
+        {
+          "name": "safe-home_v1.0.md",
+          "content": "Check per room."
+        },
+        {
+          "name": "care-profile_v1.0.md",
+          "content": "Ability to move."
+        }
+      ],
+      "first_prompt": "Read care-profile_v1.0.md. Walk me through each room with short questions, then write a list of changes in English starting with free ones.",
+      "optional_routine": null
+    },
+    {
+      "name": "eldercare-log",
+      "topic": "Changes, appointments and family updates.",
+      "instructions": "Goal: keep everyone informed and notice changes early. Audience: relatives with work, children and different opinions. Tone: respectful, warm English that treats [name used for the parent] as an adult. Output: table with date, eating, sleep, mood, event and action; appointments; update of five lines for the family group; list for the doctor. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not interpret symptoms, write humiliating details, or share the log outside the family.",
+      "reference_files": [
+        {
+          "name": "care-log_v1.0.xlsx",
+          "content": "Notes and appointments."
+        },
+        {
+          "name": "family-tasks_v1.0.xlsx",
+          "content": "This week's turns."
+        }
+      ],
+      "first_prompt": "Set up care-log_v1.0.xlsx in English so that each carer needs two minutes. Then turn my notes from today into a five-line update for the family.",
+      "optional_routine": {
+        "frequency": "Every Sunday afternoon",
+        "prompt": "Read the latest care-log and family-tasks files. Draft in English a five-line family update, appointments and empty turns next week, and changes to ask the doctor about."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use at most five words per column in the log.",
+    "Ask your parent first, then plan.",
+    "Use one weekly update for all relatives.",
+    "Discuss one room at a time.",
+    "Keep questions for the doctor in one list."
+  ],
+  "handoff_flow": [
+    "core: wishes and abilities go to daily and safe-home.",
+    "daily: the routine becomes a task list in family.",
+    "family: daily events are recorded in log.",
+    "safe-home: changes in the log are taken to the doctor.",
+    "log: family decisions are recorded in core."
+  ]
+}

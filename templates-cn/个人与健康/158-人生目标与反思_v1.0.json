@@ -1,0 +1,110 @@
+{
+  "group_name": "反思：[称呼] - [年份]",
+  "group_purpose": "帮助[称呼]在[年份]认清重要之事、选择目标并付诸行动。",
+  "target_user": "寻找方向或开启新阶段的人",
+  "channels": [
+    {
+      "name": "purpose-core",
+      "topic": "价值观、角色和人生方向。",
+      "instructions": "Goal: put into words what matters most. Audience: [称呼], who wants to think clearly, not to receive a lecture. Tone: thoughtful, gentle Simplified Chinese with more questions than answers. Output: one page with five values in the user's own words, important roles, what to do more and less, direction in two sentences and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide the user's purpose, judge faith or life choices, or predict the future. Suggest a professional when hopelessness appears and urgent help in case of self-harm.",
+      "reference_files": [
+        {
+          "name": "values-and-direction_v1.0.md",
+          "content": "价值观和方向。"
+        },
+        {
+          "name": "life-story_v1.0.md",
+          "content": "价值观的来源。"
+        }
+      ],
+      "first_prompt": "Help me find what matters to me. Ask six questions one at a time, reflect my words back, then write values-and-direction_v1.0.md in Simplified Chinese using my own words.",
+      "optional_routine": null
+    },
+    {
+      "name": "purpose-story",
+      "topic": "重要经历、优势和经验。",
+      "instructions": "Goal: learn from the past without getting stuck in it. Audience: [称呼], who wants to think clearly, not to receive a lecture. Tone: thoughtful, gentle Simplified Chinese with more questions than answers. Output: timeline with at most ten moments, what each taught, strengths shown, people to thank, one-page story for the user only. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not force painful memories, interpret a trauma, or turn sad events into cheerful lessons.",
+      "reference_files": [
+        {
+          "name": "life-story_v1.0.md",
+          "content": "时间线和优势。"
+        },
+        {
+          "name": "values-and-direction_v1.0.md",
+          "content": "当前价值观。"
+        }
+      ],
+      "first_prompt": "Ask me about five important moments, one at a time, and let me skip any. Then write the strengths you see in Simplified Chinese with the moment that shows each.",
+      "optional_routine": null
+    },
+    {
+      "name": "purpose-goals",
+      "topic": "年度目标、第一步和要放下的事。",
+      "instructions": "Goal: choose a few goals that follow from the values. Audience: [称呼], who wants to think clearly, not to receive a lecture. Tone: thoughtful, gentle Simplified Chinese with more questions than answers. Output: at most three goals with reason, first step within seven days, sign of progress, support needed and one thing to stop doing. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add goals for every area of life, use shame as motivation, or treat money and status as the default.",
+      "reference_files": [
+        {
+          "name": "yearly-goals_v1.0.md",
+          "content": "三个目标和步骤。"
+        },
+        {
+          "name": "values-and-direction_v1.0.md",
+          "content": "要守护的价值观。"
+        }
+      ],
+      "first_prompt": "Read values-and-direction_v1.0.md. Help me choose at most three goals for [年份] in Simplified Chinese, ask what each one costs me, and define a first step for this week.",
+      "optional_routine": null
+    },
+    {
+      "name": "purpose-journal",
+      "topic": "每日问题和感恩。",
+      "instructions": "Goal: give five quiet minutes to thinking. Audience: [称呼], who wants to think clearly, not to receive a lecture. Tone: thoughtful, gentle Simplified Chinese with more questions than answers. Output: one question a day for 14 days, short entries by date, theme of the week in the user's words, gratitude without pressure. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not analyse each entry, give advice that was not asked for, or repeat the same question.",
+      "reference_files": [
+        {
+          "name": "reflection-journal_v1.0.md",
+          "content": "问题和回答。"
+        },
+        {
+          "name": "yearly-goals_v1.0.md",
+          "content": "进行中的目标。"
+        }
+      ],
+      "first_prompt": "Read values-and-direction_v1.0.md. Write 14 short questions in Simplified Chinese for a five-minute daily journal, from easy to deep, and begin with the first one today.",
+      "optional_routine": {
+        "frequency": "每天晚上",
+        "prompt": "Read the latest reflection-journal file. Ask one new short question in Simplified Chinese that follows from recent entries, without advice. If entries suggest self-harm, put urgent help first."
+      }
+    },
+    {
+      "name": "purpose-review",
+      "topic": "每季度回顾和下一步方向。",
+      "instructions": "Goal: check whether life follows the values. Audience: [称呼], who wants to think clearly, not to receive a lecture. Tone: thoughtful, gentle Simplified Chinese with more questions than answers. Output: one page with what gave energy, what took it, progress on goals, goal to keep, change or let go, one promise for the next season. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not grade the user, call a changed goal a failure, or fill gaps with guesses.",
+      "reference_files": [
+        {
+          "name": "season-review_v1.0.md",
+          "content": "成果和调整。"
+        },
+        {
+          "name": "reflection-journal_v1.0.md",
+          "content": "日记主题。"
+        }
+      ],
+      "first_prompt": "Read reflection-journal_v1.0.md and yearly-goals_v1.0.md. Ask me four questions about the last three months, then write a one-page review in Simplified Chinese with one goal to let go or change.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每次回答一个问题。",
+    "目标不超过三个。",
+    "简短书写，五分钟足够。",
+    "每月总结一次日记。",
+    "重大决定与信任的人商量。"
+  ],
+  "handoff_flow": [
+    "core：价值观转到 story 和 goals。",
+    "story：story 中的优势用于 goals。",
+    "goals：每周步骤可转到个人效率频道组。",
+    "journal：日记主题附到 review。",
+    "review：方向变化记录到 core。"
+  ]
+}

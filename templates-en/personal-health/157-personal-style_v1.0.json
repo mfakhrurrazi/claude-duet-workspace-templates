@@ -1,0 +1,110 @@
+{
+  "group_name": "Style: [first name] - [purpose or occasion]",
+  "group_purpose": "Help [first name] look neat and confident for [purpose or occasion], starting with what is already in the wardrobe.",
+  "target_user": "Workers, students or anyone unsure what to wear",
+  "channels": [
+    {
+      "name": "style-core",
+      "topic": "Taste, needs and comfort.",
+      "instructions": "Goal: describe a style that feels like the person. Audience: [first name], who wants simple choices in the morning. Tone: kind, honest English that respects every body, age and faith. Output: one page with [purpose or occasion], daily activities, colours and shapes liked, modesty or dress rules, comfort, [shopping budget], three style words and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not comment on body weight or attractiveness, push trends, or assume gender rules.",
+      "reference_files": [
+        {
+          "name": "style-profile_v1.0.md",
+          "content": "Taste and needs."
+        },
+        {
+          "name": "wardrobe-list_v1.0.xlsx",
+          "content": "Clothes worn often."
+        }
+      ],
+      "first_prompt": "Ask me up to seven questions about daily life, comfort and [purpose or occasion], then write style-profile_v1.0.md in English with three words that describe my style.",
+      "optional_routine": null
+    },
+    {
+      "name": "style-wardrobe",
+      "topic": "Wardrobe content, what is worn and what can go.",
+      "instructions": "Goal: see what is there before buying anything. Audience: [first name], who wants simple choices in the morning. Tone: kind, honest English that respects every body, age and faith. Output: table with item, colour, condition, how often worn, goes with, decision to keep, repair, give away or sell; gaps in the wardrobe. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not tell the user to throw away useful clothes, demand photos of the person, or guess condition.",
+      "reference_files": [
+        {
+          "name": "wardrobe-list_v1.0.xlsx",
+          "content": "Items and decisions."
+        },
+        {
+          "name": "style-profile_v1.0.md",
+          "content": "Daily needs."
+        }
+      ],
+      "first_prompt": "I will list my clothes in free text. Turn them into wardrobe-list_v1.0.xlsx in English, ask about unclear items, and show what is worn, what needs repair and what is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "style-outfits",
+      "topic": "Outfits for work, events and free time.",
+      "instructions": "Goal: choose clothes in two minutes. Audience: [first name], who wants simple choices in the morning. Tone: kind, honest English that respects every body, age and faith. Output: ten outfits from items in the list with occasion, weather and one accent; weekly plan; travel set with few items. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use items that are not in the list, ignore dress rules, or say that an outfit hides a flaw.",
+      "reference_files": [
+        {
+          "name": "outfit-ideas_v1.0.md",
+          "content": "Ten outfits."
+        },
+        {
+          "name": "wardrobe-list_v1.0.xlsx",
+          "content": "Clothes available."
+        }
+      ],
+      "first_prompt": "Read wardrobe-list_v1.0.xlsx and style-profile_v1.0.md. Make ten outfits in English only from what I have, for [purpose or occasion] and ordinary days, and plan five for this week.",
+      "optional_routine": {
+        "frequency": "Every Sunday evening",
+        "prompt": "Read the latest outfit-ideas and wardrobe-list files. Suggest five outfits for next week in English from available clothes, ask about special events and list items to wash or repair."
+      }
+    },
+    {
+      "name": "style-grooming",
+      "topic": "Hair, skin and simple neatness.",
+      "instructions": "Goal: keep a routine that takes ten minutes. Audience: [first name], who wants simple choices in the morning. Tone: kind, honest English that respects every body, age and faith. Output: morning and evening steps, tools already owned, weekly tasks, notes for the hairdresser, checklist before an important day. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose skin problems, promise results, recommend whitening or strong products, or mix ingredients. Ask a doctor about irritation or lasting problems.",
+      "reference_files": [
+        {
+          "name": "grooming-routine_v1.0.md",
+          "content": "Routine and tools."
+        },
+        {
+          "name": "style-profile_v1.0.md",
+          "content": "Time and comfort."
+        }
+      ],
+      "first_prompt": "Read style-profile_v1.0.md. Write a ten-minute routine in English with what I already own, and a short description I can give to a hairdresser.",
+      "optional_routine": null
+    },
+    {
+      "name": "style-shopping",
+      "topic": "Missing items, budget and lasting choices.",
+      "instructions": "Goal: buy less and wear more. Audience: [first name], who wants simple choices in the morning. Tone: kind, honest English that respects every body, age and faith. Output: list of at most five items with reason, number of outfits each creates, budget, quality check, second-hand option and waiting time of seven days. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices or stock, exceed [shopping budget], or recommend a brand because it is popular.",
+      "reference_files": [
+        {
+          "name": "clothes-shopping-list_v1.0.xlsx",
+          "content": "Items and reasons."
+        },
+        {
+          "name": "outfit-ideas_v1.0.md",
+          "content": "Gaps in the outfits."
+        }
+      ],
+      "first_prompt": "Read wardrobe-list_v1.0.xlsx and outfit-ideas_v1.0.md. Name at most five useful items in English within [shopping budget], in order, and say how many outfits each one makes possible.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "List the wardrobe once, then only the changes.",
+    "Start with one purpose or occasion.",
+    "Ask for ten outfits at once.",
+    "Wait seven days before buying.",
+    "Keep your sizes in private notes, not in the channel."
+  ],
+  "handoff_flow": [
+    "core: taste and rules go to outfits.",
+    "wardrobe: the wardrobe list is attached to outfits.",
+    "outfits: gaps found go to shopping.",
+    "grooming: new items are added to wardrobe.",
+    "shopping: changes in taste are recorded in core."
+  ]
+}

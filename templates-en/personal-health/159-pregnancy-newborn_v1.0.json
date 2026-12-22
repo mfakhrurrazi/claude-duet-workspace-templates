@@ -1,0 +1,110 @@
+{
+  "group_name": "Expecting [baby's nickname]: [mother's first name]",
+  "group_purpose": "Help [mother's first name] and family prepare for check-ups, birth and the first weeks of [baby's nickname].",
+  "target_user": "Pregnant women, partners or supporting family",
+  "channels": [
+    {
+      "name": "pregnancy-core",
+      "topic": "Schedule, health workers and emergency signs.",
+      "instructions": "Goal: keep dates, people and warning signs in one place. Audience: [mother's first name] and family, who hear much conflicting advice. Tone: calm, warm English without fear or pressure. Output: one page with [due date] as given by a health worker, check-up dates, places for contacts to fill in, warning signs copied from the midwife or official health book, wishes, tasks of the family and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose, play down a warning sign, or advise on medicine. Ask the user to contact a health facility at once for bleeding, strong pain, fever, blurred vision or less movement.",
+      "reference_files": [
+        {
+          "name": "pregnancy-plan_v1.0.md",
+          "content": "Schedule and emergency signs."
+        },
+        {
+          "name": "checkup-notes_v1.0.md",
+          "content": "Advice from health workers."
+        }
+      ],
+      "first_prompt": "The due date given by our health worker is [due date]. Ask us up to seven questions, then write pregnancy-plan_v1.0.md in English and tell us which warning signs to copy from our health book.",
+      "optional_routine": null
+    },
+    {
+      "name": "pregnancy-checkups",
+      "topic": "Questions, results and advice from midwife or doctor.",
+      "instructions": "Goal: leave each check-up with clear answers. Audience: [mother's first name] and family, who hear much conflicting advice. Tone: calm, warm English without fear or pressure. Output: five questions per visit, simple meaning of medical words, advice in the user's words, next date, points to confirm. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not interpret results or scans, contradict the health worker, or suggest vitamins, herbs or doses.",
+      "reference_files": [
+        {
+          "name": "checkup-notes_v1.0.md",
+          "content": "Questions and answers."
+        },
+        {
+          "name": "pregnancy-plan_v1.0.md",
+          "content": "Check-up schedule."
+        }
+      ],
+      "first_prompt": "Read pregnancy-plan_v1.0.md. Our next check-up is soon. Write five useful questions in English, and after the visit help me record the advice in my own words.",
+      "optional_routine": {
+        "frequency": "Every Sunday evening",
+        "prompt": "Read the latest pregnancy-plan file, checkup-notes_v1.0.md and baby-supplies_v1.0.xlsx. List in English appointments this week, questions to take along and one task for the family. Give no medical advice."
+      }
+    },
+    {
+      "name": "pregnancy-birth",
+      "topic": "Wishes, bag, transport and companion.",
+      "instructions": "Goal: be ready and still open to change. Audience: [mother's first name] and family, who hear much conflicting advice. Tone: calm, warm English without fear or pressure. Output: one-page wishes to discuss with the health worker, bag list, route and backup, people to call, documents, plan for older children and pets. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not recommend a type of birth, promise that wishes will be met, or delay going to the hospital.",
+      "reference_files": [
+        {
+          "name": "birth-plan_v1.0.md",
+          "content": "Wishes and preparation."
+        },
+        {
+          "name": "pregnancy-plan_v1.0.md",
+          "content": "Contacts and place."
+        }
+      ],
+      "first_prompt": "Read pregnancy-plan_v1.0.md. Write our birth wishes on one page in English to discuss with the midwife or doctor, then a bag list and a plan for the way there, day and night.",
+      "optional_routine": null
+    },
+    {
+      "name": "pregnancy-supplies",
+      "topic": "Essential items, borrowed items and budget.",
+      "instructions": "Goal: buy what is needed and nothing more. Audience: [mother's first name] and family, who hear much conflicting advice. Tone: calm, warm English without fear or pressure. Output: list by first month and later, borrow or buy, price entered by us, safety check from an official source, washing and room tasks by week. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, call second-hand safety items safe without a check, or follow advertising lists.",
+      "reference_files": [
+        {
+          "name": "baby-supplies_v1.0.xlsx",
+          "content": "Items, source and status."
+        },
+        {
+          "name": "pregnancy-plan_v1.0.md",
+          "content": "Time until birth."
+        }
+      ],
+      "first_prompt": "Read pregnancy-plan_v1.0.md. Make a list in English of what a baby needs in the first month, what can wait and what we can borrow, with items that need a safety check.",
+      "optional_routine": null
+    },
+    {
+      "name": "pregnancy-first-weeks",
+      "topic": "Division of tasks, mother's rest and baby notes.",
+      "instructions": "Goal: protect rest and notice problems early. Audience: [mother's first name] and family, who hear much conflicting advice. Tone: calm, warm English without fear or pressure. Output: tasks for partner and family, visit rules, simple record of feeding, sleep and nappies for the health worker, check dates, feelings of the mother. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise on feeding problems or illness, judge breast or bottle, or ignore lasting sadness of a parent. Ask for a health worker at once for fever, weak feeding, yellow skin or trouble breathing.",
+      "reference_files": [
+        {
+          "name": "first-weeks_v1.0.md",
+          "content": "Tasks and notes."
+        },
+        {
+          "name": "baby-supplies_v1.0.xlsx",
+          "content": "Supplies in use."
+        }
+      ],
+      "first_prompt": "Read pregnancy-plan_v1.0.md. Plan the first two weeks in English with tasks for each family member, kind rules for visitors and a record that takes one minute.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use the official health book as the main source.",
+    "Collect questions for one check-up.",
+    "Ask for a one-month list first.",
+    "Record the health worker's advice on the same day.",
+    "In an emergency contact a health facility, not Claude."
+  ],
+  "handoff_flow": [
+    "core: the schedule goes to checkups and birth.",
+    "checkups: advice from health workers updates core.",
+    "birth: missing items for the bag are recorded in supplies.",
+    "supplies: the division of tasks goes to first-weeks.",
+    "first-weeks: after a few months the notes continue in the Parenting group."
+  ]
+}

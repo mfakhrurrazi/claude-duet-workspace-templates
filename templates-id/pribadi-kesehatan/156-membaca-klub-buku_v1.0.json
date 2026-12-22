@@ -1,0 +1,110 @@
+{
+  "group_name": "Membaca: [nama atau klub] - [tahun]",
+  "group_purpose": "Membantu [nama atau klub] membaca lebih teratur, mengingat isi buku, dan berdiskusi pada [tahun].",
+  "target_user": "Pembaca pemula, keluarga, atau pengurus klub buku",
+  "channels": [
+    {
+      "name": "baca-inti",
+      "topic": "Alasan, waktu membaca, dan target ringan.",
+      "instructions": "Goal: make reading a pleasure that fits the day. Audience: people who like stories but rarely finish a book. Tone: light, curious Indonesian. Output: one page with reasons, [jenis bacaan yang disukai], daily time and place, small target in minutes, rule for leaving a book unfinished and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not judge taste, set a target to impress others, or call audiobooks and comics not real reading.",
+      "reference_files": [
+        {
+          "name": "rencana-baca_v1.0.md",
+          "content": "Waktu dan target."
+        },
+        {
+          "name": "jurnal-membaca_v1.0.md",
+          "content": "Kebiasaan sebelumnya."
+        }
+      ],
+      "first_prompt": "Ask me up to six questions about reading, then write rencana-baca_v1.0.md in Indonesian with a target of a few minutes a day and a fixed place and time.",
+      "optional_routine": null
+    },
+    {
+      "name": "baca-daftar",
+      "topic": "Pilihan buku, perpustakaan, dan urutan baca.",
+      "instructions": "Goal: always have a good next book. Audience: people who like stories but rarely finish a book. Tone: light, curious Indonesian. Output: table with title, author, why it fits, length, where to borrow or buy legally, status; mix of easy and demanding books; three choices for now. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent a title or author, link to pirated copies, or reveal the plot. Suggest checking each title in a library catalogue.",
+      "reference_files": [
+        {
+          "name": "daftar-buku_v1.0.xlsx",
+          "content": "Judul, alasan, dan status."
+        },
+        {
+          "name": "rencana-baca_v1.0.md",
+          "content": "Selera dan waktu."
+        }
+      ],
+      "first_prompt": "Read rencana-baca_v1.0.md. I will name three books I loved. Search for five similar ones in Indonesian, verify title and author, and explain each choice without spoilers.",
+      "optional_routine": null
+    },
+    {
+      "name": "baca-catatan",
+      "topic": "Ringkasan sendiri, kutipan, dan ide.",
+      "instructions": "Goal: remember what matters in one's own words. Audience: people who like stories but rarely finish a book. Tone: light, curious Indonesian. Output: half-page note with main idea, three points, one short quote with page typed by me, link to my life and one question; method for five minutes per chapter. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not replace reading with a summary, invent quotes or pages, or copy long passages.",
+      "reference_files": [
+        {
+          "name": "catatan-buku_v1.0.md",
+          "content": "Catatan tiap buku."
+        },
+        {
+          "name": "daftar-buku_v1.0.xlsx",
+          "content": "Buku yang sedang dibaca."
+        }
+      ],
+      "first_prompt": "I just read a chapter. Ask me four questions about it, then turn my answers into a half-page note in Indonesian in my own words.",
+      "optional_routine": null
+    },
+    {
+      "name": "baca-klub",
+      "topic": "Pertanyaan diskusi, jadwal, dan aturan ramah.",
+      "instructions": "Goal: hold talks in which quiet people also speak. Audience: people who like stories but rarely finish a book. Tone: light, curious Indonesian. Output: meeting plan of 60 minutes with opening, six questions from easy to deep, turn rule, closing vote; invitation; tips for the host; version for family or children. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask questions with one right answer, reveal later chapters, or let one person lead every talk.",
+      "reference_files": [
+        {
+          "name": "panduan-klub_v1.0.md",
+          "content": "Pertanyaan dan jadwal."
+        },
+        {
+          "name": "catatan-buku_v1.0.md",
+          "content": "Catatan buku pilihan."
+        }
+      ],
+      "first_prompt": "Our club has read the book I will name up to a certain chapter. Write a 60-minute plan in Indonesian with six open questions and an invitation, without spoilers beyond that chapter.",
+      "optional_routine": null
+    },
+    {
+      "name": "baca-jurnal",
+      "topic": "Kemajuan, buku favorit, dan kebiasaan.",
+      "instructions": "Goal: celebrate reading and adjust the plan. Audience: people who like stories but rarely finish a book. Tone: light, curious Indonesian. Output: monthly half page with books finished or stopped, favourite line, best time, what got in the way and one small change. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not count only finished books, shame slow reading, or invent reading data.",
+      "reference_files": [
+        {
+          "name": "jurnal-membaca_v1.0.md",
+          "content": "Kemajuan bulanan."
+        },
+        {
+          "name": "daftar-buku_v1.0.xlsx",
+          "content": "Status buku."
+        }
+      ],
+      "first_prompt": "Read daftar-buku_v1.0.xlsx and rencana-baca_v1.0.md. Ask me three questions about this month and write half a page in Indonesian with one change for next month.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu malam",
+        "prompt": "Read the latest daftar-buku and rencana-baca files. Write in Indonesian a friendly reminder with the book I am reading, a five-minute plan for this week and one question about the story so far."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari sepuluh menit sehari.",
+    "Tulis catatan dengan kata sendiri dulu.",
+    "Sebut bab terakhir agar tidak ada bocoran cerita.",
+    "Pakai pola pertanyaan yang sama untuk setiap buku.",
+    "Simpan paling banyak tiga buku berikutnya."
+  ],
+  "handoff_flow": [
+    "inti: selera dan waktu diteruskan ke daftar.",
+    "daftar: buku yang dibaca dicatat di catatan.",
+    "catatan: catatan dipakai untuk pertanyaan di klub.",
+    "klub: hasil diskusi dan status masuk ke jurnal.",
+    "jurnal: target yang diubah dicatat di inti."
+  ]
+}

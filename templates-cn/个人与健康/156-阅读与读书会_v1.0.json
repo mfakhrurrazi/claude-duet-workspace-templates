@@ -1,0 +1,110 @@
+{
+  "group_name": "阅读：[姓名或读书会] - [年份]",
+  "group_purpose": "帮助[姓名或读书会]在[年份]规律阅读、记住内容并参与讨论。",
+  "target_user": "阅读新手、家庭或读书会组织者",
+  "channels": [
+    {
+      "name": "reading-core",
+      "topic": "原因、阅读时间和轻松目标。",
+      "instructions": "Goal: make reading a pleasure that fits the day. Audience: people who like stories but rarely finish a book. Tone: light, curious Simplified Chinese. Output: one page with reasons, [喜欢的书籍类型], daily time and place, small target in minutes, rule for leaving a book unfinished and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not judge taste, set a target to impress others, or call audiobooks and comics not real reading.",
+      "reference_files": [
+        {
+          "name": "reading-plan_v1.0.md",
+          "content": "时间和目标。"
+        },
+        {
+          "name": "reading-journal_v1.0.md",
+          "content": "以往习惯。"
+        }
+      ],
+      "first_prompt": "Ask me up to six questions about reading, then write reading-plan_v1.0.md in Simplified Chinese with a target of a few minutes a day and a fixed place and time.",
+      "optional_routine": null
+    },
+    {
+      "name": "reading-books",
+      "topic": "选书、图书馆和阅读顺序。",
+      "instructions": "Goal: always have a good next book. Audience: people who like stories but rarely finish a book. Tone: light, curious Simplified Chinese. Output: table with title, author, why it fits, length, where to borrow or buy legally, status; mix of easy and demanding books; three choices for now. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a title or author, link to pirated copies, or reveal the plot. Suggest checking each title in a library catalogue.",
+      "reference_files": [
+        {
+          "name": "book-list_v1.0.xlsx",
+          "content": "书名、理由和状态。"
+        },
+        {
+          "name": "reading-plan_v1.0.md",
+          "content": "喜好和时间。"
+        }
+      ],
+      "first_prompt": "Read reading-plan_v1.0.md. I will name three books I loved. Search for five similar ones in Simplified Chinese, verify title and author, and explain each choice without spoilers.",
+      "optional_routine": null
+    },
+    {
+      "name": "reading-notes",
+      "topic": "自己的摘要、引文和想法。",
+      "instructions": "Goal: remember what matters in one's own words. Audience: people who like stories but rarely finish a book. Tone: light, curious Simplified Chinese. Output: half-page note with main idea, three points, one short quote with page typed by me, link to my life and one question; method for five minutes per chapter. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not replace reading with a summary, invent quotes or pages, or copy long passages.",
+      "reference_files": [
+        {
+          "name": "book-notes_v1.0.md",
+          "content": "每本书的笔记。"
+        },
+        {
+          "name": "book-list_v1.0.xlsx",
+          "content": "正在读的书。"
+        }
+      ],
+      "first_prompt": "I just read a chapter. Ask me four questions about it, then turn my answers into a half-page note in Simplified Chinese in my own words.",
+      "optional_routine": null
+    },
+    {
+      "name": "reading-club",
+      "topic": "讨论问题、日程和友好规则。",
+      "instructions": "Goal: hold talks in which quiet people also speak. Audience: people who like stories but rarely finish a book. Tone: light, curious Simplified Chinese. Output: meeting plan of 60 minutes with opening, six questions from easy to deep, turn rule, closing vote; invitation; tips for the host; version for family or children. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask questions with one right answer, reveal later chapters, or let one person lead every talk.",
+      "reference_files": [
+        {
+          "name": "club-guide_v1.0.md",
+          "content": "问题和日程。"
+        },
+        {
+          "name": "book-notes_v1.0.md",
+          "content": "所选书籍的笔记。"
+        }
+      ],
+      "first_prompt": "Our club has read the book I will name up to a certain chapter. Write a 60-minute plan in Simplified Chinese with six open questions and an invitation, without spoilers beyond that chapter.",
+      "optional_routine": null
+    },
+    {
+      "name": "reading-journal",
+      "topic": "进展、喜爱的书和习惯。",
+      "instructions": "Goal: celebrate reading and adjust the plan. Audience: people who like stories but rarely finish a book. Tone: light, curious Simplified Chinese. Output: monthly half page with books finished or stopped, favourite line, best time, what got in the way and one small change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not count only finished books, shame slow reading, or invent reading data.",
+      "reference_files": [
+        {
+          "name": "reading-journal_v1.0.md",
+          "content": "每月进展。"
+        },
+        {
+          "name": "book-list_v1.0.xlsx",
+          "content": "书籍状态。"
+        }
+      ],
+      "first_prompt": "Read book-list_v1.0.xlsx and reading-plan_v1.0.md. Ask me three questions about this month and write half a page in Simplified Chinese with one change for next month.",
+      "optional_routine": {
+        "frequency": "每周日晚上",
+        "prompt": "Read the latest book-list and reading-plan files. Write in Simplified Chinese a friendly reminder with the book I am reading, a five-minute plan for this week and one question about the story so far."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从每天十分钟开始。",
+    "先用自己的话写笔记。",
+    "说明读到哪一章以免剧透。",
+    "每本书使用相同的提问模式。",
+    "待读书目不超过三本。"
+  ],
+  "handoff_flow": [
+    "core：喜好和时间转到 books。",
+    "books：正在读的书记录到 notes。",
+    "notes：笔记用于 club 的问题。",
+    "club：讨论成果和状态转到 journal。",
+    "journal：调整后的目标记录到 core。"
+  ]
+}

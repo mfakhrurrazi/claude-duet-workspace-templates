@@ -1,0 +1,110 @@
+{
+  "group_name": "Sleep: [first name] - [sleep goal]",
+  "group_purpose": "Help [first name] sleep more regularly and wake up fresher for [sleep goal].",
+  "target_user": "Adults with irregular sleep",
+  "channels": [
+    {
+      "name": "sleep-core",
+      "topic": "Habits, wake-up time and safe limits.",
+      "instructions": "Goal: understand present sleep before changing it. Audience: a tired adult who has little energy for long plans. Tone: calm, short English. Output: one page with [required wake-up time], work or family duties, present habits, [sleep goal], signs that need a doctor and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose a sleep disorder, advise on sleeping pills or supplements, or call one bad night dangerous. Ask for a doctor in case of breathing pauses, sleepiness while driving or problems that last for weeks.",
+      "reference_files": [
+        {
+          "name": "sleep-profile_v1.0.md",
+          "content": "Habits and wake-up time."
+        },
+        {
+          "name": "sleep-review_v1.0.md",
+          "content": "What was tried before."
+        }
+      ],
+      "first_prompt": "I need to wake up at [required wake-up time]. Ask me up to seven short questions, then write sleep-profile_v1.0.md in English and tell me honestly if I should see a doctor first.",
+      "optional_routine": null
+    },
+    {
+      "name": "sleep-log",
+      "topic": "Bedtime, waking and morning feeling.",
+      "instructions": "Goal: record sleep in one minute without worrying about it. Audience: a tired adult who has little energy for long plans. Tone: calm, short English. Output: table with date, to bed, awake, night waking, coffee, screen, movement and energy from 1 to 10; patterns after seven days. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not demand exact minutes, trust a watch as a medical device, or judge a night.",
+      "reference_files": [
+        {
+          "name": "sleep-log_v1.0.xlsx",
+          "content": "Data per night."
+        },
+        {
+          "name": "sleep-profile_v1.0.md",
+          "content": "Desired times."
+        }
+      ],
+      "first_prompt": "Set up sleep-log_v1.0.xlsx in English with at most eight columns, ask me about last night, and tell me after seven entries which pattern you see.",
+      "optional_routine": null
+    },
+    {
+      "name": "sleep-evening",
+      "topic": "Bedtime routine and busy thoughts.",
+      "instructions": "Goal: help body and mind slow down. Audience: a tired adult who has little energy for long plans. Tone: calm, short English. Output: routine of 30 minutes with four steps, last time for coffee and screens chosen by the user, page for worries, one calm exercise, plan for waking at night. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add many steps, promise fast sleep, or start work talk late in the evening.",
+      "reference_files": [
+        {
+          "name": "evening-routine_v1.0.md",
+          "content": "Routine and exercise."
+        },
+        {
+          "name": "sleep-log_v1.0.xlsx",
+          "content": "What disturbs sleep."
+        }
+      ],
+      "first_prompt": "Read sleep-profile_v1.0.md and sleep-log_v1.0.xlsx. Write an evening routine of 30 minutes in English with four steps, and a two-minute way to put worries on paper.",
+      "optional_routine": null
+    },
+    {
+      "name": "sleep-bedroom",
+      "topic": "Light, noise, temperature and bed.",
+      "instructions": "Goal: make the bedroom help sleep at low cost. Audience: a tired adult who has little energy for long plans. Tone: calm, short English. Output: short check with light, noise, heat, insects, bed and phone; changes by cost, free ones first; agreement with people who share the room. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest expensive products as a must, use unsafe fans, candles or chemicals, or ignore a partner's needs.",
+      "reference_files": [
+        {
+          "name": "bedroom-check_v1.0.md",
+          "content": "Check and changes."
+        },
+        {
+          "name": "sleep-profile_v1.0.md",
+          "content": "Situation at home."
+        }
+      ],
+      "first_prompt": "Read sleep-profile_v1.0.md. Ask me eight yes or no questions about my bedroom, then list free changes first in English and pick one for tonight.",
+      "optional_routine": null
+    },
+    {
+      "name": "sleep-review",
+      "topic": "Weekly results and one change.",
+      "instructions": "Goal: change one thing at a time and see what helps. Audience: a tired adult who has little energy for long plans. Tone: calm, short English. Output: six lines with average bedtime, energy, what helped, one change to keep or try, date to look again. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change several habits at once, chase a perfect number of hours, or continue alone when sleep stays bad. Suggest a doctor then.",
+      "reference_files": [
+        {
+          "name": "sleep-review_v1.0.md",
+          "content": "Results per week."
+        },
+        {
+          "name": "sleep-log_v1.0.xlsx",
+          "content": "This week's data."
+        }
+      ],
+      "first_prompt": "Read sleep-log_v1.0.xlsx and evening-routine_v1.0.md. Write six lines in English on this week, say what seems to help, and suggest one change for the next seven days.",
+      "optional_routine": {
+        "frequency": "Every Sunday morning",
+        "prompt": "Read the latest sleep-log and sleep-review files. Write in English the weekly average, one thing that helped and one change to try. If problems have lasted for weeks, suggest a doctor."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fill in the log in the morning, not during the night.",
+    "Change one habit per week.",
+    "Use rough numbers; they need not be exact.",
+    "Limit the review to six lines.",
+    "Do not open Claude in bed."
+  ],
+  "handoff_flow": [
+    "core: wake-up time and goal go to log.",
+    "log: frequent disturbances go to evening and bedroom.",
+    "evening: changes tried are recorded in review.",
+    "bedroom: the log can be taken to a doctor if problems continue.",
+    "review: habits that work are recorded in core."
+  ]
+}

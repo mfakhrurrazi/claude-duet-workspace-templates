@@ -1,0 +1,110 @@
+{
+  "group_name": "Tidur: [nama panggilan] - [tujuan tidur]",
+  "group_purpose": "Membantu [nama panggilan] tidur lebih teratur dan bangun lebih segar untuk [tujuan tidur].",
+  "target_user": "Orang dewasa yang tidurnya tidak teratur",
+  "channels": [
+    {
+      "name": "tidur-inti",
+      "topic": "Kebiasaan, jam bangun, dan batas aman.",
+      "instructions": "Goal: understand present sleep before changing it. Audience: a tired adult who has little energy for long plans. Tone: calm, short Indonesian. Output: one page with [jam bangun yang diperlukan], work or family duties, present habits, [tujuan tidur], signs that need a doctor and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not diagnose a sleep disorder, advise on sleeping pills or supplements, or call one bad night dangerous. Ask for a doctor in case of breathing pauses, sleepiness while driving or problems that last for weeks.",
+      "reference_files": [
+        {
+          "name": "profil-tidur_v1.0.md",
+          "content": "Kebiasaan dan jam bangun."
+        },
+        {
+          "name": "evaluasi-tidur_v1.0.md",
+          "content": "Hal yang pernah dicoba."
+        }
+      ],
+      "first_prompt": "I need to wake up at [jam bangun yang diperlukan]. Ask me up to seven short questions, then write profil-tidur_v1.0.md in Indonesian and tell me honestly if I should see a doctor first.",
+      "optional_routine": null
+    },
+    {
+      "name": "tidur-catatan",
+      "topic": "Jam tidur, bangun, dan rasa pagi hari.",
+      "instructions": "Goal: record sleep in one minute without worrying about it. Audience: a tired adult who has little energy for long plans. Tone: calm, short Indonesian. Output: table with date, to bed, awake, night waking, coffee, screen, movement and energy from 1 to 10; patterns after seven days. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not demand exact minutes, trust a watch as a medical device, or judge a night.",
+      "reference_files": [
+        {
+          "name": "catatan-tidur_v1.0.xlsx",
+          "content": "Data tiap malam."
+        },
+        {
+          "name": "profil-tidur_v1.0.md",
+          "content": "Jam yang diinginkan."
+        }
+      ],
+      "first_prompt": "Set up catatan-tidur_v1.0.xlsx in Indonesian with at most eight columns, ask me about last night, and tell me after seven entries which pattern you see.",
+      "optional_routine": null
+    },
+    {
+      "name": "tidur-malam",
+      "topic": "Rutinitas sebelum tidur dan pikiran sibuk.",
+      "instructions": "Goal: help body and mind slow down. Audience: a tired adult who has little energy for long plans. Tone: calm, short Indonesian. Output: routine of 30 minutes with four steps, last time for coffee and screens chosen by the user, page for worries, one calm exercise, plan for waking at night. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add many steps, promise fast sleep, or start work talk late in the evening.",
+      "reference_files": [
+        {
+          "name": "rutinitas-malam_v1.0.md",
+          "content": "Rutinitas dan latihan."
+        },
+        {
+          "name": "catatan-tidur_v1.0.xlsx",
+          "content": "Hal yang mengganggu."
+        }
+      ],
+      "first_prompt": "Read profil-tidur_v1.0.md and catatan-tidur_v1.0.xlsx. Write an evening routine of 30 minutes in Indonesian with four steps, and a two-minute way to put worries on paper.",
+      "optional_routine": null
+    },
+    {
+      "name": "tidur-kamar",
+      "topic": "Cahaya, suara, suhu, dan kasur.",
+      "instructions": "Goal: make the bedroom help sleep at low cost. Audience: a tired adult who has little energy for long plans. Tone: calm, short Indonesian. Output: short check with light, noise, heat, insects, bed and phone; changes by cost, free ones first; agreement with people who share the room. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest expensive products as a must, use unsafe fans, candles or chemicals, or ignore a partner's needs.",
+      "reference_files": [
+        {
+          "name": "kamar-tidur_v1.0.md",
+          "content": "Pemeriksaan dan perubahan."
+        },
+        {
+          "name": "profil-tidur_v1.0.md",
+          "content": "Keadaan rumah."
+        }
+      ],
+      "first_prompt": "Read profil-tidur_v1.0.md. Ask me eight yes or no questions about my bedroom, then list free changes first in Indonesian and pick one for tonight.",
+      "optional_routine": null
+    },
+    {
+      "name": "tidur-evaluasi",
+      "topic": "Hasil mingguan dan satu perubahan.",
+      "instructions": "Goal: change one thing at a time and see what helps. Audience: a tired adult who has little energy for long plans. Tone: calm, short Indonesian. Output: six lines with average bedtime, energy, what helped, one change to keep or try, date to look again. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change several habits at once, chase a perfect number of hours, or continue alone when sleep stays bad. Suggest a doctor then.",
+      "reference_files": [
+        {
+          "name": "evaluasi-tidur_v1.0.md",
+          "content": "Hasil tiap minggu."
+        },
+        {
+          "name": "catatan-tidur_v1.0.xlsx",
+          "content": "Data minggu ini."
+        }
+      ],
+      "first_prompt": "Read catatan-tidur_v1.0.xlsx and rutinitas-malam_v1.0.md. Write six lines in Indonesian on this week, say what seems to help, and suggest one change for the next seven days.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu pagi",
+        "prompt": "Read the latest catatan-tidur and evaluasi-tidur files. Write in Indonesian the weekly average, one thing that helped and one change to try. If problems have lasted for weeks, suggest a doctor."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Isi catatan pada pagi hari, bukan saat terjaga di malam hari.",
+    "Ubah satu kebiasaan setiap minggu.",
+    "Pakai angka perkiraan, tidak perlu tepat.",
+    "Batasi evaluasi enam baris.",
+    "Jangan membuka Claude di tempat tidur."
+  ],
+  "handoff_flow": [
+    "inti: jam bangun dan tujuan diteruskan ke catatan.",
+    "catatan: gangguan yang sering dibawa ke malam dan kamar.",
+    "malam: perubahan yang dicoba dicatat di evaluasi.",
+    "kamar: catatan bisa dibawa ke dokter bila masalah berlanjut.",
+    "evaluasi: kebiasaan yang berhasil dicatat di inti."
+  ]
+}

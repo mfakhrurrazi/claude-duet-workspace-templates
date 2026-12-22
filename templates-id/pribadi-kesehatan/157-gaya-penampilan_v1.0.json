@@ -1,0 +1,110 @@
+{
+  "group_name": "Gaya: [nama panggilan] - [tujuan atau acara]",
+  "group_purpose": "Membantu [nama panggilan] berpenampilan rapi dan percaya diri untuk [tujuan atau acara] dengan barang yang sudah ada.",
+  "target_user": "Pekerja, mahasiswa, atau siapa pun yang bingung memilih pakaian",
+  "channels": [
+    {
+      "name": "gaya-inti",
+      "topic": "Selera, kebutuhan, dan rasa nyaman.",
+      "instructions": "Goal: describe a style that feels like the person. Audience: [nama panggilan], who wants simple choices in the morning. Tone: kind, honest Indonesian that respects every body, age and faith. Output: one page with [tujuan atau acara], daily activities, colours and shapes liked, modesty or dress rules, comfort, [anggaran belanja], three style words and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not comment on body weight or attractiveness, push trends, or assume gender rules.",
+      "reference_files": [
+        {
+          "name": "profil-gaya_v1.0.md",
+          "content": "Selera dan kebutuhan."
+        },
+        {
+          "name": "isi-lemari_v1.0.xlsx",
+          "content": "Pakaian yang sering dipakai."
+        }
+      ],
+      "first_prompt": "Ask me up to seven questions about daily life, comfort and [tujuan atau acara], then write profil-gaya_v1.0.md in Indonesian with three words that describe my style.",
+      "optional_routine": null
+    },
+    {
+      "name": "gaya-lemari",
+      "topic": "Isi lemari, yang dipakai, dan yang dilepas.",
+      "instructions": "Goal: see what is there before buying anything. Audience: [nama panggilan], who wants simple choices in the morning. Tone: kind, honest Indonesian that respects every body, age and faith. Output: table with item, colour, condition, how often worn, goes with, decision to keep, repair, give away or sell; gaps in the wardrobe. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not tell the user to throw away useful clothes, demand photos of the person, or guess condition.",
+      "reference_files": [
+        {
+          "name": "isi-lemari_v1.0.xlsx",
+          "content": "Barang dan keputusan."
+        },
+        {
+          "name": "profil-gaya_v1.0.md",
+          "content": "Kebutuhan harian."
+        }
+      ],
+      "first_prompt": "I will list my clothes in free text. Turn them into isi-lemari_v1.0.xlsx in Indonesian, ask about unclear items, and show what is worn, what needs repair and what is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "gaya-padanan",
+      "topic": "Padanan untuk kerja, acara, dan santai.",
+      "instructions": "Goal: choose clothes in two minutes. Audience: [nama panggilan], who wants simple choices in the morning. Tone: kind, honest Indonesian that respects every body, age and faith. Output: ten outfits from items in the list with occasion, weather and one accent; weekly plan; travel set with few items. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use items that are not in the list, ignore dress rules, or say that an outfit hides a flaw.",
+      "reference_files": [
+        {
+          "name": "padanan-baju_v1.0.md",
+          "content": "Sepuluh padanan."
+        },
+        {
+          "name": "isi-lemari_v1.0.xlsx",
+          "content": "Pakaian yang ada."
+        }
+      ],
+      "first_prompt": "Read isi-lemari_v1.0.xlsx and profil-gaya_v1.0.md. Make ten outfits in Indonesian only from what I have, for [tujuan atau acara] and ordinary days, and plan five for this week.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu malam",
+        "prompt": "Read the latest padanan-baju and isi-lemari files. Suggest five outfits for next week in Indonesian from available clothes, ask about special events and list items to wash or repair."
+      }
+    },
+    {
+      "name": "gaya-rawat-diri",
+      "topic": "Rambut, kulit, dan kerapian sederhana.",
+      "instructions": "Goal: keep a routine that takes ten minutes. Audience: [nama panggilan], who wants simple choices in the morning. Tone: kind, honest Indonesian that respects every body, age and faith. Output: morning and evening steps, tools already owned, weekly tasks, notes for the hairdresser, checklist before an important day. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not diagnose skin problems, promise results, recommend whitening or strong products, or mix ingredients. Ask a doctor about irritation or lasting problems.",
+      "reference_files": [
+        {
+          "name": "rutinitas-rawat-diri_v1.0.md",
+          "content": "Rutinitas dan perlengkapan."
+        },
+        {
+          "name": "profil-gaya_v1.0.md",
+          "content": "Waktu dan rasa nyaman."
+        }
+      ],
+      "first_prompt": "Read profil-gaya_v1.0.md. Write a ten-minute routine in Indonesian with what I already own, and a short description I can give to a hairdresser.",
+      "optional_routine": null
+    },
+    {
+      "name": "gaya-belanja",
+      "topic": "Barang yang kurang, anggaran, dan pilihan awet.",
+      "instructions": "Goal: buy less and wear more. Audience: [nama panggilan], who wants simple choices in the morning. Tone: kind, honest Indonesian that respects every body, age and faith. Output: list of at most five items with reason, number of outfits each creates, budget, quality check, second-hand option and waiting time of seven days. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices or stock, exceed [anggaran belanja], or recommend a brand because it is popular.",
+      "reference_files": [
+        {
+          "name": "daftar-beli-baju_v1.0.xlsx",
+          "content": "Barang dan alasan."
+        },
+        {
+          "name": "padanan-baju_v1.0.md",
+          "content": "Celah dalam padanan."
+        }
+      ],
+      "first_prompt": "Read isi-lemari_v1.0.xlsx and padanan-baju_v1.0.md. Name at most five useful items in Indonesian within [anggaran belanja], in order, and say how many outfits each one makes possible.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Data lemari sekali, lalu catat perubahan saja.",
+    "Mulai dari satu tujuan atau acara.",
+    "Minta sepuluh padanan sekaligus.",
+    "Tunggu tujuh hari sebelum membeli.",
+    "Tulis ukuran di catatan pribadi, bukan di channel."
+  ],
+  "handoff_flow": [
+    "inti: selera dan aturan diteruskan ke padanan.",
+    "lemari: isi lemari dilampirkan ke padanan.",
+    "padanan: celah yang ditemukan dibawa ke belanja.",
+    "rawat-diri: barang baru ditambahkan ke lemari.",
+    "belanja: perubahan selera dicatat di inti."
+  ]
+}

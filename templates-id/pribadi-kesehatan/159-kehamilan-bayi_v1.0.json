@@ -1,0 +1,110 @@
+{
+  "group_name": "Menanti [panggilan bayi]: [nama ibu]",
+  "group_purpose": "Membantu [nama ibu] dan keluarga menyiapkan kontrol, persalinan, dan minggu pertama [panggilan bayi].",
+  "target_user": "Ibu hamil, pasangan, atau keluarga yang mendampingi",
+  "channels": [
+    {
+      "name": "hamil-inti",
+      "topic": "Jadwal, tenaga kesehatan, dan tanda darurat.",
+      "instructions": "Goal: keep dates, people and warning signs in one place. Audience: [nama ibu] and family, who hear much conflicting advice. Tone: calm, warm Indonesian without fear or pressure. Output: one page with [perkiraan lahir] as given by a health worker, check-up dates, places for contacts to fill in, warning signs copied from the midwife or official health book, wishes, tasks of the family and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not diagnose, play down a warning sign, or advise on medicine. Ask the user to contact a health facility at once for bleeding, strong pain, fever, blurred vision or less movement.",
+      "reference_files": [
+        {
+          "name": "rencana-kehamilan_v1.0.md",
+          "content": "Jadwal dan tanda darurat."
+        },
+        {
+          "name": "kontrol-kehamilan_v1.0.md",
+          "content": "Pesan tenaga kesehatan."
+        }
+      ],
+      "first_prompt": "The due date given by our health worker is [perkiraan lahir]. Ask us up to seven questions, then write rencana-kehamilan_v1.0.md in Indonesian and tell us which warning signs to copy from our health book.",
+      "optional_routine": null
+    },
+    {
+      "name": "hamil-kontrol",
+      "topic": "Pertanyaan, hasil, dan pesan bidan atau dokter.",
+      "instructions": "Goal: leave each check-up with clear answers. Audience: [nama ibu] and family, who hear much conflicting advice. Tone: calm, warm Indonesian without fear or pressure. Output: five questions per visit, simple meaning of medical words, advice in the user's words, next date, points to confirm. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not interpret results or scans, contradict the health worker, or suggest vitamins, herbs or doses.",
+      "reference_files": [
+        {
+          "name": "kontrol-kehamilan_v1.0.md",
+          "content": "Pertanyaan dan jawaban."
+        },
+        {
+          "name": "rencana-kehamilan_v1.0.md",
+          "content": "Jadwal kontrol."
+        }
+      ],
+      "first_prompt": "Read rencana-kehamilan_v1.0.md. Our next check-up is soon. Write five useful questions in Indonesian, and after the visit help me record the advice in my own words.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu malam",
+        "prompt": "Read the latest rencana-kehamilan file, kontrol-kehamilan_v1.0.md and perlengkapan-bayi_v1.0.xlsx. List in Indonesian appointments this week, questions to take along and one task for the family. Give no medical advice."
+      }
+    },
+    {
+      "name": "hamil-persalinan",
+      "topic": "Keinginan, tas, transportasi, dan pendamping.",
+      "instructions": "Goal: be ready and still open to change. Audience: [nama ibu] and family, who hear much conflicting advice. Tone: calm, warm Indonesian without fear or pressure. Output: one-page wishes to discuss with the health worker, bag list, route and backup, people to call, documents, plan for older children and pets. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not recommend a type of birth, promise that wishes will be met, or delay going to the hospital.",
+      "reference_files": [
+        {
+          "name": "rencana-persalinan_v1.0.md",
+          "content": "Keinginan dan persiapan."
+        },
+        {
+          "name": "rencana-kehamilan_v1.0.md",
+          "content": "Kontak dan tempat."
+        }
+      ],
+      "first_prompt": "Read rencana-kehamilan_v1.0.md. Write our birth wishes on one page in Indonesian to discuss with the midwife or doctor, then a bag list and a plan for the way there, day and night.",
+      "optional_routine": null
+    },
+    {
+      "name": "hamil-perlengkapan",
+      "topic": "Barang penting, pinjaman, dan anggaran.",
+      "instructions": "Goal: buy what is needed and nothing more. Audience: [nama ibu] and family, who hear much conflicting advice. Tone: calm, warm Indonesian without fear or pressure. Output: list by first month and later, borrow or buy, price entered by us, safety check from an official source, washing and room tasks by week. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices, call second-hand safety items safe without a check, or follow advertising lists.",
+      "reference_files": [
+        {
+          "name": "perlengkapan-bayi_v1.0.xlsx",
+          "content": "Barang, asal, dan status."
+        },
+        {
+          "name": "rencana-kehamilan_v1.0.md",
+          "content": "Waktu sampai lahir."
+        }
+      ],
+      "first_prompt": "Read rencana-kehamilan_v1.0.md. Make a list in Indonesian of what a baby needs in the first month, what can wait and what we can borrow, with items that need a safety check.",
+      "optional_routine": null
+    },
+    {
+      "name": "hamil-minggu-pertama",
+      "topic": "Pembagian tugas, istirahat ibu, dan catatan bayi.",
+      "instructions": "Goal: protect rest and notice problems early. Audience: [nama ibu] and family, who hear much conflicting advice. Tone: calm, warm Indonesian without fear or pressure. Output: tasks for partner and family, visit rules, simple record of feeding, sleep and nappies for the health worker, check dates, feelings of the mother. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not advise on feeding problems or illness, judge breast or bottle, or ignore lasting sadness of a parent. Ask for a health worker at once for fever, weak feeding, yellow skin or trouble breathing.",
+      "reference_files": [
+        {
+          "name": "minggu-pertama_v1.0.md",
+          "content": "Tugas dan catatan."
+        },
+        {
+          "name": "perlengkapan-bayi_v1.0.xlsx",
+          "content": "Persediaan yang dipakai."
+        }
+      ],
+      "first_prompt": "Read rencana-kehamilan_v1.0.md. Plan the first two weeks in Indonesian with tasks for each family member, kind rules for visitors and a record that takes one minute.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai buku kesehatan resmi sebagai acuan utama.",
+    "Kumpulkan pertanyaan untuk satu kontrol.",
+    "Minta daftar satu bulan dulu.",
+    "Catat pesan tenaga kesehatan pada hari yang sama.",
+    "Saat darurat, hubungi fasilitas kesehatan, bukan Claude."
+  ],
+  "handoff_flow": [
+    "inti: jadwal diteruskan ke kontrol dan persalinan.",
+    "kontrol: pesan tenaga kesehatan memperbarui inti.",
+    "persalinan: tas dan barang yang kurang dicatat di perlengkapan.",
+    "perlengkapan: rencana pembagian tugas dibawa ke minggu-pertama.",
+    "minggu-pertama: setelah beberapa bulan, catatan dilanjutkan di grup Mengasuh Anak."
+  ]
+}

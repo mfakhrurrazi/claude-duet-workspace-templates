@@ -1,0 +1,110 @@
+{
+  "group_name": "Screen Time: [name or family] - [reason for less screen time]",
+  "group_purpose": "Help [name or family] use devices on purpose in order to reach [reason for less screen time].",
+  "target_user": "Workers, students or families who want less screen time",
+  "channels": [
+    {
+      "name": "screentime-core",
+      "topic": "Reasons, useful use and target.",
+      "instructions": "Goal: separate useful screen time from time that is regretted. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic English without guilt. Output: one page with [reason for less screen time], use that must stay, apps that take too much, one target from the user's own numbers and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call the user addicted, set a zero target, or copy limits from others. Suggest a professional when sleep, school or work suffers badly.",
+      "reference_files": [
+        {
+          "name": "screen-goals_v1.0.md",
+          "content": "Reasons and target."
+        },
+        {
+          "name": "screen-review_v1.0.md",
+          "content": "Earlier attempts."
+        }
+      ],
+      "first_prompt": "My goal is [reason for less screen time]. Ask me up to six questions, then write screen-goals_v1.0.md in English with one realistic target for the next two weeks.",
+      "optional_routine": null
+    },
+    {
+      "name": "screentime-log",
+      "topic": "Duration, risky times and triggers.",
+      "instructions": "Goal: find the moments when scrolling starts. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic English without guilt. Output: table with day, hours copied from the device, three top apps, risky time, trigger and feeling after; three patterns. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess hours, ask for passwords or message content, or treat work time as failure.",
+      "reference_files": [
+        {
+          "name": "screen-log_v1.0.xlsx",
+          "content": "Duration per app."
+        },
+        {
+          "name": "screen-goals_v1.0.md",
+          "content": "Useful use."
+        }
+      ],
+      "first_prompt": "Read screen-goals_v1.0.md. I will type the hours from my phone for seven days. Fill in screen-log_v1.0.xlsx in English and show three patterns with their triggers.",
+      "optional_routine": null
+    },
+    {
+      "name": "screentime-rules",
+      "topic": "Device settings and house agreements.",
+      "instructions": "Goal: make the better choice the easy one. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic English without guilt. Output: at most five rules with place, time and exception; settings to check in the official help page; message to tell friends and colleagues; version for the family with rules for adults too. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent menu names, track a partner secretly, or make rules only for children.",
+      "reference_files": [
+        {
+          "name": "device-rules_v1.0.md",
+          "content": "Rules and exceptions."
+        },
+        {
+          "name": "screen-log_v1.0.xlsx",
+          "content": "Risky times."
+        }
+      ],
+      "first_prompt": "Read screen-log_v1.0.xlsx and screen-goals_v1.0.md. Suggest five simple rules in English, start with notifications and the bedroom, and tell me which device settings to look up.",
+      "optional_routine": null
+    },
+    {
+      "name": "screentime-alternatives",
+      "topic": "Other things to do by time and mood.",
+      "instructions": "Goal: have something better ready before the phone calls. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic English without guilt. Output: list for 5, 15 and 60 minutes, alone and together, tired and energetic; items to place in sight; plan for one evening without screens. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill every pause, suggest costly hobbies, or replace one screen with another.",
+      "reference_files": [
+        {
+          "name": "screen-alternatives_v1.0.md",
+          "content": "Alternative activities."
+        },
+        {
+          "name": "screen-log_v1.0.xlsx",
+          "content": "Frequent triggers."
+        }
+      ],
+      "first_prompt": "Read screen-log_v1.0.xlsx. For my three strongest triggers, suggest alternatives in English for 5, 15 and 60 minutes, and tell me what to prepare today.",
+      "optional_routine": null
+    },
+    {
+      "name": "screentime-review",
+      "topic": "Results every two weeks and changes.",
+      "instructions": "Goal: keep what works and forgive bad days. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic English without guilt. Output: half page with hours before and after, what was gained, rule that failed and why, one adjustment and small reward. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not shame the user, chase perfect numbers, or add rules when old ones do not work.",
+      "reference_files": [
+        {
+          "name": "screen-review_v1.0.md",
+          "content": "Results and changes."
+        },
+        {
+          "name": "device-rules_v1.0.md",
+          "content": "Rules tried."
+        }
+      ],
+      "first_prompt": "Read screen-log_v1.0.xlsx and device-rules_v1.0.md. Compare the last two weeks in English, say what I gained in time or sleep, and change only one rule.",
+      "optional_routine": {
+        "frequency": "Every Sunday evening",
+        "prompt": "Read the latest screen-log and device-rules files. Write in English the change in hours, the hardest moment and one small plan for next week, in at most six lines."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Copy the numbers from your device once a week.",
+    "Start with one app.",
+    "Keep to five rules at most.",
+    "Put a book or hobby item where you see it.",
+    "Keep the review to six lines."
+  ],
+  "handoff_flow": [
+    "core: goal and target go to log.",
+    "log: risky times are used in rules and alternatives.",
+    "rules: rules that fail are discussed in review.",
+    "alternatives: activities you like return to alternatives.",
+    "review: the new target is recorded in core."
+  ]
+}

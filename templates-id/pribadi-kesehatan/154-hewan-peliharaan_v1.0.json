@@ -1,0 +1,110 @@
+{
+  "group_name": "Peliharaan: [nama hewan] - [jenis dan umur]",
+  "group_purpose": "Membantu pemilik merawat [nama hewan] agar sehat, terlatih, dan tidak membebani anggaran.",
+  "target_user": "Pemilik kucing, anjing, atau hewan kecil di rumah",
+  "channels": [
+    {
+      "name": "peliharaan-inti",
+      "topic": "Profil, kebiasaan, dan aturan di rumah.",
+      "instructions": "Goal: give everyone at home the same information on [nama hewan]. Audience: people at home who share the care of [nama hewan]. Tone: friendly, clear Indonesian. Output: one page with kind, age, food, likes, fears, allergies told by the vet, who does what, places for vet contacts to fill in and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not diagnose, guess age or breed as fact, or suggest keeping a protected animal.",
+      "reference_files": [
+        {
+          "name": "profil-hewan_v1.0.md",
+          "content": "Profil dan aturan."
+        },
+        {
+          "name": "catatan-dokter-hewan_v1.0.md",
+          "content": "Pesan dokter hewan."
+        }
+      ],
+      "first_prompt": "[nama hewan] is a [jenis dan umur]. Ask me up to seven questions, then write profil-hewan_v1.0.md in Indonesian and list what we should ask a vet.",
+      "optional_routine": null
+    },
+    {
+      "name": "peliharaan-perawatan",
+      "topic": "Makan, kebersihan, dan tugas harian.",
+      "instructions": "Goal: make care a simple routine. Audience: people at home who share the care of [nama hewan]. Tone: friendly, clear Indonesian. Output: table with daily, weekly and monthly tasks, person, amount of food from the label or vet, cleaning, play and signs to watch; one-page version for a pet sitter. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess food amounts, offer foods without a safety check, or use cleaning products for humans.",
+      "reference_files": [
+        {
+          "name": "jadwal-rawat-hewan_v1.0.xlsx",
+          "content": "Tugas dan giliran."
+        },
+        {
+          "name": "profil-hewan_v1.0.md",
+          "content": "Kebutuhan hewan."
+        }
+      ],
+      "first_prompt": "Read profil-hewan_v1.0.md. Make a care schedule in Indonesian that we can share, and a one-page guide for a friend who looks after [nama hewan] for three days.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest jadwal-rawat-hewan and biaya-hewan files. List in Indonesian care tasks, vaccinations or checks written down for this week, supplies running low and any empty turn."
+      }
+    },
+    {
+      "name": "peliharaan-dokter-hewan",
+      "topic": "Gejala, kunjungan, dan vaksin.",
+      "instructions": "Goal: go to the vet in time and with good notes. Audience: people at home who share the care of [nama hewan]. Tone: friendly, clear Indonesian. Output: neutral record of signs with date, eating, drinking and behaviour, questions for the vet, vaccination dates copied from the card, advice after the visit. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not diagnose, give human medicine, suggest a dose, or advise waiting. Ask the user to call a vet at once for poisoning, trouble breathing, seizures or heavy bleeding.",
+      "reference_files": [
+        {
+          "name": "catatan-dokter-hewan_v1.0.md",
+          "content": "Gejala dan pesan."
+        },
+        {
+          "name": "profil-hewan_v1.0.md",
+          "content": "Umur dan alergi."
+        }
+      ],
+      "first_prompt": "[nama hewan] seems different. Ask me five short questions, tell me first whether to call a vet now, then write neutral notes in Indonesian for the visit.",
+      "optional_routine": null
+    },
+    {
+      "name": "peliharaan-latihan",
+      "topic": "Kebiasaan baik dan masalah perilaku.",
+      "instructions": "Goal: teach with rewards and patience. Audience: people at home who share the care of [nama hewan]. Tone: friendly, clear Indonesian. Output: plan of two weeks with one habit, steps, reward, five-minute sessions and what to do when it fails; changes to the surroundings. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest hitting, shock or withholding food, promise fast results, or treat sudden aggression as only a training problem. Ask a vet about sudden changes.",
+      "reference_files": [
+        {
+          "name": "latihan-hewan_v1.0.md",
+          "content": "Rencana dan kemajuan."
+        },
+        {
+          "name": "profil-hewan_v1.0.md",
+          "content": "Kesukaan dan ketakutan."
+        }
+      ],
+      "first_prompt": "Read profil-hewan_v1.0.md. I will describe one behaviour. Write a two-week plan in Indonesian with rewards and five-minute sessions, and say when a vet should check first.",
+      "optional_routine": null
+    },
+    {
+      "name": "peliharaan-biaya",
+      "topic": "Makanan, klinik, dan dana darurat.",
+      "instructions": "Goal: be ready for normal and sudden costs. Audience: people at home who share the care of [nama hewan]. Tone: friendly, clear Indonesian. Output: monthly table with item, price entered by me, yearly items, emergency fund per month and savings that do not harm [nama hewan]. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent prices, cut necessary care, or push expensive brands.",
+      "reference_files": [
+        {
+          "name": "biaya-hewan_v1.0.xlsx",
+          "content": "Biaya dan dana darurat."
+        },
+        {
+          "name": "jadwal-rawat-hewan_v1.0.xlsx",
+          "content": "Perlengkapan yang dipakai."
+        }
+      ],
+      "first_prompt": "Read jadwal-rawat-hewan_v1.0.xlsx. I will enter prices. Make a monthly and yearly budget in Indonesian, suggest an emergency amount, and show safe ways to save.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai satu grup untuk satu hewan.",
+    "Tempel label makanan, bukan perkiraan.",
+    "Latih satu kebiasaan selama dua minggu.",
+    "Catat gejala dengan tanggal.",
+    "Pakai ulang panduan untuk penjaga hewan."
+  ],
+  "handoff_flow": [
+    "inti: profil diteruskan ke perawatan dan latihan.",
+    "perawatan: perubahan saat perawatan dicatat di dokter-hewan.",
+    "dokter-hewan: pesan dokter hewan memperbarui perawatan.",
+    "latihan: kunjungan dan perlengkapan masuk ke biaya.",
+    "biaya: kebiasaan baru dicatat di inti."
+  ]
+}

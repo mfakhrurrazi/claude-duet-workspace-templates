@@ -1333,6 +1333,159 @@
       "version": "1.0",
       "prefix": "aset",
       "category": "operasional-event"
+    },
+    {
+      "number": 144,
+      "slug": "persiapan-dokter",
+      "title": "Persiapan ke Dokter dan Hasil Pemeriksaan",
+      "file": "pribadi-kesehatan/144-persiapan-dokter_v1.0.json",
+      "version": "1.0",
+      "prefix": "dokter",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 145,
+      "slug": "hipertensi-diabetes",
+      "title": "Hidup dengan Hipertensi atau Diabetes",
+      "file": "pribadi-kesehatan/145-hipertensi-diabetes_v1.0.json",
+      "version": "1.0",
+      "prefix": "kronis",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 146,
+      "slug": "kesehatan-mental",
+      "title": "Kesehatan Mental dan Stres",
+      "file": "pribadi-kesehatan/146-kesehatan-mental_v1.0.json",
+      "version": "1.0",
+      "prefix": "mental",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 147,
+      "slug": "menu-keluarga",
+      "title": "Menu Keluarga dan Pola Makan",
+      "file": "pribadi-kesehatan/147-menu-keluarga_v1.0.json",
+      "version": "1.0",
+      "prefix": "makan",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 148,
+      "slug": "merawat-lansia",
+      "title": "Merawat Orang Tua Lansia",
+      "file": "pribadi-kesehatan/148-merawat-lansia_v1.0.json",
+      "version": "1.0",
+      "prefix": "lansia",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 149,
+      "slug": "mengasuh-anak",
+      "title": "Mengasuh Anak",
+      "file": "pribadi-kesehatan/149-mengasuh-anak_v1.0.json",
+      "version": "1.0",
+      "prefix": "anak",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 150,
+      "slug": "hubungan-pasangan",
+      "title": "Hubungan dan Komunikasi Pasangan",
+      "file": "pribadi-kesehatan/150-hubungan-pasangan_v1.0.json",
+      "version": "1.0",
+      "prefix": "pasangan",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 151,
+      "slug": "waktu-layar",
+      "title": "Waktu Layar dan Detoks Digital",
+      "file": "pribadi-kesehatan/151-waktu-layar_v1.0.json",
+      "version": "1.0",
+      "prefix": "layar",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 152,
+      "slug": "liburan-perjalanan",
+      "title": "Liburan dan Perjalanan",
+      "file": "pribadi-kesehatan/152-liburan-perjalanan_v1.0.json",
+      "version": "1.0",
+      "prefix": "liburan",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 153,
+      "slug": "umrah-haji",
+      "title": "Persiapan Umrah dan Haji",
+      "file": "pribadi-kesehatan/153-umrah-haji_v1.0.json",
+      "version": "1.0",
+      "prefix": "umrah",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 154,
+      "slug": "hewan-peliharaan",
+      "title": "Merawat Hewan Peliharaan",
+      "file": "pribadi-kesehatan/154-hewan-peliharaan_v1.0.json",
+      "version": "1.0",
+      "prefix": "peliharaan",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 155,
+      "slug": "mulai-lari",
+      "title": "Mulai Lari dan Ikut Lomba",
+      "file": "pribadi-kesehatan/155-mulai-lari_v1.0.json",
+      "version": "1.0",
+      "prefix": "lari",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 156,
+      "slug": "membaca-klub-buku",
+      "title": "Kebiasaan Membaca dan Klub Buku",
+      "file": "pribadi-kesehatan/156-membaca-klub-buku_v1.0.json",
+      "version": "1.0",
+      "prefix": "baca",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 157,
+      "slug": "gaya-penampilan",
+      "title": "Gaya dan Penampilan",
+      "file": "pribadi-kesehatan/157-gaya-penampilan_v1.0.json",
+      "version": "1.0",
+      "prefix": "gaya",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 158,
+      "slug": "tujuan-hidup-refleksi",
+      "title": "Tujuan Hidup dan Refleksi Diri",
+      "file": "pribadi-kesehatan/158-tujuan-hidup-refleksi_v1.0.json",
+      "version": "1.0",
+      "prefix": "makna",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 159,
+      "slug": "kehamilan-bayi",
+      "title": "Kehamilan dan Bayi Baru Lahir",
+      "file": "pribadi-kesehatan/159-kehamilan-bayi_v1.0.json",
+      "version": "1.0",
+      "prefix": "hamil",
+      "category": "pribadi-kesehatan"
+    },
+    {
+      "number": 160,
+      "slug": "tidur-lebih-baik",
+      "title": "Tidur Lebih Baik",
+      "file": "pribadi-kesehatan/160-tidur-lebih-baik_v1.0.json",
+      "version": "1.0",
+      "prefix": "tidur",
+      "category": "pribadi-kesehatan"
     }
   ]
 }

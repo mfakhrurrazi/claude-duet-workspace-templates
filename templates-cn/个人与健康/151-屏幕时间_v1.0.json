@@ -1,0 +1,110 @@
+{
+  "group_name": "屏幕时间：[姓名或家庭] - [减少屏幕时间的目标]",
+  "group_purpose": "帮助[姓名或家庭]有意识地使用电子设备，实现[减少屏幕时间的目标]。",
+  "target_user": "希望减少屏幕时间的职场人士、学生或家庭",
+  "channels": [
+    {
+      "name": "screentime-core",
+      "topic": "原因、必要用途和目标。",
+      "instructions": "Goal: separate useful screen time from time that is regretted. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic Simplified Chinese without guilt. Output: one page with [减少屏幕时间的目标], use that must stay, apps that take too much, one target from the user's own numbers and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call the user addicted, set a zero target, or copy limits from others. Suggest a professional when sleep, school or work suffers badly.",
+      "reference_files": [
+        {
+          "name": "screen-goals_v1.0.md",
+          "content": "原因和目标。"
+        },
+        {
+          "name": "screen-review_v1.0.md",
+          "content": "以往尝试。"
+        }
+      ],
+      "first_prompt": "My goal is [减少屏幕时间的目标]. Ask me up to six questions, then write screen-goals_v1.0.md in Simplified Chinese with one realistic target for the next two weeks.",
+      "optional_routine": null
+    },
+    {
+      "name": "screentime-log",
+      "topic": "时长、易沉迷时段和诱因。",
+      "instructions": "Goal: find the moments when scrolling starts. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic Simplified Chinese without guilt. Output: table with day, hours copied from the device, three top apps, risky time, trigger and feeling after; three patterns. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess hours, ask for passwords or message content, or treat work time as failure.",
+      "reference_files": [
+        {
+          "name": "screen-log_v1.0.xlsx",
+          "content": "各应用时长。"
+        },
+        {
+          "name": "screen-goals_v1.0.md",
+          "content": "必要用途。"
+        }
+      ],
+      "first_prompt": "Read screen-goals_v1.0.md. I will type the hours from my phone for seven days. Fill in screen-log_v1.0.xlsx in Simplified Chinese and show three patterns with their triggers.",
+      "optional_routine": null
+    },
+    {
+      "name": "screentime-rules",
+      "topic": "设备设置和家庭约定。",
+      "instructions": "Goal: make the better choice the easy one. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic Simplified Chinese without guilt. Output: at most five rules with place, time and exception; settings to check in the official help page; message to tell friends and colleagues; version for the family with rules for adults too. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent menu names, track a partner secretly, or make rules only for children.",
+      "reference_files": [
+        {
+          "name": "device-rules_v1.0.md",
+          "content": "规则和例外。"
+        },
+        {
+          "name": "screen-log_v1.0.xlsx",
+          "content": "易沉迷时段。"
+        }
+      ],
+      "first_prompt": "Read screen-log_v1.0.xlsx and screen-goals_v1.0.md. Suggest five simple rules in Simplified Chinese, start with notifications and the bedroom, and tell me which device settings to look up.",
+      "optional_routine": null
+    },
+    {
+      "name": "screentime-alternatives",
+      "topic": "按时间和心情选择替代活动。",
+      "instructions": "Goal: have something better ready before the phone calls. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic Simplified Chinese without guilt. Output: list for 5, 15 and 60 minutes, alone and together, tired and energetic; items to place in sight; plan for one evening without screens. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not fill every pause, suggest costly hobbies, or replace one screen with another.",
+      "reference_files": [
+        {
+          "name": "screen-alternatives_v1.0.md",
+          "content": "替代活动。"
+        },
+        {
+          "name": "screen-log_v1.0.xlsx",
+          "content": "常见诱因。"
+        }
+      ],
+      "first_prompt": "Read screen-log_v1.0.xlsx. For my three strongest triggers, suggest alternatives in Simplified Chinese for 5, 15 and 60 minutes, and tell me what to prepare today.",
+      "optional_routine": null
+    },
+    {
+      "name": "screentime-review",
+      "topic": "每两周成果和调整。",
+      "instructions": "Goal: keep what works and forgive bad days. Audience: someone who needs devices for work but feels pulled into them. Tone: friendly, realistic Simplified Chinese without guilt. Output: half page with hours before and after, what was gained, rule that failed and why, one adjustment and small reward. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not shame the user, chase perfect numbers, or add rules when old ones do not work.",
+      "reference_files": [
+        {
+          "name": "screen-review_v1.0.md",
+          "content": "成果和调整。"
+        },
+        {
+          "name": "device-rules_v1.0.md",
+          "content": "尝试的规则。"
+        }
+      ],
+      "first_prompt": "Read screen-log_v1.0.xlsx and device-rules_v1.0.md. Compare the last two weeks in Simplified Chinese, say what I gained in time or sleep, and change only one rule.",
+      "optional_routine": {
+        "frequency": "每周日晚上",
+        "prompt": "Read the latest screen-log and device-rules files. Write in Simplified Chinese the change in hours, the hardest moment and one small plan for next week, in at most six lines."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每周抄录一次设备数据。",
+    "从一个应用开始。",
+    "规则不超过五条。",
+    "把书或爱好用品放在显眼处。",
+    "评估控制在六行内。"
+  ],
+  "handoff_flow": [
+    "core：目标转到 log。",
+    "log：易沉迷时段用于 rules 和 alternatives。",
+    "rules：失败的规则在 review 中讨论。",
+    "alternatives：喜欢的活动回到 alternatives。",
+    "review：新目标记录到 core。"
+  ]
+}

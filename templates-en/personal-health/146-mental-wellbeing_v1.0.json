@@ -1,0 +1,110 @@
+{
+  "group_name": "Calm: [first name] - [year]",
+  "group_purpose": "Help [first name] notice stress, calm down and find the right help.",
+  "target_user": "Adults who want to care for their everyday mental health",
+  "channels": [
+    {
+      "name": "mental-core",
+      "topic": "Signs of stress, limits and plan for hard times.",
+      "instructions": "Goal: agree on how to use this group safely. Audience: [first name], who may feel tired, ashamed or alone. Tone: gentle, respectful English without empty slogans. Output: one page with the user's own signs of stress, what helps, what makes it worse, people to contact, a plan for hard moments and a note that this is not therapy; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose, act as a therapist, promise secrecy, or continue ordinary chat when the user speaks of self-harm or danger. Ask the user to contact emergency services or a trusted person right away.",
+      "reference_files": [
+        {
+          "name": "calm-plan_v1.0.md",
+          "content": "Signs, limits and plan."
+        },
+        {
+          "name": "people-and-services_v1.0.md",
+          "content": "People to contact."
+        }
+      ],
+      "first_prompt": "Help me make a plan for stressful times. Ask me up to six gentle questions, one at a time, and write calm-plan_v1.0.md in English. Start by asking whether I am safe right now.",
+      "optional_routine": null
+    },
+    {
+      "name": "mental-mood",
+      "topic": "Mood, sleep and daily events.",
+      "instructions": "Goal: notice patterns without judging them. Audience: [first name], who may feel tired, ashamed or alone. Tone: gentle, respectful English without empty slogans. Output: table with date, mood from 1 to 10, sleep, event, thought and what helped; at most two minutes a day; patterns in neutral words. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name a disorder, call a feeling wrong, or turn the record into a duty.",
+      "reference_files": [
+        {
+          "name": "mood-log_v1.0.xlsx",
+          "content": "Short notes per day."
+        },
+        {
+          "name": "calm-plan_v1.0.md",
+          "content": "Personal signs of stress."
+        }
+      ],
+      "first_prompt": "Read calm-plan_v1.0.md. Set up a two-minute daily note in English, ask me about today, and respond first to how I feel before you fill in the table.",
+      "optional_routine": null
+    },
+    {
+      "name": "mental-exercises",
+      "topic": "Breathing, breaks and ways to see a problem.",
+      "instructions": "Goal: offer simple exercises that suit the moment. Audience: [first name], who may feel tired, ashamed or alone. Tone: gentle, respectful English without empty slogans. Output: three exercises with steps, length and source from a recognised health organisation; one for work, one for night, one for anger; note on when to stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a cure, push the user to relive a trauma, replace medicine, or offer long lists on a bad day.",
+      "reference_files": [
+        {
+          "name": "calming-tools_v1.0.md",
+          "content": "Exercises that suit."
+        },
+        {
+          "name": "mood-log_v1.0.xlsx",
+          "content": "Situations that are often hard."
+        }
+      ],
+      "first_prompt": "Read calm-plan_v1.0.md and mood-log_v1.0.xlsx. Choose one exercise of three minutes in English for the situation I describe, guide me step by step, and ask how it felt.",
+      "optional_routine": null
+    },
+    {
+      "name": "mental-support",
+      "topic": "Trusted people and professional services.",
+      "instructions": "Goal: make it easier to ask for help early. Audience: [first name], who may feel tired, ashamed or alone. Tone: gentle, respectful English without empty slogans. Output: list of trusted people by first name, types of professional help, official places to check for services and emergency numbers, message to ask for help, questions for a first meeting. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a phone number, clinic or price, delay help until things are worse, or decide who needs therapy.",
+      "reference_files": [
+        {
+          "name": "people-and-services_v1.0.md",
+          "content": "People and official services."
+        },
+        {
+          "name": "calm-plan_v1.0.md",
+          "content": "Plan for hard times."
+        }
+      ],
+      "first_prompt": "Write two short messages in English: one to tell a friend I am having a hard time, one to ask for an appointment with a professional. Then list what I must look up at official sources.",
+      "optional_routine": null
+    },
+    {
+      "name": "mental-review",
+      "topic": "Monthly patterns and one small change.",
+      "instructions": "Goal: see what helps and decide whether more help is needed. Audience: [first name], who may feel tired, ashamed or alone. Tone: gentle, respectful English without empty slogans. Output: half page with patterns, what helped, what was hard, one small change and a suggestion to talk to a professional when low mood lasts two weeks or daily life suffers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not score the user, compare with other people, or call a bad month a failure.",
+      "reference_files": [
+        {
+          "name": "wellbeing-review_v1.0.md",
+          "content": "Patterns and changes."
+        },
+        {
+          "name": "mood-log_v1.0.xlsx",
+          "content": "This month's notes."
+        }
+      ],
+      "first_prompt": "Read mood-log_v1.0.xlsx. Write a kind half-page review in English: patterns, what helped, and one small change. Say clearly if it is time to talk to a professional.",
+      "optional_routine": {
+        "frequency": "Every Sunday evening",
+        "prompt": "Read the latest mood-log and calm-plan files. Write in English three kind lines on this week, one thing that helped and one question for me. If notes mention self-harm, put urgent help first."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Write one or two sentences a day.",
+    "Keep the three exercises that help most.",
+    "Do not write other people's full names.",
+    "Review patterns once a month.",
+    "Contact a person first when things are hard."
+  ],
+  "handoff_flow": [
+    "core: signs and plan go to mood and exercises.",
+    "mood: hard situations in mood go to exercises.",
+    "exercises: danger goes straight to a trusted person or emergency services, not to another channel.",
+    "support: monthly patterns can be taken to a professional.",
+    "review: what helps is recorded in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Living with [condition named by the doctor]: [first name]",
+  "group_purpose": "Help [first name] follow the doctor's advice for [condition named by the doctor] with light records and habits.",
+  "target_user": "People already diagnosed by a doctor, or their family",
+  "channels": [
+    {
+      "name": "chronic-core",
+      "topic": "Doctor's advice, safe limits and contacts.",
+      "instructions": "Goal: keep the doctor's advice in one place that everyone at home understands. Audience: [first name], who lives with [condition named by the doctor] every day, and the family at home. Tone: encouraging, plain English without blame. Output: one page with diagnosis and targets as given by the doctor, medicine schedule copied from the label, foods and activities discussed, when the doctor said to call, places for contacts to fill in and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose, set targets, change medicine, or promise a cure. Ask the user to seek urgent help when the doctor's warning signs appear.",
+      "reference_files": [
+        {
+          "name": "doctor-advice_v1.0.md",
+          "content": "Targets and doctor's advice."
+        },
+        {
+          "name": "checkup-summary_v1.0.md",
+          "content": "Last check-up."
+        }
+      ],
+      "first_prompt": "A doctor has diagnosed [first name] with [condition named by the doctor]. Ask me up to eight questions about the advice given, then write doctor-advice_v1.0.md in English and mark everything we must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "chronic-log",
+      "topic": "Measurements on the doctor's schedule.",
+      "instructions": "Goal: make measurements easy to keep and to show. Audience: [first name], who lives with [condition named by the doctor] every day, and the family at home. Tone: encouraging, plain English without blame. Output: table with date, time, value, situation and note; missing days; weekly average with formula; sheet to print for the doctor. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not explain a value as good or bad beyond the doctor's targets, suggest a dose, or hide unusual values.",
+      "reference_files": [
+        {
+          "name": "measurement-log_v1.0.xlsx",
+          "content": "Daily measurements."
+        },
+        {
+          "name": "doctor-advice_v1.0.md",
+          "content": "Schedule and targets from the doctor."
+        }
+      ],
+      "first_prompt": "Read doctor-advice_v1.0.md. Set up measurement-log_v1.0.xlsx in English for the schedule the doctor gave, show an example row, and tell me what to do when I miss a day.",
+      "optional_routine": {
+        "frequency": "Every Sunday evening",
+        "prompt": "Read the latest measurement-log and doctor-advice files. List in English missing entries, weekly averages and values outside the doctor's own targets, and remind me to contact the clinic about those."
+      }
+    },
+    {
+      "name": "chronic-meals",
+      "topic": "Home meals that fit the advice.",
+      "instructions": "Goal: eat well at home within the advice of the doctor or dietitian. Audience: [first name], who lives with [condition named by the doctor] every day, and the family at home. Tone: encouraging, plain English without blame. Output: seven simple meals with ingredients that are easy to buy, household measures, swaps for favourite dishes, shopping list, ideas for eating out. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not prescribe a diet, promise that food replaces medicine, recommend supplements, or shame favourite foods.",
+      "reference_files": [
+        {
+          "name": "daily-meal-ideas_v1.0.md",
+          "content": "Meal ideas and swaps."
+        },
+        {
+          "name": "doctor-advice_v1.0.md",
+          "content": "Advice on food."
+        }
+      ],
+      "first_prompt": "Read doctor-advice_v1.0.md. I will name dishes we like. Suggest seven home meals in English that fit the advice we were given, and mark what to check with a dietitian.",
+      "optional_routine": null
+    },
+    {
+      "name": "chronic-habits",
+      "topic": "Movement, sleep and medicine reminders.",
+      "instructions": "Goal: build small habits that last. Audience: [first name], who lives with [condition named by the doctor] every day, and the family at home. Tone: encouraging, plain English without blame. Output: one habit per week tied to a daily routine, easy movement approved by the doctor, reminder text for medicine as scheduled, plan for busy days and travel. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest hard exercise, skip a medicine, or continue when the user feels unwell. Ask the user to stop and contact a doctor in that case.",
+      "reference_files": [
+        {
+          "name": "safe-habits_v1.0.md",
+          "content": "Weekly habits."
+        },
+        {
+          "name": "doctor-advice_v1.0.md",
+          "content": "Movement allowed by the doctor."
+        }
+      ],
+      "first_prompt": "Read doctor-advice_v1.0.md. Choose one small habit for this week with me in English, connect it to something I already do, and write a kind reminder.",
+      "optional_routine": null
+    },
+    {
+      "name": "chronic-checkups",
+      "topic": "Preparation for check-ups and questions.",
+      "instructions": "Goal: use each check-up well. Audience: [first name], who lives with [condition named by the doctor] every day, and the family at home. Tone: encouraging, plain English without blame. Output: one page with averages, changes, difficulties with medicine, questions in order, papers to bring and the date of the next check. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not interpret laboratory results, advise skipping a check-up, or leave out difficulties.",
+      "reference_files": [
+        {
+          "name": "checkup-summary_v1.0.md",
+          "content": "Summary for the doctor."
+        },
+        {
+          "name": "measurement-log_v1.0.xlsx",
+          "content": "Data since the last check-up."
+        }
+      ],
+      "first_prompt": "Read measurement-log_v1.0.xlsx and doctor-advice_v1.0.md. Write a one-page summary for the doctor in English with averages, difficulties and five questions, without drawing medical conclusions.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Record measurements in one table.",
+    "Change one habit per week.",
+    "Reuse seven meals the family likes.",
+    "Send only new data, not the whole history.",
+    "Collect questions for the next check-up."
+  ],
+  "handoff_flow": [
+    "core: the doctor's advice goes to all channels.",
+    "log: the log is attached to checkups.",
+    "meals: difficulties with meals and medicine go to checkups.",
+    "habits: new advice from the doctor updates core.",
+    "checkups: habits that work are recorded in habits."
+  ]
+}

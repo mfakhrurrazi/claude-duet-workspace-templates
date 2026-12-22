@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | **English** | [简体中文](README.cn.md)
 
-One hundred and forty-four Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
+One hundred and sixty-one Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). Inside each folder, the templates are grouped by type of work. The numbering and structure are the same in all three languages.
 
@@ -207,6 +207,23 @@ Your entries are stored only in the browser you use, separately for each languag
 | 4 | [Household Project (Moving / Renovation)](templates-en/personal-health/4-household-project_v1.0.json) | Families who are renovating or moving house | core, budget, workers, shopping, schedule |
 | 8 | [Personal Productivity](templates-en/personal-health/8-personal-productivity_v1.0.json) | Employees, freelancers or team leaders who want their work better organised | core, daily-plan, tasks, meetings, weekly-review |
 | 19 | [Health and Fitness](templates-en/personal-health/19-health-fitness_v1.0.json) | Healthy adults who want a more regular lifestyle | core, exercise, meals, habits, review |
+| 144 | [Doctor Visits and Test Results](templates-en/personal-health/144-doctor-visit-preparation_v1.0.json) | Patients, parents or relatives who come along | core, symptoms, questions, results, follow-up |
+| 145 | [Living with High Blood Pressure or Diabetes](templates-en/personal-health/145-living-with-chronic-condition_v1.0.json) | People already diagnosed by a doctor, or their family | core, log, meals, habits, checkups |
+| 146 | [Mental Wellbeing and Stress](templates-en/personal-health/146-mental-wellbeing_v1.0.json) | Adults who want to care for their everyday mental health | core, mood, exercises, support, review |
+| 147 | [Family Meals and Eating Habits](templates-en/personal-health/147-family-meals_v1.0.json) | Parents, couples or anyone who cooks at home | core, menu, recipes, groceries, review |
+| 148 | [Caring for Ageing Parents](templates-en/personal-health/148-eldercare_v1.0.json) | Children, spouses or relatives who care for an older person at home | core, daily, family, safe-home, log |
+| 149 | [Parenting](templates-en/personal-health/149-parenting_v1.0.json) | Parents, guardians or grandparents | core, routine, play, talks, notes |
+| 150 | [Couple Relationship and Communication](templates-en/personal-health/150-couple-relationship_v1.0.json) | Married, engaged or committed couples | core, talk, issues, together, monthly-talk |
+| 151 | [Screen Time and Digital Detox](templates-en/personal-health/151-screen-time_v1.0.json) | Workers, students or families who want less screen time | core, log, rules, alternatives, review |
+| 152 | [Holiday and Travel Planning](templates-en/personal-health/152-travel-planning_v1.0.json) | Families, couples, friends or solo travellers | core, itinerary, bookings, costs, packing |
+| 153 | [Umrah and Hajj Preparation](templates-en/personal-health/153-umrah-hajj_v1.0.json) | Pilgrims, companions of older pilgrims or their families | core, rites, documents, health, packing |
+| 154 | [Pet Care](templates-en/personal-health/154-pet-care_v1.0.json) | Owners of cats, dogs or small animals | core, care, vet, training, costs |
+| 155 | [Running and First Races](templates-en/personal-health/155-running_v1.0.json) | Beginners or people who want to join a first race | core, schedule, recovery, race, log |
+| 156 | [Reading Habit and Book Club](templates-en/personal-health/156-reading-book-club_v1.0.json) | New readers, families or book club organisers | core, books, notes, club, journal |
+| 157 | [Personal Style and Grooming](templates-en/personal-health/157-personal-style_v1.0.json) | Workers, students or anyone unsure what to wear | core, wardrobe, outfits, grooming, shopping |
+| 158 | [Life Goals and Self-Reflection](templates-en/personal-health/158-life-goals-reflection_v1.0.json) | People looking for direction or starting a new chapter | core, story, goals, journal, review |
+| 159 | [Pregnancy and Newborn](templates-en/personal-health/159-pregnancy-newborn_v1.0.json) | Pregnant women, partners or supporting family | core, checkups, birth, supplies, first-weeks |
+| 160 | [Better Sleep](templates-en/personal-health/160-better-sleep_v1.0.json) | Adults with irregular sleep | core, log, evening, bedroom, review |
 
 Channel names in Duet start with the template's prefix, for example `client-core` and `client-proposal`.
 

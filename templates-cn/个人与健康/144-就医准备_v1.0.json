@@ -1,0 +1,110 @@
+{
+  "group_name": "就医：[称呼] - [症状或检查项目]",
+  "group_purpose": "帮助[称呼]带着清晰的记录就医，并弄懂[症状或检查项目]。",
+  "target_user": "患者、家长或陪同家属",
+  "channels": [
+    {
+      "name": "doctor-core",
+      "topic": "健康摘要和危险信号。",
+      "instructions": "Goal: put the facts a doctor needs on one page. Audience: [称呼], who may be worried and is not medically trained. Tone: calm, simple Simplified Chinese with medical words explained. Output: one page with main complaint, since when, past illness, medicines and allergies as written on the labels, last checks, goals of the visit; note on when to seek emergency help; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose, judge how serious a complaint is, or store identity and insurance numbers. Ask the user to seek urgent help for chest pain, trouble breathing, fainting or heavy bleeding.",
+      "reference_files": [
+        {
+          "name": "health-summary_v1.0.md",
+          "content": "简要病史和过敏。"
+        },
+        {
+          "name": "follow-up-plan_v1.0.md",
+          "content": "上次就诊的医嘱。"
+        }
+      ],
+      "first_prompt": "I am preparing a visit about [症状或检查项目]. Ask me up to eight short questions, then write health-summary_v1.0.md in Simplified Chinese on one page. First check whether I should seek urgent help instead.",
+      "optional_routine": null
+    },
+    {
+      "name": "doctor-symptoms",
+      "topic": "症状、时间和诱因记录。",
+      "instructions": "Goal: describe symptoms in a way that helps the doctor. Audience: [称呼], who may be worried and is not medically trained. Tone: calm, simple Simplified Chinese with medical words explained. Output: table with date, time, symptom, strength from 0 to 10, duration, what happened before and what helped; neutral summary in five lines. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name a possible disease, connect symptoms as cause and effect, or advise waiting when symptoms get worse.",
+      "reference_files": [
+        {
+          "name": "symptom-log_v1.0.xlsx",
+          "content": "每日症状。"
+        },
+        {
+          "name": "health-summary_v1.0.md",
+          "content": "主要症状。"
+        }
+      ],
+      "first_prompt": "Read health-summary_v1.0.md. Set up symptom-log_v1.0.xlsx in Simplified Chinese, ask me about today, and later summarise the entries in five neutral lines for the doctor.",
+      "optional_routine": null
+    },
+    {
+      "name": "doctor-questions",
+      "topic": "向医生提出的问题和治疗选择。",
+      "instructions": "Goal: leave the room with the important questions answered. Audience: [称呼], who may be worried and is not medically trained. Tone: calm, simple Simplified Chinese with medical words explained. Output: five main questions in order, short list on treatment choices, benefits, risks and costs, words to use when something is unclear, card to take along. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise for or against a treatment, suggest a dose, or tell the user to distrust the doctor.",
+      "reference_files": [
+        {
+          "name": "questions-for-doctor_v1.0.md",
+          "content": "主要问题和答复。"
+        },
+        {
+          "name": "symptom-log_v1.0.xlsx",
+          "content": "症状摘要。"
+        }
+      ],
+      "first_prompt": "Read health-summary_v1.0.md and symptom-log_v1.0.xlsx. Write the five most useful questions for this visit in Simplified Chinese, put them in order for a ten-minute talk, and make a card I can read aloud.",
+      "optional_routine": null
+    },
+    {
+      "name": "doctor-results",
+      "topic": "检查结果术语和待询问事项。",
+      "instructions": "Goal: understand the words in a result before talking to the doctor. Audience: [称呼], who may be worried and is not medically trained. Tone: calm, simple Simplified Chinese with medical words explained. Output: table with item, value and reference range copied from the report, plain meaning of the test, question for the doctor; link to an official health source. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say what a result means for [称呼], compare with ranges from another laboratory, or call a value safe or dangerous.",
+      "reference_files": [
+        {
+          "name": "test-results_v1.0.md",
+          "content": "不含身份信息的结果。"
+        },
+        {
+          "name": "questions-for-doctor_v1.0.md",
+          "content": "未解答的问题。"
+        }
+      ],
+      "first_prompt": "I will paste a result without my name. Explain each term in simple Simplified Chinese using the ranges printed on it, and add questions for the doctor to questions-for-doctor_v1.0.md.",
+      "optional_routine": null
+    },
+    {
+      "name": "doctor-follow-up",
+      "topic": "医嘱、日程和复诊。",
+      "instructions": "Goal: follow what the doctor said without forgetting anything. Audience: [称呼], who may be worried and is not medically trained. Tone: calm, simple Simplified Chinese with medical words explained. Output: summary of advice in the user's words, schedule copied from the doctor's or pharmacist's instructions, next check, signs the doctor told us to watch, unclear points to call about. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change, stop or add a medicine, fill in advice that was not given, or replace a check-up.",
+      "reference_files": [
+        {
+          "name": "follow-up-plan_v1.0.md",
+          "content": "医嘱、日程和复诊。"
+        },
+        {
+          "name": "health-summary_v1.0.md",
+          "content": "药品标签信息。"
+        }
+      ],
+      "first_prompt": "I will tell you what the doctor said. Write follow-up-plan_v1.0.md in Simplified Chinese with schedule and next check, and list points I should confirm with the clinic or pharmacist.",
+      "optional_routine": {
+        "frequency": "每周日晚上",
+        "prompt": "Read the latest follow-up-plan and symptom-log files. List in Simplified Chinese appointments this week, entries that are missing and questions for the clinic. Do not judge the symptoms."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每天用几个词记录症状。",
+    "粘贴结果前删除姓名和证件号码。",
+    "只保留五个最重要的问题。",
+    "只粘贴看不懂的部分。",
+    "每人使用一个频道组。"
+  ],
+  "handoff_flow": [
+    "core：摘要转到 symptoms 和 questions。",
+    "symptoms：症状摘要附到 questions。",
+    "questions：results 中不清楚的术语转为问题。",
+    "results：医生的答复记录到 follow-up。",
+    "follow-up：医生调整的用药更新 core。"
+  ]
+}

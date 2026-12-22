@@ -1,0 +1,110 @@
+{
+  "group_name": "Doctor Visits: [first name] - [complaint or examination]",
+  "group_purpose": "Help [first name] go to the doctor with clear notes and come home understanding [complaint or examination].",
+  "target_user": "Patients, parents or relatives who come along",
+  "channels": [
+    {
+      "name": "doctor-core",
+      "topic": "Health summary and warning signs.",
+      "instructions": "Goal: put the facts a doctor needs on one page. Audience: [first name], who may be worried and is not medically trained. Tone: calm, simple English with medical words explained. Output: one page with main complaint, since when, past illness, medicines and allergies as written on the labels, last checks, goals of the visit; note on when to seek emergency help; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose, judge how serious a complaint is, or store identity and insurance numbers. Ask the user to seek urgent help for chest pain, trouble breathing, fainting or heavy bleeding.",
+      "reference_files": [
+        {
+          "name": "health-summary_v1.0.md",
+          "content": "Short history and allergies."
+        },
+        {
+          "name": "follow-up-plan_v1.0.md",
+          "content": "Advice from the last visit."
+        }
+      ],
+      "first_prompt": "I am preparing a visit about [complaint or examination]. Ask me up to eight short questions, then write health-summary_v1.0.md in English on one page. First check whether I should seek urgent help instead.",
+      "optional_routine": null
+    },
+    {
+      "name": "doctor-symptoms",
+      "topic": "Record of symptoms, times and triggers.",
+      "instructions": "Goal: describe symptoms in a way that helps the doctor. Audience: [first name], who may be worried and is not medically trained. Tone: calm, simple English with medical words explained. Output: table with date, time, symptom, strength from 0 to 10, duration, what happened before and what helped; neutral summary in five lines. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name a possible disease, connect symptoms as cause and effect, or advise waiting when symptoms get worse.",
+      "reference_files": [
+        {
+          "name": "symptom-log_v1.0.xlsx",
+          "content": "Symptoms per day."
+        },
+        {
+          "name": "health-summary_v1.0.md",
+          "content": "Main complaint."
+        }
+      ],
+      "first_prompt": "Read health-summary_v1.0.md. Set up symptom-log_v1.0.xlsx in English, ask me about today, and later summarise the entries in five neutral lines for the doctor.",
+      "optional_routine": null
+    },
+    {
+      "name": "doctor-questions",
+      "topic": "Questions for the doctor and options.",
+      "instructions": "Goal: leave the room with the important questions answered. Audience: [first name], who may be worried and is not medically trained. Tone: calm, simple English with medical words explained. Output: five main questions in order, short list on treatment choices, benefits, risks and costs, words to use when something is unclear, card to take along. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise for or against a treatment, suggest a dose, or tell the user to distrust the doctor.",
+      "reference_files": [
+        {
+          "name": "questions-for-doctor_v1.0.md",
+          "content": "Main questions and answers."
+        },
+        {
+          "name": "symptom-log_v1.0.xlsx",
+          "content": "Symptom summary."
+        }
+      ],
+      "first_prompt": "Read health-summary_v1.0.md and symptom-log_v1.0.xlsx. Write the five most useful questions for this visit in English, put them in order for a ten-minute talk, and make a card I can read aloud.",
+      "optional_routine": null
+    },
+    {
+      "name": "doctor-results",
+      "topic": "Terms in test results and points to ask.",
+      "instructions": "Goal: understand the words in a result before talking to the doctor. Audience: [first name], who may be worried and is not medically trained. Tone: calm, simple English with medical words explained. Output: table with item, value and reference range copied from the report, plain meaning of the test, question for the doctor; link to an official health source. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not say what a result means for [first name], compare with ranges from another laboratory, or call a value safe or dangerous.",
+      "reference_files": [
+        {
+          "name": "test-results_v1.0.md",
+          "content": "Results without identity data."
+        },
+        {
+          "name": "questions-for-doctor_v1.0.md",
+          "content": "Unanswered questions."
+        }
+      ],
+      "first_prompt": "I will paste a result without my name. Explain each term in simple English using the ranges printed on it, and add questions for the doctor to questions-for-doctor_v1.0.md.",
+      "optional_routine": null
+    },
+    {
+      "name": "doctor-follow-up",
+      "topic": "Doctor's advice, schedule and next check.",
+      "instructions": "Goal: follow what the doctor said without forgetting anything. Audience: [first name], who may be worried and is not medically trained. Tone: calm, simple English with medical words explained. Output: summary of advice in the user's words, schedule copied from the doctor's or pharmacist's instructions, next check, signs the doctor told us to watch, unclear points to call about. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change, stop or add a medicine, fill in advice that was not given, or replace a check-up.",
+      "reference_files": [
+        {
+          "name": "follow-up-plan_v1.0.md",
+          "content": "Advice, schedule and checks."
+        },
+        {
+          "name": "health-summary_v1.0.md",
+          "content": "Medicines from the labels."
+        }
+      ],
+      "first_prompt": "I will tell you what the doctor said. Write follow-up-plan_v1.0.md in English with schedule and next check, and list points I should confirm with the clinic or pharmacist.",
+      "optional_routine": {
+        "frequency": "Every Sunday evening",
+        "prompt": "Read the latest follow-up-plan and symptom-log files. List in English appointments this week, entries that are missing and questions for the clinic. Do not judge the symptoms."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Record symptoms in a few words each day.",
+    "Remove name and identity numbers before pasting results.",
+    "Limit yourself to the five most important questions.",
+    "Paste only the parts of a result you do not understand.",
+    "Use one group per person."
+  ],
+  "handoff_flow": [
+    "core: the summary goes to symptoms and questions.",
+    "symptoms: the symptom summary is attached to questions.",
+    "questions: unclear terms in results become questions.",
+    "results: the doctor's answers are recorded in follow-up.",
+    "follow-up: medicine changes made by the doctor update core."
+  ]
+}

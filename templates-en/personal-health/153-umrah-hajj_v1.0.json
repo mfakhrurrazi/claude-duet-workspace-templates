@@ -1,0 +1,110 @@
+{
+  "group_name": "Pilgrimage: [first name] - [expected departure]",
+  "group_purpose": "Help [first name] prepare for [umrah or hajj], from knowledge, documents and health to the family at home.",
+  "target_user": "Pilgrims, companions of older pilgrims or their families",
+  "channels": [
+    {
+      "name": "pilgrimage-core",
+      "topic": "Intention, schedule, guide and family.",
+      "instructions": "Goal: put the whole preparation in order. Audience: [first name], who may travel far for the first time, and older companions. Tone: respectful, calm English. Output: one page with [umrah or hajj], [expected departure], companions, name of the religious guide, timeline by month, tasks at home, official sources to check and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give religious rulings, state quota, cost or visa rules from memory, or promise a departure date. Ask the guide or the ministry in charge instead.",
+      "reference_files": [
+        {
+          "name": "pilgrimage-plan_v1.0.md",
+          "content": "Schedule and guide."
+        },
+        {
+          "name": "agency-documents_v1.0.xlsx",
+          "content": "Status of documents."
+        }
+      ],
+      "first_prompt": "[first name] prepares for [umrah or hajj] around [expected departure]. Ask me up to seven questions, then write pilgrimage-plan_v1.0.md in English by month and list questions for the guide and official offices.",
+      "optional_routine": null
+    },
+    {
+      "name": "pilgrimage-rites",
+      "topic": "Order of rites, prayers and questions for the guide.",
+      "instructions": "Goal: learn the order of the rites step by step. Audience: [first name], who may travel far for the first time, and older companions. Tone: respectful, calm English. Output: study plan with short sessions, order of rites from material supplied by the guide, table with step, place and meaning, quiz, list of questions with the guide's answers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a verse, hadith or prayer, choose between schools of thought, or replace the guide.",
+      "reference_files": [
+        {
+          "name": "rites-notes_v1.0.md",
+          "content": "Material and the guide's answers."
+        },
+        {
+          "name": "pilgrimage-plan_v1.0.md",
+          "content": "Study schedule."
+        }
+      ],
+      "first_prompt": "I will paste the material from my guide. Turn it into eight short study sessions in English with a quiz for each, and collect everything unclear as questions for the guide.",
+      "optional_routine": null
+    },
+    {
+      "name": "pilgrimage-documents",
+      "topic": "Travel agency, licence, payments and papers.",
+      "instructions": "Goal: choose a trustworthy organiser and keep papers in order. Audience: [first name], who may travel far for the first time, and older companions. Tone: respectful, calm English. Output: comparison of agencies with licence number to check at the official site, content, price, hotel distance, refund terms and questions; document list with status and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not declare an agency safe, store passport or card numbers, or trust an unusually cheap offer without a check.",
+      "reference_files": [
+        {
+          "name": "agency-documents_v1.0.xlsx",
+          "content": "Agencies, terms and papers."
+        },
+        {
+          "name": "pilgrimage-plan_v1.0.md",
+          "content": "Time and number of people."
+        }
+      ],
+      "first_prompt": "I will paste offers from travel agencies. Compare them in English, list ten questions to ask, and tell me exactly what to verify on the official licence page.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest agency-documents and pilgrimage-plan files. List in English documents and payments due this month, study sessions still open and one question for the guide or agency."
+      }
+    },
+    {
+      "name": "pilgrimage-health",
+      "topic": "Walking practice, health and older companions.",
+      "instructions": "Goal: arrive with enough strength for the rites. Audience: [first name], who may travel far for the first time, and older companions. Tone: respectful, calm English. Output: gentle walking plan that grows slowly, questions for the doctor on vaccines, illness and medicine, plan for heat, rest and drinking, plan for wheelchair or getting separated. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise on medicine or vaccines, push through pain, or judge whether someone is fit. Ask a doctor for approval first.",
+      "reference_files": [
+        {
+          "name": "physical-preparation_v1.0.md",
+          "content": "Practice and questions for the doctor."
+        },
+        {
+          "name": "pilgrimage-plan_v1.0.md",
+          "content": "Time until departure."
+        }
+      ],
+      "first_prompt": "Read pilgrimage-plan_v1.0.md. Write questions for the doctor in English first. Then draft a gentle walking plan until [expected departure] that starts only after the doctor agrees.",
+      "optional_routine": null
+    },
+    {
+      "name": "pilgrimage-packing",
+      "topic": "Packing, family messages and plans there.",
+      "instructions": "Goal: leave with a light bag and a calm heart. Audience: [first name], who may travel far for the first time, and older companions. Tone: respectful, calm English. Output: packing list by bag and by rite, card with hotel and guide contacts to fill in, tasks at home, message asking for forgiveness and prayers, short daily journal. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent airline or customs limits, fill the bag with extras, or post personal documents online.",
+      "reference_files": [
+        {
+          "name": "packing-messages_v1.0.md",
+          "content": "Packing and messages."
+        },
+        {
+          "name": "rites-notes_v1.0.md",
+          "content": "Needs per rite."
+        }
+      ],
+      "first_prompt": "Read rites-notes_v1.0.md and pilgrimage-plan_v1.0.md. Write a light packing list in English, a contact card with blanks, tasks at home and a sincere farewell message to family.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use material from one guide.",
+    "Study one part of the rites at a time.",
+    "Compare at most three agencies.",
+    "Collect questions for the guide once a week.",
+    "Print a short card to take along."
+  ],
+  "handoff_flow": [
+    "core: the schedule goes to rites and health.",
+    "rites: the guide's answers are recorded in rites.",
+    "documents: dates from the agency update core.",
+    "health: the doctor's advice in health goes to packing.",
+    "packing: the final list is shared with family and companions."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Trip: [destination] - [dates]",
+  "group_purpose": "Plan a relaxed and safe trip to [destination] on [dates] within [budget].",
+  "target_user": "Families, couples, friends or solo travellers",
+  "channels": [
+    {
+      "name": "travel-core",
+      "topic": "Wishes, limits and travel documents.",
+      "instructions": "Goal: agree on the kind of trip before looking at places. Audience: travellers with different energy, interests and budgets. Tone: light, practical English. Output: one page with travellers, three wishes, pace, [budget], health or access needs, documents to check at official sources and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state visa, vaccine or entry rules from memory, store passport numbers, or ignore official travel warnings.",
+      "reference_files": [
+        {
+          "name": "trip-plan_v1.0.md",
+          "content": "Wishes and limits."
+        },
+        {
+          "name": "trip-costs_v1.0.xlsx",
+          "content": "Cost limit."
+        }
+      ],
+      "first_prompt": "We want to visit [destination] on [dates] with [budget]. Ask me up to seven questions, then write trip-plan_v1.0.md in English and list the official rules I must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "travel-itinerary",
+      "topic": "Order of days, distances and rest.",
+      "instructions": "Goal: see the best things without running all day. Audience: travellers with different energy, interests and budgets. Tone: light, practical English. Output: table per day with morning, afternoon, evening, area, travel time to check, booking needed, plan for rain and free time; two main things a day at most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent opening hours, prices or places, plan far places on one day, or fill every hour.",
+      "reference_files": [
+        {
+          "name": "itinerary_v1.0.xlsx",
+          "content": "Plan per day."
+        },
+        {
+          "name": "trip-plan_v1.0.md",
+          "content": "Three main wishes."
+        }
+      ],
+      "first_prompt": "Read trip-plan_v1.0.md. Make an itinerary in English grouped by area with two main things per day, search current opening times, and mark what I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "travel-bookings",
+      "topic": "Transport, accommodation and cancellation terms.",
+      "instructions": "Goal: compare options calmly and keep proof in one place. Audience: travellers with different energy, interests and budgets. Tone: light, practical English. Output: comparison with price and date checked, total cost, distance, cancellation terms and risk; booking list with status and payment date, no full card or passport data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not book or pay, invent a price, or trust an offer that asks for payment outside the official site.",
+      "reference_files": [
+        {
+          "name": "bookings_v1.0.xlsx",
+          "content": "Options and status."
+        },
+        {
+          "name": "itinerary_v1.0.xlsx",
+          "content": "Area to stay."
+        }
+      ],
+      "first_prompt": "Read itinerary_v1.0.xlsx. I will paste options for transport and accommodation. Compare them in English by total cost, time and cancellation terms, and point out hidden costs.",
+      "optional_routine": null
+    },
+    {
+      "name": "travel-costs",
+      "topic": "Budget, sharing and spending notes.",
+      "instructions": "Goal: enjoy the trip without worry about money. Audience: travellers with different energy, interests and budgets. Tone: light, practical English. Output: table with item, plan, real, who paid and share; daily limit; reserve; exchange rate entered by me with date; final settlement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent exchange rates, go over [budget] silently, or suggest debt.",
+      "reference_files": [
+        {
+          "name": "trip-costs_v1.0.xlsx",
+          "content": "Plan, payments and shares."
+        },
+        {
+          "name": "bookings_v1.0.xlsx",
+          "content": "Confirmed prices."
+        }
+      ],
+      "first_prompt": "Read bookings_v1.0.xlsx. Divide [budget] by transport, stay, food, activities and reserve in English, and give me a daily limit and a simple sharing table.",
+      "optional_routine": null
+    },
+    {
+      "name": "travel-packing",
+      "topic": "Packing, home and emergency information.",
+      "instructions": "Goal: leave home calmly with everything important. Audience: travellers with different energy, interests and budgets. Tone: light, practical English. Output: list by person and weather, documents, medicine as prescribed, tasks at home, timeline for the last week, emergency contacts to look up, copy plan for documents. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise on medicine, invent emergency numbers, or publish travel dates online.",
+      "reference_files": [
+        {
+          "name": "packing-list_v1.0.md",
+          "content": "Packing and last tasks."
+        },
+        {
+          "name": "trip-plan_v1.0.md",
+          "content": "Special needs."
+        }
+      ],
+      "first_prompt": "Read trip-plan_v1.0.md and itinerary_v1.0.xlsx. Write a packing list in English per traveller, a last-week timeline, and the emergency information I must look up.",
+      "optional_routine": {
+        "frequency": "Every week before departure",
+        "prompt": "Read the latest bookings and packing-list files. List in English payments due, bookings not confirmed, documents to check and tasks for this week."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Choose three wishes before looking for places.",
+    "Ask for the itinerary by area.",
+    "Paste at most three hotel options.",
+    "Send only the day that changes.",
+    "Keep the packing list for the next trip."
+  ],
+  "handoff_flow": [
+    "core: wishes and limits go to itinerary.",
+    "itinerary: the area to stay is used in bookings.",
+    "bookings: confirmed prices go to costs.",
+    "costs: the final itinerary is attached to packing.",
+    "packing: lessons after the trip are recorded in core."
+  ]
+}

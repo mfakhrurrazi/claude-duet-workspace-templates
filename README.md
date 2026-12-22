@@ -2,7 +2,7 @@
 
 **Bahasa Indonesia** | [English](README.en.md) | [简体中文](README.cn.md)
 
-Seratus empat puluh empat template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
+Seratus enam puluh satu template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
 
 Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](templates-en), dan Cina di [templates-cn](templates-cn). Di dalamnya, template dikelompokkan menurut jenis pekerjaan. Nomor dan susunannya sama di ketiga bahasa.
 
@@ -207,6 +207,23 @@ Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 | 4 | [Rumah Tangga (Pindahan / Renovasi)](templates-id/pribadi-kesehatan/4-rumah-tangga_v1.0.json) | Keluarga yang sedang renovasi atau pindahan rumah | inti, anggaran, tukang, belanja, jadwal |
 | 8 | [Produktivitas Pribadi](templates-id/pribadi-kesehatan/8-produktivitas-pribadi_v1.0.json) | Karyawan, pekerja lepas, atau pemimpin tim yang ingin kerjanya lebih teratur | inti, rencana-harian, tugas, rapat, evaluasi-mingguan |
 | 19 | [Kesehatan dan Kebugaran](templates-id/pribadi-kesehatan/19-kesehatan-kebugaran_v1.0.json) | Orang dewasa sehat yang ingin hidup lebih teratur | inti, olahraga, menu, kebiasaan, evaluasi |
+| 144 | [Persiapan ke Dokter dan Hasil Pemeriksaan](templates-id/pribadi-kesehatan/144-persiapan-dokter_v1.0.json) | Pasien, orang tua, atau keluarga yang mendampingi | inti, gejala, pertanyaan, hasil, lanjutan |
+| 145 | [Hidup dengan Hipertensi atau Diabetes](templates-id/pribadi-kesehatan/145-hipertensi-diabetes_v1.0.json) | Orang yang sudah didiagnosis dokter atau keluarganya | inti, catatan, makan, kebiasaan, kontrol |
+| 146 | [Kesehatan Mental dan Stres](templates-id/pribadi-kesehatan/146-kesehatan-mental_v1.0.json) | Orang dewasa yang ingin merawat kesehatan mental sehari-hari | inti, catatan, latihan, bantuan, tinjauan |
+| 147 | [Menu Keluarga dan Pola Makan](templates-id/pribadi-kesehatan/147-menu-keluarga_v1.0.json) | Orang tua, pasangan, atau siapa pun yang memasak di rumah | inti, menu, resep, belanja, evaluasi |
+| 148 | [Merawat Orang Tua Lansia](templates-id/pribadi-kesehatan/148-merawat-lansia_v1.0.json) | Anak, pasangan, atau keluarga yang merawat lansia di rumah | inti, harian, tugas, rumah-aman, catatan |
+| 149 | [Mengasuh Anak](templates-id/pribadi-kesehatan/149-mengasuh-anak_v1.0.json) | Orang tua, wali, atau kakek dan nenek | inti, rutinitas, bermain, percakapan, catatan |
+| 150 | [Hubungan dan Komunikasi Pasangan](templates-id/pribadi-kesehatan/150-hubungan-pasangan_v1.0.json) | Pasangan menikah, bertunangan, atau yang sedang serius | inti, bicara, masalah, waktu, obrolan-bulanan |
+| 151 | [Waktu Layar dan Detoks Digital](templates-id/pribadi-kesehatan/151-waktu-layar_v1.0.json) | Pekerja, pelajar, atau keluarga yang ingin mengurangi waktu layar | inti, catatan, aturan, pengganti, evaluasi |
+| 152 | [Liburan dan Perjalanan](templates-id/pribadi-kesehatan/152-liburan-perjalanan_v1.0.json) | Keluarga, pasangan, teman, atau orang yang bepergian sendiri | inti, itinerari, pemesanan, biaya, persiapan |
+| 153 | [Persiapan Umrah dan Haji](templates-id/pribadi-kesehatan/153-umrah-haji_v1.0.json) | Calon jemaah, pendamping lansia, atau keluarga jemaah | inti, manasik, dokumen, fisik, perlengkapan |
+| 154 | [Merawat Hewan Peliharaan](templates-id/pribadi-kesehatan/154-hewan-peliharaan_v1.0.json) | Pemilik kucing, anjing, atau hewan kecil di rumah | inti, perawatan, dokter-hewan, latihan, biaya |
+| 155 | [Mulai Lari dan Ikut Lomba](templates-id/pribadi-kesehatan/155-mulai-lari_v1.0.json) | Pelari pemula atau orang yang ingin ikut lomba pertama | inti, jadwal, pemulihan, lomba, catatan |
+| 156 | [Kebiasaan Membaca dan Klub Buku](templates-id/pribadi-kesehatan/156-membaca-klub-buku_v1.0.json) | Pembaca pemula, keluarga, atau pengurus klub buku | inti, daftar, catatan, klub, jurnal |
+| 157 | [Gaya dan Penampilan](templates-id/pribadi-kesehatan/157-gaya-penampilan_v1.0.json) | Pekerja, mahasiswa, atau siapa pun yang bingung memilih pakaian | inti, lemari, padanan, rawat-diri, belanja |
+| 158 | [Tujuan Hidup dan Refleksi Diri](templates-id/pribadi-kesehatan/158-tujuan-hidup-refleksi_v1.0.json) | Orang yang sedang mencari arah atau memulai babak baru | inti, cerita, tujuan, jurnal, tinjauan |
+| 159 | [Kehamilan dan Bayi Baru Lahir](templates-id/pribadi-kesehatan/159-kehamilan-bayi_v1.0.json) | Ibu hamil, pasangan, atau keluarga yang mendampingi | inti, kontrol, persalinan, perlengkapan, minggu-pertama |
+| 160 | [Tidur Lebih Baik](templates-id/pribadi-kesehatan/160-tidur-lebih-baik_v1.0.json) | Orang dewasa yang tidurnya tidak teratur | inti, catatan, malam, kamar, evaluasi |
 
 Nama channel di Duet diberi awalan sesuai templatenya, misalnya `klien-inti` dan `klien-proposal`.
 

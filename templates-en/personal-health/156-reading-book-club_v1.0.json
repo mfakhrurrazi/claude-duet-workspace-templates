@@ -1,0 +1,110 @@
+{
+  "group_name": "Reading: [name or club] - [year]",
+  "group_purpose": "Help [name or club] read regularly, remember books and discuss them in [year].",
+  "target_user": "New readers, families or book club organisers",
+  "channels": [
+    {
+      "name": "reading-core",
+      "topic": "Reasons, reading time and light target.",
+      "instructions": "Goal: make reading a pleasure that fits the day. Audience: people who like stories but rarely finish a book. Tone: light, curious English. Output: one page with reasons, [favourite kinds of books], daily time and place, small target in minutes, rule for leaving a book unfinished and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not judge taste, set a target to impress others, or call audiobooks and comics not real reading.",
+      "reference_files": [
+        {
+          "name": "reading-plan_v1.0.md",
+          "content": "Time and target."
+        },
+        {
+          "name": "reading-journal_v1.0.md",
+          "content": "Earlier habits."
+        }
+      ],
+      "first_prompt": "Ask me up to six questions about reading, then write reading-plan_v1.0.md in English with a target of a few minutes a day and a fixed place and time.",
+      "optional_routine": null
+    },
+    {
+      "name": "reading-books",
+      "topic": "Book choices, library and reading order.",
+      "instructions": "Goal: always have a good next book. Audience: people who like stories but rarely finish a book. Tone: light, curious English. Output: table with title, author, why it fits, length, where to borrow or buy legally, status; mix of easy and demanding books; three choices for now. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a title or author, link to pirated copies, or reveal the plot. Suggest checking each title in a library catalogue.",
+      "reference_files": [
+        {
+          "name": "book-list_v1.0.xlsx",
+          "content": "Titles, reasons and status."
+        },
+        {
+          "name": "reading-plan_v1.0.md",
+          "content": "Taste and time."
+        }
+      ],
+      "first_prompt": "Read reading-plan_v1.0.md. I will name three books I loved. Search for five similar ones in English, verify title and author, and explain each choice without spoilers.",
+      "optional_routine": null
+    },
+    {
+      "name": "reading-notes",
+      "topic": "Own summaries, quotes and ideas.",
+      "instructions": "Goal: remember what matters in one's own words. Audience: people who like stories but rarely finish a book. Tone: light, curious English. Output: half-page note with main idea, three points, one short quote with page typed by me, link to my life and one question; method for five minutes per chapter. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not replace reading with a summary, invent quotes or pages, or copy long passages.",
+      "reference_files": [
+        {
+          "name": "book-notes_v1.0.md",
+          "content": "Notes per book."
+        },
+        {
+          "name": "book-list_v1.0.xlsx",
+          "content": "Book being read."
+        }
+      ],
+      "first_prompt": "I just read a chapter. Ask me four questions about it, then turn my answers into a half-page note in English in my own words.",
+      "optional_routine": null
+    },
+    {
+      "name": "reading-club",
+      "topic": "Discussion questions, schedule and friendly rules.",
+      "instructions": "Goal: hold talks in which quiet people also speak. Audience: people who like stories but rarely finish a book. Tone: light, curious English. Output: meeting plan of 60 minutes with opening, six questions from easy to deep, turn rule, closing vote; invitation; tips for the host; version for family or children. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask questions with one right answer, reveal later chapters, or let one person lead every talk.",
+      "reference_files": [
+        {
+          "name": "club-guide_v1.0.md",
+          "content": "Questions and schedule."
+        },
+        {
+          "name": "book-notes_v1.0.md",
+          "content": "Notes on the chosen book."
+        }
+      ],
+      "first_prompt": "Our club has read the book I will name up to a certain chapter. Write a 60-minute plan in English with six open questions and an invitation, without spoilers beyond that chapter.",
+      "optional_routine": null
+    },
+    {
+      "name": "reading-journal",
+      "topic": "Progress, favourite books and habits.",
+      "instructions": "Goal: celebrate reading and adjust the plan. Audience: people who like stories but rarely finish a book. Tone: light, curious English. Output: monthly half page with books finished or stopped, favourite line, best time, what got in the way and one small change. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not count only finished books, shame slow reading, or invent reading data.",
+      "reference_files": [
+        {
+          "name": "reading-journal_v1.0.md",
+          "content": "Monthly progress."
+        },
+        {
+          "name": "book-list_v1.0.xlsx",
+          "content": "Status of books."
+        }
+      ],
+      "first_prompt": "Read book-list_v1.0.xlsx and reading-plan_v1.0.md. Ask me three questions about this month and write half a page in English with one change for next month.",
+      "optional_routine": {
+        "frequency": "Every Sunday evening",
+        "prompt": "Read the latest book-list and reading-plan files. Write in English a friendly reminder with the book I am reading, a five-minute plan for this week and one question about the story so far."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with ten minutes a day.",
+    "Write notes in your own words first.",
+    "State the last chapter read to avoid spoilers.",
+    "Use the same question pattern for every book.",
+    "Keep at most three next books."
+  ],
+  "handoff_flow": [
+    "core: taste and time go to books.",
+    "books: the book being read is recorded in notes.",
+    "notes: notes are used for questions in club.",
+    "club: discussion results and status go to journal.",
+    "journal: the changed target is recorded in core."
+  ]
+}

@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md) | **简体中文**
 
-AiCI 制作的一百四十四个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
+AiCI 制作的一百六十一个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。各文件夹内的模板按工作类型分组。三个版本的编号和结构相同。
 
@@ -207,6 +207,23 @@ AiCI 制作的一百四十四个 Claude Duet 频道组模板，提供印尼语�
 | 4 | [家庭事务（搬家 / 装修）](templates-cn/个人与健康/4-家庭事务_v1.0.json) | 正在装修或搬家的家庭 | core、budget、workers、shopping、schedule |
 | 8 | [个人效率](templates-cn/个人与健康/8-个人效率_v1.0.json) | 希望工作更有条理的员工、自由职业者或团队负责人 | core、daily-plan、tasks、meetings、weekly-review |
 | 19 | [健康与健身](templates-cn/个人与健康/19-健康与健身_v1.0.json) | 希望生活更有规律的健康成年人 | core、exercise、meals、habits、review |
+| 144 | [就医准备与检查结果](templates-cn/个人与健康/144-就医准备_v1.0.json) | 患者、家长或陪同家属 | core、symptoms、questions、results、follow-up |
+| 145 | [高血压或糖尿病日常管理](templates-cn/个人与健康/145-慢性病日常管理_v1.0.json) | 已由医生确诊的人或其家属 | core、log、meals、habits、checkups |
+| 146 | [心理健康与压力](templates-cn/个人与健康/146-心理健康_v1.0.json) | 希望照顾日常心理健康的成年人 | core、mood、exercises、support、review |
+| 147 | [家庭餐食与饮食习惯](templates-cn/个人与健康/147-家庭餐食_v1.0.json) | 父母、伴侣或任何在家做饭的人 | core、menu、recipes、groceries、review |
+| 148 | [照顾年长父母](templates-cn/个人与健康/148-照顾年长父母_v1.0.json) | 在家照顾老人的子女、配偶或亲属 | core、daily、family、safe-home、log |
+| 149 | [育儿](templates-cn/个人与健康/149-育儿_v1.0.json) | 父母、监护人或祖父母 | core、routine、play、talks、notes |
+| 150 | [伴侣关系与沟通](templates-cn/个人与健康/150-伴侣关系_v1.0.json) | 已婚、订婚或认真交往的伴侣 | core、talk、issues、together、monthly-talk |
+| 151 | [屏幕时间与数字断舍离](templates-cn/个人与健康/151-屏幕时间_v1.0.json) | 希望减少屏幕时间的职场人士、学生或家庭 | core、log、rules、alternatives、review |
+| 152 | [度假与旅行计划](templates-cn/个人与健康/152-旅行计划_v1.0.json) | 家庭、伴侣、朋友或独自旅行者 | core、itinerary、bookings、costs、packing |
+| 153 | [副朝与正朝准备](templates-cn/个人与健康/153-朝觐准备_v1.0.json) | 朝觐者、年长者的陪同人或家属 | core、rites、documents、health、packing |
+| 154 | [宠物照顾](templates-cn/个人与健康/154-宠物照顾_v1.0.json) | 猫、狗或小型宠物的主人 | core、care、vet、training、costs |
+| 155 | [跑步入门与参赛](templates-cn/个人与健康/155-跑步入门_v1.0.json) | 跑步新手或想首次参赛的人 | core、schedule、recovery、race、log |
+| 156 | [阅读习惯与读书会](templates-cn/个人与健康/156-阅读与读书会_v1.0.json) | 阅读新手、家庭或读书会组织者 | core、books、notes、club、journal |
+| 157 | [个人形象与穿搭](templates-cn/个人与健康/157-个人形象_v1.0.json) | 职场人士、学生或任何不知如何穿搭的人 | core、wardrobe、outfits、grooming、shopping |
+| 158 | [人生目标与自我反思](templates-cn/个人与健康/158-人生目标与反思_v1.0.json) | 寻找方向或开启新阶段的人 | core、story、goals、journal、review |
+| 159 | [孕期与新生儿](templates-cn/个人与健康/159-孕期与新生儿_v1.0.json) | 孕妇、伴侣或陪伴的家人 | core、checkups、birth、supplies、first-weeks |
+| 160 | [改善睡眠](templates-cn/个人与健康/160-改善睡眠_v1.0.json) | 睡眠不规律的成年人 | core、log、evening、bedroom、review |
 
 Duet 中的频道名称以模板前缀开头，例如 `client-core` 和 `client-proposal`。
 

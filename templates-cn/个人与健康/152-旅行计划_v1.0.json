@@ -1,0 +1,110 @@
+{
+  "group_name": "旅行：[目的地] - [日期]",
+  "group_purpose": "规划[日期]前往[目的地]的旅行，轻松、安全且符合[预算]。",
+  "target_user": "家庭、伴侣、朋友或独自旅行者",
+  "channels": [
+    {
+      "name": "travel-core",
+      "topic": "愿望、限制和旅行证件。",
+      "instructions": "Goal: agree on the kind of trip before looking at places. Audience: travellers with different energy, interests and budgets. Tone: light, practical Simplified Chinese. Output: one page with travellers, three wishes, pace, [预算], health or access needs, documents to check at official sources and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state visa, vaccine or entry rules from memory, store passport numbers, or ignore official travel warnings.",
+      "reference_files": [
+        {
+          "name": "trip-plan_v1.0.md",
+          "content": "愿望和限制。"
+        },
+        {
+          "name": "trip-costs_v1.0.xlsx",
+          "content": "费用上限。"
+        }
+      ],
+      "first_prompt": "We want to visit [目的地] on [日期] with [预算]. Ask me up to seven questions, then write trip-plan_v1.0.md in Simplified Chinese and list the official rules I must check.",
+      "optional_routine": null
+    },
+    {
+      "name": "travel-itinerary",
+      "topic": "每日安排、距离和休息。",
+      "instructions": "Goal: see the best things without running all day. Audience: travellers with different energy, interests and budgets. Tone: light, practical Simplified Chinese. Output: table per day with morning, afternoon, evening, area, travel time to check, booking needed, plan for rain and free time; two main things a day at most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent opening hours, prices or places, plan far places on one day, or fill every hour.",
+      "reference_files": [
+        {
+          "name": "itinerary_v1.0.xlsx",
+          "content": "每日计划。"
+        },
+        {
+          "name": "trip-plan_v1.0.md",
+          "content": "三个主要愿望。"
+        }
+      ],
+      "first_prompt": "Read trip-plan_v1.0.md. Make an itinerary in Simplified Chinese grouped by area with two main things per day, search current opening times, and mark what I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "travel-bookings",
+      "topic": "交通、住宿和取消条款。",
+      "instructions": "Goal: compare options calmly and keep proof in one place. Audience: travellers with different energy, interests and budgets. Tone: light, practical Simplified Chinese. Output: comparison with price and date checked, total cost, distance, cancellation terms and risk; booking list with status and payment date, no full card or passport data. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not book or pay, invent a price, or trust an offer that asks for payment outside the official site.",
+      "reference_files": [
+        {
+          "name": "bookings_v1.0.xlsx",
+          "content": "方案和状态。"
+        },
+        {
+          "name": "itinerary_v1.0.xlsx",
+          "content": "住宿区域。"
+        }
+      ],
+      "first_prompt": "Read itinerary_v1.0.xlsx. I will paste options for transport and accommodation. Compare them in Simplified Chinese by total cost, time and cancellation terms, and point out hidden costs.",
+      "optional_routine": null
+    },
+    {
+      "name": "travel-costs",
+      "topic": "预算、分摊和支出记录。",
+      "instructions": "Goal: enjoy the trip without worry about money. Audience: travellers with different energy, interests and budgets. Tone: light, practical Simplified Chinese. Output: table with item, plan, real, who paid and share; daily limit; reserve; exchange rate entered by me with date; final settlement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent exchange rates, go over [预算] silently, or suggest debt.",
+      "reference_files": [
+        {
+          "name": "trip-costs_v1.0.xlsx",
+          "content": "计划、支付和分摊。"
+        },
+        {
+          "name": "bookings_v1.0.xlsx",
+          "content": "已确认的价格。"
+        }
+      ],
+      "first_prompt": "Read bookings_v1.0.xlsx. Divide [预算] by transport, stay, food, activities and reserve in Simplified Chinese, and give me a daily limit and a simple sharing table.",
+      "optional_routine": null
+    },
+    {
+      "name": "travel-packing",
+      "topic": "行李、家中事务和紧急信息。",
+      "instructions": "Goal: leave home calmly with everything important. Audience: travellers with different energy, interests and budgets. Tone: light, practical Simplified Chinese. Output: list by person and weather, documents, medicine as prescribed, tasks at home, timeline for the last week, emergency contacts to look up, copy plan for documents. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise on medicine, invent emergency numbers, or publish travel dates online.",
+      "reference_files": [
+        {
+          "name": "packing-list_v1.0.md",
+          "content": "行李和最后事项。"
+        },
+        {
+          "name": "trip-plan_v1.0.md",
+          "content": "特殊需求。"
+        }
+      ],
+      "first_prompt": "Read trip-plan_v1.0.md and itinerary_v1.0.xlsx. Write a packing list in Simplified Chinese per traveller, a last-week timeline, and the emergency information I must look up.",
+      "optional_routine": {
+        "frequency": "出发前每周",
+        "prompt": "Read the latest bookings and packing-list files. List in Simplified Chinese payments due, bookings not confirmed, documents to check and tasks for this week."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先定三个愿望，再找地点。",
+    "要求按区域安排行程。",
+    "最多粘贴三个酒店方案。",
+    "只发送有变动的一天。",
+    "保存行李清单供下次使用。"
+  ],
+  "handoff_flow": [
+    "core：愿望和限制转到 itinerary。",
+    "itinerary：住宿区域用于 bookings。",
+    "bookings：确认的价格转到 costs。",
+    "costs：最终行程附到 packing。",
+    "packing：旅行后的经验记录到 core。"
+  ]
+}

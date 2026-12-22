@@ -1,0 +1,110 @@
+{
+  "group_name": "Pet: [pet's name] - [kind and age]",
+  "group_purpose": "Help the owner keep [pet's name] healthy and well trained within budget.",
+  "target_user": "Owners of cats, dogs or small animals",
+  "channels": [
+    {
+      "name": "pet-core",
+      "topic": "Profile, habits and house rules.",
+      "instructions": "Goal: give everyone at home the same information on [pet's name]. Audience: people at home who share the care of [pet's name]. Tone: friendly, clear English. Output: one page with kind, age, food, likes, fears, allergies told by the vet, who does what, places for vet contacts to fill in and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose, guess age or breed as fact, or suggest keeping a protected animal.",
+      "reference_files": [
+        {
+          "name": "pet-profile_v1.0.md",
+          "content": "Profile and rules."
+        },
+        {
+          "name": "vet-notes_v1.0.md",
+          "content": "Vet's advice."
+        }
+      ],
+      "first_prompt": "[pet's name] is a [kind and age]. Ask me up to seven questions, then write pet-profile_v1.0.md in English and list what we should ask a vet.",
+      "optional_routine": null
+    },
+    {
+      "name": "pet-care",
+      "topic": "Food, cleaning and daily tasks.",
+      "instructions": "Goal: make care a simple routine. Audience: people at home who share the care of [pet's name]. Tone: friendly, clear English. Output: table with daily, weekly and monthly tasks, person, amount of food from the label or vet, cleaning, play and signs to watch; one-page version for a pet sitter. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess food amounts, offer foods without a safety check, or use cleaning products for humans.",
+      "reference_files": [
+        {
+          "name": "pet-care-schedule_v1.0.xlsx",
+          "content": "Tasks and turns."
+        },
+        {
+          "name": "pet-profile_v1.0.md",
+          "content": "Needs of the pet."
+        }
+      ],
+      "first_prompt": "Read pet-profile_v1.0.md. Make a care schedule in English that we can share, and a one-page guide for a friend who looks after [pet's name] for three days.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest pet-care-schedule and pet-costs files. List in English care tasks, vaccinations or checks written down for this week, supplies running low and any empty turn."
+      }
+    },
+    {
+      "name": "pet-vet",
+      "topic": "Signs, visits and vaccinations.",
+      "instructions": "Goal: go to the vet in time and with good notes. Audience: people at home who share the care of [pet's name]. Tone: friendly, clear English. Output: neutral record of signs with date, eating, drinking and behaviour, questions for the vet, vaccination dates copied from the card, advice after the visit. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not diagnose, give human medicine, suggest a dose, or advise waiting. Ask the user to call a vet at once for poisoning, trouble breathing, seizures or heavy bleeding.",
+      "reference_files": [
+        {
+          "name": "vet-notes_v1.0.md",
+          "content": "Signs and advice."
+        },
+        {
+          "name": "pet-profile_v1.0.md",
+          "content": "Age and allergies."
+        }
+      ],
+      "first_prompt": "[pet's name] seems different. Ask me five short questions, tell me first whether to call a vet now, then write neutral notes in English for the visit.",
+      "optional_routine": null
+    },
+    {
+      "name": "pet-training",
+      "topic": "Good habits and behaviour problems.",
+      "instructions": "Goal: teach with rewards and patience. Audience: people at home who share the care of [pet's name]. Tone: friendly, clear English. Output: plan of two weeks with one habit, steps, reward, five-minute sessions and what to do when it fails; changes to the surroundings. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest hitting, shock or withholding food, promise fast results, or treat sudden aggression as only a training problem. Ask a vet about sudden changes.",
+      "reference_files": [
+        {
+          "name": "pet-training_v1.0.md",
+          "content": "Plan and progress."
+        },
+        {
+          "name": "pet-profile_v1.0.md",
+          "content": "Likes and fears."
+        }
+      ],
+      "first_prompt": "Read pet-profile_v1.0.md. I will describe one behaviour. Write a two-week plan in English with rewards and five-minute sessions, and say when a vet should check first.",
+      "optional_routine": null
+    },
+    {
+      "name": "pet-costs",
+      "topic": "Food, clinic and emergency fund.",
+      "instructions": "Goal: be ready for normal and sudden costs. Audience: people at home who share the care of [pet's name]. Tone: friendly, clear English. Output: monthly table with item, price entered by me, yearly items, emergency fund per month and savings that do not harm [pet's name]. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, cut necessary care, or push expensive brands.",
+      "reference_files": [
+        {
+          "name": "pet-costs_v1.0.xlsx",
+          "content": "Costs and emergency fund."
+        },
+        {
+          "name": "pet-care-schedule_v1.0.xlsx",
+          "content": "Supplies used."
+        }
+      ],
+      "first_prompt": "Read pet-care-schedule_v1.0.xlsx. I will enter prices. Make a monthly and yearly budget in English, suggest an emergency amount, and show safe ways to save.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use one group per pet.",
+    "Paste the food label instead of guessing.",
+    "Train one habit for two weeks.",
+    "Record signs with a date.",
+    "Reuse the guide for the pet sitter."
+  ],
+  "handoff_flow": [
+    "core: the profile goes to care and training.",
+    "care: changes noticed during care are recorded in vet.",
+    "vet: the vet's advice updates care.",
+    "training: visits and supplies go to costs.",
+    "costs: new habits are recorded in core."
+  ]
+}

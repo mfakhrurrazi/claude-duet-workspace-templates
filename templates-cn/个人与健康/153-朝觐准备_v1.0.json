@@ -1,0 +1,110 @@
+{
+  "group_name": "朝觐：[称呼] - [预计出发日期]",
+  "group_purpose": "帮助[称呼]准备[副朝或正朝]，涵盖知识、证件、健康和家中安排。",
+  "target_user": "朝觐者、年长者的陪同人或家属",
+  "channels": [
+    {
+      "name": "pilgrimage-core",
+      "topic": "意向、日程、导师和家人。",
+      "instructions": "Goal: put the whole preparation in order. Audience: [称呼], who may travel far for the first time, and older companions. Tone: respectful, calm Simplified Chinese. Output: one page with [副朝或正朝], [预计出发日期], companions, name of the religious guide, timeline by month, tasks at home, official sources to check and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not give religious rulings, state quota, cost or visa rules from memory, or promise a departure date. Ask the guide or the ministry in charge instead.",
+      "reference_files": [
+        {
+          "name": "pilgrimage-plan_v1.0.md",
+          "content": "日程和导师。"
+        },
+        {
+          "name": "agency-documents_v1.0.xlsx",
+          "content": "证件状态。"
+        }
+      ],
+      "first_prompt": "[称呼] prepares for [副朝或正朝] around [预计出发日期]. Ask me up to seven questions, then write pilgrimage-plan_v1.0.md in Simplified Chinese by month and list questions for the guide and official offices.",
+      "optional_routine": null
+    },
+    {
+      "name": "pilgrimage-rites",
+      "topic": "仪式顺序、祷词和向导师的提问。",
+      "instructions": "Goal: learn the order of the rites step by step. Audience: [称呼], who may travel far for the first time, and older companions. Tone: respectful, calm Simplified Chinese. Output: study plan with short sessions, order of rites from material supplied by the guide, table with step, place and meaning, quiz, list of questions with the guide's answers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a verse, hadith or prayer, choose between schools of thought, or replace the guide.",
+      "reference_files": [
+        {
+          "name": "rites-notes_v1.0.md",
+          "content": "资料和导师答复。"
+        },
+        {
+          "name": "pilgrimage-plan_v1.0.md",
+          "content": "学习日程。"
+        }
+      ],
+      "first_prompt": "I will paste the material from my guide. Turn it into eight short study sessions in Simplified Chinese with a quiz for each, and collect everything unclear as questions for the guide.",
+      "optional_routine": null
+    },
+    {
+      "name": "pilgrimage-documents",
+      "topic": "旅行社、许可、付款和文件。",
+      "instructions": "Goal: choose a trustworthy organiser and keep papers in order. Audience: [称呼], who may travel far for the first time, and older companions. Tone: respectful, calm Simplified Chinese. Output: comparison of agencies with licence number to check at the official site, content, price, hotel distance, refund terms and questions; document list with status and date. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not declare an agency safe, store passport or card numbers, or trust an unusually cheap offer without a check.",
+      "reference_files": [
+        {
+          "name": "agency-documents_v1.0.xlsx",
+          "content": "旅行社、条款和文件。"
+        },
+        {
+          "name": "pilgrimage-plan_v1.0.md",
+          "content": "时间和人数。"
+        }
+      ],
+      "first_prompt": "I will paste offers from travel agencies. Compare them in Simplified Chinese, list ten questions to ask, and tell me exactly what to verify on the official licence page.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest agency-documents and pilgrimage-plan files. List in Simplified Chinese documents and payments due this month, study sessions still open and one question for the guide or agency."
+      }
+    },
+    {
+      "name": "pilgrimage-health",
+      "topic": "步行锻炼、健康和年长同伴。",
+      "instructions": "Goal: arrive with enough strength for the rites. Audience: [称呼], who may travel far for the first time, and older companions. Tone: respectful, calm Simplified Chinese. Output: gentle walking plan that grows slowly, questions for the doctor on vaccines, illness and medicine, plan for heat, rest and drinking, plan for wheelchair or getting separated. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise on medicine or vaccines, push through pain, or judge whether someone is fit. Ask a doctor for approval first.",
+      "reference_files": [
+        {
+          "name": "physical-preparation_v1.0.md",
+          "content": "锻炼和问医生的问题。"
+        },
+        {
+          "name": "pilgrimage-plan_v1.0.md",
+          "content": "出发前剩余时间。"
+        }
+      ],
+      "first_prompt": "Read pilgrimage-plan_v1.0.md. Write questions for the doctor in Simplified Chinese first. Then draft a gentle walking plan until [预计出发日期] that starts only after the doctor agrees.",
+      "optional_routine": null
+    },
+    {
+      "name": "pilgrimage-packing",
+      "topic": "行李、家人留言和当地安排。",
+      "instructions": "Goal: leave with a light bag and a calm heart. Audience: [称呼], who may travel far for the first time, and older companions. Tone: respectful, calm Simplified Chinese. Output: packing list by bag and by rite, card with hotel and guide contacts to fill in, tasks at home, message asking for forgiveness and prayers, short daily journal. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent airline or customs limits, fill the bag with extras, or post personal documents online.",
+      "reference_files": [
+        {
+          "name": "packing-messages_v1.0.md",
+          "content": "行李和留言。"
+        },
+        {
+          "name": "rites-notes_v1.0.md",
+          "content": "各仪式所需。"
+        }
+      ],
+      "first_prompt": "Read rites-notes_v1.0.md and pilgrimage-plan_v1.0.md. Write a light packing list in Simplified Chinese, a contact card with blanks, tasks at home and a sincere farewell message to family.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "使用同一位导师的资料。",
+    "每次学习一个仪式环节。",
+    "最多比较三家旅行社。",
+    "每周汇总一次给导师的问题。",
+    "打印简要卡片随身携带。"
+  ],
+  "handoff_flow": [
+    "core：日程转到 rites 和 health。",
+    "rites：导师的答复记录到 rites。",
+    "documents：旅行社确认的日期更新 core。",
+    "health：health 中的医嘱转到 packing。",
+    "packing：最终清单分享给家人和同伴。"
+  ]
+}
