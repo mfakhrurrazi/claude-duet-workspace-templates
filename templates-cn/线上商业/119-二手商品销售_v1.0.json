@@ -1,0 +1,110 @@
+{
+  "group_name": "二手：[店铺名称] - [商品类别]",
+  "group_purpose": "帮助[店铺名称]以如实检查、合理定价和清晰照片销售二手[商品类别]。",
+  "target_user": "二手卖家、寄售店或整理闲置物品的人",
+  "channels": [
+    {
+      "name": "preloved-core",
+      "topic": "成色标准、货源和店铺规则。",
+      "instructions": "Goal: set standards that make buyers trust used goods. Audience: buyers who want good used items without surprises. Tone: open, friendly Simplified Chinese that names every defect. Output: one-page rules with condition levels and examples, goods refused, how the source from [货源] is checked, cleaning, returns and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accept goods that may be stolen or fake, set hygiene or import rules from memory, or hide the source.",
+      "reference_files": [
+        {
+          "name": "secondhand-standards_v1.0.md",
+          "content": "成色等级和规则。"
+        },
+        {
+          "name": "secondhand-results_v1.0.xlsx",
+          "content": "畅销和滞销商品。"
+        }
+      ],
+      "first_prompt": "[店铺名称] sells used [商品类别] from [货源]. Ask me up to seven questions, then write secondhand-standards_v1.0.md in Simplified Chinese with four condition levels and an example of each.",
+      "optional_routine": null
+    },
+    {
+      "name": "preloved-checking",
+      "topic": "成色、真伪、尺寸和瑕疵。",
+      "instructions": "Goal: describe each item exactly before setting a price. Audience: buyers who want good used items without surprises. Tone: open, friendly Simplified Chinese that names every defect. Output: checklist per type of goods; table with code, brand, size measured, condition level, defects, repairs, proof of authenticity and doubt. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call an item authentic from a photo, leave out a defect, or guess the size.",
+      "reference_files": [
+        {
+          "name": "secondhand-items_v1.0.xlsx",
+          "content": "编码、成色和瑕疵。"
+        },
+        {
+          "name": "secondhand-standards_v1.0.md",
+          "content": "成色等级。"
+        }
+      ],
+      "first_prompt": "Read secondhand-standards_v1.0.md. Make a checklist for [商品类别] in Simplified Chinese. I will paste notes per item for you to put in secondhand-items_v1.0.xlsx and to list what still needs checking.",
+      "optional_routine": null
+    },
+    {
+      "name": "preloved-pricing",
+      "topic": "合理定价、议价和组合。",
+      "instructions": "Goal: price items so they sell without giving them away. Audience: buyers who want good used items without surprises. Tone: open, friendly Simplified Chinese that names every defect. Output: table with new price, prices of similar used items with source and date, condition, cost, asking price, lowest price and date to lower it; polite bargaining replies. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent a new price, call an item rare without proof, or change the price after a deal.",
+      "reference_files": [
+        {
+          "name": "secondhand-items_v1.0.xlsx",
+          "content": "已检查的商品。"
+        },
+        {
+          "name": "secondhand-results_v1.0.xlsx",
+          "content": "以往售价。"
+        }
+      ],
+      "first_prompt": "Read secondhand-items_v1.0.xlsx. I will paste comparison prices. Suggest an asking and a lowest price per item in Simplified Chinese, then write three polite replies to low offers.",
+      "optional_routine": null
+    },
+    {
+      "name": "preloved-listing",
+      "topic": "照片、标题和描述。",
+      "instructions": "Goal: show the item as it really is and make it easy to find. Audience: buyers who want good used items without surprises. Tone: open, friendly Simplified Chinese that names every defect. Output: photo order including defects, title with brand, type, size and condition, description with measurements, defects first, delivery and return rule; schedule for uploads. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not edit photos to hide defects, use another seller's photos, or publish for me.",
+      "reference_files": [
+        {
+          "name": "item-descriptions_v1.0.md",
+          "content": "标题和描述。"
+        },
+        {
+          "name": "secondhand-items_v1.0.xlsx",
+          "content": "商品数据。"
+        }
+      ],
+      "first_prompt": "Read secondhand-items_v1.0.xlsx. Write titles and descriptions in Simplified Chinese for the first five items. Name the defects clearly and list the photos I need to take.",
+      "optional_routine": null
+    },
+    {
+      "name": "preloved-consignment-results",
+      "topic": "寄售商品、分成和每月成果。",
+      "instructions": "Goal: keep other people's goods and money clear. Audience: buyers who want good used items without surprises. Tone: open, friendly Simplified Chinese that names every defect. Output: table with owner code, item, agreed share, date in, status and amount due; short agreement in simple words; monthly result with best sellers and unsold items. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change an agreed share, store owners' identity data, or give a donated or unsold item away without permission.",
+      "reference_files": [
+        {
+          "name": "consignment-list_v1.0.xlsx",
+          "content": "寄售和分成。"
+        },
+        {
+          "name": "secondhand-results_v1.0.xlsx",
+          "content": "销售和剩余商品。"
+        }
+      ],
+      "first_prompt": "Write a simple consignment agreement in Simplified Chinese, then use consignment-list_v1.0.xlsx for the items I paste and calculate how much each owner should receive.",
+      "optional_routine": {
+        "frequency": "每月月底",
+        "prompt": "Read the latest secondhand-results and consignment-list files. Write in Simplified Chinese items sold, amount due per owner code, items unsold for 60 days and one suggestion."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每次检查并拍摄五件商品。",
+    "每件商品使用同一瑕疵清单。",
+    "发送尺寸和记录，不必发送所有照片。",
+    "保存议价回复。",
+    "按固定时间表降价。"
+  ],
+  "handoff_flow": [
+    "core：成色标准转到 checking。",
+    "checking：已检查的商品转到 pricing。",
+    "pricing：确认的价格用于 listing。",
+    "listing：售出的商品记录到 consignment-results。",
+    "consignment-results：畅销类型更新 core 中的规则。"
+  ]
+}

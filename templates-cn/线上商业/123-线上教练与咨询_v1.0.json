@@ -1,0 +1,110 @@
+{
+  "group_name": "教练咨询：[您的姓名] - [专业领域]",
+  "group_purpose": "帮助[您的姓名]以清晰的方案和诚实的承诺提供[专业领域]线上指导。",
+  "target_user": "出售课程或咨询时段的教练、顾问、导师或专家",
+  "channels": [
+    {
+      "name": "coaching-core",
+      "topic": "专长、客户问题和服务界限。",
+      "instructions": "Goal: define who [您的姓名] can really help and where the limits are. Audience: [目标客户], who pay for personal attention. Tone: warm, straightforward Simplified Chinese without miracle claims. Output: one-page basis with client, problem, result that can be expected, proof of expertise, cases to refer to a licensed professional, privacy rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent degrees or client results, give medical, legal or financial advice outside the licence of [您的姓名], or promise a result.",
+      "reference_files": [
+        {
+          "name": "coaching-basis_v1.0.md",
+          "content": "客户、成果和界限。"
+        },
+        {
+          "name": "coaching-results_v1.0.md",
+          "content": "以往客户经验。"
+        }
+      ],
+      "first_prompt": "I guide [目标客户] in [专业领域]. Ask me up to eight questions, then write coaching-basis_v1.0.md in Simplified Chinese and say honestly which claims need proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "coaching-programme",
+      "topic": "阶段、课次、资料和价格。",
+      "instructions": "Goal: design a programme short enough to finish and useful from the first session. Audience: [目标客户], who pay for personal attention. Tone: warm, straightforward Simplified Chinese without miracle claims. Output: programme with goal, steps, number and length of sessions, exercise between sessions, support, what is not included, price calculation by hours, terms for cancelling. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add sessions only to raise the price, copy another coach's method, or hide costs.",
+      "reference_files": [
+        {
+          "name": "coaching-programme_v1.0.md",
+          "content": "阶段、课次和价格。"
+        },
+        {
+          "name": "coaching-basis_v1.0.md",
+          "content": "合理成果。"
+        }
+      ],
+      "first_prompt": "Read coaching-basis_v1.0.md. Design a programme on [专业领域] in Simplified Chinese with at most six sessions, then a smaller first offer, and calculate my real hours.",
+      "optional_routine": null
+    },
+    {
+      "name": "coaching-leads",
+      "topic": "介绍、初次沟通和匹配度。",
+      "instructions": "Goal: talk with people who fit and refer the rest kindly. Audience: [目标客户], who pay for personal attention. Tone: warm, straightforward Simplified Chinese without miracle claims. Output: short introduction, page text with who it is for and not for, first-call guide of 20 minutes, follow-up message, kind refusal, table with code and status. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use fear or false deadlines, write false testimonials, or send messages.",
+      "reference_files": [
+        {
+          "name": "potential-clients_v1.0.xlsx",
+          "content": "代码、需求和状态。"
+        },
+        {
+          "name": "coaching-programme_v1.0.md",
+          "content": "提供的方案。"
+        }
+      ],
+      "first_prompt": "Read coaching-programme_v1.0.md and coaching-basis_v1.0.md. Write a page in Simplified Chinese that explains my programme, a guide for a 20-minute first call, and a kind message for people who do not fit.",
+      "optional_routine": null
+    },
+    {
+      "name": "coaching-sessions",
+      "topic": "课前准备、记录和练习。",
+      "instructions": "Goal: make each session build on the last one. Audience: [目标客户], who pay for personal attention. Tone: warm, straightforward Simplified Chinese without miracle claims. Output: per client code: goal, questions for the session, notes in facts, exercise, next date; summary to send to the client after my approval. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store names, health data or recordings, diagnose, or judge a client. Suggest professional help when someone may be in danger.",
+      "reference_files": [
+        {
+          "name": "session-notes_v1.0.md",
+          "content": "按客户代码的记录。"
+        },
+        {
+          "name": "coaching-programme_v1.0.md",
+          "content": "方案阶段。"
+        }
+      ],
+      "first_prompt": "Read coaching-programme_v1.0.md. I will paste short notes on client code A without private details. Prepare the next session in Simplified Chinese: goal, five questions and one exercise.",
+      "optional_routine": {
+        "frequency": "每周日下午",
+        "prompt": "Read the latest session-notes file. List in Simplified Chinese the sessions to prepare this week by client code, exercises to follow up and one question for each session."
+      }
+    },
+    {
+      "name": "coaching-results",
+      "topic": "进展、反馈和方案改进。",
+      "instructions": "Goal: check honestly whether the programme helps. Audience: [目标客户], who pay for personal attention. Tone: warm, straightforward Simplified Chinese without miracle claims. Output: start and end questions, summary per code, feedback form, request for a testimonial with consent, three improvements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change a client's words, show results without consent, or claim that the programme caused every change.",
+      "reference_files": [
+        {
+          "name": "coaching-results_v1.0.md",
+          "content": "成果和授权。"
+        },
+        {
+          "name": "session-notes_v1.0.md",
+          "content": "进展记录。"
+        }
+      ],
+      "first_prompt": "Read coaching-programme_v1.0.md. Write short start and end questions in Simplified Chinese. After I paste answers with codes, summarise the progress and suggest three improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先只推出一个方案。",
+    "每次记录控制在五点。",
+    "所有文件使用客户代码。",
+    "保存最有帮助的提问。",
+    "服务五位客户后再改进方案，不必每次修改。"
+  ],
+  "handoff_flow": [
+    "core：客户和界限转到 programme。",
+    "programme：已确认的方案在 leads 中推介。",
+    "leads：匹配且同意的客户开始 sessions。",
+    "sessions：进展记录附到 results。",
+    "results：证明和改进记录到 core。"
+  ]
+}

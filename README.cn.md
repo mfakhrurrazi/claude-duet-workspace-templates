@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | [English](README.en.md) | **简体中文**
 
-AiCI 制作的一百零九个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
+AiCI 制作的一百二十六个 Claude Duet 频道组模板，提供印尼语、英语和中文版本。每个模板包含五个频道，并配有主题、指令、参考文件清单和首条提示词。
 
 中文版位于 [templates-cn](templates-cn)，印尼语版位于 [templates-id](templates-id)，英语版位于 [templates-en](templates-en)。各文件夹内的模板按工作类型分组。三个版本的编号和结构相同。
 
@@ -51,6 +51,23 @@ AiCI 制作的一百零九个 Claude Duet 频道组模板，提供印尼语、�
 | 2 | [小微商家网店](templates-cn/线上商业/2-小微商家网店_v1.0.json) | 在电商平台和 Instagram 上销售的小微商家店主 | core、product、content、ads、customer-service |
 | 15 | [销售与客户数据](templates-cn/线上商业/15-销售与客户数据_v1.0.json) | 直接向客户销售的销售人员或企业主 | core、prospects、offers、follow-up、reports |
 | 18 | [新创业项目](templates-cn/线上商业/18-新创业项目_v1.0.json) | 准备创业的人或拥有新商业想法的人 | core、market-research、business-model、permits-funding、launch |
+| 109 | [自建网店](templates-cn/线上商业/109-自有网店_v1.0.json) | 想在电商平台之外拥有店铺的卖家 | core、catalogue、pages、orders、report |
+| 110 | [多渠道销售](templates-cn/线上商业/110-多渠道销售_v1.0.json) | 使用多个销售渠道的卖家 | core、prices、stock、content、report |
+| 111 | [网店成本与利润](templates-cn/线上商业/111-网店成本与利润_v1.0.json) | 电商平台或网店卖家 | core、payouts、products、promotions、plan |
+| 112 | [选品与竞品研究](templates-cn/线上商业/112-选品与竞品研究_v1.0.json) | 新卖家或寻找下一款产品的店主 | core、ideas、competitors、testing、decision |
+| 113 | [库存与仓储](templates-cn/线上商业/113-库存与仓储_v1.0.json) | 网店店主、仓库管理员或库存人员 | core、items、movements、reorder、counting |
+| 114 | [供应商与生产](templates-cn/线上商业/114-供应商与生产_v1.0.json) | 品牌主、线上卖家或采购人员 | core、sourcing、agreements、production、quality |
+| 115 | [配送与退货](templates-cn/线上商业/115-配送与退货_v1.0.json) | 线上卖家、订单管理员或仓库团队 | core、packing、shipments、returns、review |
+| 116 | [客户服务与聊天机器人](templates-cn/线上商业/116-客服与聊天机器人_v1.0.json) | 线上卖家、聊天客服或客户服务团队 | core、answers、chatbot、complaints、review |
+| 117 | [小微企业出口](templates-cn/线上商业/117-小企业出口_v1.0.json) | 小微企业主、生产者或手工艺人 | core、market、requirements、buyers、price-shipping |
+| 118 | [一件代发与分销](templates-cn/线上商业/118-代发与分销_v1.0.json) | 无自有库存的卖家或分销商 | core、suppliers、pricing、selling、orders |
+| 119 | [二手商品销售](templates-cn/线上商业/119-二手商品销售_v1.0.json) | 二手卖家、寄售店或整理闲置物品的人 | core、checking、pricing、listing、consignment-results |
+| 120 | [按需印制与周边商品](templates-cn/线上商业/120-按需印制_v1.0.json) | 设计师、创作者、社群或新手卖家 | core、design、printing、selling、results |
+| 121 | [虚拟助理服务](templates-cn/线上商业/121-虚拟助理服务_v1.0.json) | 虚拟助理、自由助理或准备提供此服务的人 | core、tasks、messages、guides、report |
+| 122 | [社交媒体代运营服务](templates-cn/线上商业/122-社媒代运营_v1.0.json) | 自由职业者、小型代理或社媒运营人员 | core、proposal、planning、approval、report |
+| 123 | [线上教练与咨询业务](templates-cn/线上商业/123-线上教练与咨询_v1.0.json) | 出售课程或咨询时段的教练、顾问、导师或专家 | core、programme、leads、sessions、results |
+| 124 | [订阅制业务](templates-cn/线上商业/124-订阅制业务_v1.0.json) | 企业主、日常消费品卖家或付费社群运营者 | core、plans、calendar、subscribers、report |
+| 125 | [网店安全与防诈骗](templates-cn/线上商业/125-网店安全与防诈骗_v1.0.json) | 线上卖家、店铺管理员或小企业主 | core、accounts、checking、emergency、training |
 
 ### [内容与创意](templates-cn/内容创意)
 

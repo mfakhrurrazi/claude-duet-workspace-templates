@@ -1,0 +1,110 @@
+{
+  "group_name": "配送：[店铺名称] - [年份]",
+  "group_purpose": "让[店铺名称]的包装、配送和退货井然有序，确保商品完好送达。",
+  "target_user": "线上卖家、订单管理员或仓库团队",
+  "channels": [
+    {
+      "name": "shipping-core",
+      "topic": "配送规则、费用和退货条件。",
+      "instructions": "Goal: set rules that buyers understand and the team can keep. Audience: buyers who wait for [商品类型] and the team that packs them. Tone: reassuring, exact Simplified Chinese. Output: one-page rules with order closing time, couriers, areas, who pays for what, damaged or wrong goods, steps and time for returns, points to check in official consumer rules, dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state courier prices or consumer law from memory, make returns secretly difficult, or promise a delivery day that is not certain.",
+      "reference_files": [
+        {
+          "name": "shipping-return-rules_v1.0.md",
+          "content": "配送和退货规则。"
+        },
+        {
+          "name": "shipping-review_v1.0.md",
+          "content": "常见配送问题。"
+        }
+      ],
+      "first_prompt": "[店铺名称] ships [商品类型]. Ask me up to seven questions, then write shipping-return-rules_v1.0.md in Simplified Chinese, plus a version for buyers of at most 120 words.",
+      "optional_routine": null
+    },
+    {
+      "name": "shipping-packing",
+      "topic": "包装方法、材料和工作顺序。",
+      "instructions": "Goal: protect [商品类型] with the least material and time. Audience: buyers who wait for [商品类型] and the team that packs them. Tone: reassuring, exact Simplified Chinese. Output: steps per type of goods, materials with amount and cost, checklist before closing, drop or shake test, card with care instructions, less wasteful option. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest unsafe packing for food, liquid or batteries without an official check, or hide damage under packaging.",
+      "reference_files": [
+        {
+          "name": "packing-guide_v1.0.md",
+          "content": "步骤和材料。"
+        },
+        {
+          "name": "shipping-return-rules_v1.0.md",
+          "content": "对买家的承诺。"
+        }
+      ],
+      "first_prompt": "Read shipping-return-rules_v1.0.md. Describe in Simplified Chinese how to pack [商品类型] step by step, make a one-page checklist for the packing table, and list the materials to buy.",
+      "optional_routine": null
+    },
+    {
+      "name": "shipping-shipments",
+      "topic": "每日订单、状态和延误通知。",
+      "instructions": "Goal: send every order on time and tell buyers early when something is late. Audience: buyers who wait for [商品类型] and the team that packs them. Tone: reassuring, exact Simplified Chinese. Output: table with order code, courier, date, status and problem; list for today; messages for sent, late and lost parcels; claim checklist for the courier. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store buyers' addresses or phone numbers, blame the courier without proof, or send messages yourself.",
+      "reference_files": [
+        {
+          "name": "shipment-list_v1.0.xlsx",
+          "content": "订单编号和状态。"
+        },
+        {
+          "name": "shipping-return-rules_v1.0.md",
+          "content": "发货时限。"
+        }
+      ],
+      "first_prompt": "Read shipping-return-rules_v1.0.md. I will paste orders with codes only. Sort them in Simplified Chinese by urgency, mark late parcels, and draft a message for each type of problem.",
+      "optional_routine": {
+        "frequency": "每个工作日上午",
+        "prompt": "Read the latest shipment-list file. List in Simplified Chinese orders to send today, parcels without movement for three days and drafts for buyers who should be told."
+      }
+    },
+    {
+      "name": "shipping-returns",
+      "topic": "退货申请、凭证和决定。",
+      "instructions": "Goal: solve returns quickly and fairly. Audience: buyers who wait for [商品类型] and the team that packs them. Tone: reassuring, exact Simplified Chinese. Output: table with code, reason, proof, rule, choice of repair, exchange or refund, cost and decision by the owner; kind reply; condition check when goods come back. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not refuse a return by yourself, accuse a buyer of lying, or change the rule for one person.",
+      "reference_files": [
+        {
+          "name": "return-list_v1.0.xlsx",
+          "content": "案例、原因和决定。"
+        },
+        {
+          "name": "shipping-return-rules_v1.0.md",
+          "content": "退货条件。"
+        }
+      ],
+      "first_prompt": "Read shipping-return-rules_v1.0.md. I will describe return cases without personal data. Suggest a fair solution for each in Simplified Chinese, show the rule used, and write the reply.",
+      "optional_routine": null
+    },
+    {
+      "name": "shipping-review",
+      "topic": "损坏原因、成本和改进。",
+      "instructions": "Goal: reduce the problems that cost the most. Audience: buyers who wait for [商品类型] and the team that packs them. Tone: reassuring, exact Simplified Chinese. Output: one page with late, damaged and returned orders as numbers and percentages, main causes with evidence, cost, one improvement to test. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not draw conclusions from two or three cases, hide returns, or name a buyer.",
+      "reference_files": [
+        {
+          "name": "shipping-review_v1.0.md",
+          "content": "数据、原因和改进。"
+        },
+        {
+          "name": "return-list_v1.0.xlsx",
+          "content": "退货原因。"
+        }
+      ],
+      "first_prompt": "Read shipment-list_v1.0.xlsx and return-list_v1.0.xlsx. Write a one-page review in Simplified Chinese: the most expensive problem, its likely cause, proof, and one change to test for a month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "使用订单编号，不要用买家信息。",
+    "为五种常见问题编写标准信息。",
+    "每天发送一次订单清单。",
+    "新包装先用十个包裹测试。",
+    "每月讨论一个损坏原因。"
+  ],
+  "handoff_flow": [
+    "core：已确认的规则转到 packing 和 shipments。",
+    "packing：包装指南贴在包装台。",
+    "shipments：有问题的包裹转到 returns。",
+    "returns：退货原因附到 review。",
+    "review：有效的改进更新 core 中的规则。"
+  ]
+}

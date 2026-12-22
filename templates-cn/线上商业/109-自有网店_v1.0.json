@@ -1,0 +1,110 @@
+{
+  "group_name": "自有网店：[店铺名称] - [产品类型]",
+  "group_purpose": "为[产品类型]建立自有网站[店铺名称]，从规划、页面内容到首批订单。",
+  "target_user": "想在电商平台之外拥有店铺的卖家",
+  "channels": [
+    {
+      "name": "webstore-core",
+      "topic": "店铺目标、买家、费用和决定。",
+      "instructions": "Goal: decide why [店铺名称] needs its own site and what must be ready at opening. Audience: buyers of [产品类型] who visit [店铺名称] for the first time. Tone: clear, trustworthy Simplified Chinese without exaggerated claims. Output: one-page plan with goal, buyers, reasons to buy here, [建站工具], costs to confirm on the provider's site, list for opening day, tasks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state the fees or features of [建站工具] from memory, ask for passwords, or promise traffic.",
+      "reference_files": [
+        {
+          "name": "store-plan_v1.0.md",
+          "content": "目标、费用和开业清单。"
+        },
+        {
+          "name": "store-report_v1.0.xlsx",
+          "content": "其他渠道的销售数据。"
+        }
+      ],
+      "first_prompt": "We want to open [店铺名称] for [产品类型] with [建站工具]. Ask me up to eight questions, then write store-plan_v1.0.md in Simplified Chinese with the smallest version that can open.",
+      "optional_routine": null
+    },
+    {
+      "name": "webstore-catalogue",
+      "topic": "分类、产品名称、价格和规格。",
+      "instructions": "Goal: make products easy to find and compare. Audience: buyers of [产品类型] who visit [店铺名称] for the first time. Tone: clear, trustworthy Simplified Chinese without exaggerated claims. Output: table with code, category, name, variants, price, weight, stock and photo needed; at most seven main categories; missing data listed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent stock, sizes or materials, copy a competitor's text, or change a price.",
+      "reference_files": [
+        {
+          "name": "store-catalogue_v1.0.xlsx",
+          "content": "编码、分类和规格。"
+        },
+        {
+          "name": "store-plan_v1.0.md",
+          "content": "开业产品。"
+        }
+      ],
+      "first_prompt": "Read store-plan_v1.0.md. I will paste my product list. Arrange it into a catalogue in Simplified Chinese, propose categories, and list the data that is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "webstore-pages",
+      "topic": "首页、产品页、关于我们和政策页。",
+      "instructions": "Goal: answer a buyer's doubts before they leave the page. Audience: buyers of [产品类型] who visit [店铺名称] for the first time. Tone: clear, trustworthy Simplified Chinese without exaggerated claims. Output: text for home, about, contact, shipping and returns; product page with benefit, details, size, care, common questions; short search title and description. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent reviews or certificates, hide extra costs, or write legal policy as final.",
+      "reference_files": [
+        {
+          "name": "page-content_v1.0.md",
+          "content": "各页面文本。"
+        },
+        {
+          "name": "store-catalogue_v1.0.xlsx",
+          "content": "准确的产品数据。"
+        }
+      ],
+      "first_prompt": "Read store-catalogue_v1.0.xlsx and store-plan_v1.0.md. Write the home page and one product page in Simplified Chinese, then list the questions a careful buyer would still have.",
+      "optional_routine": null
+    },
+    {
+      "name": "webstore-orders",
+      "topic": "购买流程、付款、配送和自动信息。",
+      "instructions": "Goal: make ordering simple and every order easy to follow. Audience: buyers of [产品类型] who visit [店铺名称] for the first time. Tone: clear, trustworthy Simplified Chinese without exaggerated claims. Output: step-by-step flow from basket to delivery, messages for order received, paid, sent and late, test list for phone and computer, plan when payment fails. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask buyers for card data or OTP codes, say a payment method is active without a test, or send messages yourself.",
+      "reference_files": [
+        {
+          "name": "order-flow_v1.0.md",
+          "content": "步骤、信息和测试清单。"
+        },
+        {
+          "name": "page-content_v1.0.md",
+          "content": "配送和退货政策。"
+        }
+      ],
+      "first_prompt": "Read page-content_v1.0.md. Write the order flow and the four order messages in Simplified Chinese, then a test list I can finish on my phone in 20 minutes.",
+      "optional_routine": null
+    },
+    {
+      "name": "webstore-report",
+      "topic": "访问、订单和店铺改进。",
+      "instructions": "Goal: find where buyers stop and fix one thing at a time. Audience: buyers of [产品类型] who visit [店铺名称] for the first time. Tone: clear, trustworthy Simplified Chinese without exaggerated claims. Output: weekly table with visits, baskets, orders, value and source; the step where most people leave; one improvement with a reason and date to check. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, judge from very few visits, or suggest five changes at once.",
+      "reference_files": [
+        {
+          "name": "store-report_v1.0.xlsx",
+          "content": "每周店铺数据。"
+        },
+        {
+          "name": "order-flow_v1.0.md",
+          "content": "正在使用的流程。"
+        }
+      ],
+      "first_prompt": "Use the columns of store-report_v1.0.xlsx. I will paste this week's figures. Show in Simplified Chinese where buyers stop, and suggest one improvement to test next week.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest store-report file. Write a short summary in Simplified Chinese: visits, orders, the weakest step and one improvement for this week."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先用十款产品开业。",
+    "做一个产品页作为其他页面的范例。",
+    "用表格发送产品数据。",
+    "每周改进一个环节。",
+    "粘贴每周数据，不要粘贴全部报告。"
+  ],
+  "handoff_flow": [
+    "core：计划和开业产品转到 catalogue。",
+    "catalogue：完整目录附到 pages。",
+    "pages：已确认的政策用于 orders。",
+    "orders：测试通过的流程开始为 report 提供数据。",
+    "report：有效的改进记录到 core。"
+  ]
+}

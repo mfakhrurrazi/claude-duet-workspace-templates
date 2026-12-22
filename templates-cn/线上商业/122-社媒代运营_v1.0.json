@@ -1,0 +1,110 @@
+{
+  "group_name": "社媒代运营：[客户名称] - [合作期]",
+  "group_purpose": "在[合作期]内以清晰的简报、审批和报告运营[客户名称]的社交媒体。",
+  "target_user": "自由职业者、小型代理或社媒运营人员",
+  "channels": [
+    {
+      "name": "socialservice-core",
+      "topic": "客户简报、目标和工作界限。",
+      "instructions": "Goal: understand the business of [客户名称] before making any content. Audience: [客户名称] and the followers of [运营账号]. Tone: the brand voice of [客户名称] for posts, and professional Simplified Chinese for the client. Output: brief with business goal, audience, brand voice, topics to avoid, [运营账号], contact person, access handled outside this chat and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for passwords, invent facts about the client, or accept a goal that nobody can measure.",
+      "reference_files": [
+        {
+          "name": "client-brief_v1.0.md",
+          "content": "目标、风格和禁忌。"
+        },
+        {
+          "name": "social-report_v1.0.md",
+          "content": "合作前的成果。"
+        }
+      ],
+      "first_prompt": "I will manage [运营账号] for [客户名称]. Write 12 onboarding questions in Simplified Chinese. After I paste the answers, write client-brief_v1.0.md and mark what is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "socialservice-proposal",
+      "topic": "套餐、价格、修改和条件。",
+      "instructions": "Goal: sell a service with a scope that both sides understand. Audience: [客户名称] and the followers of [运营账号]. Tone: the brand voice of [客户名称] for posts, and professional Simplified Chinese for the client. Output: two or three packages with number of posts, replies, reports, revisions and things not included; price entered by me; start date, notice period and payment steps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise followers, sales or viral posts, invent market prices, or present legal text as final.",
+      "reference_files": [
+        {
+          "name": "service-proposal_v1.0.md",
+          "content": "套餐和条件。"
+        },
+        {
+          "name": "client-brief_v1.0.md",
+          "content": "客户需求。"
+        }
+      ],
+      "first_prompt": "Read client-brief_v1.0.md. Write a proposal in Simplified Chinese with two packages, a clear list of what is not included, and answers to five doubts a client may have.",
+      "optional_routine": null
+    },
+    {
+      "name": "socialservice-planning",
+      "topic": "日历、文案和画面说明。",
+      "instructions": "Goal: prepare content for the whole month in one work session. Audience: [客户名称] and the followers of [运营账号]. Tone: the brand voice of [客户名称] for posts, and professional Simplified Chinese for the client. Output: table with date, account, goal, idea, text, visual brief, link and status; mix of topics; space for current events; checks for facts and rights. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent offers, prices or testimonials, use music or photos without rights, or publish posts.",
+      "reference_files": [
+        {
+          "name": "client-content-plan_v1.0.xlsx",
+          "content": "日历和文案。"
+        },
+        {
+          "name": "client-brief_v1.0.md",
+          "content": "品牌语调和主题。"
+        }
+      ],
+      "first_prompt": "Read client-brief_v1.0.md. Make a content plan in Simplified Chinese for two weeks on [运营账号], write the text of the first three posts, and list the facts the client must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "socialservice-approval",
+      "topic": "提交草稿、修改和客户决定。",
+      "instructions": "Goal: get clear approval without endless messages. Audience: [客户名称] and the followers of [运营账号]. Tone: the brand voice of [客户名称] for posts, and professional Simplified Chinese for the client. Output: table with post code, version, comment, change, decision and date; short approval message; count of revisions against the agreement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not treat silence as approval, argue about taste, or lose an older version.",
+      "reference_files": [
+        {
+          "name": "approval-list_v1.0.xlsx",
+          "content": "版本、意见和决定。"
+        },
+        {
+          "name": "client-content-plan_v1.0.xlsx",
+          "content": "已提交的内容。"
+        }
+      ],
+      "first_prompt": "Read client-content-plan_v1.0.xlsx. I will paste the client's comments. Turn them into clear changes in Simplified Chinese, rewrite the texts, and list comments that contradict the brief.",
+      "optional_routine": null
+    },
+    {
+      "name": "socialservice-report",
+      "topic": "每月成果、经验和下一步计划。",
+      "instructions": "Goal: explain results honestly so that the client knows what to decide. Audience: [客户名称] and the followers of [运营账号]. Tone: the brand voice of [客户名称] for posts, and professional Simplified Chinese for the client. Output: one page with result against goal, three best posts with a reason, what did not work, comments from followers, next month's plan and one decision needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide a bad month, invent figures, or present likes as sales.",
+      "reference_files": [
+        {
+          "name": "social-report_v1.0.md",
+          "content": "报告和决定。"
+        },
+        {
+          "name": "client-content-plan_v1.0.xlsx",
+          "content": "已发布的内容。"
+        }
+      ],
+      "first_prompt": "Read client-brief_v1.0.md. I will paste this month's figures. Write a one-page report for [客户名称] in Simplified Chinese that starts with the conclusion and ends with one decision.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest social-report and client-content-plan files. Prepare in Simplified Chinese an outline of the monthly report, a list of figures I must collect and three ideas for the next plan."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每位客户使用一个频道组。",
+    "把客户意见汇总到一条消息。",
+    "一次制作两周内容。",
+    "保存客户喜欢的帖子范例。",
+    "报告只发送主要数据。"
+  ],
+  "handoff_flow": [
+    "core：已确认的简报转到 proposal 和 planning。",
+    "proposal：选定的套餐决定 planning 的内容数量。",
+    "planning：草稿附到 approval。",
+    "approval：已确认的内容发布后，成果转到 report。",
+    "report：客户决定更新 core 的简报。"
+  ]
+}

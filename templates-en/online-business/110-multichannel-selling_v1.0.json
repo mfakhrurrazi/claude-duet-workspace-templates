@@ -1,0 +1,110 @@
+{
+  "group_name": "Multichannel: [business name] - [sales channels]",
+  "group_purpose": "Manage sales of [business name] on [sales channels] so that prices, stock and messages stay in line.",
+  "target_user": "Sellers who use more than one sales channel",
+  "channels": [
+    {
+      "name": "multichannel-core",
+      "topic": "Role of each channel, priorities and people available.",
+      "instructions": "Goal: give each channel a clear job instead of doing everything everywhere. Audience: the team of [business name] and buyers who may see the brand in several places. Tone: consistent, simple English for every channel. Output: table with channel, buyers, role, effort, cost type, person in charge and priority; one channel to strengthen, one to pause or keep small; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise opening a new channel without people to run it, state platform rules from memory, or ask for passwords.",
+      "reference_files": [
+        {
+          "name": "channel-roles_v1.0.md",
+          "content": "Roles, priorities and owners."
+        },
+        {
+          "name": "channel-results_v1.0.xlsx",
+          "content": "Results per channel so far."
+        }
+      ],
+      "first_prompt": "[business name] sells on [sales channels] with the target [sales target]. Ask me up to seven questions, then write channel-roles_v1.0.md in English and say which channel deserves the most time.",
+      "optional_routine": null
+    },
+    {
+      "name": "multichannel-prices",
+      "topic": "Prices, discounts and bundles per channel.",
+      "instructions": "Goal: keep prices fair for buyers and profitable for [business name]. Audience: the team of [business name] and buyers who may see the brand in several places. Tone: consistent, simple English for every channel. Output: table with product, cost, fee entered by me, price and profit per channel; rules for different prices; bundles for one channel only; conflicts to fix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess platform fees, set a price below cost silently, or show a false original price.",
+      "reference_files": [
+        {
+          "name": "channel-prices_v1.0.xlsx",
+          "content": "Price and profit per channel."
+        },
+        {
+          "name": "channel-roles_v1.0.md",
+          "content": "Role of each channel."
+        }
+      ],
+      "first_prompt": "Read channel-roles_v1.0.md. I will paste costs, fees and prices. Compare the profit per channel in English and list prices that conflict or lose money.",
+      "optional_routine": null
+    },
+    {
+      "name": "multichannel-stock",
+      "topic": "Stock division and prevention of overselling.",
+      "instructions": "Goal: never sell something that is not there. Audience: the team of [business name] and buyers who may see the brand in several places. Tone: consistent, simple English for every channel. Output: table with product code, total, reserved per channel, safety stock and reorder point; daily check order; message for a buyer when stock runs out. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent stock, use different codes for the same item, or promise a restock date without the supplier.",
+      "reference_files": [
+        {
+          "name": "shared-stock_v1.0.xlsx",
+          "content": "Total stock and per channel."
+        },
+        {
+          "name": "channel-prices_v1.0.xlsx",
+          "content": "Product codes and names."
+        }
+      ],
+      "first_prompt": "Use the columns of shared-stock_v1.0.xlsx. I will paste today's stock and sales. Suggest a division per channel in English, mark risky items, and write the out-of-stock message.",
+      "optional_routine": {
+        "frequency": "Every weekday morning",
+        "prompt": "Read the latest shared-stock file. List in English items below safety stock, items at risk of overselling and the channels to update today."
+      }
+    },
+    {
+      "name": "multichannel-content",
+      "topic": "Adapting content and schedule per channel.",
+      "instructions": "Goal: make one idea once and adapt it to each channel. Audience: the team of [business name] and buyers who may see the brand in several places. Tone: consistent, simple English for every channel. Output: one main message a week, version per channel with length and call to action, table of dates and owners, list of facts that must be the same everywhere. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish anything, tell buyers to break a marketplace's rules, or make different claims in different places.",
+      "reference_files": [
+        {
+          "name": "channel-schedule_v1.0.md",
+          "content": "Messages, versions and schedule."
+        },
+        {
+          "name": "channel-roles_v1.0.md",
+          "content": "Buyers per channel."
+        }
+      ],
+      "first_prompt": "Read channel-roles_v1.0.md. Our product this week is one I will name. Write one main message in English and adapt it for each of [sales channels], then a schedule for the week.",
+      "optional_routine": null
+    },
+    {
+      "name": "multichannel-report",
+      "topic": "Sales, profit and working time per channel.",
+      "instructions": "Goal: decide where time and money bring the best result. Audience: the team of [business name] and buyers who may see the brand in several places. Tone: consistent, simple English for every channel. Output: table with orders, revenue, profit, returns, hours and new buyers per channel; what changed; one decision for next month. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rank channels by revenue alone, invent missing data, or close a channel after one bad week.",
+      "reference_files": [
+        {
+          "name": "channel-results_v1.0.xlsx",
+          "content": "Monthly results per channel."
+        },
+        {
+          "name": "channel-prices_v1.0.xlsx",
+          "content": "Profit per product."
+        }
+      ],
+      "first_prompt": "I will paste monthly figures and hours per channel. Fill in channel-results_v1.0.xlsx in English, compare profit per hour, and recommend one change with the reason.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use one product code on all channels.",
+    "Make one main text, then ask for channel versions.",
+    "Keep the fees of each channel in one table.",
+    "Send only stock changes.",
+    "Review channels once a month."
+  ],
+  "handoff_flow": [
+    "core: channel roles go to prices and content.",
+    "prices: approved prices are used on all channels and in content.",
+    "stock: items with low stock are not promoted in content.",
+    "content: the completed schedule is compared in report.",
+    "report: new priority decisions are recorded in core."
+  ]
+}

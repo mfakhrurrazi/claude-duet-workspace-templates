@@ -2,7 +2,7 @@
 
 **Bahasa Indonesia** | [English](README.en.md) | [简体中文](README.cn.md)
 
-Seratus sembilan template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
+Seratus dua puluh enam template grup channel Claude Duet dari AiCI, dalam bahasa Indonesia, Inggris, dan Cina. Tiap template berisi lima channel lengkap dengan topik, instruksi, daftar file rujukan, dan prompt pertama.
 
 Versi Indonesia ada di [templates-id](templates-id), Inggris di [templates-en](templates-en), dan Cina di [templates-cn](templates-cn). Di dalamnya, template dikelompokkan menurut jenis pekerjaan. Nomor dan susunannya sama di ketiga bahasa.
 
@@ -51,6 +51,23 @@ Isian Anda hanya tersimpan di browser yang dipakai, terpisah untuk tiap bahasa.
 | 2 | [UMKM Jualan Online](templates-id/bisnis-online/2-umkm-jualan-online_v1.0.json) | Pemilik UMKM yang jualan di marketplace dan Instagram | inti, produk, konten, iklan, layanan-pelanggan |
 | 15 | [Penjualan dan Data Pelanggan](templates-id/bisnis-online/15-penjualan-pelanggan_v1.0.json) | Tenaga penjual atau pemilik usaha yang menjual langsung ke pelanggan | inti, prospek, penawaran, tindak-lanjut, laporan |
 | 18 | [Merintis Usaha Baru](templates-id/bisnis-online/18-merintis-usaha_v1.0.json) | Calon pengusaha atau pemilik ide usaha baru | inti, riset-pasar, model-bisnis, izin-modal, peluncuran |
+| 109 | [Toko Online di Website Sendiri](templates-id/bisnis-online/109-toko-website-sendiri_v1.0.json) | Penjual yang ingin punya toko di luar marketplace | inti, katalog, halaman, pesanan, laporan |
+| 110 | [Jualan di Banyak Kanal](templates-id/bisnis-online/110-jualan-banyak-kanal_v1.0.json) | Penjual yang memakai lebih dari satu tempat jualan | inti, harga, stok, konten, laporan |
+| 111 | [Biaya dan Laba Jualan Online](templates-id/bisnis-online/111-biaya-laba-jualan-online_v1.0.json) | Penjual marketplace atau toko online | inti, pencairan, produk, promo, rencana |
+| 112 | [Riset Produk dan Pesaing](templates-id/bisnis-online/112-riset-produk-pesaing_v1.0.json) | Penjual baru atau pemilik toko yang mencari produk berikutnya | inti, ide, pesaing, uji, keputusan |
+| 113 | [Stok dan Gudang](templates-id/bisnis-online/113-stok-gudang_v1.0.json) | Pemilik toko online, admin gudang, atau staf stok | inti, barang, keluar-masuk, pesan-ulang, hitung |
+| 114 | [Pemasok dan Produksi](templates-id/bisnis-online/114-pemasok-produksi_v1.0.json) | Pemilik merek, penjual online, atau bagian pembelian | inti, pencarian, kesepakatan, produksi, mutu |
+| 115 | [Pengiriman dan Retur](templates-id/bisnis-online/115-pengiriman-retur_v1.0.json) | Penjual online, admin pesanan, atau tim gudang | inti, kemas, kiriman, retur, evaluasi |
+| 116 | [Layanan Pelanggan dan Chatbot](templates-id/bisnis-online/116-layanan-pelanggan-chatbot_v1.0.json) | Penjual online, admin chat, atau tim layanan pelanggan | inti, jawaban, chatbot, keluhan, evaluasi |
+| 117 | [Ekspor Produk UMKM](templates-id/bisnis-online/117-ekspor-umkm_v1.0.json) | Pemilik UMKM, produsen, atau pengrajin | inti, pasar, syarat, pembeli, harga-kirim |
+| 118 | [Dropship dan Reseller](templates-id/bisnis-online/118-dropship-reseller_v1.0.json) | Penjual tanpa stok sendiri atau reseller | inti, pemasok, harga, jualan, pesanan |
+| 119 | [Jualan Barang Bekas dan Preloved](templates-id/bisnis-online/119-jualan-preloved_v1.0.json) | Penjual preloved, toko titip jual, atau orang yang merapikan barang | inti, periksa, harga, unggah, titipan-hasil |
+| 120 | [Print on Demand dan Merchandise](templates-id/bisnis-online/120-print-on-demand_v1.0.json) | Desainer, kreator, komunitas, atau penjual pemula | inti, desain, cetak, jualan, hasil |
+| 121 | [Jasa Admin Virtual](templates-id/bisnis-online/121-jasa-admin-virtual_v1.0.json) | Admin virtual, asisten lepas, atau orang yang ingin memulai jasa ini | inti, tugas, pesan, panduan, laporan |
+| 122 | [Jasa Kelola Media Sosial untuk Klien](templates-id/bisnis-online/122-jasa-kelola-media-sosial_v1.0.json) | Pekerja lepas, agensi kecil, atau admin media sosial | inti, penawaran, rencana, persetujuan, laporan |
+| 123 | [Bisnis Coaching dan Konsultasi Online](templates-id/bisnis-online/123-coaching-konsultasi-online_v1.0.json) | Pelatih, konsultan, mentor, atau ahli yang menjual sesi | inti, program, calon-klien, sesi, hasil |
+| 124 | [Bisnis Langganan](templates-id/bisnis-online/124-bisnis-langganan_v1.0.json) | Pemilik usaha, penjual produk rutin, atau pengelola komunitas berbayar | inti, paket, jadwal, pelanggan, laporan |
+| 125 | [Keamanan Toko dan Anti Penipuan](templates-id/bisnis-online/125-keamanan-toko-online_v1.0.json) | Penjual online, admin toko, atau pemilik usaha kecil | inti, akun, periksa, darurat, latihan |
 
 ### [Konten dan Kreatif](templates-id/konten-kreatif)
 

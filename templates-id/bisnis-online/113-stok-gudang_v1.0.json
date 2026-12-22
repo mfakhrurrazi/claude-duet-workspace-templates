@@ -1,0 +1,110 @@
+{
+  "group_name": "Stok: [nama toko] - [tahun]",
+  "group_purpose": "Menjaga stok [nama toko] tetap cocok, cukup, dan mudah ditemukan sepanjang [tahun].",
+  "target_user": "Pemilik toko online, admin gudang, atau staf stok",
+  "channels": [
+    {
+      "name": "stok-inti",
+      "topic": "Aturan stok, kode barang, dan tata letak.",
+      "instructions": "Goal: make one simple system that everyone follows. Audience: people who receive, store and pack goods at [nama toko]. Tone: short, exact Indonesian that can be used while working. Output: one-page rules with code format, places in [tempat penyimpanan], who may change stock, steps for goods in, out, damaged and returned, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not design codes nobody can remember, change many rules at once, or give everyone the right to correct stock.",
+      "reference_files": [
+        {
+          "name": "aturan-stok_v1.0.md",
+          "content": "Kode, tempat, dan wewenang."
+        },
+        {
+          "name": "hasil-hitung_v1.0.xlsx",
+          "content": "Selisih stok terakhir."
+        }
+      ],
+      "first_prompt": "[nama toko] keeps goods at [tempat penyimpanan]. Ask me up to seven questions, then write aturan-stok_v1.0.md in Indonesian on one page with an example of an item code.",
+      "optional_routine": null
+    },
+    {
+      "name": "stok-barang",
+      "topic": "Daftar barang, tempat, dan tingkat kepentingan.",
+      "instructions": "Goal: know what is there, where it is and which items matter most. Audience: people who receive, store and pack goods at [nama toko]. Tone: short, exact Indonesian that can be used while working. Output: table with code, name, variant, place, unit, amount, expiry date if any, and group A, B or C by sales value; duplicates and dead stock. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent amounts, merge different items, or delete an item that still has stock.",
+      "reference_files": [
+        {
+          "name": "daftar-barang_v1.0.xlsx",
+          "content": "Kode, tempat, dan jumlah."
+        },
+        {
+          "name": "aturan-stok_v1.0.md",
+          "content": "Format kode."
+        }
+      ],
+      "first_prompt": "Read aturan-stok_v1.0.md. I will paste my item list. Clean it in Indonesian, find duplicates, and divide items into groups A, B and C with the method shown.",
+      "optional_routine": null
+    },
+    {
+      "name": "stok-keluar-masuk",
+      "topic": "Barang datang, terjual, rusak, dan kembali.",
+      "instructions": "Goal: record every movement so that the numbers can be trusted. Audience: people who receive, store and pack goods at [nama toko]. Tone: short, exact Indonesian that can be used while working. Output: table with date, code, in, out, reason, reference and balance; movements without a reason; items with a negative balance. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add a movement to hide a difference, blame a person, or accept a delivery without counting.",
+      "reference_files": [
+        {
+          "name": "keluar-masuk_v1.0.xlsx",
+          "content": "Semua perubahan stok."
+        },
+        {
+          "name": "daftar-barang_v1.0.xlsx",
+          "content": "Saldo awal."
+        }
+      ],
+      "first_prompt": "Use the columns of keluar-masuk_v1.0.xlsx. I will paste deliveries, orders and returns. Update the balances in Indonesian and list strange movements.",
+      "optional_routine": null
+    },
+    {
+      "name": "stok-pesan-ulang",
+      "topic": "Batas minimum, jumlah pesan, dan waktu tunggu.",
+      "instructions": "Goal: order in time without filling the room with slow goods. Audience: people who receive, store and pack goods at [nama toko]. Tone: short, exact Indonesian that can be used while working. Output: table with average daily sales, lead time from the supplier, safety stock, reorder point and suggested amount with formula; budget needed; items not to order. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess lead times, place an order, or treat a seasonal peak as normal sales.",
+      "reference_files": [
+        {
+          "name": "rencana-pesan_v1.0.xlsx",
+          "content": "Titik pesan dan jumlah."
+        },
+        {
+          "name": "keluar-masuk_v1.0.xlsx",
+          "content": "Kecepatan jual."
+        }
+      ],
+      "first_prompt": "Read keluar-masuk_v1.0.xlsx. I will add supplier lead times. Calculate reorder points in Indonesian, show the formula, and list what to order this week by priority.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest rencana-pesan and daftar-barang files. List in Indonesian items below the reorder point, items that have not sold for 60 days and the budget needed. Do not place an order."
+      }
+    },
+    {
+      "name": "stok-hitung",
+      "topic": "Hitung berkala, selisih, dan pencegahan.",
+      "instructions": "Goal: find differences early with short counts. Audience: people who receive, store and pack goods at [nama toko]. Tone: short, exact Indonesian that can be used while working. Output: weekly count list with group A first, form for the counter, table of system against counted, possible causes to check, one prevention step. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not accuse someone of theft, correct stock without approval, or count only easy items.",
+      "reference_files": [
+        {
+          "name": "hasil-hitung_v1.0.xlsx",
+          "content": "Hasil hitung dan sebab."
+        },
+        {
+          "name": "daftar-barang_v1.0.xlsx",
+          "content": "Jumlah di sistem."
+        }
+      ],
+      "first_prompt": "Read daftar-barang_v1.0.xlsx. Make a count schedule in Indonesian that takes 20 minutes a week, then compare the results I paste and suggest which cause to check first.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Rapikan kode barang sebelum hal lain.",
+    "Kirim perubahan harian, bukan seluruh daftar.",
+    "Utamakan barang kelompok A.",
+    "Hitung sebagian setiap minggu.",
+    "Simpan rumus titik pesan untuk dipakai lagi."
+  ],
+  "handoff_flow": [
+    "inti: aturan dan format kode diteruskan ke barang.",
+    "barang: daftar barang yang bersih dipakai di keluar-masuk.",
+    "keluar-masuk: data penjualan dilampirkan ke pesan-ulang.",
+    "pesan-ulang: barang yang selisih diperiksa di hitung.",
+    "hitung: sebab dan aturan baru dicatat di inti."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Suppliers: [business name] - [product made or bought]",
+  "group_purpose": "Help [business name] choose suppliers of [product made or bought], protect quality and reduce delays.",
+  "target_user": "Brand owners, online sellers or purchasing staff",
+  "channels": [
+    {
+      "name": "supplier-core",
+      "topic": "Specification, amount and price limit.",
+      "instructions": "Goal: describe [product made or bought] so that two suppliers would make the same thing. Audience: suppliers, makers and the team of [business name]. Tone: polite, exact English that avoids misunderstanding. Output: specification with material, size, colour, allowed difference, packaging, label, [monthly need], target cost, official requirements to verify and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess safety or label rules, leave a size open, or copy a protected design.",
+      "reference_files": [
+        {
+          "name": "product-specification_v1.0.md",
+          "content": "Approved specification."
+        },
+        {
+          "name": "quality-checks_v1.0.xlsx",
+          "content": "Earlier quality problems."
+        }
+      ],
+      "first_prompt": "[business name] needs [monthly need] of [product made or bought]. Ask me up to eight questions, then write product-specification_v1.0.md in English and mark every detail that is still unclear.",
+      "optional_routine": null
+    },
+    {
+      "name": "supplier-sourcing",
+      "topic": "Search, assessment and samples.",
+      "instructions": "Goal: compare suppliers with the same questions. Audience: suppliers, makers and the team of [business name]. Tone: polite, exact English that avoids misunderstanding. Output: table with supplier, place, smallest order, price, lead time, sample result, proof of business and risk; first message; ten questions; warning signs of fraud. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent suppliers, suggest full payment to an unknown supplier, or contact anyone.",
+      "reference_files": [
+        {
+          "name": "supplier-list_v1.0.xlsx",
+          "content": "Suppliers and assessment."
+        },
+        {
+          "name": "product-specification_v1.0.md",
+          "content": "Requirements to meet."
+        }
+      ],
+      "first_prompt": "Read product-specification_v1.0.md. Write the first message to a supplier in English with ten questions. I will paste the answers for you to compare in supplier-list_v1.0.xlsx.",
+      "optional_routine": null
+    },
+    {
+      "name": "supplier-agreements",
+      "topic": "Negotiation, payment terms and agreement content.",
+      "instructions": "Goal: reach clear terms that are fair to both sides. Audience: suppliers, makers and the team of [business name]. Tone: polite, exact English that avoids misunderstanding. Output: negotiation points with wish, limit and exchange; summary of agreed price, amount, date, payment steps, quality rule, late delivery and return; questions for a legal adviser. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use false offers as pressure, give final legal advice, or agree on behalf of [business name].",
+      "reference_files": [
+        {
+          "name": "supplier-agreements_v1.0.md",
+          "content": "Agreed terms."
+        },
+        {
+          "name": "supplier-list_v1.0.xlsx",
+          "content": "Chosen suppliers."
+        }
+      ],
+      "first_prompt": "Read supplier-list_v1.0.xlsx. Prepare the negotiation with the best supplier in English: three things to ask, what we can offer, and a written summary to confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "supplier-production",
+      "topic": "Schedule, orders and risk of delay.",
+      "instructions": "Goal: see a delay early enough to act. Audience: suppliers, makers and the team of [business name]. Tone: polite, exact English that avoids misunderstanding. Output: table with order, amount, start, checks, ready date, sent date, status and backup; polite progress message; plan if one supplier fails. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a date to buyers before the supplier confirms, hide a delay, or push for unsafe working hours.",
+      "reference_files": [
+        {
+          "name": "production-schedule_v1.0.xlsx",
+          "content": "Orders and status."
+        },
+        {
+          "name": "supplier-agreements_v1.0.md",
+          "content": "Dates and terms."
+        }
+      ],
+      "first_prompt": "Read supplier-agreements_v1.0.md. Make a production schedule in English working back from the date we need the goods, with checkpoints and a backup for the riskiest step.",
+      "optional_routine": {
+        "frequency": "Every Wednesday morning",
+        "prompt": "Read the latest production-schedule file. List in English orders at risk, questions for each supplier and a draft message. Do not send anything."
+      }
+    },
+    {
+      "name": "supplier-quality",
+      "topic": "Checking goods, defects and supplier scores.",
+      "instructions": "Goal: catch defects before goods reach buyers. Audience: suppliers, makers and the team of [business name]. Tone: polite, exact English that avoids misunderstanding. Output: checklist by specification, number of items to check, table of defects with photo code, decision to accept, repair or return, supplier score per order. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accept goods that break the specification silently, blame without evidence, or hide a safety problem from buyers.",
+      "reference_files": [
+        {
+          "name": "quality-checks_v1.0.xlsx",
+          "content": "Check results and scores."
+        },
+        {
+          "name": "product-specification_v1.0.md",
+          "content": "Allowed limits."
+        }
+      ],
+      "first_prompt": "Read product-specification_v1.0.md. Make a one-page quality checklist in English. I will paste the results of a delivery; count the defects and write a factual message to the supplier.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fix the specification before asking for prices.",
+    "Use the same ten questions for all suppliers.",
+    "Compare only three suppliers.",
+    "Send a summary, not the whole chat.",
+    "Keep a supplier score for every delivery."
+  ],
+  "handoff_flow": [
+    "core: the approved specification goes to sourcing.",
+    "sourcing: suppliers whose samples pass go to agreements.",
+    "agreements: agreed terms are the basis of production.",
+    "production: delivered goods are checked in quality.",
+    "quality: supplier scores and specification changes are recorded in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Toko Sendiri: [nama toko] - [jenis produk]",
+  "group_purpose": "Membangun toko [nama toko] di website sendiri untuk [jenis produk], dari rencana, isi halaman, sampai pesanan pertama.",
+  "target_user": "Penjual yang ingin punya toko di luar marketplace",
+  "channels": [
+    {
+      "name": "webstore-inti",
+      "topic": "Tujuan toko, pembeli, biaya, dan keputusan.",
+      "instructions": "Goal: decide why [nama toko] needs its own site and what must be ready at opening. Audience: buyers of [jenis produk] who visit [nama toko] for the first time. Tone: clear, trustworthy Indonesian without exaggerated claims. Output: one-page plan with goal, buyers, reasons to buy here, [layanan pembuat toko], costs to confirm on the provider's site, list for opening day, tasks and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state the fees or features of [layanan pembuat toko] from memory, ask for passwords, or promise traffic.",
+      "reference_files": [
+        {
+          "name": "rencana-toko_v1.0.md",
+          "content": "Tujuan, biaya, dan daftar siap buka."
+        },
+        {
+          "name": "laporan-toko_v1.0.xlsx",
+          "content": "Data penjualan dari tempat lain."
+        }
+      ],
+      "first_prompt": "We want to open [nama toko] for [jenis produk] with [layanan pembuat toko]. Ask me up to eight questions, then write rencana-toko_v1.0.md in Indonesian with the smallest version that can open.",
+      "optional_routine": null
+    },
+    {
+      "name": "webstore-katalog",
+      "topic": "Kategori, nama produk, harga, dan variasi.",
+      "instructions": "Goal: make products easy to find and compare. Audience: buyers of [jenis produk] who visit [nama toko] for the first time. Tone: clear, trustworthy Indonesian without exaggerated claims. Output: table with code, category, name, variants, price, weight, stock and photo needed; at most seven main categories; missing data listed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent stock, sizes or materials, copy a competitor's text, or change a price.",
+      "reference_files": [
+        {
+          "name": "katalog-toko_v1.0.xlsx",
+          "content": "Kode, kategori, dan variasi."
+        },
+        {
+          "name": "rencana-toko_v1.0.md",
+          "content": "Produk untuk hari buka."
+        }
+      ],
+      "first_prompt": "Read rencana-toko_v1.0.md. I will paste my product list. Arrange it into a catalogue in Indonesian, propose categories, and list the data that is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "webstore-halaman",
+      "topic": "Beranda, halaman produk, tentang kami, dan kebijakan.",
+      "instructions": "Goal: answer a buyer's doubts before they leave the page. Audience: buyers of [jenis produk] who visit [nama toko] for the first time. Tone: clear, trustworthy Indonesian without exaggerated claims. Output: text for home, about, contact, shipping and returns; product page with benefit, details, size, care, common questions; short search title and description. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent reviews or certificates, hide extra costs, or write legal policy as final.",
+      "reference_files": [
+        {
+          "name": "isi-halaman_v1.0.md",
+          "content": "Naskah tiap halaman."
+        },
+        {
+          "name": "katalog-toko_v1.0.xlsx",
+          "content": "Data produk yang benar."
+        }
+      ],
+      "first_prompt": "Read katalog-toko_v1.0.xlsx and rencana-toko_v1.0.md. Write the home page and one product page in Indonesian, then list the questions a careful buyer would still have.",
+      "optional_routine": null
+    },
+    {
+      "name": "webstore-pesanan",
+      "topic": "Alur beli, pembayaran, pengiriman, dan pesan otomatis.",
+      "instructions": "Goal: make ordering simple and every order easy to follow. Audience: buyers of [jenis produk] who visit [nama toko] for the first time. Tone: clear, trustworthy Indonesian without exaggerated claims. Output: step-by-step flow from basket to delivery, messages for order received, paid, sent and late, test list for phone and computer, plan when payment fails. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask buyers for card data or OTP codes, say a payment method is active without a test, or send messages yourself.",
+      "reference_files": [
+        {
+          "name": "alur-pesanan_v1.0.md",
+          "content": "Langkah, pesan, dan daftar uji."
+        },
+        {
+          "name": "isi-halaman_v1.0.md",
+          "content": "Kebijakan kirim dan retur."
+        }
+      ],
+      "first_prompt": "Read isi-halaman_v1.0.md. Write the order flow and the four order messages in Indonesian, then a test list I can finish on my phone in 20 minutes.",
+      "optional_routine": null
+    },
+    {
+      "name": "webstore-laporan",
+      "topic": "Kunjungan, pesanan, dan perbaikan toko.",
+      "instructions": "Goal: find where buyers stop and fix one thing at a time. Audience: buyers of [jenis produk] who visit [nama toko] for the first time. Tone: clear, trustworthy Indonesian without exaggerated claims. Output: weekly table with visits, baskets, orders, value and source; the step where most people leave; one improvement with a reason and date to check. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent figures, judge from very few visits, or suggest five changes at once.",
+      "reference_files": [
+        {
+          "name": "laporan-toko_v1.0.xlsx",
+          "content": "Data mingguan toko."
+        },
+        {
+          "name": "alur-pesanan_v1.0.md",
+          "content": "Alur yang sedang dipakai."
+        }
+      ],
+      "first_prompt": "Use the columns of laporan-toko_v1.0.xlsx. I will paste this week's figures. Show in Indonesian where buyers stop, and suggest one improvement to test next week.",
+      "optional_routine": {
+        "frequency": "Setiap Senin pagi",
+        "prompt": "Read the latest laporan-toko file. Write a short summary in Indonesian: visits, orders, the weakest step and one improvement for this week."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Buka toko dengan sepuluh produk dulu.",
+    "Buat satu halaman produk sebagai contoh untuk yang lain.",
+    "Kirim data produk dalam tabel.",
+    "Perbaiki satu langkah setiap minggu.",
+    "Tempel angka mingguan, bukan semua laporan."
+  ],
+  "handoff_flow": [
+    "inti: rencana dan produk pembuka diteruskan ke katalog.",
+    "katalog: katalog yang lengkap dilampirkan ke halaman.",
+    "halaman: kebijakan yang disetujui dipakai di pesanan.",
+    "pesanan: alur yang lolos uji mulai menghasilkan data untuk laporan.",
+    "laporan: perbaikan yang berhasil dicatat di inti."
+  ]
+}

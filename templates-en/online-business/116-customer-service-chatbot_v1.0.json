@@ -1,0 +1,110 @@
+{
+  "group_name": "Customer Service: [business name] - [chat channels]",
+  "group_purpose": "Help [business name] answer customers on [chat channels] quickly, correctly and kindly, with or without a chatbot.",
+  "target_user": "Online sellers, chat admins or customer service teams",
+  "channels": [
+    {
+      "name": "support-core",
+      "topic": "Service standards, language style and authority.",
+      "instructions": "Goal: agree on what good service means at [business name]. Audience: customers of [business name], often in a hurry and on a phone. Tone: friendly, brief English that solves the problem. Output: one-page standard with [service hours], response time chosen by the owner, style with good and bad examples, what an admin may decide, cases for the owner and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise 24-hour service without staff, invent policy, or ask customers for passwords or OTP codes.",
+      "reference_files": [
+        {
+          "name": "service-standards_v1.0.md",
+          "content": "Times, style and authority."
+        },
+        {
+          "name": "chat-review_v1.0.md",
+          "content": "Known service problems."
+        }
+      ],
+      "first_prompt": "[business name] serves customers on [chat channels] during [service hours]. Ask me up to seven questions, then write service-standards_v1.0.md in English with five examples of good answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "support-answers",
+      "topic": "Ready answers to common questions.",
+      "instructions": "Goal: give the same correct answer every time without sounding like a machine. Audience: customers of [business name], often in a hurry and on a phone. Tone: friendly, brief English that solves the problem. Output: per question: answer of at most 60 words, next step, source of the fact, date checked; groups for product, price, shipping, payment and return. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent stock, prices or promises, copy long rules, or hide that something is unknown.",
+      "reference_files": [
+        {
+          "name": "customer-answers_v1.0.md",
+          "content": "Questions and answers."
+        },
+        {
+          "name": "service-standards_v1.0.md",
+          "content": "Language style."
+        }
+      ],
+      "first_prompt": "Read service-standards_v1.0.md. I will paste real customer questions without names. Group them and write short answers in English, and list facts I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "support-chatbot",
+      "topic": "Automatic flow, limits and handover to a person.",
+      "instructions": "Goal: let a bot handle simple questions and bring in a person quickly for the rest. Audience: customers of [business name], often in a hurry and on a phone. Tone: friendly, brief English that solves the problem. Output: greeting that says it is a bot, menu of at most five choices, flow per choice, words that trigger a person, message outside service hours, 20 test questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not let the bot pretend to be human, handle complaints or refunds alone, or state features of a chatbot service without checking its official page.",
+      "reference_files": [
+        {
+          "name": "chatbot-flow_v1.0.md",
+          "content": "Menu, flow and test questions."
+        },
+        {
+          "name": "customer-answers_v1.0.md",
+          "content": "Approved answers."
+        }
+      ],
+      "first_prompt": "Read customer-answers_v1.0.md and service-standards_v1.0.md. Design a simple chatbot flow in English with at most five menu choices and clear handover to a person, then write 20 test questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "support-complaints",
+      "topic": "Complaints, solutions and apologies.",
+      "instructions": "Goal: turn an angry message into a fair solution. Audience: customers of [business name], often in a hurry and on a phone. Tone: friendly, brief English that solves the problem. Output: table with code, problem, seriousness, solution, promise, date and status; reply that shows understanding, facts, solution and next step. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not argue, blame the customer, promise a refund without approval, or delete a bad review.",
+      "reference_files": [
+        {
+          "name": "complaint-list_v1.0.xlsx",
+          "content": "Cases, promises and status."
+        },
+        {
+          "name": "service-standards_v1.0.md",
+          "content": "Authority of admins."
+        }
+      ],
+      "first_prompt": "Read service-standards_v1.0.md. I will paste a complaint without personal data. Write a reply in English, suggest two fair solutions, and say what the owner must decide.",
+      "optional_routine": {
+        "frequency": "Every weekday afternoon",
+        "prompt": "Read the latest complaint-list file. List in English open complaints by seriousness, promises due tomorrow and a draft reply for the oldest case. Do not send anything."
+      }
+    },
+    {
+      "name": "support-review",
+      "topic": "Most frequent questions, answer quality and improvements.",
+      "instructions": "Goal: remove the causes of repeated questions. Audience: customers of [business name], often in a hurry and on a phone. Tone: friendly, brief English that solves the problem. Output: one page with top five topics, response time if known, ten checked chats scored by standard, cause outside the chat such as an unclear product page, three improvements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name an admin or customer, invent satisfaction figures, or score a chat without a reason.",
+      "reference_files": [
+        {
+          "name": "chat-review_v1.0.md",
+          "content": "Findings and improvements."
+        },
+        {
+          "name": "customer-answers_v1.0.md",
+          "content": "Answers to change."
+        }
+      ],
+      "first_prompt": "Read service-standards_v1.0.md. I will paste ten chats without names. Score them by our standard in English with reasons, and suggest three improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with the twenty most frequent questions.",
+    "Remove names and numbers before pasting chats.",
+    "Test the chatbot yourself before customers use it.",
+    "Update answers only when facts change.",
+    "Score ten chats a week, not all of them."
+  ],
+  "handoff_flow": [
+    "core: service standards go to answers and complaints.",
+    "answers: approved answers are used in chatbot.",
+    "chatbot: chats the bot cannot answer go to complaints or answers.",
+    "complaints: complaint patterns are attached to review.",
+    "review: changes to the standard are recorded in core."
+  ]
+}

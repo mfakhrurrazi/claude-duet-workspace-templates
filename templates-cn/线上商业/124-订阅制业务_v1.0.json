@@ -1,0 +1,110 @@
+{
+  "group_name": "订阅：[企业名称] - [订阅内容]",
+  "group_purpose": "设计并运营[企业名称]的[订阅内容]订阅服务，为客户提供价值且便于取消。",
+  "target_user": "企业主、日常消费品卖家或付费社群运营者",
+  "channels": [
+    {
+      "name": "subscription-core",
+      "topic": "订阅理由、承诺和取消规则。",
+      "instructions": "Goal: check whether [订阅内容] really suits a subscription. Audience: subscribers who decide again every [配送或付款周期] whether it is worth it. Tone: friendly, transparent Simplified Chinese. Output: one-page model with customer, repeated need, promise per [配送或付款周期], reason to stay, simple rules for pausing and cancelling, risks, smallest test and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide automatic renewal, make cancelling difficult, or state consumer law from memory.",
+      "reference_files": [
+        {
+          "name": "subscription-model_v1.0.md",
+          "content": "承诺、规则和风险。"
+        },
+        {
+          "name": "subscription-report_v1.0.md",
+          "content": "初步测试结果。"
+        }
+      ],
+      "first_prompt": "[企业名称] is thinking about a subscription for [订阅内容] every [配送或付款周期]. Ask me up to seven questions, then write subscription-model_v1.0.md in Simplified Chinese with one reason against the idea.",
+      "optional_routine": null
+    },
+    {
+      "name": "subscription-plans",
+      "topic": "套餐内容、价格和利润测算。",
+      "instructions": "Goal: offer few plans that are easy to choose and pay for themselves. Audience: subscribers who decide again every [配送或付款周期] whether it is worth it. Tone: friendly, transparent Simplified Chinese. Output: at most three plans with content, cost, fees entered by me, price, profit per cycle, number of subscribers needed and effect of cancellations; clear comparison text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess payment fees, promise contents that are not certain, or use a false original price.",
+      "reference_files": [
+        {
+          "name": "subscription-plans_v1.0.xlsx",
+          "content": "套餐、成本和利润。"
+        },
+        {
+          "name": "subscription-model_v1.0.md",
+          "content": "对客户的承诺。"
+        }
+      ],
+      "first_prompt": "Read subscription-model_v1.0.md. I will give costs. Design two plans in Simplified Chinese, show the profit per subscriber and how many we need, and explain which one to start with.",
+      "optional_routine": null
+    },
+    {
+      "name": "subscription-calendar",
+      "topic": "每周期内容、库存和工作。",
+      "instructions": "Goal: deliver on time without a rush every cycle. Audience: subscribers who decide again every [配送或付款周期] whether it is worth it. Tone: friendly, transparent Simplified Chinese. Output: calendar for three cycles with theme, content, order date, packing, sending or publishing, message and owner; backup if an item is late. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan content that is not ordered, forget holidays, or promise surprise items without checking allergies or limits.",
+      "reference_files": [
+        {
+          "name": "subscription-calendar_v1.0.xlsx",
+          "content": "内容和日期。"
+        },
+        {
+          "name": "subscription-plans_v1.0.xlsx",
+          "content": "各套餐成本上限。"
+        }
+      ],
+      "first_prompt": "Read subscription-plans_v1.0.xlsx. Plan the next three cycles in Simplified Chinese with contents, dates, owners and a backup item, within the cost limit.",
+      "optional_routine": null
+    },
+    {
+      "name": "subscription-subscribers",
+      "topic": "欢迎、付款、暂停和取消。",
+      "instructions": "Goal: treat people well when they join, when payment fails and when they leave. Audience: subscribers who decide again every [配送或付款周期] whether it is worth it. Tone: friendly, transparent Simplified Chinese. Output: messages for welcome, before renewal, failed payment, pause and cancellation; table with code, plan, start, status and reason for leaving; three short exit questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store card data, argue with people who cancel, or send messages yourself.",
+      "reference_files": [
+        {
+          "name": "subscriber-status_v1.0.xlsx",
+          "content": "代码、套餐和状态。"
+        },
+        {
+          "name": "subscription-model_v1.0.md",
+          "content": "暂停和取消规则。"
+        }
+      ],
+      "first_prompt": "Read subscription-model_v1.0.md. Write the five messages in Simplified Chinese, with the renewal date and the way to cancel clearly visible, and three questions for people who leave.",
+      "optional_routine": null
+    },
+    {
+      "name": "subscription-report",
+      "topic": "新订阅、取消和订阅价值。",
+      "instructions": "Goal: understand growth and stop the most common reason for leaving. Audience: subscribers who decide again every [配送或付款周期] whether it is worth it. Tone: friendly, transparent Simplified Chinese. Output: table with start, new, stopped and end number, cancellation rate with formula, income, cost, profit; reasons for leaving; one improvement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide cancellations, predict growth as certain, or judge from one cycle.",
+      "reference_files": [
+        {
+          "name": "subscription-report_v1.0.md",
+          "content": "数据和改进。"
+        },
+        {
+          "name": "subscriber-status_v1.0.xlsx",
+          "content": "状态数据。"
+        }
+      ],
+      "first_prompt": "Read subscriber-status_v1.0.xlsx. Calculate growth and cancellation rate in Simplified Chinese with formulas, group the reasons for leaving, and suggest one improvement for the next cycle.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest subscriber-status and subscription-calendar files. Write in Simplified Chinese new, active and stopped subscribers, the main reason for leaving and tasks at risk for the next cycle."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先用二十位订阅者测试。",
+    "只从两个套餐开始。",
+    "一次规划三个周期。",
+    "使用相同的五条标准信息。",
+    "发送汇总数字和取消原因，不要发送个人信息。"
+  ],
+  "handoff_flow": [
+    "core：承诺和规则转到 plans。",
+    "plans：选定的套餐成为 calendar 的界限。",
+    "calendar：确定的日程用于 subscribers。",
+    "subscribers：订阅者状态附到 report。",
+    "report：主要改进记录到 core。"
+  ]
+}

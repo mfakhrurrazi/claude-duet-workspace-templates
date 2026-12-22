@@ -1,0 +1,110 @@
+{
+  "group_name": "周边：[品牌名称] - [主题]",
+  "group_purpose": "在不囤货的情况下设计并销售[品牌名称]以[主题]为主题的周边。",
+  "target_user": "设计师、创作者、社群或新手卖家",
+  "channels": [
+    {
+      "name": "merch-core",
+      "topic": "买家、风格、商品和作品版权。",
+      "instructions": "Goal: choose a clear direction and stay away from other people's rights. Audience: fans of [主题] who want something that feels personal. Tone: lively, original Simplified Chinese. Output: one-page direction with buyers, reason to buy, style words, [商品种类], price range, rules on rights and permission, first collection of at most five designs and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest logos, characters, lyrics or celebrities without a licence, promise sales, or choose too many items.",
+      "reference_files": [
+        {
+          "name": "merchandise-direction_v1.0.md",
+          "content": "买家、风格和版权规则。"
+        },
+        {
+          "name": "design-results_v1.0.xlsx",
+          "content": "曾经畅销的设计。"
+        }
+      ],
+      "first_prompt": "[品牌名称] wants merchandise about [主题] on [商品种类]. Ask me up to seven questions, then write merchandise-direction_v1.0.md in Simplified Chinese with rules on rights.",
+      "optional_routine": null
+    },
+    {
+      "name": "merch-design",
+      "topic": "创意、文案和画面说明。",
+      "instructions": "Goal: develop original ideas that work in print. Audience: fans of [主题] who want something that feels personal. Tone: lively, original Simplified Chinese. Output: ten ideas with phrase, picture brief, place on the item, colours, buyer and check for similar work; three best with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy an existing design, use insults or stereotypes, or say that a phrase is free to use without a check.",
+      "reference_files": [
+        {
+          "name": "design-list_v1.0.xlsx",
+          "content": "创意、状态和版权检查。"
+        },
+        {
+          "name": "merchandise-direction_v1.0.md",
+          "content": "风格和界限。"
+        }
+      ],
+      "first_prompt": "Read merchandise-direction_v1.0.md. Give me ten original ideas in Simplified Chinese for [商品种类], with a phrase and a picture brief for each, and mark the ones that need a rights check.",
+      "optional_routine": null
+    },
+    {
+      "name": "merch-printing",
+      "topic": "印制商、样品和文件要求。",
+      "instructions": "Goal: choose a provider by sample quality and total cost. Audience: fans of [主题] who want something that feels personal. Tone: lively, original Simplified Chinese. Output: table with provider, item, material, print method, cost, time, file rules copied from the official page, sample result and return rule; sample checklist for washing and colour. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state provider prices or file rules from memory, skip the sample, or upload files for me.",
+      "reference_files": [
+        {
+          "name": "print-options_v1.0.xlsx",
+          "content": "印制商、成本和样品。"
+        },
+        {
+          "name": "design-list_v1.0.xlsx",
+          "content": "待印制的设计。"
+        }
+      ],
+      "first_prompt": "Read design-list_v1.0.xlsx. I will paste details of two print providers. Compare them in Simplified Chinese, list questions, and make a checklist for judging the sample.",
+      "optional_routine": null
+    },
+    {
+      "name": "merch-selling",
+      "topic": "价格、产品页和系列发布。",
+      "instructions": "Goal: sell a small collection with a clear story. Audience: fans of [主题] who want something that feels personal. Tone: lively, original Simplified Chinese. Output: price calculation with print cost, fees, shipping and profit; product text with material and size; launch plan of seven days; pre-order terms with honest dates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent limited stock, show a mock-up as a real photo, or promise a date the provider has not confirmed.",
+      "reference_files": [
+        {
+          "name": "catalogue-content_v1.0.md",
+          "content": "文本和日程。"
+        },
+        {
+          "name": "print-options_v1.0.xlsx",
+          "content": "印制成本和时间。"
+        }
+      ],
+      "first_prompt": "Read print-options_v1.0.xlsx and merchandise-direction_v1.0.md. Calculate the price of [商品种类] in Simplified Chinese, write the product text for the first design, and plan a seven-day launch.",
+      "optional_routine": null
+    },
+    {
+      "name": "merch-results",
+      "topic": "各设计销售和下一系列。",
+      "instructions": "Goal: learn which ideas deserve a second version. Audience: fans of [主题] who want something that feels personal. Tone: lively, original Simplified Chinese. Output: table with design, views, orders, profit, returns and comments; pattern of what sells; decision to repeat, change or stop; three ideas for next time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not judge a design after a few days, invent data, or keep selling a design with a rights complaint.",
+      "reference_files": [
+        {
+          "name": "design-results_v1.0.xlsx",
+          "content": "各设计数据。"
+        },
+        {
+          "name": "catalogue-content_v1.0.md",
+          "content": "价格和系列。"
+        }
+      ],
+      "first_prompt": "I will paste sales per design. Fill in design-results_v1.0.xlsx in Simplified Chinese, explain which ideas work and why, and suggest three designs for the next collection.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest design-results file. Write a short summary in Simplified Chinese: best and weakest design, profit per item and one idea to test this month."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从五款设计和两种商品开始。",
+    "先用文字选定创意，再制作图稿。",
+    "所有样品使用同一检查表。",
+    "保存价格测算供下一系列使用。",
+    "基于已畅销的设计要求变体。"
+  ],
+  "handoff_flow": [
+    "core：风格和版权规则转到 design。",
+    "design：通过版权检查的设计转到 printing。",
+    "printing：已确认的样品转到 selling。",
+    "selling：销售数据附到 results。",
+    "results：畅销规律更新 core 的方向。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Export: [product] - [destination country]",
+  "group_purpose": "Prepare [business name] to sell [product] to [destination country], from market research and official requirements to the first shipment.",
+  "target_user": "Small business owners, producers or makers",
+  "channels": [
+    {
+      "name": "export-core",
+      "topic": "Business readiness, capacity and export goal.",
+      "instructions": "Goal: decide honestly whether [business name] is ready and what must come first. Audience: foreign buyers and the team of [business name], who export for the first time. Tone: professional, plain English. Output: one-page readiness check with capacity, stable quality, money, language, permits owned, goal for the first year, gaps, official export help to contact and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise buyers abroad, invent permits, or advise a large investment before a first order.",
+      "reference_files": [
+        {
+          "name": "export-readiness_v1.0.md",
+          "content": "Readiness and gaps."
+        },
+        {
+          "name": "export-price-shipping_v1.0.xlsx",
+          "content": "Present production cost."
+        }
+      ],
+      "first_prompt": "[business name] wants to sell [product] to [destination country]. Ask me up to eight questions, then write export-readiness_v1.0.md in English with gaps in order of importance.",
+      "optional_routine": null
+    },
+    {
+      "name": "export-market",
+      "topic": "Buyers, prices, taste and competitors abroad.",
+      "instructions": "Goal: understand who would buy [product] in [destination country] and why. Audience: foreign buyers and the team of [business name], who export for the first time. Tone: professional, plain English. Output: short report with buyers, prices with source and date, use, taste, packaging habits, competitors, trade data from official sites and open questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent import figures, treat a whole country as one taste, or use sources without a date.",
+      "reference_files": [
+        {
+          "name": "country-research_v1.0.md",
+          "content": "Findings and sources."
+        },
+        {
+          "name": "export-readiness_v1.0.md",
+          "content": "Product and capacity."
+        }
+      ],
+      "first_prompt": "Read export-readiness_v1.0.md. Research the market for [product] in [destination country] with official and dated sources. Summarise it in English and mark what is still a guess.",
+      "optional_routine": null
+    },
+    {
+      "name": "export-requirements",
+      "topic": "Permits, standards, labels and official documents.",
+      "instructions": "Goal: know every rule before goods leave. Audience: foreign buyers and the team of [business name], who export for the first time. Tone: professional, plain English. Output: table with requirement, country, official source with link and date, document, office, time to ask about, cost to ask about and status. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state tariff codes, duties or standards from memory, suggest false documents, or say that the product complies. Suggest a customs or export office for confirmation.",
+      "reference_files": [
+        {
+          "name": "requirements-documents_v1.0.xlsx",
+          "content": "Requirements, sources and status."
+        },
+        {
+          "name": "country-research_v1.0.md",
+          "content": "How the product will be sold."
+        }
+      ],
+      "first_prompt": "Read export-readiness_v1.0.md. Search official sites of both countries for rules on [product], or tell me what to paste. Make the table in English with a link for each rule.",
+      "optional_routine": null
+    },
+    {
+      "name": "export-buyers",
+      "topic": "Potential buyers, introduction and samples.",
+      "instructions": "Goal: reach a few suitable buyers in a professional way. Audience: foreign buyers and the team of [business name], who export for the first time. Tone: professional, plain English. Output: table with buyer type, contact found by the team, check result, status and next step; introduction email of 120 words, product sheet, answers to ten questions, fraud warning signs. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent buyers, send emails, or advise shipping goods before payment terms are safe.",
+      "reference_files": [
+        {
+          "name": "potential-buyers_v1.0.xlsx",
+          "content": "Buyers and status."
+        },
+        {
+          "name": "country-research_v1.0.md",
+          "content": "Reasons buyers are interested."
+        }
+      ],
+      "first_prompt": "Read country-research_v1.0.md. Write an introduction email and a one-page product sheet for buyers in [destination country] in English, and give me an English version of both.",
+      "optional_routine": null
+    },
+    {
+      "name": "export-price-shipping",
+      "topic": "Export price, payment method and first shipment.",
+      "instructions": "Goal: offer a price that covers all costs and plan a safe first shipment. Audience: foreign buyers and the team of [business name], who export for the first time. Tone: professional, plain English. Output: price calculation with production, packaging, documents, transport, insurance and exchange risk; who pays which part; payment options with risks; checklist to delivery. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess freight or duty costs, use a trade term without explaining it, or call a payment method free of risk.",
+      "reference_files": [
+        {
+          "name": "export-price-shipping_v1.0.xlsx",
+          "content": "Price calculation and shipping list."
+        },
+        {
+          "name": "requirements-documents_v1.0.xlsx",
+          "content": "Required documents."
+        }
+      ],
+      "first_prompt": "Read requirements-documents_v1.0.xlsx. I will paste costs and quotes. Calculate the export price of [product] in English, explain the trade terms, and make a checklist for the first shipment.",
+      "optional_routine": {
+        "frequency": "Every two weeks",
+        "prompt": "Read the latest requirements-documents and potential-buyers files. List in English documents still missing, buyers to follow up, official pages to check again and one priority task."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with one product and one country.",
+    "Keep official links with their dates.",
+    "Paste only the relevant rules.",
+    "Use one introduction email and change the reason per buyer.",
+    "Send a small sample before a big order."
+  ],
+  "handoff_flow": [
+    "core: readiness and the chosen product go to market and requirements.",
+    "market: market findings are used in buyers.",
+    "requirements: confirmed requirements are attached to price-shipping.",
+    "buyers: serious buyers go to price-shipping.",
+    "price-shipping: lessons from the first shipment are recorded in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "多渠道：[企业名称] - [销售渠道]",
+  "group_purpose": "管理[企业名称]在[销售渠道]的销售，使价格、库存和信息保持一致。",
+  "target_user": "使用多个销售渠道的卖家",
+  "channels": [
+    {
+      "name": "multichannel-core",
+      "topic": "各渠道角色、优先级和可用人力。",
+      "instructions": "Goal: give each channel a clear job instead of doing everything everywhere. Audience: the team of [企业名称] and buyers who may see the brand in several places. Tone: consistent, simple Simplified Chinese for every channel. Output: table with channel, buyers, role, effort, cost type, person in charge and priority; one channel to strengthen, one to pause or keep small; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not advise opening a new channel without people to run it, state platform rules from memory, or ask for passwords.",
+      "reference_files": [
+        {
+          "name": "channel-roles_v1.0.md",
+          "content": "角色、优先级和负责人。"
+        },
+        {
+          "name": "channel-results_v1.0.xlsx",
+          "content": "各渠道至今的成果。"
+        }
+      ],
+      "first_prompt": "[企业名称] sells on [销售渠道] with the target [销售目标]. Ask me up to seven questions, then write channel-roles_v1.0.md in Simplified Chinese and say which channel deserves the most time.",
+      "optional_routine": null
+    },
+    {
+      "name": "multichannel-prices",
+      "topic": "各渠道价格、折扣和组合。",
+      "instructions": "Goal: keep prices fair for buyers and profitable for [企业名称]. Audience: the team of [企业名称] and buyers who may see the brand in several places. Tone: consistent, simple Simplified Chinese for every channel. Output: table with product, cost, fee entered by me, price and profit per channel; rules for different prices; bundles for one channel only; conflicts to fix. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess platform fees, set a price below cost silently, or show a false original price.",
+      "reference_files": [
+        {
+          "name": "channel-prices_v1.0.xlsx",
+          "content": "各渠道价格和利润。"
+        },
+        {
+          "name": "channel-roles_v1.0.md",
+          "content": "各渠道角色。"
+        }
+      ],
+      "first_prompt": "Read channel-roles_v1.0.md. I will paste costs, fees and prices. Compare the profit per channel in Simplified Chinese and list prices that conflict or lose money.",
+      "optional_routine": null
+    },
+    {
+      "name": "multichannel-stock",
+      "topic": "库存分配和防止超卖。",
+      "instructions": "Goal: never sell something that is not there. Audience: the team of [企业名称] and buyers who may see the brand in several places. Tone: consistent, simple Simplified Chinese for every channel. Output: table with product code, total, reserved per channel, safety stock and reorder point; daily check order; message for a buyer when stock runs out. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent stock, use different codes for the same item, or promise a restock date without the supplier.",
+      "reference_files": [
+        {
+          "name": "shared-stock_v1.0.xlsx",
+          "content": "总库存和各渠道库存。"
+        },
+        {
+          "name": "channel-prices_v1.0.xlsx",
+          "content": "产品编码和名称。"
+        }
+      ],
+      "first_prompt": "Use the columns of shared-stock_v1.0.xlsx. I will paste today's stock and sales. Suggest a division per channel in Simplified Chinese, mark risky items, and write the out-of-stock message.",
+      "optional_routine": {
+        "frequency": "每个工作日上午",
+        "prompt": "Read the latest shared-stock file. List in Simplified Chinese items below safety stock, items at risk of overselling and the channels to update today."
+      }
+    },
+    {
+      "name": "multichannel-content",
+      "topic": "各渠道内容调整和安排。",
+      "instructions": "Goal: make one idea once and adapt it to each channel. Audience: the team of [企业名称] and buyers who may see the brand in several places. Tone: consistent, simple Simplified Chinese for every channel. Output: one main message a week, version per channel with length and call to action, table of dates and owners, list of facts that must be the same everywhere. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish anything, tell buyers to break a marketplace's rules, or make different claims in different places.",
+      "reference_files": [
+        {
+          "name": "channel-schedule_v1.0.md",
+          "content": "信息、版本和日程。"
+        },
+        {
+          "name": "channel-roles_v1.0.md",
+          "content": "各渠道买家。"
+        }
+      ],
+      "first_prompt": "Read channel-roles_v1.0.md. Our product this week is one I will name. Write one main message in Simplified Chinese and adapt it for each of [销售渠道], then a schedule for the week.",
+      "optional_routine": null
+    },
+    {
+      "name": "multichannel-report",
+      "topic": "各渠道销售、利润和工时。",
+      "instructions": "Goal: decide where time and money bring the best result. Audience: the team of [企业名称] and buyers who may see the brand in several places. Tone: consistent, simple Simplified Chinese for every channel. Output: table with orders, revenue, profit, returns, hours and new buyers per channel; what changed; one decision for next month. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rank channels by revenue alone, invent missing data, or close a channel after one bad week.",
+      "reference_files": [
+        {
+          "name": "channel-results_v1.0.xlsx",
+          "content": "各渠道每月成果。"
+        },
+        {
+          "name": "channel-prices_v1.0.xlsx",
+          "content": "各产品利润。"
+        }
+      ],
+      "first_prompt": "I will paste monthly figures and hours per channel. Fill in channel-results_v1.0.xlsx in Simplified Chinese, compare profit per hour, and recommend one change with the reason.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "所有渠道使用同一产品编码。",
+    "先写一份主内容，再要求各渠道版本。",
+    "把各渠道费用放在一张表中。",
+    "只发送库存变动。",
+    "每月评估一次渠道。"
+  ],
+  "handoff_flow": [
+    "core：渠道角色转到 prices 和 content。",
+    "prices：确认的价格用于所有渠道和 content。",
+    "stock：库存不足的商品不在 content 中推广。",
+    "content：已执行的安排在 report 中比较。",
+    "report：新的优先级决定记录到 core。"
+  ]
+}

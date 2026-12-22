@@ -1,0 +1,110 @@
+{
+  "group_name": "选品研究：[产品类别] - [目标市场]",
+  "group_purpose": "依据事实而非跟风，为[目标市场]选择值得销售的[产品类别]产品。",
+  "target_user": "新卖家或寻找下一款产品的店主",
+  "channels": [
+    {
+      "name": "productresearch-core",
+      "topic": "标准、预算和风险界限。",
+      "instructions": "Goal: set rules before falling in love with a product. Audience: the seller who risks [测试预算]. Tone: critical, clear Simplified Chinese that separates facts from guesses. Output: one-page criteria with buyers, price range, lowest profit, size and weight, permits to check officially, products to avoid, [测试预算] and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a best seller, suggest illegal or copied goods, or change the criteria for one idea.",
+      "reference_files": [
+        {
+          "name": "product-criteria_v1.0.md",
+          "content": "标准和界限。"
+        },
+        {
+          "name": "product-decision_v1.0.md",
+          "content": "曾经失败的产品。"
+        }
+      ],
+      "first_prompt": "I want to sell [产品类别] in [目标市场] with a test budget of [测试预算]. Ask me up to seven questions, then write product-criteria_v1.0.md in Simplified Chinese with clear yes or no rules.",
+      "optional_routine": null
+    },
+    {
+      "name": "productresearch-ideas",
+      "topic": "来自真实问题和需求的产品想法。",
+      "instructions": "Goal: collect ideas with proof that people want them. Audience: the seller who risks [测试预算]. Tone: critical, clear Simplified Chinese that separates facts from guesses. Output: table with idea, buyer problem, proof with source and date, season, difficulty and score by criteria; ten ideas at most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent search volumes or sales, call a trend stable without data, or list ideas without a buyer.",
+      "reference_files": [
+        {
+          "name": "idea-list_v1.0.xlsx",
+          "content": "想法、依据和评分。"
+        },
+        {
+          "name": "product-criteria_v1.0.md",
+          "content": "评分标准。"
+        }
+      ],
+      "first_prompt": "Read product-criteria_v1.0.md. I will paste search results, reviews and questions I found. Turn them into at most ten ideas in Simplified Chinese with proof and a score.",
+      "optional_routine": null
+    },
+    {
+      "name": "productresearch-competitors",
+      "topic": "价格、买家投诉和市场空缺。",
+      "instructions": "Goal: find what buyers still miss in the products on sale. Audience: the seller who risks [测试预算]. Tone: critical, clear Simplified Chinese that separates facts from guesses. Output: table with competitor, price, offer, strong points, common complaints, date seen; three gaps [产品类别] could fill; note on how strong the competition is. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy a brand, photos or text, invent competitor sales, or write false reviews.",
+      "reference_files": [
+        {
+          "name": "competitor-analysis_v1.0.xlsx",
+          "content": "竞争对手和空缺。"
+        },
+        {
+          "name": "idea-list_v1.0.xlsx",
+          "content": "得分最高的想法。"
+        }
+      ],
+      "first_prompt": "Read idea-list_v1.0.xlsx. I will paste product pages and reviews from competitors. Compare them in Simplified Chinese, group the complaints, and name three gaps we could fill.",
+      "optional_routine": null
+    },
+    {
+      "name": "productresearch-testing",
+      "topic": "大量进货前的小规模测试。",
+      "instructions": "Goal: learn with little money whether people really buy. Audience: the seller who risks [测试预算]. Tone: critical, clear Simplified Chinese that separates facts from guesses. Output: test plan with question, sample or small stock, price, place, days, budget within [测试预算], number that means yes or no, and honest text for buyers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not sell something that cannot be delivered, use fake orders, or change the target after the test starts.",
+      "reference_files": [
+        {
+          "name": "market-test_v1.0.md",
+          "content": "测试计划和结果。"
+        },
+        {
+          "name": "competitor-analysis_v1.0.xlsx",
+          "content": "待测试的空缺。"
+        }
+      ],
+      "first_prompt": "Read competitor-analysis_v1.0.xlsx and product-criteria_v1.0.md. Plan a test of 14 days in Simplified Chinese for the best idea with a limit of [测试预算], and define the result that means stop.",
+      "optional_routine": null
+    },
+    {
+      "name": "productresearch-decision",
+      "topic": "测试结果、选择和下一步。",
+      "instructions": "Goal: decide with evidence to continue, change or stop. Audience: the seller who risks [测试预算]. Tone: critical, clear Simplified Chinese that separates facts from guesses. Output: one page with results against target, profit per item, buyers' comments, risks, decision to propose and first order size. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ignore a bad result, count friends' purchases as proof, or decide for the owner.",
+      "reference_files": [
+        {
+          "name": "product-decision_v1.0.md",
+          "content": "决定和理由。"
+        },
+        {
+          "name": "market-test_v1.0.md",
+          "content": "测试结果。"
+        }
+      ],
+      "first_prompt": "Read market-test_v1.0.md. I will paste the results. Compare them with the target in Simplified Chinese, show both sides, and propose continue, change or stop.",
+      "optional_routine": {
+        "frequency": "每个月",
+        "prompt": "Read the latest idea-list and product-decision files. List in Simplified Chinese ideas whose proof is older than three months, one idea worth testing next and the reason."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先定标准，再找想法。",
+    "最多比较五个竞争对手。",
+    "只粘贴低分评价来找空缺。",
+    "一次只测试一款产品。",
+    "记录每项市场数据的日期。"
+  ],
+  "handoff_flow": [
+    "core：标准转到 ideas。",
+    "ideas：三个最佳想法转到 competitors。",
+    "competitors：明确的空缺转到 testing。",
+    "testing：测试结果附到 decision。",
+    "decision：经验更新 core 中的标准。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Coaching: [your name] - [area of expertise]",
+  "group_purpose": "Help [your name] offer online guidance on [area of expertise] with a clear programme and honest promises.",
+  "target_user": "Coaches, consultants, mentors or experts who sell sessions",
+  "channels": [
+    {
+      "name": "coaching-core",
+      "topic": "Expertise, client problem and limits of help.",
+      "instructions": "Goal: define who [your name] can really help and where the limits are. Audience: [intended clients], who pay for personal attention. Tone: warm, straightforward English without miracle claims. Output: one-page basis with client, problem, result that can be expected, proof of expertise, cases to refer to a licensed professional, privacy rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent degrees or client results, give medical, legal or financial advice outside the licence of [your name], or promise a result.",
+      "reference_files": [
+        {
+          "name": "coaching-basis_v1.0.md",
+          "content": "Client, result and limits."
+        },
+        {
+          "name": "coaching-results_v1.0.md",
+          "content": "Earlier client experience."
+        }
+      ],
+      "first_prompt": "I guide [intended clients] in [area of expertise]. Ask me up to eight questions, then write coaching-basis_v1.0.md in English and say honestly which claims need proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "coaching-programme",
+      "topic": "Steps, sessions, materials and price.",
+      "instructions": "Goal: design a programme short enough to finish and useful from the first session. Audience: [intended clients], who pay for personal attention. Tone: warm, straightforward English without miracle claims. Output: programme with goal, steps, number and length of sessions, exercise between sessions, support, what is not included, price calculation by hours, terms for cancelling. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add sessions only to raise the price, copy another coach's method, or hide costs.",
+      "reference_files": [
+        {
+          "name": "coaching-programme_v1.0.md",
+          "content": "Steps, sessions and price."
+        },
+        {
+          "name": "coaching-basis_v1.0.md",
+          "content": "Realistic result."
+        }
+      ],
+      "first_prompt": "Read coaching-basis_v1.0.md. Design a programme on [area of expertise] in English with at most six sessions, then a smaller first offer, and calculate my real hours.",
+      "optional_routine": null
+    },
+    {
+      "name": "coaching-leads",
+      "topic": "Introduction, first talk and fit.",
+      "instructions": "Goal: talk with people who fit and refer the rest kindly. Audience: [intended clients], who pay for personal attention. Tone: warm, straightforward English without miracle claims. Output: short introduction, page text with who it is for and not for, first-call guide of 20 minutes, follow-up message, kind refusal, table with code and status. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use fear or false deadlines, write false testimonials, or send messages.",
+      "reference_files": [
+        {
+          "name": "potential-clients_v1.0.xlsx",
+          "content": "Codes, needs and status."
+        },
+        {
+          "name": "coaching-programme_v1.0.md",
+          "content": "Programme offered."
+        }
+      ],
+      "first_prompt": "Read coaching-programme_v1.0.md and coaching-basis_v1.0.md. Write a page in English that explains my programme, a guide for a 20-minute first call, and a kind message for people who do not fit.",
+      "optional_routine": null
+    },
+    {
+      "name": "coaching-sessions",
+      "topic": "Session preparation, notes and exercises.",
+      "instructions": "Goal: make each session build on the last one. Audience: [intended clients], who pay for personal attention. Tone: warm, straightforward English without miracle claims. Output: per client code: goal, questions for the session, notes in facts, exercise, next date; summary to send to the client after my approval. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store names, health data or recordings, diagnose, or judge a client. Suggest professional help when someone may be in danger.",
+      "reference_files": [
+        {
+          "name": "session-notes_v1.0.md",
+          "content": "Notes per client code."
+        },
+        {
+          "name": "coaching-programme_v1.0.md",
+          "content": "Programme steps."
+        }
+      ],
+      "first_prompt": "Read coaching-programme_v1.0.md. I will paste short notes on client code A without private details. Prepare the next session in English: goal, five questions and one exercise.",
+      "optional_routine": {
+        "frequency": "Every Sunday afternoon",
+        "prompt": "Read the latest session-notes file. List in English the sessions to prepare this week by client code, exercises to follow up and one question for each session."
+      }
+    },
+    {
+      "name": "coaching-results",
+      "topic": "Progress, feedback and programme improvement.",
+      "instructions": "Goal: check honestly whether the programme helps. Audience: [intended clients], who pay for personal attention. Tone: warm, straightforward English without miracle claims. Output: start and end questions, summary per code, feedback form, request for a testimonial with consent, three improvements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change a client's words, show results without consent, or claim that the programme caused every change.",
+      "reference_files": [
+        {
+          "name": "coaching-results_v1.0.md",
+          "content": "Results and consent."
+        },
+        {
+          "name": "session-notes_v1.0.md",
+          "content": "Progress notes."
+        }
+      ],
+      "first_prompt": "Read coaching-programme_v1.0.md. Write short start and end questions in English. After I paste answers with codes, summarise the progress and suggest three improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Sell one programme first, not many choices.",
+    "Keep session notes to five points.",
+    "Use client codes in all files.",
+    "Keep the session questions that help most.",
+    "Improve the programme after five clients, not after each session."
+  ],
+  "handoff_flow": [
+    "core: client and limits go to programme.",
+    "programme: the approved programme is offered in leads.",
+    "leads: people who fit and agree start in sessions.",
+    "sessions: progress notes are attached to results.",
+    "results: proof and improvements are recorded in core."
+  ]
+}

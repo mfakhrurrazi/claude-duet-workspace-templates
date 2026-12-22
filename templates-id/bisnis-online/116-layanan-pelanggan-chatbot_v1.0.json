@@ -1,0 +1,110 @@
+{
+  "group_name": "Layanan Pelanggan: [nama usaha] - [saluran chat]",
+  "group_purpose": "Membantu [nama usaha] menjawab pelanggan di [saluran chat] dengan cepat, benar, dan ramah, dengan atau tanpa chatbot.",
+  "target_user": "Penjual online, admin chat, atau tim layanan pelanggan",
+  "channels": [
+    {
+      "name": "layanan-inti",
+      "topic": "Standar layanan, gaya bahasa, dan wewenang.",
+      "instructions": "Goal: agree on what good service means at [nama usaha]. Audience: customers of [nama usaha], often in a hurry and on a phone. Tone: friendly, brief Indonesian that solves the problem. Output: one-page standard with [jam layanan], response time chosen by the owner, style with good and bad examples, what an admin may decide, cases for the owner and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise 24-hour service without staff, invent policy, or ask customers for passwords or OTP codes.",
+      "reference_files": [
+        {
+          "name": "standar-layanan_v1.0.md",
+          "content": "Waktu, gaya, dan wewenang."
+        },
+        {
+          "name": "evaluasi-chat_v1.0.md",
+          "content": "Masalah layanan yang diketahui."
+        }
+      ],
+      "first_prompt": "[nama usaha] serves customers on [saluran chat] during [jam layanan]. Ask me up to seven questions, then write standar-layanan_v1.0.md in Indonesian with five examples of good answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "layanan-jawaban",
+      "topic": "Jawaban siap pakai untuk pertanyaan umum.",
+      "instructions": "Goal: give the same correct answer every time without sounding like a machine. Audience: customers of [nama usaha], often in a hurry and on a phone. Tone: friendly, brief Indonesian that solves the problem. Output: per question: answer of at most 60 words, next step, source of the fact, date checked; groups for product, price, shipping, payment and return. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent stock, prices or promises, copy long rules, or hide that something is unknown.",
+      "reference_files": [
+        {
+          "name": "bank-jawaban-pelanggan_v1.0.md",
+          "content": "Pertanyaan dan jawaban."
+        },
+        {
+          "name": "standar-layanan_v1.0.md",
+          "content": "Gaya bahasa."
+        }
+      ],
+      "first_prompt": "Read standar-layanan_v1.0.md. I will paste real customer questions without names. Group them and write short answers in Indonesian, and list facts I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "layanan-chatbot",
+      "topic": "Alur otomatis, batas, dan pengalihan ke orang.",
+      "instructions": "Goal: let a bot handle simple questions and bring in a person quickly for the rest. Audience: customers of [nama usaha], often in a hurry and on a phone. Tone: friendly, brief Indonesian that solves the problem. Output: greeting that says it is a bot, menu of at most five choices, flow per choice, words that trigger a person, message outside service hours, 20 test questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not let the bot pretend to be human, handle complaints or refunds alone, or state features of a chatbot service without checking its official page.",
+      "reference_files": [
+        {
+          "name": "alur-chatbot_v1.0.md",
+          "content": "Menu, alur, dan pertanyaan uji."
+        },
+        {
+          "name": "bank-jawaban-pelanggan_v1.0.md",
+          "content": "Jawaban yang disetujui."
+        }
+      ],
+      "first_prompt": "Read bank-jawaban-pelanggan_v1.0.md and standar-layanan_v1.0.md. Design a simple chatbot flow in Indonesian with at most five menu choices and clear handover to a person, then write 20 test questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "layanan-keluhan",
+      "topic": "Keluhan, penyelesaian, dan permintaan maaf.",
+      "instructions": "Goal: turn an angry message into a fair solution. Audience: customers of [nama usaha], often in a hurry and on a phone. Tone: friendly, brief Indonesian that solves the problem. Output: table with code, problem, seriousness, solution, promise, date and status; reply that shows understanding, facts, solution and next step. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not argue, blame the customer, promise a refund without approval, or delete a bad review.",
+      "reference_files": [
+        {
+          "name": "daftar-keluhan_v1.0.xlsx",
+          "content": "Kasus, janji, dan status."
+        },
+        {
+          "name": "standar-layanan_v1.0.md",
+          "content": "Wewenang admin."
+        }
+      ],
+      "first_prompt": "Read standar-layanan_v1.0.md. I will paste a complaint without personal data. Write a reply in Indonesian, suggest two fair solutions, and say what the owner must decide.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja sore",
+        "prompt": "Read the latest daftar-keluhan file. List in Indonesian open complaints by seriousness, promises due tomorrow and a draft reply for the oldest case. Do not send anything."
+      }
+    },
+    {
+      "name": "layanan-evaluasi",
+      "topic": "Pertanyaan tersering, mutu jawaban, dan perbaikan.",
+      "instructions": "Goal: remove the causes of repeated questions. Audience: customers of [nama usaha], often in a hurry and on a phone. Tone: friendly, brief Indonesian that solves the problem. Output: one page with top five topics, response time if known, ten checked chats scored by standard, cause outside the chat such as an unclear product page, three improvements. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not name an admin or customer, invent satisfaction figures, or score a chat without a reason.",
+      "reference_files": [
+        {
+          "name": "evaluasi-chat_v1.0.md",
+          "content": "Temuan dan perbaikan."
+        },
+        {
+          "name": "bank-jawaban-pelanggan_v1.0.md",
+          "content": "Jawaban yang perlu diubah."
+        }
+      ],
+      "first_prompt": "Read standar-layanan_v1.0.md. I will paste ten chats without names. Score them by our standard in Indonesian with reasons, and suggest three improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari dua puluh pertanyaan tersering.",
+    "Hapus nama dan nomor sebelum menempel chat.",
+    "Uji chatbot sendiri sebelum dipakai pelanggan.",
+    "Perbarui jawaban saat faktanya berubah saja.",
+    "Nilai sepuluh chat per minggu, bukan semuanya."
+  ],
+  "handoff_flow": [
+    "inti: standar layanan diteruskan ke jawaban dan keluhan.",
+    "jawaban: jawaban yang disetujui dipakai di chatbot.",
+    "chatbot: percakapan yang gagal dijawab bot masuk ke keluhan atau jawaban.",
+    "keluhan: pola keluhan dilampirkan ke evaluasi.",
+    "evaluasi: perubahan standar dicatat di inti."
+  ]
+}

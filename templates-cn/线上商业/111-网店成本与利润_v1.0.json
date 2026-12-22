@@ -1,0 +1,110 @@
+{
+  "group_name": "网店利润：[店铺名称] - [期间]",
+  "group_purpose": "计算[店铺名称]扣除各项费用、广告和退货后的实际利润，并改进亏损部分。",
+  "target_user": "电商平台或网店卖家",
+  "channels": [
+    {
+      "name": "storeprofit-core",
+      "topic": "费用清单、官方来源和利润目标。",
+      "instructions": "Goal: list every cost between the price a buyer pays and the money [店铺名称] keeps. Audience: the owner of [店铺名称], who sees orders but not always the profit. Tone: honest, simple Simplified Chinese with formulas shown. Output: table with fee name, how it is calculated, official page and date checked, products affected; profit target chosen by the owner; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state platform fees from memory, ask for account access, or leave out costs that are hard to see.",
+      "reference_files": [
+        {
+          "name": "fee-list_v1.0.md",
+          "content": "费用、来源和日期。"
+        },
+        {
+          "name": "profit-plan_v1.0.md",
+          "content": "以往的利润决定。"
+        }
+      ],
+      "first_prompt": "[店铺名称] sells on [销售平台]. Ask me up to seven questions, then write fee-list_v1.0.md in Simplified Chinese with every type of cost and which official page I should check for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "storeprofit-payouts",
+      "topic": "核对订单、费用和到账金额。",
+      "instructions": "Goal: explain the difference between sales and money received. Audience: the owner of [店铺名称], who sees orders but not always the profit. Tone: honest, simple Simplified Chinese with formulas shown. Output: summary with sales, each fee, refunds, ads and payout; orders that do not match; questions for the platform. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change data to make it match, include buyers' names or addresses, or accuse a platform without proof.",
+      "reference_files": [
+        {
+          "name": "payout-data_v1.0.xlsx",
+          "content": "不含买家信息的订单和到账数据。"
+        },
+        {
+          "name": "fee-list_v1.0.md",
+          "content": "应适用的费用。"
+        }
+      ],
+      "first_prompt": "Read fee-list_v1.0.md. I will paste payout data for [期间]. Match it in Simplified Chinese, show the total of each fee, and list orders I should ask about.",
+      "optional_routine": null
+    },
+    {
+      "name": "storeprofit-products",
+      "topic": "各产品及各订单净利润。",
+      "instructions": "Goal: see which products earn and which only look busy. Audience: the owner of [店铺名称], who sees orders but not always the profit. Tone: honest, simple Simplified Chinese with formulas shown. Output: table with product, price, cost, fees, packaging, ads, returns, profit per order and per month; groups of keep, fix and stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ignore the owner's working time, spread ad costs without showing the method, or stop a product by yourself.",
+      "reference_files": [
+        {
+          "name": "product-profit_v1.0.xlsx",
+          "content": "各产品利润。"
+        },
+        {
+          "name": "payout-data_v1.0.xlsx",
+          "content": "实际费用。"
+        }
+      ],
+      "first_prompt": "Read payout-data_v1.0.xlsx. I will add product costs. Calculate net profit per product in Simplified Chinese, show the formula, and sort products into keep, fix and stop.",
+      "optional_routine": null
+    },
+    {
+      "name": "storeprofit-promotions",
+      "topic": "折扣、广告和运费活动的界限。",
+      "instructions": "Goal: join only promotions that still leave a profit or have a clear purpose. Audience: the owner of [店铺名称], who sees orders but not always the profit. Tone: honest, simple Simplified Chinese with formulas shown. Output: calculator with price, all fees, discount, ad cost and profit; lowest safe price; number of extra orders needed; advice to join, change or skip. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise more sales, hide a loss, or raise a price just before a discount.",
+      "reference_files": [
+        {
+          "name": "promo-calculation_v1.0.xlsx",
+          "content": "各促销测算。"
+        },
+        {
+          "name": "product-profit_v1.0.xlsx",
+          "content": "促销前利润。"
+        }
+      ],
+      "first_prompt": "Read product-profit_v1.0.xlsx. I will describe a promotion offer. Calculate the profit per order in Simplified Chinese, the extra orders needed, and advise whether to join.",
+      "optional_routine": null
+    },
+    {
+      "name": "storeprofit-plan",
+      "topic": "改进价格、成本和产品选择。",
+      "instructions": "Goal: raise profit with a few safe changes. Audience: the owner of [店铺名称], who sees orders but not always the profit. Tone: honest, simple Simplified Chinese with formulas shown. Output: at most three actions with expected effect, risk, date and measure; comparison with last period; message for buyers if a price changes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not cut quality silently, suggest breaking platform rules, or change many prices at once.",
+      "reference_files": [
+        {
+          "name": "profit-plan_v1.0.md",
+          "content": "行动和结果。"
+        },
+        {
+          "name": "product-profit_v1.0.xlsx",
+          "content": "需改进的产品。"
+        }
+      ],
+      "first_prompt": "Read product-profit_v1.0.xlsx and promo-calculation_v1.0.xlsx. Suggest three actions in Simplified Chinese to raise the profit of [店铺名称], from safest to riskiest, with the figures behind each.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest product-profit and profit-plan files. Write in Simplified Chinese last month's net profit, the three products that changed most, and fees that must be checked again at the official source."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "粘贴报告前删除买家信息。",
+    "从十款最畅销产品开始。",
+    "规则变化时才更新费用。",
+    "所有活动使用同一促销测算表。",
+    "每月最多改变三件事。"
+  ],
+  "handoff_flow": [
+    "core：费用清单转到 payouts。",
+    "payouts：实际费用附到 products。",
+    "products：各产品利润成为 promotions 的界限。",
+    "promotions：促销结果和亏损产品转到 plan。",
+    "plan：已确认的行动和新费用记录到 core。"
+  ]
+}

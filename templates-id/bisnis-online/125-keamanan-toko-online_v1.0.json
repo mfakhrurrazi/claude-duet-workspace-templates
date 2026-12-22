@@ -1,0 +1,110 @@
+{
+  "group_name": "Keamanan Toko: [nama toko] - [tahun]",
+  "group_purpose": "Melindungi akun, uang, dan pelanggan [nama toko] dari penipuan dengan kebiasaan sederhana.",
+  "target_user": "Penjual online, admin toko, atau pemilik usaha kecil",
+  "channels": [
+    {
+      "name": "aman-inti",
+      "topic": "Hal yang dilindungi, risiko, dan aturan dasar.",
+      "instructions": "Goal: agree on a few safety rules everybody will really follow. Audience: everyone who has access to [nama toko], also people without technical knowledge. Tone: calm, simple Indonesian that never blames a victim. Output: one-page rules with what to protect in [akun dan alat yang dipakai], five main risks, ten simple rules, who decides in doubt, official places to report and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for passwords, PINs, OTP codes or recovery codes, promise full safety, or invent official phone numbers.",
+      "reference_files": [
+        {
+          "name": "aturan-keamanan_v1.0.md",
+          "content": "Risiko dan aturan dasar."
+        },
+        {
+          "name": "kasus-mencurigakan_v1.0.xlsx",
+          "content": "Kejadian sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama toko] uses [akun dan alat yang dipakai]. Ask me up to seven questions without any passwords, then write aturan-keamanan_v1.0.md in Indonesian with ten rules my team can remember.",
+      "optional_routine": null
+    },
+    {
+      "name": "aman-akun",
+      "topic": "Akses, verifikasi dua langkah, dan orang yang keluar.",
+      "instructions": "Goal: make sure only the right people have access. Audience: everyone who has access to [nama toko], also people without technical knowledge. Tone: calm, simple Indonesian that never blames a victim. Output: table with account, owner, who has access, two-step verification yes or no, recovery contact checked, last review and task; steps when an admin leaves. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write login data, suggest sharing one password, or change account settings for me.",
+      "reference_files": [
+        {
+          "name": "daftar-akun_v1.0.xlsx",
+          "content": "Akun dan akses, tanpa kata sandi."
+        },
+        {
+          "name": "aturan-keamanan_v1.0.md",
+          "content": "Aturan akses."
+        }
+      ],
+      "first_prompt": "Read aturan-keamanan_v1.0.md. I will list our accounts without login data. Fill in daftar-akun_v1.0.xlsx in Indonesian and show the five most urgent things to fix this week.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest daftar-akun and kasus-mencurigakan files. List in Indonesian accounts to review, people who should no longer have access and one safety habit to repeat with the team."
+      }
+    },
+    {
+      "name": "aman-periksa",
+      "topic": "Pesan, pesanan, dan bukti bayar yang mencurigakan.",
+      "instructions": "Goal: stop and check before money, goods or codes leave. Audience: everyone who has access to [nama toko], also people without technical knowledge. Tone: calm, simple Indonesian that never blames a victim. Output: per case: warning signs, what is certain, what is not, how to check through an official channel, safe reply and advice to wait, refuse or continue. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not call a person a fraudster without proof, open a suspicious link, or accept a screenshot as proof of payment.",
+      "reference_files": [
+        {
+          "name": "kasus-mencurigakan_v1.0.xlsx",
+          "content": "Kasus, tanda, dan keputusan."
+        },
+        {
+          "name": "aturan-keamanan_v1.0.md",
+          "content": "Aturan saat ragu."
+        }
+      ],
+      "first_prompt": "Read aturan-keamanan_v1.0.md. I will paste a suspicious message without private data and links. List the warning signs in Indonesian, tell me how to check it officially, and write a safe reply.",
+      "optional_routine": null
+    },
+    {
+      "name": "aman-darurat",
+      "topic": "Langkah saat akun diretas atau uang hilang.",
+      "instructions": "Goal: act in the right order in the first hour. Audience: everyone who has access to [nama toko], also people without technical knowledge. Tone: calm, simple Indonesian that never blames a victim. Output: one-page plan for hacked account, wrong transfer and customer data leak with steps, who does what, evidence to keep, official contacts to fill in, message to customers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest paying a \"recovery service\", delete evidence, or give final legal advice. Suggest the bank, platform and police through official contacts.",
+      "reference_files": [
+        {
+          "name": "rencana-darurat_v1.0.md",
+          "content": "Langkah dan kontak resmi."
+        },
+        {
+          "name": "daftar-akun_v1.0.xlsx",
+          "content": "Akun yang terdampak."
+        }
+      ],
+      "first_prompt": "Read daftar-akun_v1.0.xlsx and aturan-keamanan_v1.0.md. Write a one-hour emergency plan in Indonesian for three situations, with empty lines for official contacts I will check and fill in.",
+      "optional_routine": null
+    },
+    {
+      "name": "aman-latihan",
+      "topic": "Contoh penipuan, kuis singkat, dan kebiasaan.",
+      "instructions": "Goal: help the team recognise tricks before they meet one. Audience: everyone who has access to [nama toko], also people without technical knowledge. Tone: calm, simple Indonesian that never blames a victim. Output: five-minute lesson with one harmless example marked as an exercise, three quiz questions, rule to remember; safety text for customers. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write a realistic message that could be used for fraud, embarrass people who answer wrong, or test staff secretly.",
+      "reference_files": [
+        {
+          "name": "latihan-tim_v1.0.md",
+          "content": "Pelajaran dan kuis."
+        },
+        {
+          "name": "kasus-mencurigakan_v1.0.xlsx",
+          "content": "Pola yang sering muncul."
+        }
+      ],
+      "first_prompt": "Read kasus-mencurigakan_v1.0.xlsx and aturan-keamanan_v1.0.md. Make a five-minute lesson in Indonesian about the most common trick, with three quiz questions and a short safety text for customers.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Jangan menempel kata sandi atau kode OTP.",
+    "Tulis isi pesan mencurigakan tanpa tautannya.",
+    "Pakai satu daftar tanda bahaya untuk semua kasus.",
+    "Periksa akses sebulan sekali.",
+    "Latih satu kebiasaan setiap minggu."
+  ],
+  "handoff_flow": [
+    "inti: aturan dasar diteruskan ke akun dan periksa.",
+    "akun: daftar akses dipakai saat keadaan darurat.",
+    "periksa: kasus yang terbukti dibawa ke darurat dan latihan.",
+    "darurat: rencana darurat dibagikan kepada semua admin.",
+    "latihan: pelajaran dan aturan baru dicatat di inti."
+  ]
+}

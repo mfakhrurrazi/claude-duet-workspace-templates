@@ -1018,6 +1018,159 @@
       "version": "1.0",
       "prefix": "serahterima",
       "category": "sdm-karier"
+    },
+    {
+      "number": 109,
+      "slug": "toko-website-sendiri",
+      "title": "Toko Online di Website Sendiri",
+      "file": "bisnis-online/109-toko-website-sendiri_v1.0.json",
+      "version": "1.0",
+      "prefix": "webstore",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 110,
+      "slug": "jualan-banyak-kanal",
+      "title": "Jualan di Banyak Kanal",
+      "file": "bisnis-online/110-jualan-banyak-kanal_v1.0.json",
+      "version": "1.0",
+      "prefix": "multikanal",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 111,
+      "slug": "biaya-laba-jualan-online",
+      "title": "Biaya dan Laba Jualan Online",
+      "file": "bisnis-online/111-biaya-laba-jualan-online_v1.0.json",
+      "version": "1.0",
+      "prefix": "labaonline",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 112,
+      "slug": "riset-produk-pesaing",
+      "title": "Riset Produk dan Pesaing",
+      "file": "bisnis-online/112-riset-produk-pesaing_v1.0.json",
+      "version": "1.0",
+      "prefix": "risetproduk",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 113,
+      "slug": "stok-gudang",
+      "title": "Stok dan Gudang",
+      "file": "bisnis-online/113-stok-gudang_v1.0.json",
+      "version": "1.0",
+      "prefix": "stok",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 114,
+      "slug": "pemasok-produksi",
+      "title": "Pemasok dan Produksi",
+      "file": "bisnis-online/114-pemasok-produksi_v1.0.json",
+      "version": "1.0",
+      "prefix": "pemasok",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 115,
+      "slug": "pengiriman-retur",
+      "title": "Pengiriman dan Retur",
+      "file": "bisnis-online/115-pengiriman-retur_v1.0.json",
+      "version": "1.0",
+      "prefix": "kirim",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 116,
+      "slug": "layanan-pelanggan-chatbot",
+      "title": "Layanan Pelanggan dan Chatbot",
+      "file": "bisnis-online/116-layanan-pelanggan-chatbot_v1.0.json",
+      "version": "1.0",
+      "prefix": "layanan",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 117,
+      "slug": "ekspor-umkm",
+      "title": "Ekspor Produk UMKM",
+      "file": "bisnis-online/117-ekspor-umkm_v1.0.json",
+      "version": "1.0",
+      "prefix": "ekspor",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 118,
+      "slug": "dropship-reseller",
+      "title": "Dropship dan Reseller",
+      "file": "bisnis-online/118-dropship-reseller_v1.0.json",
+      "version": "1.0",
+      "prefix": "dropship",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 119,
+      "slug": "jualan-preloved",
+      "title": "Jualan Barang Bekas dan Preloved",
+      "file": "bisnis-online/119-jualan-preloved_v1.0.json",
+      "version": "1.0",
+      "prefix": "preloved",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 120,
+      "slug": "print-on-demand",
+      "title": "Print on Demand dan Merchandise",
+      "file": "bisnis-online/120-print-on-demand_v1.0.json",
+      "version": "1.0",
+      "prefix": "merchandise",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 121,
+      "slug": "jasa-admin-virtual",
+      "title": "Jasa Admin Virtual",
+      "file": "bisnis-online/121-jasa-admin-virtual_v1.0.json",
+      "version": "1.0",
+      "prefix": "adminvirtual",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 122,
+      "slug": "jasa-kelola-media-sosial",
+      "title": "Jasa Kelola Media Sosial untuk Klien",
+      "file": "bisnis-online/122-jasa-kelola-media-sosial_v1.0.json",
+      "version": "1.0",
+      "prefix": "jasasosmed",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 123,
+      "slug": "coaching-konsultasi-online",
+      "title": "Bisnis Coaching dan Konsultasi Online",
+      "file": "bisnis-online/123-coaching-konsultasi-online_v1.0.json",
+      "version": "1.0",
+      "prefix": "coaching",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 124,
+      "slug": "bisnis-langganan",
+      "title": "Bisnis Langganan",
+      "file": "bisnis-online/124-bisnis-langganan_v1.0.json",
+      "version": "1.0",
+      "prefix": "langganan",
+      "category": "bisnis-online"
+    },
+    {
+      "number": 125,
+      "slug": "keamanan-toko-online",
+      "title": "Keamanan Toko dan Anti Penipuan",
+      "file": "bisnis-online/125-keamanan-toko-online_v1.0.json",
+      "version": "1.0",
+      "prefix": "aman",
+      "category": "bisnis-online"
     }
   ]
 }

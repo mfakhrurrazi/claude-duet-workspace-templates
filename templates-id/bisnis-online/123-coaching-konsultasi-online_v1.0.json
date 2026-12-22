@@ -1,0 +1,110 @@
+{
+  "group_name": "Coaching: [nama Anda] - [bidang keahlian]",
+  "group_purpose": "Membantu [nama Anda] menawarkan bimbingan [bidang keahlian] secara online dengan program jelas dan janji yang jujur.",
+  "target_user": "Pelatih, konsultan, mentor, atau ahli yang menjual sesi",
+  "channels": [
+    {
+      "name": "coaching-inti",
+      "topic": "Keahlian, masalah klien, dan batas bantuan.",
+      "instructions": "Goal: define who [nama Anda] can really help and where the limits are. Audience: [calon klien], who pay for personal attention. Tone: warm, straightforward Indonesian without miracle claims. Output: one-page basis with client, problem, result that can be expected, proof of expertise, cases to refer to a licensed professional, privacy rules and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent degrees or client results, give medical, legal or financial advice outside the licence of [nama Anda], or promise a result.",
+      "reference_files": [
+        {
+          "name": "dasar-coaching_v1.0.md",
+          "content": "Klien, hasil, dan batas."
+        },
+        {
+          "name": "hasil-coaching_v1.0.md",
+          "content": "Pengalaman klien sebelumnya."
+        }
+      ],
+      "first_prompt": "I guide [calon klien] in [bidang keahlian]. Ask me up to eight questions, then write dasar-coaching_v1.0.md in Indonesian and say honestly which claims need proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "coaching-program",
+      "topic": "Tahap, sesi, bahan, dan harga.",
+      "instructions": "Goal: design a programme short enough to finish and useful from the first session. Audience: [calon klien], who pay for personal attention. Tone: warm, straightforward Indonesian without miracle claims. Output: programme with goal, steps, number and length of sessions, exercise between sessions, support, what is not included, price calculation by hours, terms for cancelling. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not add sessions only to raise the price, copy another coach's method, or hide costs.",
+      "reference_files": [
+        {
+          "name": "program-coaching_v1.0.md",
+          "content": "Tahap, sesi, dan harga."
+        },
+        {
+          "name": "dasar-coaching_v1.0.md",
+          "content": "Hasil yang wajar."
+        }
+      ],
+      "first_prompt": "Read dasar-coaching_v1.0.md. Design a programme on [bidang keahlian] in Indonesian with at most six sessions, then a smaller first offer, and calculate my real hours.",
+      "optional_routine": null
+    },
+    {
+      "name": "coaching-calon-klien",
+      "topic": "Perkenalan, percakapan awal, dan kecocokan.",
+      "instructions": "Goal: talk with people who fit and refer the rest kindly. Audience: [calon klien], who pay for personal attention. Tone: warm, straightforward Indonesian without miracle claims. Output: short introduction, page text with who it is for and not for, first-call guide of 20 minutes, follow-up message, kind refusal, table with code and status. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use fear or false deadlines, write false testimonials, or send messages.",
+      "reference_files": [
+        {
+          "name": "calon-klien_v1.0.xlsx",
+          "content": "Kode, kebutuhan, dan status."
+        },
+        {
+          "name": "program-coaching_v1.0.md",
+          "content": "Program yang ditawarkan."
+        }
+      ],
+      "first_prompt": "Read program-coaching_v1.0.md and dasar-coaching_v1.0.md. Write a page in Indonesian that explains my programme, a guide for a 20-minute first call, and a kind message for people who do not fit.",
+      "optional_routine": null
+    },
+    {
+      "name": "coaching-sesi",
+      "topic": "Persiapan sesi, catatan, dan latihan.",
+      "instructions": "Goal: make each session build on the last one. Audience: [calon klien], who pay for personal attention. Tone: warm, straightforward Indonesian without miracle claims. Output: per client code: goal, questions for the session, notes in facts, exercise, next date; summary to send to the client after my approval. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store names, health data or recordings, diagnose, or judge a client. Suggest professional help when someone may be in danger.",
+      "reference_files": [
+        {
+          "name": "catatan-sesi_v1.0.md",
+          "content": "Catatan per kode klien."
+        },
+        {
+          "name": "program-coaching_v1.0.md",
+          "content": "Tahap program."
+        }
+      ],
+      "first_prompt": "Read program-coaching_v1.0.md. I will paste short notes on client code A without private details. Prepare the next session in Indonesian: goal, five questions and one exercise.",
+      "optional_routine": {
+        "frequency": "Setiap Minggu sore",
+        "prompt": "Read the latest catatan-sesi file. List in Indonesian the sessions to prepare this week by client code, exercises to follow up and one question for each session."
+      }
+    },
+    {
+      "name": "coaching-hasil",
+      "topic": "Kemajuan, masukan, dan perbaikan program.",
+      "instructions": "Goal: check honestly whether the programme helps. Audience: [calon klien], who pay for personal attention. Tone: warm, straightforward Indonesian without miracle claims. Output: start and end questions, summary per code, feedback form, request for a testimonial with consent, three improvements. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change a client's words, show results without consent, or claim that the programme caused every change.",
+      "reference_files": [
+        {
+          "name": "hasil-coaching_v1.0.md",
+          "content": "Hasil dan izin."
+        },
+        {
+          "name": "catatan-sesi_v1.0.md",
+          "content": "Catatan kemajuan."
+        }
+      ],
+      "first_prompt": "Read program-coaching_v1.0.md. Write short start and end questions in Indonesian. After I paste answers with codes, summarise the progress and suggest three improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Jual satu program dulu, bukan banyak pilihan.",
+    "Catat sesi dalam lima poin.",
+    "Pakai kode klien di semua berkas.",
+    "Simpan pertanyaan sesi yang paling membantu.",
+    "Perbaiki program setelah lima klien, bukan setiap sesi."
+  ],
+  "handoff_flow": [
+    "inti: klien dan batas bantuan diteruskan ke program.",
+    "program: program yang disetujui ditawarkan di calon-klien.",
+    "calon-klien: orang yang cocok dan setuju mulai di sesi.",
+    "sesi: catatan kemajuan dilampirkan ke hasil.",
+    "hasil: bukti dan perbaikan dicatat di inti."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Ekspor: [produk] - [negara tujuan]",
+  "group_purpose": "Menyiapkan [nama usaha] menjual [produk] ke [negara tujuan], dari riset pasar, syarat resmi, sampai pengiriman pertama.",
+  "target_user": "Pemilik UMKM, produsen, atau pengrajin",
+  "channels": [
+    {
+      "name": "ekspor-inti",
+      "topic": "Kesiapan usaha, kapasitas, dan tujuan ekspor.",
+      "instructions": "Goal: decide honestly whether [nama usaha] is ready and what must come first. Audience: foreign buyers and the team of [nama usaha], who export for the first time. Tone: professional, plain Indonesian. Output: one-page readiness check with capacity, stable quality, money, language, permits owned, goal for the first year, gaps, official export help to contact and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise buyers abroad, invent permits, or advise a large investment before a first order.",
+      "reference_files": [
+        {
+          "name": "kesiapan-ekspor_v1.0.md",
+          "content": "Kesiapan dan kekurangan."
+        },
+        {
+          "name": "harga-kirim-ekspor_v1.0.xlsx",
+          "content": "Biaya produksi saat ini."
+        }
+      ],
+      "first_prompt": "[nama usaha] wants to sell [produk] to [negara tujuan]. Ask me up to eight questions, then write kesiapan-ekspor_v1.0.md in Indonesian with gaps in order of importance.",
+      "optional_routine": null
+    },
+    {
+      "name": "ekspor-pasar",
+      "topic": "Pembeli, harga, selera, dan pesaing di negara tujuan.",
+      "instructions": "Goal: understand who would buy [produk] in [negara tujuan] and why. Audience: foreign buyers and the team of [nama usaha], who export for the first time. Tone: professional, plain Indonesian. Output: short report with buyers, prices with source and date, use, taste, packaging habits, competitors, trade data from official sites and open questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent import figures, treat a whole country as one taste, or use sources without a date.",
+      "reference_files": [
+        {
+          "name": "riset-negara_v1.0.md",
+          "content": "Temuan dan sumber."
+        },
+        {
+          "name": "kesiapan-ekspor_v1.0.md",
+          "content": "Produk dan kapasitas."
+        }
+      ],
+      "first_prompt": "Read kesiapan-ekspor_v1.0.md. Research the market for [produk] in [negara tujuan] with official and dated sources. Summarise it in Indonesian and mark what is still a guess.",
+      "optional_routine": null
+    },
+    {
+      "name": "ekspor-syarat",
+      "topic": "Izin, standar, label, dan dokumen resmi.",
+      "instructions": "Goal: know every rule before goods leave. Audience: foreign buyers and the team of [nama usaha], who export for the first time. Tone: professional, plain Indonesian. Output: table with requirement, country, official source with link and date, document, office, time to ask about, cost to ask about and status. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state tariff codes, duties or standards from memory, suggest false documents, or say that the product complies. Suggest a customs or export office for confirmation.",
+      "reference_files": [
+        {
+          "name": "syarat-dokumen_v1.0.xlsx",
+          "content": "Syarat, sumber, dan status."
+        },
+        {
+          "name": "riset-negara_v1.0.md",
+          "content": "Cara produk akan dijual."
+        }
+      ],
+      "first_prompt": "Read kesiapan-ekspor_v1.0.md. Search official sites of both countries for rules on [produk], or tell me what to paste. Make the table in Indonesian with a link for each rule.",
+      "optional_routine": null
+    },
+    {
+      "name": "ekspor-pembeli",
+      "topic": "Calon pembeli, pesan perkenalan, dan contoh.",
+      "instructions": "Goal: reach a few suitable buyers in a professional way. Audience: foreign buyers and the team of [nama usaha], who export for the first time. Tone: professional, plain Indonesian. Output: table with buyer type, contact found by the team, check result, status and next step; introduction email of 120 words, product sheet, answers to ten questions, fraud warning signs. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent buyers, send emails, or advise shipping goods before payment terms are safe.",
+      "reference_files": [
+        {
+          "name": "calon-pembeli_v1.0.xlsx",
+          "content": "Pembeli dan status."
+        },
+        {
+          "name": "riset-negara_v1.0.md",
+          "content": "Alasan pembeli tertarik."
+        }
+      ],
+      "first_prompt": "Read riset-negara_v1.0.md. Write an introduction email and a one-page product sheet for buyers in [negara tujuan] in Indonesian, and give me an English version of both.",
+      "optional_routine": null
+    },
+    {
+      "name": "ekspor-harga-kirim",
+      "topic": "Harga ekspor, cara bayar, dan pengiriman pertama.",
+      "instructions": "Goal: offer a price that covers all costs and plan a safe first shipment. Audience: foreign buyers and the team of [nama usaha], who export for the first time. Tone: professional, plain Indonesian. Output: price calculation with production, packaging, documents, transport, insurance and exchange risk; who pays which part; payment options with risks; checklist to delivery. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess freight or duty costs, use a trade term without explaining it, or call a payment method free of risk.",
+      "reference_files": [
+        {
+          "name": "harga-kirim-ekspor_v1.0.xlsx",
+          "content": "Hitungan harga dan daftar kirim."
+        },
+        {
+          "name": "syarat-dokumen_v1.0.xlsx",
+          "content": "Dokumen yang wajib."
+        }
+      ],
+      "first_prompt": "Read syarat-dokumen_v1.0.xlsx. I will paste costs and quotes. Calculate the export price of [produk] in Indonesian, explain the trade terms, and make a checklist for the first shipment.",
+      "optional_routine": {
+        "frequency": "Setiap dua minggu",
+        "prompt": "Read the latest syarat-dokumen and calon-pembeli files. List in Indonesian documents still missing, buyers to follow up, official pages to check again and one priority task."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Mulai dari satu produk dan satu negara.",
+    "Simpan tautan resmi bersama tanggalnya.",
+    "Tempel bagian aturan yang relevan saja.",
+    "Pakai satu surel perkenalan, lalu ubah alasan untuk tiap pembeli.",
+    "Kirim contoh kecil sebelum pesanan besar."
+  ],
+  "handoff_flow": [
+    "inti: kesiapan dan produk pilihan diteruskan ke pasar dan syarat.",
+    "pasar: temuan pasar dipakai di pembeli.",
+    "syarat: syarat yang pasti dilampirkan ke harga-kirim.",
+    "pembeli: pembeli yang serius dibawa ke harga-kirim.",
+    "harga-kirim: pelajaran pengiriman pertama dicatat di inti."
+  ]
+}

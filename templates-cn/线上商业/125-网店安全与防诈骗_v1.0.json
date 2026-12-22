@@ -1,0 +1,110 @@
+{
+  "group_name": "网店安全：[店铺名称] - [年份]",
+  "group_purpose": "以简单习惯保护[店铺名称]的账号、资金和客户免受诈骗。",
+  "target_user": "线上卖家、店铺管理员或小企业主",
+  "channels": [
+    {
+      "name": "storesafety-core",
+      "topic": "保护对象、风险和基本规则。",
+      "instructions": "Goal: agree on a few safety rules everybody will really follow. Audience: everyone who has access to [店铺名称], also people without technical knowledge. Tone: calm, simple Simplified Chinese that never blames a victim. Output: one-page rules with what to protect in [使用的账号和工具], five main risks, ten simple rules, who decides in doubt, official places to report and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for passwords, PINs, OTP codes or recovery codes, promise full safety, or invent official phone numbers.",
+      "reference_files": [
+        {
+          "name": "safety-rules_v1.0.md",
+          "content": "风险和基本规则。"
+        },
+        {
+          "name": "suspicious-cases_v1.0.xlsx",
+          "content": "以往事件。"
+        }
+      ],
+      "first_prompt": "[店铺名称] uses [使用的账号和工具]. Ask me up to seven questions without any passwords, then write safety-rules_v1.0.md in Simplified Chinese with ten rules my team can remember.",
+      "optional_routine": null
+    },
+    {
+      "name": "storesafety-accounts",
+      "topic": "权限、两步验证和离职人员。",
+      "instructions": "Goal: make sure only the right people have access. Audience: everyone who has access to [店铺名称], also people without technical knowledge. Tone: calm, simple Simplified Chinese that never blames a victim. Output: table with account, owner, who has access, two-step verification yes or no, recovery contact checked, last review and task; steps when an admin leaves. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write login data, suggest sharing one password, or change account settings for me.",
+      "reference_files": [
+        {
+          "name": "account-list_v1.0.xlsx",
+          "content": "账号和权限，不含密码。"
+        },
+        {
+          "name": "safety-rules_v1.0.md",
+          "content": "权限规则。"
+        }
+      ],
+      "first_prompt": "Read safety-rules_v1.0.md. I will list our accounts without login data. Fill in account-list_v1.0.xlsx in Simplified Chinese and show the five most urgent things to fix this week.",
+      "optional_routine": {
+        "frequency": "每月月初",
+        "prompt": "Read the latest account-list and suspicious-cases files. List in Simplified Chinese accounts to review, people who should no longer have access and one safety habit to repeat with the team."
+      }
+    },
+    {
+      "name": "storesafety-checking",
+      "topic": "可疑信息、订单和付款凭证。",
+      "instructions": "Goal: stop and check before money, goods or codes leave. Audience: everyone who has access to [店铺名称], also people without technical knowledge. Tone: calm, simple Simplified Chinese that never blames a victim. Output: per case: warning signs, what is certain, what is not, how to check through an official channel, safe reply and advice to wait, refuse or continue. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a person a fraudster without proof, open a suspicious link, or accept a screenshot as proof of payment.",
+      "reference_files": [
+        {
+          "name": "suspicious-cases_v1.0.xlsx",
+          "content": "案例、迹象和决定。"
+        },
+        {
+          "name": "safety-rules_v1.0.md",
+          "content": "存疑时的规则。"
+        }
+      ],
+      "first_prompt": "Read safety-rules_v1.0.md. I will paste a suspicious message without private data and links. List the warning signs in Simplified Chinese, tell me how to check it officially, and write a safe reply.",
+      "optional_routine": null
+    },
+    {
+      "name": "storesafety-emergency",
+      "topic": "账号被盗或资金损失时的步骤。",
+      "instructions": "Goal: act in the right order in the first hour. Audience: everyone who has access to [店铺名称], also people without technical knowledge. Tone: calm, simple Simplified Chinese that never blames a victim. Output: one-page plan for hacked account, wrong transfer and customer data leak with steps, who does what, evidence to keep, official contacts to fill in, message to customers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest paying a \"recovery service\", delete evidence, or give final legal advice. Suggest the bank, platform and police through official contacts.",
+      "reference_files": [
+        {
+          "name": "emergency-plan_v1.0.md",
+          "content": "步骤和官方联系方式。"
+        },
+        {
+          "name": "account-list_v1.0.xlsx",
+          "content": "受影响的账号。"
+        }
+      ],
+      "first_prompt": "Read account-list_v1.0.xlsx and safety-rules_v1.0.md. Write a one-hour emergency plan in Simplified Chinese for three situations, with empty lines for official contacts I will check and fill in.",
+      "optional_routine": null
+    },
+    {
+      "name": "storesafety-training",
+      "topic": "诈骗案例、小测验和习惯。",
+      "instructions": "Goal: help the team recognise tricks before they meet one. Audience: everyone who has access to [店铺名称], also people without technical knowledge. Tone: calm, simple Simplified Chinese that never blames a victim. Output: five-minute lesson with one harmless example marked as an exercise, three quiz questions, rule to remember; safety text for customers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write a realistic message that could be used for fraud, embarrass people who answer wrong, or test staff secretly.",
+      "reference_files": [
+        {
+          "name": "team-training_v1.0.md",
+          "content": "课程和测验。"
+        },
+        {
+          "name": "suspicious-cases_v1.0.xlsx",
+          "content": "常见手法。"
+        }
+      ],
+      "first_prompt": "Read suspicious-cases_v1.0.xlsx and safety-rules_v1.0.md. Make a five-minute lesson in Simplified Chinese about the most common trick, with three quiz questions and a short safety text for customers.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "切勿粘贴密码或验证码。",
+    "粘贴可疑信息时去掉链接。",
+    "所有案例使用同一警示清单。",
+    "每月检查一次权限。",
+    "每周练习一个习惯。"
+  ],
+  "handoff_flow": [
+    "core：基本规则转到 accounts 和 checking。",
+    "accounts：权限清单用于 emergency。",
+    "checking：已证实的案例转到 emergency 和 training。",
+    "emergency：应急计划分享给所有管理员。",
+    "training：经验和新规则记录到 core。"
+  ]
+}

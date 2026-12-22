@@ -1,0 +1,110 @@
+{
+  "group_name": "Laba Online: [nama toko] - [periode]",
+  "group_purpose": "Menghitung laba bersih [nama toko] setelah semua potongan, iklan, dan retur, lalu memperbaiki yang merugi.",
+  "target_user": "Penjual marketplace atau toko online",
+  "channels": [
+    {
+      "name": "labaonline-inti",
+      "topic": "Daftar potongan, sumber resmi, dan target laba.",
+      "instructions": "Goal: list every cost between the price a buyer pays and the money [nama toko] keeps. Audience: the owner of [nama toko], who sees orders but not always the profit. Tone: honest, simple Indonesian with formulas shown. Output: table with fee name, how it is calculated, official page and date checked, products affected; profit target chosen by the owner; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state platform fees from memory, ask for account access, or leave out costs that are hard to see.",
+      "reference_files": [
+        {
+          "name": "daftar-potongan_v1.0.md",
+          "content": "Potongan, sumber, dan tanggal."
+        },
+        {
+          "name": "rencana-laba_v1.0.md",
+          "content": "Keputusan laba sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama toko] sells on [tempat berjualan]. Ask me up to seven questions, then write daftar-potongan_v1.0.md in Indonesian with every type of cost and which official page I should check for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "labaonline-pencairan",
+      "topic": "Pencocokan pesanan, potongan, dan uang masuk.",
+      "instructions": "Goal: explain the difference between sales and money received. Audience: the owner of [nama toko], who sees orders but not always the profit. Tone: honest, simple Indonesian with formulas shown. Output: summary with sales, each fee, refunds, ads and payout; orders that do not match; questions for the platform. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not change data to make it match, include buyers' names or addresses, or accuse a platform without proof.",
+      "reference_files": [
+        {
+          "name": "data-pencairan_v1.0.xlsx",
+          "content": "Data pesanan dan pencairan tanpa data pembeli."
+        },
+        {
+          "name": "daftar-potongan_v1.0.md",
+          "content": "Potongan yang seharusnya berlaku."
+        }
+      ],
+      "first_prompt": "Read daftar-potongan_v1.0.md. I will paste payout data for [periode]. Match it in Indonesian, show the total of each fee, and list orders I should ask about.",
+      "optional_routine": null
+    },
+    {
+      "name": "labaonline-produk",
+      "topic": "Laba bersih per produk dan per pesanan.",
+      "instructions": "Goal: see which products earn and which only look busy. Audience: the owner of [nama toko], who sees orders but not always the profit. Tone: honest, simple Indonesian with formulas shown. Output: table with product, price, cost, fees, packaging, ads, returns, profit per order and per month; groups of keep, fix and stop. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ignore the owner's working time, spread ad costs without showing the method, or stop a product by yourself.",
+      "reference_files": [
+        {
+          "name": "laba-produk_v1.0.xlsx",
+          "content": "Laba per produk."
+        },
+        {
+          "name": "data-pencairan_v1.0.xlsx",
+          "content": "Potongan nyata."
+        }
+      ],
+      "first_prompt": "Read data-pencairan_v1.0.xlsx. I will add product costs. Calculate net profit per product in Indonesian, show the formula, and sort products into keep, fix and stop.",
+      "optional_routine": null
+    },
+    {
+      "name": "labaonline-promo",
+      "topic": "Batas potongan, iklan, dan program ongkir.",
+      "instructions": "Goal: join only promotions that still leave a profit or have a clear purpose. Audience: the owner of [nama toko], who sees orders but not always the profit. Tone: honest, simple Indonesian with formulas shown. Output: calculator with price, all fees, discount, ad cost and profit; lowest safe price; number of extra orders needed; advice to join, change or skip. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise more sales, hide a loss, or raise a price just before a discount.",
+      "reference_files": [
+        {
+          "name": "hitung-promo_v1.0.xlsx",
+          "content": "Hitungan tiap promo."
+        },
+        {
+          "name": "laba-produk_v1.0.xlsx",
+          "content": "Laba sebelum promo."
+        }
+      ],
+      "first_prompt": "Read laba-produk_v1.0.xlsx. I will describe a promotion offer. Calculate the profit per order in Indonesian, the extra orders needed, and advise whether to join.",
+      "optional_routine": null
+    },
+    {
+      "name": "labaonline-rencana",
+      "topic": "Perbaikan harga, biaya, dan pilihan produk.",
+      "instructions": "Goal: raise profit with a few safe changes. Audience: the owner of [nama toko], who sees orders but not always the profit. Tone: honest, simple Indonesian with formulas shown. Output: at most three actions with expected effect, risk, date and measure; comparison with last period; message for buyers if a price changes. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not cut quality silently, suggest breaking platform rules, or change many prices at once.",
+      "reference_files": [
+        {
+          "name": "rencana-laba_v1.0.md",
+          "content": "Tindakan dan hasil."
+        },
+        {
+          "name": "laba-produk_v1.0.xlsx",
+          "content": "Produk yang perlu diperbaiki."
+        }
+      ],
+      "first_prompt": "Read laba-produk_v1.0.xlsx and hitung-promo_v1.0.xlsx. Suggest three actions in Indonesian to raise the profit of [nama toko], from safest to riskiest, with the figures behind each.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest laba-produk and rencana-laba files. Write in Indonesian last month's net profit, the three products that changed most, and fees that must be checked again at the official source."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Hapus data pembeli sebelum menempel laporan.",
+    "Mulai dari sepuluh produk terlaris.",
+    "Perbarui potongan hanya bila aturan berubah.",
+    "Pakai satu hitungan promo untuk semua acara.",
+    "Ubah paling banyak tiga hal per bulan."
+  ],
+  "handoff_flow": [
+    "inti: daftar potongan diteruskan ke pencairan.",
+    "pencairan: potongan nyata dilampirkan ke produk.",
+    "produk: laba per produk menjadi batas di promo.",
+    "promo: hasil promo dan produk rugi masuk ke rencana.",
+    "rencana: tindakan yang disetujui dan potongan baru dicatat di inti."
+  ]
+}

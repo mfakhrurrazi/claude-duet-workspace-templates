@@ -1,0 +1,110 @@
+{
+  "group_name": "Inventory: [store name] - [year]",
+  "group_purpose": "Keep the stock of [store name] correct, sufficient and easy to find during [year].",
+  "target_user": "Online store owners, warehouse admins or stock staff",
+  "channels": [
+    {
+      "name": "stock-core",
+      "topic": "Stock rules, item codes and layout.",
+      "instructions": "Goal: make one simple system that everyone follows. Audience: people who receive, store and pack goods at [store name]. Tone: short, exact English that can be used while working. Output: one-page rules with code format, places in [storage place], who may change stock, steps for goods in, out, damaged and returned, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not design codes nobody can remember, change many rules at once, or give everyone the right to correct stock.",
+      "reference_files": [
+        {
+          "name": "stock-rules_v1.0.md",
+          "content": "Codes, places and authority."
+        },
+        {
+          "name": "count-results_v1.0.xlsx",
+          "content": "Latest differences."
+        }
+      ],
+      "first_prompt": "[store name] keeps goods at [storage place]. Ask me up to seven questions, then write stock-rules_v1.0.md in English on one page with an example of an item code.",
+      "optional_routine": null
+    },
+    {
+      "name": "stock-items",
+      "topic": "Item list, place and importance.",
+      "instructions": "Goal: know what is there, where it is and which items matter most. Audience: people who receive, store and pack goods at [store name]. Tone: short, exact English that can be used while working. Output: table with code, name, variant, place, unit, amount, expiry date if any, and group A, B or C by sales value; duplicates and dead stock. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent amounts, merge different items, or delete an item that still has stock.",
+      "reference_files": [
+        {
+          "name": "item-list_v1.0.xlsx",
+          "content": "Codes, places and amounts."
+        },
+        {
+          "name": "stock-rules_v1.0.md",
+          "content": "Code format."
+        }
+      ],
+      "first_prompt": "Read stock-rules_v1.0.md. I will paste my item list. Clean it in English, find duplicates, and divide items into groups A, B and C with the method shown.",
+      "optional_routine": null
+    },
+    {
+      "name": "stock-movements",
+      "topic": "Goods received, sold, damaged and returned.",
+      "instructions": "Goal: record every movement so that the numbers can be trusted. Audience: people who receive, store and pack goods at [store name]. Tone: short, exact English that can be used while working. Output: table with date, code, in, out, reason, reference and balance; movements without a reason; items with a negative balance. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add a movement to hide a difference, blame a person, or accept a delivery without counting.",
+      "reference_files": [
+        {
+          "name": "stock-movements_v1.0.xlsx",
+          "content": "All stock changes."
+        },
+        {
+          "name": "item-list_v1.0.xlsx",
+          "content": "Opening balance."
+        }
+      ],
+      "first_prompt": "Use the columns of stock-movements_v1.0.xlsx. I will paste deliveries, orders and returns. Update the balances in English and list strange movements.",
+      "optional_routine": null
+    },
+    {
+      "name": "stock-reorder",
+      "topic": "Minimum level, order amount and lead time.",
+      "instructions": "Goal: order in time without filling the room with slow goods. Audience: people who receive, store and pack goods at [store name]. Tone: short, exact English that can be used while working. Output: table with average daily sales, lead time from the supplier, safety stock, reorder point and suggested amount with formula; budget needed; items not to order. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess lead times, place an order, or treat a seasonal peak as normal sales.",
+      "reference_files": [
+        {
+          "name": "reorder-plan_v1.0.xlsx",
+          "content": "Reorder point and amount."
+        },
+        {
+          "name": "stock-movements_v1.0.xlsx",
+          "content": "Sales speed."
+        }
+      ],
+      "first_prompt": "Read stock-movements_v1.0.xlsx. I will add supplier lead times. Calculate reorder points in English, show the formula, and list what to order this week by priority.",
+      "optional_routine": {
+        "frequency": "Every Monday morning",
+        "prompt": "Read the latest reorder-plan and item-list files. List in English items below the reorder point, items that have not sold for 60 days and the budget needed. Do not place an order."
+      }
+    },
+    {
+      "name": "stock-counting",
+      "topic": "Regular counts, differences and prevention.",
+      "instructions": "Goal: find differences early with short counts. Audience: people who receive, store and pack goods at [store name]. Tone: short, exact English that can be used while working. Output: weekly count list with group A first, form for the counter, table of system against counted, possible causes to check, one prevention step. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accuse someone of theft, correct stock without approval, or count only easy items.",
+      "reference_files": [
+        {
+          "name": "count-results_v1.0.xlsx",
+          "content": "Count results and causes."
+        },
+        {
+          "name": "item-list_v1.0.xlsx",
+          "content": "Amounts in the system."
+        }
+      ],
+      "first_prompt": "Read item-list_v1.0.xlsx. Make a count schedule in English that takes 20 minutes a week, then compare the results I paste and suggest which cause to check first.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Tidy item codes before anything else.",
+    "Send daily changes, not the full list.",
+    "Focus on group A items.",
+    "Count a part every week.",
+    "Keep the reorder formula to reuse."
+  ],
+  "handoff_flow": [
+    "core: rules and code format go to items.",
+    "items: the clean item list is used in movements.",
+    "movements: sales data is attached to reorder.",
+    "reorder: items with differences are checked in counting.",
+    "counting: causes and new rules are recorded in core."
+  ]
+}

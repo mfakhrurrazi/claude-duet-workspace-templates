@@ -1018,6 +1018,159 @@
       "version": "1.0",
       "prefix": "offboarding",
       "category": "hr-career"
+    },
+    {
+      "number": 109,
+      "slug": "own-online-store",
+      "title": "Your Own Online Store",
+      "file": "online-business/109-own-online-store_v1.0.json",
+      "version": "1.0",
+      "prefix": "webstore",
+      "category": "online-business"
+    },
+    {
+      "number": 110,
+      "slug": "multichannel-selling",
+      "title": "Multichannel Selling",
+      "file": "online-business/110-multichannel-selling_v1.0.json",
+      "version": "1.0",
+      "prefix": "multichannel",
+      "category": "online-business"
+    },
+    {
+      "number": 111,
+      "slug": "online-store-profit",
+      "title": "Online Selling Costs and Profit",
+      "file": "online-business/111-online-store-profit_v1.0.json",
+      "version": "1.0",
+      "prefix": "storeprofit",
+      "category": "online-business"
+    },
+    {
+      "number": 112,
+      "slug": "product-competitor-research",
+      "title": "Product and Competitor Research",
+      "file": "online-business/112-product-competitor-research_v1.0.json",
+      "version": "1.0",
+      "prefix": "productresearch",
+      "category": "online-business"
+    },
+    {
+      "number": 113,
+      "slug": "inventory-warehouse",
+      "title": "Inventory and Warehouse",
+      "file": "online-business/113-inventory-warehouse_v1.0.json",
+      "version": "1.0",
+      "prefix": "stock",
+      "category": "online-business"
+    },
+    {
+      "number": 114,
+      "slug": "suppliers-production",
+      "title": "Suppliers and Production",
+      "file": "online-business/114-suppliers-production_v1.0.json",
+      "version": "1.0",
+      "prefix": "supplier",
+      "category": "online-business"
+    },
+    {
+      "number": 115,
+      "slug": "shipping-returns",
+      "title": "Shipping and Returns",
+      "file": "online-business/115-shipping-returns_v1.0.json",
+      "version": "1.0",
+      "prefix": "shipping",
+      "category": "online-business"
+    },
+    {
+      "number": 116,
+      "slug": "customer-service-chatbot",
+      "title": "Customer Service and Chatbot",
+      "file": "online-business/116-customer-service-chatbot_v1.0.json",
+      "version": "1.0",
+      "prefix": "support",
+      "category": "online-business"
+    },
+    {
+      "number": 117,
+      "slug": "small-business-export",
+      "title": "Exporting for Small Businesses",
+      "file": "online-business/117-small-business-export_v1.0.json",
+      "version": "1.0",
+      "prefix": "export",
+      "category": "online-business"
+    },
+    {
+      "number": 118,
+      "slug": "dropshipping-reselling",
+      "title": "Dropshipping and Reselling",
+      "file": "online-business/118-dropshipping-reselling_v1.0.json",
+      "version": "1.0",
+      "prefix": "dropship",
+      "category": "online-business"
+    },
+    {
+      "number": 119,
+      "slug": "secondhand-selling",
+      "title": "Selling Secondhand Goods",
+      "file": "online-business/119-secondhand-selling_v1.0.json",
+      "version": "1.0",
+      "prefix": "preloved",
+      "category": "online-business"
+    },
+    {
+      "number": 120,
+      "slug": "print-on-demand",
+      "title": "Print on Demand and Merchandise",
+      "file": "online-business/120-print-on-demand_v1.0.json",
+      "version": "1.0",
+      "prefix": "merch",
+      "category": "online-business"
+    },
+    {
+      "number": 121,
+      "slug": "virtual-assistant",
+      "title": "Virtual Assistant Services",
+      "file": "online-business/121-virtual-assistant_v1.0.json",
+      "version": "1.0",
+      "prefix": "assistant",
+      "category": "online-business"
+    },
+    {
+      "number": 122,
+      "slug": "social-media-agency",
+      "title": "Social Media Management Services",
+      "file": "online-business/122-social-media-agency_v1.0.json",
+      "version": "1.0",
+      "prefix": "socialservice",
+      "category": "online-business"
+    },
+    {
+      "number": 123,
+      "slug": "online-coaching",
+      "title": "Online Coaching and Consulting",
+      "file": "online-business/123-online-coaching_v1.0.json",
+      "version": "1.0",
+      "prefix": "coaching",
+      "category": "online-business"
+    },
+    {
+      "number": 124,
+      "slug": "subscription-business",
+      "title": "Subscription Business",
+      "file": "online-business/124-subscription-business_v1.0.json",
+      "version": "1.0",
+      "prefix": "subscription",
+      "category": "online-business"
+    },
+    {
+      "number": 125,
+      "slug": "online-store-safety",
+      "title": "Store Safety and Fraud Prevention",
+      "file": "online-business/125-online-store-safety_v1.0.json",
+      "version": "1.0",
+      "prefix": "storesafety",
+      "category": "online-business"
     }
   ]
 }

@@ -1,0 +1,110 @@
+{
+  "group_name": "Pemasok: [nama usaha] - [produk yang dibuat atau dibeli]",
+  "group_purpose": "Membantu [nama usaha] memilih pemasok [produk yang dibuat atau dibeli], menjaga mutu, dan mengurangi keterlambatan.",
+  "target_user": "Pemilik merek, penjual online, atau bagian pembelian",
+  "channels": [
+    {
+      "name": "pemasok-inti",
+      "topic": "Spesifikasi, jumlah, dan batas harga.",
+      "instructions": "Goal: describe [produk yang dibuat atau dibeli] so that two suppliers would make the same thing. Audience: suppliers, makers and the team of [nama usaha]. Tone: polite, exact Indonesian that avoids misunderstanding. Output: specification with material, size, colour, allowed difference, packaging, label, [kebutuhan per bulan], target cost, official requirements to verify and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess safety or label rules, leave a size open, or copy a protected design.",
+      "reference_files": [
+        {
+          "name": "spesifikasi-produk_v1.0.md",
+          "content": "Spesifikasi yang disetujui."
+        },
+        {
+          "name": "periksa-mutu_v1.0.xlsx",
+          "content": "Masalah mutu sebelumnya."
+        }
+      ],
+      "first_prompt": "[nama usaha] needs [kebutuhan per bulan] of [produk yang dibuat atau dibeli]. Ask me up to eight questions, then write spesifikasi-produk_v1.0.md in Indonesian and mark every detail that is still unclear.",
+      "optional_routine": null
+    },
+    {
+      "name": "pemasok-pencarian",
+      "topic": "Pencarian, penilaian, dan contoh barang.",
+      "instructions": "Goal: compare suppliers with the same questions. Audience: suppliers, makers and the team of [nama usaha]. Tone: polite, exact Indonesian that avoids misunderstanding. Output: table with supplier, place, smallest order, price, lead time, sample result, proof of business and risk; first message; ten questions; warning signs of fraud. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent suppliers, suggest full payment to an unknown supplier, or contact anyone.",
+      "reference_files": [
+        {
+          "name": "daftar-pemasok_v1.0.xlsx",
+          "content": "Pemasok dan penilaian."
+        },
+        {
+          "name": "spesifikasi-produk_v1.0.md",
+          "content": "Hal yang harus dipenuhi."
+        }
+      ],
+      "first_prompt": "Read spesifikasi-produk_v1.0.md. Write the first message to a supplier in Indonesian with ten questions. I will paste the answers for you to compare in daftar-pemasok_v1.0.xlsx.",
+      "optional_routine": null
+    },
+    {
+      "name": "pemasok-kesepakatan",
+      "topic": "Negosiasi, syarat bayar, dan isi perjanjian.",
+      "instructions": "Goal: reach clear terms that are fair to both sides. Audience: suppliers, makers and the team of [nama usaha]. Tone: polite, exact Indonesian that avoids misunderstanding. Output: negotiation points with wish, limit and exchange; summary of agreed price, amount, date, payment steps, quality rule, late delivery and return; questions for a legal adviser. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not use false offers as pressure, give final legal advice, or agree on behalf of [nama usaha].",
+      "reference_files": [
+        {
+          "name": "kesepakatan-pemasok_v1.0.md",
+          "content": "Syarat yang disepakati."
+        },
+        {
+          "name": "daftar-pemasok_v1.0.xlsx",
+          "content": "Pemasok pilihan."
+        }
+      ],
+      "first_prompt": "Read daftar-pemasok_v1.0.xlsx. Prepare the negotiation with the best supplier in Indonesian: three things to ask, what we can offer, and a written summary to confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "pemasok-produksi",
+      "topic": "Jadwal, pesanan, dan risiko terlambat.",
+      "instructions": "Goal: see a delay early enough to act. Audience: suppliers, makers and the team of [nama usaha]. Tone: polite, exact Indonesian that avoids misunderstanding. Output: table with order, amount, start, checks, ready date, sent date, status and backup; polite progress message; plan if one supplier fails. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise a date to buyers before the supplier confirms, hide a delay, or push for unsafe working hours.",
+      "reference_files": [
+        {
+          "name": "jadwal-produksi_v1.0.xlsx",
+          "content": "Pesanan dan status."
+        },
+        {
+          "name": "kesepakatan-pemasok_v1.0.md",
+          "content": "Tanggal dan syarat."
+        }
+      ],
+      "first_prompt": "Read kesepakatan-pemasok_v1.0.md. Make a production schedule in Indonesian working back from the date we need the goods, with checkpoints and a backup for the riskiest step.",
+      "optional_routine": {
+        "frequency": "Setiap Rabu pagi",
+        "prompt": "Read the latest jadwal-produksi file. List in Indonesian orders at risk, questions for each supplier and a draft message. Do not send anything."
+      }
+    },
+    {
+      "name": "pemasok-mutu",
+      "topic": "Pemeriksaan barang, cacat, dan penilaian pemasok.",
+      "instructions": "Goal: catch defects before goods reach buyers. Audience: suppliers, makers and the team of [nama usaha]. Tone: polite, exact Indonesian that avoids misunderstanding. Output: checklist by specification, number of items to check, table of defects with photo code, decision to accept, repair or return, supplier score per order. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not accept goods that break the specification silently, blame without evidence, or hide a safety problem from buyers.",
+      "reference_files": [
+        {
+          "name": "periksa-mutu_v1.0.xlsx",
+          "content": "Hasil periksa dan nilai."
+        },
+        {
+          "name": "spesifikasi-produk_v1.0.md",
+          "content": "Batas yang boleh."
+        }
+      ],
+      "first_prompt": "Read spesifikasi-produk_v1.0.md. Make a one-page quality checklist in Indonesian. I will paste the results of a delivery; count the defects and write a factual message to the supplier.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Kunci spesifikasi sebelum meminta harga.",
+    "Pakai sepuluh pertanyaan yang sama untuk semua pemasok.",
+    "Bandingkan tiga pemasok saja.",
+    "Kirim ringkasan percakapan, bukan seluruh chat.",
+    "Simpan nilai pemasok setiap pengiriman."
+  ],
+  "handoff_flow": [
+    "inti: spesifikasi yang disetujui diteruskan ke pencarian.",
+    "pencarian: pemasok yang lolos contoh barang dibawa ke kesepakatan.",
+    "kesepakatan: syarat yang disepakati menjadi dasar produksi.",
+    "produksi: barang yang datang diperiksa di mutu.",
+    "mutu: nilai pemasok dan perubahan spesifikasi dicatat di inti."
+  ]
+}

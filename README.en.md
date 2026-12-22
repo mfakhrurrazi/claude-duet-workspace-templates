@@ -2,7 +2,7 @@
 
 [Bahasa Indonesia](README.md) | **English** | [简体中文](README.cn.md)
 
-One hundred and nine Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
+One hundred and twenty-six Claude Duet channel-group templates by AiCI, in Indonesian, English and Chinese. Each template has five channels, complete with topics, instructions, a list of reference files and first prompts.
 
 The English version is in [templates-en](templates-en), Indonesian in [templates-id](templates-id) and Chinese in [templates-cn](templates-cn). Inside each folder, the templates are grouped by type of work. The numbering and structure are the same in all three languages.
 
@@ -51,6 +51,23 @@ Your entries are stored only in the browser you use, separately for each languag
 | 2 | [Small Business Online Shop](templates-en/online-business/2-small-business-online-shop_v1.0.json) | Small business owners who sell on marketplaces and Instagram | core, product, content, ads, customer-service |
 | 15 | [Sales and Customer Data](templates-en/online-business/15-sales-customers_v1.0.json) | Salespeople or business owners who sell directly to customers | core, prospects, offers, follow-up, reports |
 | 18 | [Starting a New Business](templates-en/online-business/18-starting-a-business_v1.0.json) | Aspiring entrepreneurs or people with a new business idea | core, market-research, business-model, permits-funding, launch |
+| 109 | [Your Own Online Store](templates-en/online-business/109-own-online-store_v1.0.json) | Sellers who want a store outside marketplaces | core, catalogue, pages, orders, report |
+| 110 | [Multichannel Selling](templates-en/online-business/110-multichannel-selling_v1.0.json) | Sellers who use more than one sales channel | core, prices, stock, content, report |
+| 111 | [Online Selling Costs and Profit](templates-en/online-business/111-online-store-profit_v1.0.json) | Marketplace or online store sellers | core, payouts, products, promotions, plan |
+| 112 | [Product and Competitor Research](templates-en/online-business/112-product-competitor-research_v1.0.json) | New sellers or store owners looking for the next product | core, ideas, competitors, testing, decision |
+| 113 | [Inventory and Warehouse](templates-en/online-business/113-inventory-warehouse_v1.0.json) | Online store owners, warehouse admins or stock staff | core, items, movements, reorder, counting |
+| 114 | [Suppliers and Production](templates-en/online-business/114-suppliers-production_v1.0.json) | Brand owners, online sellers or purchasing staff | core, sourcing, agreements, production, quality |
+| 115 | [Shipping and Returns](templates-en/online-business/115-shipping-returns_v1.0.json) | Online sellers, order admins or warehouse teams | core, packing, shipments, returns, review |
+| 116 | [Customer Service and Chatbot](templates-en/online-business/116-customer-service-chatbot_v1.0.json) | Online sellers, chat admins or customer service teams | core, answers, chatbot, complaints, review |
+| 117 | [Exporting for Small Businesses](templates-en/online-business/117-small-business-export_v1.0.json) | Small business owners, producers or makers | core, market, requirements, buyers, price-shipping |
+| 118 | [Dropshipping and Reselling](templates-en/online-business/118-dropshipping-reselling_v1.0.json) | Sellers without their own stock, or resellers | core, suppliers, pricing, selling, orders |
+| 119 | [Selling Secondhand Goods](templates-en/online-business/119-secondhand-selling_v1.0.json) | Secondhand sellers, consignment shops or people clearing out belongings | core, checking, pricing, listing, consignment-results |
+| 120 | [Print on Demand and Merchandise](templates-en/online-business/120-print-on-demand_v1.0.json) | Designers, creators, communities or new sellers | core, design, printing, selling, results |
+| 121 | [Virtual Assistant Services](templates-en/online-business/121-virtual-assistant_v1.0.json) | Virtual assistants, freelance assistants or people starting this service | core, tasks, messages, guides, report |
+| 122 | [Social Media Management Services](templates-en/online-business/122-social-media-agency_v1.0.json) | Freelancers, small agencies or social media admins | core, proposal, planning, approval, report |
+| 123 | [Online Coaching and Consulting](templates-en/online-business/123-online-coaching_v1.0.json) | Coaches, consultants, mentors or experts who sell sessions | core, programme, leads, sessions, results |
+| 124 | [Subscription Business](templates-en/online-business/124-subscription-business_v1.0.json) | Business owners, sellers of regular goods or paid community managers | core, plans, calendar, subscribers, report |
+| 125 | [Store Safety and Fraud Prevention](templates-en/online-business/125-online-store-safety_v1.0.json) | Online sellers, store admins or small business owners | core, accounts, checking, emergency, training |
 
 ### [Content and Creative Work](templates-en/content-creative)
 

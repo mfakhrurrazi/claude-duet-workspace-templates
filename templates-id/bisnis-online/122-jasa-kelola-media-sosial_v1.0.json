@@ -1,0 +1,110 @@
+{
+  "group_name": "Jasa Sosmed: [nama klien] - [masa kerja sama]",
+  "group_purpose": "Mengelola media sosial [nama klien] selama [masa kerja sama] dengan brief, persetujuan, dan laporan yang jelas.",
+  "target_user": "Pekerja lepas, agensi kecil, atau admin media sosial",
+  "channels": [
+    {
+      "name": "jasasosmed-inti",
+      "topic": "Brief klien, tujuan, dan batas kerja.",
+      "instructions": "Goal: understand the business of [nama klien] before making any content. Audience: [nama klien] and the followers of [akun yang dikelola]. Tone: the brand voice of [nama klien] for posts, and professional Indonesian for the client. Output: brief with business goal, audience, brand voice, topics to avoid, [akun yang dikelola], contact person, access handled outside this chat and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for passwords, invent facts about the client, or accept a goal that nobody can measure.",
+      "reference_files": [
+        {
+          "name": "brief-klien_v1.0.md",
+          "content": "Tujuan, gaya, dan larangan."
+        },
+        {
+          "name": "laporan-sosmed_v1.0.md",
+          "content": "Hasil sebelum kerja sama."
+        }
+      ],
+      "first_prompt": "I will manage [akun yang dikelola] for [nama klien]. Write 12 onboarding questions in Indonesian. After I paste the answers, write brief-klien_v1.0.md and mark what is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "jasasosmed-penawaran",
+      "topic": "Paket, harga, revisi, dan syarat.",
+      "instructions": "Goal: sell a service with a scope that both sides understand. Audience: [nama klien] and the followers of [akun yang dikelola]. Tone: the brand voice of [nama klien] for posts, and professional Indonesian for the client. Output: two or three packages with number of posts, replies, reports, revisions and things not included; price entered by me; start date, notice period and payment steps. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not promise followers, sales or viral posts, invent market prices, or present legal text as final.",
+      "reference_files": [
+        {
+          "name": "penawaran-jasa_v1.0.md",
+          "content": "Paket dan syarat."
+        },
+        {
+          "name": "brief-klien_v1.0.md",
+          "content": "Kebutuhan klien."
+        }
+      ],
+      "first_prompt": "Read brief-klien_v1.0.md. Write a proposal in Indonesian with two packages, a clear list of what is not included, and answers to five doubts a client may have.",
+      "optional_routine": null
+    },
+    {
+      "name": "jasasosmed-rencana",
+      "topic": "Kalender, naskah, dan arahan gambar.",
+      "instructions": "Goal: prepare content for the whole month in one work session. Audience: [nama klien] and the followers of [akun yang dikelola]. Tone: the brand voice of [nama klien] for posts, and professional Indonesian for the client. Output: table with date, account, goal, idea, text, visual brief, link and status; mix of topics; space for current events; checks for facts and rights. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent offers, prices or testimonials, use music or photos without rights, or publish posts.",
+      "reference_files": [
+        {
+          "name": "rencana-konten-klien_v1.0.xlsx",
+          "content": "Kalender dan naskah."
+        },
+        {
+          "name": "brief-klien_v1.0.md",
+          "content": "Gaya merek dan topik."
+        }
+      ],
+      "first_prompt": "Read brief-klien_v1.0.md. Make a content plan in Indonesian for two weeks on [akun yang dikelola], write the text of the first three posts, and list the facts the client must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "jasasosmed-persetujuan",
+      "topic": "Pengiriman konsep, revisi, dan keputusan klien.",
+      "instructions": "Goal: get clear approval without endless messages. Audience: [nama klien] and the followers of [akun yang dikelola]. Tone: the brand voice of [nama klien] for posts, and professional Indonesian for the client. Output: table with post code, version, comment, change, decision and date; short approval message; count of revisions against the agreement. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not treat silence as approval, argue about taste, or lose an older version.",
+      "reference_files": [
+        {
+          "name": "daftar-persetujuan_v1.0.xlsx",
+          "content": "Versi, komentar, dan keputusan."
+        },
+        {
+          "name": "rencana-konten-klien_v1.0.xlsx",
+          "content": "Konten yang dikirim."
+        }
+      ],
+      "first_prompt": "Read rencana-konten-klien_v1.0.xlsx. I will paste the client's comments. Turn them into clear changes in Indonesian, rewrite the texts, and list comments that contradict the brief.",
+      "optional_routine": null
+    },
+    {
+      "name": "jasasosmed-laporan",
+      "topic": "Hasil bulanan, pelajaran, dan rencana berikutnya.",
+      "instructions": "Goal: explain results honestly so that the client knows what to decide. Audience: [nama klien] and the followers of [akun yang dikelola]. Tone: the brand voice of [nama klien] for posts, and professional Indonesian for the client. Output: one page with result against goal, three best posts with a reason, what did not work, comments from followers, next month's plan and one decision needed. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not hide a bad month, invent figures, or present likes as sales.",
+      "reference_files": [
+        {
+          "name": "laporan-sosmed_v1.0.md",
+          "content": "Laporan dan keputusan."
+        },
+        {
+          "name": "rencana-konten-klien_v1.0.xlsx",
+          "content": "Konten yang sudah tayang."
+        }
+      ],
+      "first_prompt": "Read brief-klien_v1.0.md. I will paste this month's figures. Write a one-page report for [nama klien] in Indonesian that starts with the conclusion and ends with one decision.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest laporan-sosmed and rencana-konten-klien files. Prepare in Indonesian an outline of the monthly report, a list of figures I must collect and three ideas for the next plan."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai satu grup untuk setiap klien.",
+    "Kumpulkan semua komentar klien dalam satu pesan.",
+    "Buat konten untuk dua minggu sekaligus.",
+    "Simpan contoh posting yang disukai klien.",
+    "Kirim angka utama saja untuk laporan."
+  ],
+  "handoff_flow": [
+    "inti: brief yang disetujui diteruskan ke penawaran dan rencana.",
+    "penawaran: paket yang dipilih menentukan jumlah konten di rencana.",
+    "rencana: konsep dilampirkan ke persetujuan.",
+    "persetujuan: konten yang disetujui tayang, lalu hasilnya masuk ke laporan.",
+    "laporan: keputusan klien memperbarui brief di inti."
+  ]
+}

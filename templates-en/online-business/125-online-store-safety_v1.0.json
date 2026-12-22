@@ -1,0 +1,110 @@
+{
+  "group_name": "Store Safety: [store name] - [year]",
+  "group_purpose": "Protect the accounts, money and customers of [store name] from fraud with simple habits.",
+  "target_user": "Online sellers, store admins or small business owners",
+  "channels": [
+    {
+      "name": "storesafety-core",
+      "topic": "What to protect, risks and basic rules.",
+      "instructions": "Goal: agree on a few safety rules everybody will really follow. Audience: everyone who has access to [store name], also people without technical knowledge. Tone: calm, simple English that never blames a victim. Output: one-page rules with what to protect in [accounts and tools used], five main risks, ten simple rules, who decides in doubt, official places to report and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for passwords, PINs, OTP codes or recovery codes, promise full safety, or invent official phone numbers.",
+      "reference_files": [
+        {
+          "name": "safety-rules_v1.0.md",
+          "content": "Risks and basic rules."
+        },
+        {
+          "name": "suspicious-cases_v1.0.xlsx",
+          "content": "Earlier incidents."
+        }
+      ],
+      "first_prompt": "[store name] uses [accounts and tools used]. Ask me up to seven questions without any passwords, then write safety-rules_v1.0.md in English with ten rules my team can remember.",
+      "optional_routine": null
+    },
+    {
+      "name": "storesafety-accounts",
+      "topic": "Access, two-step verification and people who leave.",
+      "instructions": "Goal: make sure only the right people have access. Audience: everyone who has access to [store name], also people without technical knowledge. Tone: calm, simple English that never blames a victim. Output: table with account, owner, who has access, two-step verification yes or no, recovery contact checked, last review and task; steps when an admin leaves. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write login data, suggest sharing one password, or change account settings for me.",
+      "reference_files": [
+        {
+          "name": "account-list_v1.0.xlsx",
+          "content": "Accounts and access, without passwords."
+        },
+        {
+          "name": "safety-rules_v1.0.md",
+          "content": "Access rules."
+        }
+      ],
+      "first_prompt": "Read safety-rules_v1.0.md. I will list our accounts without login data. Fill in account-list_v1.0.xlsx in English and show the five most urgent things to fix this week.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest account-list and suspicious-cases files. List in English accounts to review, people who should no longer have access and one safety habit to repeat with the team."
+      }
+    },
+    {
+      "name": "storesafety-checking",
+      "topic": "Suspicious messages, orders and payment proof.",
+      "instructions": "Goal: stop and check before money, goods or codes leave. Audience: everyone who has access to [store name], also people without technical knowledge. Tone: calm, simple English that never blames a victim. Output: per case: warning signs, what is certain, what is not, how to check through an official channel, safe reply and advice to wait, refuse or continue. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a person a fraudster without proof, open a suspicious link, or accept a screenshot as proof of payment.",
+      "reference_files": [
+        {
+          "name": "suspicious-cases_v1.0.xlsx",
+          "content": "Cases, signs and decisions."
+        },
+        {
+          "name": "safety-rules_v1.0.md",
+          "content": "Rules in doubt."
+        }
+      ],
+      "first_prompt": "Read safety-rules_v1.0.md. I will paste a suspicious message without private data and links. List the warning signs in English, tell me how to check it officially, and write a safe reply.",
+      "optional_routine": null
+    },
+    {
+      "name": "storesafety-emergency",
+      "topic": "Steps when an account is hacked or money is lost.",
+      "instructions": "Goal: act in the right order in the first hour. Audience: everyone who has access to [store name], also people without technical knowledge. Tone: calm, simple English that never blames a victim. Output: one-page plan for hacked account, wrong transfer and customer data leak with steps, who does what, evidence to keep, official contacts to fill in, message to customers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest paying a \"recovery service\", delete evidence, or give final legal advice. Suggest the bank, platform and police through official contacts.",
+      "reference_files": [
+        {
+          "name": "emergency-plan_v1.0.md",
+          "content": "Steps and official contacts."
+        },
+        {
+          "name": "account-list_v1.0.xlsx",
+          "content": "Accounts affected."
+        }
+      ],
+      "first_prompt": "Read account-list_v1.0.xlsx and safety-rules_v1.0.md. Write a one-hour emergency plan in English for three situations, with empty lines for official contacts I will check and fill in.",
+      "optional_routine": null
+    },
+    {
+      "name": "storesafety-training",
+      "topic": "Fraud examples, short quizzes and habits.",
+      "instructions": "Goal: help the team recognise tricks before they meet one. Audience: everyone who has access to [store name], also people without technical knowledge. Tone: calm, simple English that never blames a victim. Output: five-minute lesson with one harmless example marked as an exercise, three quiz questions, rule to remember; safety text for customers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write a realistic message that could be used for fraud, embarrass people who answer wrong, or test staff secretly.",
+      "reference_files": [
+        {
+          "name": "team-training_v1.0.md",
+          "content": "Lessons and quizzes."
+        },
+        {
+          "name": "suspicious-cases_v1.0.xlsx",
+          "content": "Frequent patterns."
+        }
+      ],
+      "first_prompt": "Read suspicious-cases_v1.0.xlsx and safety-rules_v1.0.md. Make a five-minute lesson in English about the most common trick, with three quiz questions and a short safety text for customers.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Never paste passwords or OTP codes.",
+    "Write the text of a suspicious message without its link.",
+    "Use one list of warning signs for all cases.",
+    "Review access once a month.",
+    "Practise one habit per week."
+  ],
+  "handoff_flow": [
+    "core: basic rules go to accounts and checking.",
+    "accounts: the access list is used in emergency.",
+    "checking: proven cases go to emergency and training.",
+    "emergency: the emergency plan is shared with all admins.",
+    "training: lessons and new rules are recorded in core."
+  ]
+}

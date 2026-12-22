@@ -1,0 +1,110 @@
+{
+  "group_name": "Langganan: [nama usaha] - [isi langganan]",
+  "group_purpose": "Menyusun dan menjalankan langganan [isi langganan] dari [nama usaha] yang bernilai bagi pelanggan dan mudah dihentikan.",
+  "target_user": "Pemilik usaha, penjual produk rutin, atau pengelola komunitas berbayar",
+  "channels": [
+    {
+      "name": "langganan-inti",
+      "topic": "Alasan berlangganan, janji, dan aturan berhenti.",
+      "instructions": "Goal: check whether [isi langganan] really suits a subscription. Audience: subscribers who decide again every [jadwal kirim atau bayar] whether it is worth it. Tone: friendly, transparent Indonesian. Output: one-page model with customer, repeated need, promise per [jadwal kirim atau bayar], reason to stay, simple rules for pausing and cancelling, risks, smallest test and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not hide automatic renewal, make cancelling difficult, or state consumer law from memory.",
+      "reference_files": [
+        {
+          "name": "model-langganan_v1.0.md",
+          "content": "Janji, aturan, dan risiko."
+        },
+        {
+          "name": "laporan-langganan_v1.0.md",
+          "content": "Hasil uji awal."
+        }
+      ],
+      "first_prompt": "[nama usaha] is thinking about a subscription for [isi langganan] every [jadwal kirim atau bayar]. Ask me up to seven questions, then write model-langganan_v1.0.md in Indonesian with one reason against the idea.",
+      "optional_routine": null
+    },
+    {
+      "name": "langganan-paket",
+      "topic": "Isi paket, harga, dan hitungan laba.",
+      "instructions": "Goal: offer few plans that are easy to choose and pay for themselves. Audience: subscribers who decide again every [jadwal kirim atau bayar] whether it is worth it. Tone: friendly, transparent Indonesian. Output: at most three plans with content, cost, fees entered by me, price, profit per cycle, number of subscribers needed and effect of cancellations; clear comparison text. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess payment fees, promise contents that are not certain, or use a false original price.",
+      "reference_files": [
+        {
+          "name": "paket-langganan_v1.0.xlsx",
+          "content": "Paket, biaya, dan laba."
+        },
+        {
+          "name": "model-langganan_v1.0.md",
+          "content": "Janji kepada pelanggan."
+        }
+      ],
+      "first_prompt": "Read model-langganan_v1.0.md. I will give costs. Design two plans in Indonesian, show the profit per subscriber and how many we need, and explain which one to start with.",
+      "optional_routine": null
+    },
+    {
+      "name": "langganan-jadwal",
+      "topic": "Isi, stok, dan pekerjaan tiap siklus.",
+      "instructions": "Goal: deliver on time without a rush every cycle. Audience: subscribers who decide again every [jadwal kirim atau bayar] whether it is worth it. Tone: friendly, transparent Indonesian. Output: calendar for three cycles with theme, content, order date, packing, sending or publishing, message and owner; backup if an item is late. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not plan content that is not ordered, forget holidays, or promise surprise items without checking allergies or limits.",
+      "reference_files": [
+        {
+          "name": "kalender-langganan_v1.0.xlsx",
+          "content": "Isi dan tanggal."
+        },
+        {
+          "name": "paket-langganan_v1.0.xlsx",
+          "content": "Batas biaya per paket."
+        }
+      ],
+      "first_prompt": "Read paket-langganan_v1.0.xlsx. Plan the next three cycles in Indonesian with contents, dates, owners and a backup item, within the cost limit.",
+      "optional_routine": null
+    },
+    {
+      "name": "langganan-pelanggan",
+      "topic": "Sambutan, pembayaran, jeda, dan berhenti.",
+      "instructions": "Goal: treat people well when they join, when payment fails and when they leave. Audience: subscribers who decide again every [jadwal kirim atau bayar] whether it is worth it. Tone: friendly, transparent Indonesian. Output: messages for welcome, before renewal, failed payment, pause and cancellation; table with code, plan, start, status and reason for leaving; three short exit questions. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store card data, argue with people who cancel, or send messages yourself.",
+      "reference_files": [
+        {
+          "name": "status-pelanggan_v1.0.xlsx",
+          "content": "Kode, paket, dan status."
+        },
+        {
+          "name": "model-langganan_v1.0.md",
+          "content": "Aturan jeda dan berhenti."
+        }
+      ],
+      "first_prompt": "Read model-langganan_v1.0.md. Write the five messages in Indonesian, with the renewal date and the way to cancel clearly visible, and three questions for people who leave.",
+      "optional_routine": null
+    },
+    {
+      "name": "langganan-laporan",
+      "topic": "Pelanggan baru, berhenti, dan nilai langganan.",
+      "instructions": "Goal: understand growth and stop the most common reason for leaving. Audience: subscribers who decide again every [jadwal kirim atau bayar] whether it is worth it. Tone: friendly, transparent Indonesian. Output: table with start, new, stopped and end number, cancellation rate with formula, income, cost, profit; reasons for leaving; one improvement. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not hide cancellations, predict growth as certain, or judge from one cycle.",
+      "reference_files": [
+        {
+          "name": "laporan-langganan_v1.0.md",
+          "content": "Angka dan perbaikan."
+        },
+        {
+          "name": "status-pelanggan_v1.0.xlsx",
+          "content": "Data status."
+        }
+      ],
+      "first_prompt": "Read status-pelanggan_v1.0.xlsx. Calculate growth and cancellation rate in Indonesian with formulas, group the reasons for leaving, and suggest one improvement for the next cycle.",
+      "optional_routine": {
+        "frequency": "Setiap awal bulan",
+        "prompt": "Read the latest status-pelanggan and kalender-langganan files. Write in Indonesian new, active and stopped subscribers, the main reason for leaving and tasks at risk for the next cycle."
+      }
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Uji dengan dua puluh pelanggan dulu.",
+    "Mulai dengan dua paket saja.",
+    "Rencanakan tiga siklus sekaligus.",
+    "Pakai lima pesan baku yang sama.",
+    "Kirim jumlah dan alasan berhenti, bukan data pribadi."
+  ],
+  "handoff_flow": [
+    "inti: janji dan aturan diteruskan ke paket.",
+    "paket: paket yang dipilih menjadi batas di jadwal.",
+    "jadwal: jadwal yang pasti dipakai dalam pesan pelanggan.",
+    "pelanggan: status pelanggan dilampirkan ke laporan.",
+    "laporan: perbaikan utama dicatat di inti."
+  ]
+}

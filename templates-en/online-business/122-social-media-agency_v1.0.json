@@ -1,0 +1,110 @@
+{
+  "group_name": "Social Media Service: [client name] - [contract period]",
+  "group_purpose": "Manage the social media of [client name] during [contract period] with a clear brief, approvals and reports.",
+  "target_user": "Freelancers, small agencies or social media admins",
+  "channels": [
+    {
+      "name": "socialservice-core",
+      "topic": "Client brief, goals and limits of work.",
+      "instructions": "Goal: understand the business of [client name] before making any content. Audience: [client name] and the followers of [managed accounts]. Tone: the brand voice of [client name] for posts, and professional English for the client. Output: brief with business goal, audience, brand voice, topics to avoid, [managed accounts], contact person, access handled outside this chat and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for passwords, invent facts about the client, or accept a goal that nobody can measure.",
+      "reference_files": [
+        {
+          "name": "client-brief_v1.0.md",
+          "content": "Goals, style and things to avoid."
+        },
+        {
+          "name": "social-report_v1.0.md",
+          "content": "Results before the contract."
+        }
+      ],
+      "first_prompt": "I will manage [managed accounts] for [client name]. Write 12 onboarding questions in English. After I paste the answers, write client-brief_v1.0.md and mark what is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "socialservice-proposal",
+      "topic": "Packages, prices, revisions and terms.",
+      "instructions": "Goal: sell a service with a scope that both sides understand. Audience: [client name] and the followers of [managed accounts]. Tone: the brand voice of [client name] for posts, and professional English for the client. Output: two or three packages with number of posts, replies, reports, revisions and things not included; price entered by me; start date, notice period and payment steps. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise followers, sales or viral posts, invent market prices, or present legal text as final.",
+      "reference_files": [
+        {
+          "name": "service-proposal_v1.0.md",
+          "content": "Packages and terms."
+        },
+        {
+          "name": "client-brief_v1.0.md",
+          "content": "Client needs."
+        }
+      ],
+      "first_prompt": "Read client-brief_v1.0.md. Write a proposal in English with two packages, a clear list of what is not included, and answers to five doubts a client may have.",
+      "optional_routine": null
+    },
+    {
+      "name": "socialservice-planning",
+      "topic": "Calendar, text and visual briefs.",
+      "instructions": "Goal: prepare content for the whole month in one work session. Audience: [client name] and the followers of [managed accounts]. Tone: the brand voice of [client name] for posts, and professional English for the client. Output: table with date, account, goal, idea, text, visual brief, link and status; mix of topics; space for current events; checks for facts and rights. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent offers, prices or testimonials, use music or photos without rights, or publish posts.",
+      "reference_files": [
+        {
+          "name": "client-content-plan_v1.0.xlsx",
+          "content": "Calendar and text."
+        },
+        {
+          "name": "client-brief_v1.0.md",
+          "content": "Brand voice and topics."
+        }
+      ],
+      "first_prompt": "Read client-brief_v1.0.md. Make a content plan in English for two weeks on [managed accounts], write the text of the first three posts, and list the facts the client must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "socialservice-approval",
+      "topic": "Sending drafts, revisions and client decisions.",
+      "instructions": "Goal: get clear approval without endless messages. Audience: [client name] and the followers of [managed accounts]. Tone: the brand voice of [client name] for posts, and professional English for the client. Output: table with post code, version, comment, change, decision and date; short approval message; count of revisions against the agreement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not treat silence as approval, argue about taste, or lose an older version.",
+      "reference_files": [
+        {
+          "name": "approval-list_v1.0.xlsx",
+          "content": "Versions, comments and decisions."
+        },
+        {
+          "name": "client-content-plan_v1.0.xlsx",
+          "content": "Content sent."
+        }
+      ],
+      "first_prompt": "Read client-content-plan_v1.0.xlsx. I will paste the client's comments. Turn them into clear changes in English, rewrite the texts, and list comments that contradict the brief.",
+      "optional_routine": null
+    },
+    {
+      "name": "socialservice-report",
+      "topic": "Monthly results, lessons and next plan.",
+      "instructions": "Goal: explain results honestly so that the client knows what to decide. Audience: [client name] and the followers of [managed accounts]. Tone: the brand voice of [client name] for posts, and professional English for the client. Output: one page with result against goal, three best posts with a reason, what did not work, comments from followers, next month's plan and one decision needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide a bad month, invent figures, or present likes as sales.",
+      "reference_files": [
+        {
+          "name": "social-report_v1.0.md",
+          "content": "Report and decisions."
+        },
+        {
+          "name": "client-content-plan_v1.0.xlsx",
+          "content": "Published content."
+        }
+      ],
+      "first_prompt": "Read client-brief_v1.0.md. I will paste this month's figures. Write a one-page report for [client name] in English that starts with the conclusion and ends with one decision.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest social-report and client-content-plan files. Prepare in English an outline of the monthly report, a list of figures I must collect and three ideas for the next plan."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use one group per client.",
+    "Collect all client comments in one message.",
+    "Make content for two weeks at once.",
+    "Keep examples of posts the client likes.",
+    "Send only the main figures for the report."
+  ],
+  "handoff_flow": [
+    "core: the approved brief goes to proposal and planning.",
+    "proposal: the chosen package sets the amount of content in planning.",
+    "planning: drafts are attached to approval.",
+    "approval: approved content is published, then results go to report.",
+    "report: client decisions update the brief in core."
+  ]
+}

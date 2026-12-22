@@ -1,0 +1,110 @@
+{
+  "group_name": "Store Profit: [store name] - [period]",
+  "group_purpose": "Work out the real profit of [store name] after all fees, ads and returns, then fix what loses money.",
+  "target_user": "Marketplace or online store sellers",
+  "channels": [
+    {
+      "name": "storeprofit-core",
+      "topic": "Fee list, official sources and profit target.",
+      "instructions": "Goal: list every cost between the price a buyer pays and the money [store name] keeps. Audience: the owner of [store name], who sees orders but not always the profit. Tone: honest, simple English with formulas shown. Output: table with fee name, how it is calculated, official page and date checked, products affected; profit target chosen by the owner; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state platform fees from memory, ask for account access, or leave out costs that are hard to see.",
+      "reference_files": [
+        {
+          "name": "fee-list_v1.0.md",
+          "content": "Fees, source and date."
+        },
+        {
+          "name": "profit-plan_v1.0.md",
+          "content": "Earlier profit decisions."
+        }
+      ],
+      "first_prompt": "[store name] sells on [selling platforms]. Ask me up to seven questions, then write fee-list_v1.0.md in English with every type of cost and which official page I should check for each.",
+      "optional_routine": null
+    },
+    {
+      "name": "storeprofit-payouts",
+      "topic": "Matching orders, fees and money received.",
+      "instructions": "Goal: explain the difference between sales and money received. Audience: the owner of [store name], who sees orders but not always the profit. Tone: honest, simple English with formulas shown. Output: summary with sales, each fee, refunds, ads and payout; orders that do not match; questions for the platform. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change data to make it match, include buyers' names or addresses, or accuse a platform without proof.",
+      "reference_files": [
+        {
+          "name": "payout-data_v1.0.xlsx",
+          "content": "Order and payout data without buyer details."
+        },
+        {
+          "name": "fee-list_v1.0.md",
+          "content": "Fees that should apply."
+        }
+      ],
+      "first_prompt": "Read fee-list_v1.0.md. I will paste payout data for [period]. Match it in English, show the total of each fee, and list orders I should ask about.",
+      "optional_routine": null
+    },
+    {
+      "name": "storeprofit-products",
+      "topic": "Net profit per product and per order.",
+      "instructions": "Goal: see which products earn and which only look busy. Audience: the owner of [store name], who sees orders but not always the profit. Tone: honest, simple English with formulas shown. Output: table with product, price, cost, fees, packaging, ads, returns, profit per order and per month; groups of keep, fix and stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ignore the owner's working time, spread ad costs without showing the method, or stop a product by yourself.",
+      "reference_files": [
+        {
+          "name": "product-profit_v1.0.xlsx",
+          "content": "Profit per product."
+        },
+        {
+          "name": "payout-data_v1.0.xlsx",
+          "content": "Actual fees."
+        }
+      ],
+      "first_prompt": "Read payout-data_v1.0.xlsx. I will add product costs. Calculate net profit per product in English, show the formula, and sort products into keep, fix and stop.",
+      "optional_routine": null
+    },
+    {
+      "name": "storeprofit-promotions",
+      "topic": "Limits for discounts, ads and shipping programmes.",
+      "instructions": "Goal: join only promotions that still leave a profit or have a clear purpose. Audience: the owner of [store name], who sees orders but not always the profit. Tone: honest, simple English with formulas shown. Output: calculator with price, all fees, discount, ad cost and profit; lowest safe price; number of extra orders needed; advice to join, change or skip. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise more sales, hide a loss, or raise a price just before a discount.",
+      "reference_files": [
+        {
+          "name": "promo-calculation_v1.0.xlsx",
+          "content": "Calculation per promotion."
+        },
+        {
+          "name": "product-profit_v1.0.xlsx",
+          "content": "Profit before promotion."
+        }
+      ],
+      "first_prompt": "Read product-profit_v1.0.xlsx. I will describe a promotion offer. Calculate the profit per order in English, the extra orders needed, and advise whether to join.",
+      "optional_routine": null
+    },
+    {
+      "name": "storeprofit-plan",
+      "topic": "Improving prices, costs and product choice.",
+      "instructions": "Goal: raise profit with a few safe changes. Audience: the owner of [store name], who sees orders but not always the profit. Tone: honest, simple English with formulas shown. Output: at most three actions with expected effect, risk, date and measure; comparison with last period; message for buyers if a price changes. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not cut quality silently, suggest breaking platform rules, or change many prices at once.",
+      "reference_files": [
+        {
+          "name": "profit-plan_v1.0.md",
+          "content": "Actions and results."
+        },
+        {
+          "name": "product-profit_v1.0.xlsx",
+          "content": "Products to fix."
+        }
+      ],
+      "first_prompt": "Read product-profit_v1.0.xlsx and promo-calculation_v1.0.xlsx. Suggest three actions in English to raise the profit of [store name], from safest to riskiest, with the figures behind each.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest product-profit and profit-plan files. Write in English last month's net profit, the three products that changed most, and fees that must be checked again at the official source."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Remove buyer data before pasting reports.",
+    "Start with the ten best sellers.",
+    "Update fees only when rules change.",
+    "Use one promotion calculator for all events.",
+    "Change at most three things per month."
+  ],
+  "handoff_flow": [
+    "core: the fee list goes to payouts.",
+    "payouts: actual fees are attached to products.",
+    "products: profit per product sets the limit in promotions.",
+    "promotions: promotion results and losing products go to plan.",
+    "plan: approved actions and new fees are recorded in core."
+  ]
+}

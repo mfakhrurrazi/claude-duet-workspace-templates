@@ -1,0 +1,110 @@
+{
+  "group_name": "供应商：[企业名称] - [生产或采购的产品]",
+  "group_purpose": "帮助[企业名称]选择[生产或采购的产品]供应商、保证质量并减少延误。",
+  "target_user": "品牌主、线上卖家或采购人员",
+  "channels": [
+    {
+      "name": "supplier-core",
+      "topic": "规格、数量和价格上限。",
+      "instructions": "Goal: describe [生产或采购的产品] so that two suppliers would make the same thing. Audience: suppliers, makers and the team of [企业名称]. Tone: polite, exact Simplified Chinese that avoids misunderstanding. Output: specification with material, size, colour, allowed difference, packaging, label, [每月需求], target cost, official requirements to verify and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess safety or label rules, leave a size open, or copy a protected design.",
+      "reference_files": [
+        {
+          "name": "product-specification_v1.0.md",
+          "content": "已确认的规格。"
+        },
+        {
+          "name": "quality-checks_v1.0.xlsx",
+          "content": "以往质量问题。"
+        }
+      ],
+      "first_prompt": "[企业名称] needs [每月需求] of [生产或采购的产品]. Ask me up to eight questions, then write product-specification_v1.0.md in Simplified Chinese and mark every detail that is still unclear.",
+      "optional_routine": null
+    },
+    {
+      "name": "supplier-sourcing",
+      "topic": "寻找、评估和样品。",
+      "instructions": "Goal: compare suppliers with the same questions. Audience: suppliers, makers and the team of [企业名称]. Tone: polite, exact Simplified Chinese that avoids misunderstanding. Output: table with supplier, place, smallest order, price, lead time, sample result, proof of business and risk; first message; ten questions; warning signs of fraud. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent suppliers, suggest full payment to an unknown supplier, or contact anyone.",
+      "reference_files": [
+        {
+          "name": "supplier-list_v1.0.xlsx",
+          "content": "供应商和评估。"
+        },
+        {
+          "name": "product-specification_v1.0.md",
+          "content": "必须满足的要求。"
+        }
+      ],
+      "first_prompt": "Read product-specification_v1.0.md. Write the first message to a supplier in Simplified Chinese with ten questions. I will paste the answers for you to compare in supplier-list_v1.0.xlsx.",
+      "optional_routine": null
+    },
+    {
+      "name": "supplier-agreements",
+      "topic": "谈判、付款条件和协议内容。",
+      "instructions": "Goal: reach clear terms that are fair to both sides. Audience: suppliers, makers and the team of [企业名称]. Tone: polite, exact Simplified Chinese that avoids misunderstanding. Output: negotiation points with wish, limit and exchange; summary of agreed price, amount, date, payment steps, quality rule, late delivery and return; questions for a legal adviser. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use false offers as pressure, give final legal advice, or agree on behalf of [企业名称].",
+      "reference_files": [
+        {
+          "name": "supplier-agreements_v1.0.md",
+          "content": "已约定的条件。"
+        },
+        {
+          "name": "supplier-list_v1.0.xlsx",
+          "content": "选定的供应商。"
+        }
+      ],
+      "first_prompt": "Read supplier-list_v1.0.xlsx. Prepare the negotiation with the best supplier in Simplified Chinese: three things to ask, what we can offer, and a written summary to confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "supplier-production",
+      "topic": "日程、订单和延误风险。",
+      "instructions": "Goal: see a delay early enough to act. Audience: suppliers, makers and the team of [企业名称]. Tone: polite, exact Simplified Chinese that avoids misunderstanding. Output: table with order, amount, start, checks, ready date, sent date, status and backup; polite progress message; plan if one supplier fails. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a date to buyers before the supplier confirms, hide a delay, or push for unsafe working hours.",
+      "reference_files": [
+        {
+          "name": "production-schedule_v1.0.xlsx",
+          "content": "订单和状态。"
+        },
+        {
+          "name": "supplier-agreements_v1.0.md",
+          "content": "日期和条件。"
+        }
+      ],
+      "first_prompt": "Read supplier-agreements_v1.0.md. Make a production schedule in Simplified Chinese working back from the date we need the goods, with checkpoints and a backup for the riskiest step.",
+      "optional_routine": {
+        "frequency": "每周三上午",
+        "prompt": "Read the latest production-schedule file. List in Simplified Chinese orders at risk, questions for each supplier and a draft message. Do not send anything."
+      }
+    },
+    {
+      "name": "supplier-quality",
+      "topic": "验货、缺陷和供应商评分。",
+      "instructions": "Goal: catch defects before goods reach buyers. Audience: suppliers, makers and the team of [企业名称]. Tone: polite, exact Simplified Chinese that avoids misunderstanding. Output: checklist by specification, number of items to check, table of defects with photo code, decision to accept, repair or return, supplier score per order. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accept goods that break the specification silently, blame without evidence, or hide a safety problem from buyers.",
+      "reference_files": [
+        {
+          "name": "quality-checks_v1.0.xlsx",
+          "content": "检查结果和评分。"
+        },
+        {
+          "name": "product-specification_v1.0.md",
+          "content": "允许范围。"
+        }
+      ],
+      "first_prompt": "Read product-specification_v1.0.md. Make a one-page quality checklist in Simplified Chinese. I will paste the results of a delivery; count the defects and write a factual message to the supplier.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定规格，再询价。",
+    "对所有供应商使用相同的十个问题。",
+    "只比较三家供应商。",
+    "发送对话摘要，不要发送全部聊天。",
+    "每次到货记录供应商评分。"
+  ],
+  "handoff_flow": [
+    "core：已确认的规格转到 sourcing。",
+    "sourcing：样品合格的供应商转到 agreements。",
+    "agreements：约定的条件作为 production 的依据。",
+    "production：到货在 quality 中检查。",
+    "quality：供应商评分和规格变更记录到 core。"
+  ]
+}

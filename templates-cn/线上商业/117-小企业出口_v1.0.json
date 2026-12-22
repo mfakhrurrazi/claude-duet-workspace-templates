@@ -1,0 +1,110 @@
+{
+  "group_name": "出口：[产品] - [目的国]",
+  "group_purpose": "帮助[企业名称]把[产品]销往[目的国]，从市场研究、官方要求到首次发货。",
+  "target_user": "小微企业主、生产者或手工艺人",
+  "channels": [
+    {
+      "name": "export-core",
+      "topic": "企业准备、产能和出口目标。",
+      "instructions": "Goal: decide honestly whether [企业名称] is ready and what must come first. Audience: foreign buyers and the team of [企业名称], who export for the first time. Tone: professional, plain Simplified Chinese. Output: one-page readiness check with capacity, stable quality, money, language, permits owned, goal for the first year, gaps, official export help to contact and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise buyers abroad, invent permits, or advise a large investment before a first order.",
+      "reference_files": [
+        {
+          "name": "export-readiness_v1.0.md",
+          "content": "准备情况和差距。"
+        },
+        {
+          "name": "export-price-shipping_v1.0.xlsx",
+          "content": "当前生产成本。"
+        }
+      ],
+      "first_prompt": "[企业名称] wants to sell [产品] to [目的国]. Ask me up to eight questions, then write export-readiness_v1.0.md in Simplified Chinese with gaps in order of importance.",
+      "optional_routine": null
+    },
+    {
+      "name": "export-market",
+      "topic": "目的国的买家、价格、偏好和竞争对手。",
+      "instructions": "Goal: understand who would buy [产品] in [目的国] and why. Audience: foreign buyers and the team of [企业名称], who export for the first time. Tone: professional, plain Simplified Chinese. Output: short report with buyers, prices with source and date, use, taste, packaging habits, competitors, trade data from official sites and open questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent import figures, treat a whole country as one taste, or use sources without a date.",
+      "reference_files": [
+        {
+          "name": "country-research_v1.0.md",
+          "content": "发现和来源。"
+        },
+        {
+          "name": "export-readiness_v1.0.md",
+          "content": "产品和产能。"
+        }
+      ],
+      "first_prompt": "Read export-readiness_v1.0.md. Research the market for [产品] in [目的国] with official and dated sources. Summarise it in Simplified Chinese and mark what is still a guess.",
+      "optional_routine": null
+    },
+    {
+      "name": "export-requirements",
+      "topic": "许可、标准、标签和官方文件。",
+      "instructions": "Goal: know every rule before goods leave. Audience: foreign buyers and the team of [企业名称], who export for the first time. Tone: professional, plain Simplified Chinese. Output: table with requirement, country, official source with link and date, document, office, time to ask about, cost to ask about and status. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state tariff codes, duties or standards from memory, suggest false documents, or say that the product complies. Suggest a customs or export office for confirmation.",
+      "reference_files": [
+        {
+          "name": "requirements-documents_v1.0.xlsx",
+          "content": "要求、来源和状态。"
+        },
+        {
+          "name": "country-research_v1.0.md",
+          "content": "产品销售方式。"
+        }
+      ],
+      "first_prompt": "Read export-readiness_v1.0.md. Search official sites of both countries for rules on [产品], or tell me what to paste. Make the table in Simplified Chinese with a link for each rule.",
+      "optional_routine": null
+    },
+    {
+      "name": "export-buyers",
+      "topic": "潜在买家、介绍信和样品。",
+      "instructions": "Goal: reach a few suitable buyers in a professional way. Audience: foreign buyers and the team of [企业名称], who export for the first time. Tone: professional, plain Simplified Chinese. Output: table with buyer type, contact found by the team, check result, status and next step; introduction email of 120 words, product sheet, answers to ten questions, fraud warning signs. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent buyers, send emails, or advise shipping goods before payment terms are safe.",
+      "reference_files": [
+        {
+          "name": "potential-buyers_v1.0.xlsx",
+          "content": "买家和状态。"
+        },
+        {
+          "name": "country-research_v1.0.md",
+          "content": "买家感兴趣的原因。"
+        }
+      ],
+      "first_prompt": "Read country-research_v1.0.md. Write an introduction email and a one-page product sheet for buyers in [目的国] in Simplified Chinese, and give me an English version of both.",
+      "optional_routine": null
+    },
+    {
+      "name": "export-price-shipping",
+      "topic": "出口价格、付款方式和首次发货。",
+      "instructions": "Goal: offer a price that covers all costs and plan a safe first shipment. Audience: foreign buyers and the team of [企业名称], who export for the first time. Tone: professional, plain Simplified Chinese. Output: price calculation with production, packaging, documents, transport, insurance and exchange risk; who pays which part; payment options with risks; checklist to delivery. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess freight or duty costs, use a trade term without explaining it, or call a payment method free of risk.",
+      "reference_files": [
+        {
+          "name": "export-price-shipping_v1.0.xlsx",
+          "content": "价格测算和发货清单。"
+        },
+        {
+          "name": "requirements-documents_v1.0.xlsx",
+          "content": "必需文件。"
+        }
+      ],
+      "first_prompt": "Read requirements-documents_v1.0.xlsx. I will paste costs and quotes. Calculate the export price of [产品] in Simplified Chinese, explain the trade terms, and make a checklist for the first shipment.",
+      "optional_routine": {
+        "frequency": "每两周",
+        "prompt": "Read the latest requirements-documents and potential-buyers files. List in Simplified Chinese documents still missing, buyers to follow up, official pages to check again and one priority task."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从一款产品和一个国家开始。",
+    "保存官方链接及日期。",
+    "只粘贴相关规定。",
+    "使用一封介绍邮件，再按买家调整理由。",
+    "大订单前先寄小样。"
+  ],
+  "handoff_flow": [
+    "core：准备情况和选定产品转到 market 和 requirements。",
+    "market：市场发现用于 buyers。",
+    "requirements：已确认的要求附到 price-shipping。",
+    "buyers：有诚意的买家转到 price-shipping。",
+    "price-shipping：首次发货经验记录到 core。"
+  ]
+}

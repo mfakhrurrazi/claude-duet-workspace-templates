@@ -1,0 +1,110 @@
+{
+  "group_name": "虚拟助理：[您的姓名] - [客户名称或代码]",
+  "group_purpose": "帮助[您的姓名]作为虚拟助理为[客户名称或代码]服务，任务清晰、数据安全、按时交付。",
+  "target_user": "虚拟助理、自由助理或准备提供此服务的人",
+  "channels": [
+    {
+      "name": "assistant-core",
+      "topic": "服务范围、工作时间和数据安全。",
+      "instructions": "Goal: agree on what is included, what is not and how data is protected. Audience: [客户名称或代码], who wants less to think about. Tone: professional, warm Simplified Chinese with short sentences. Output: one-page agreement with [任务类型], hours, response time, limits, how access is shared safely outside this chat, approval rules, extra work and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for or store passwords, promise unlimited work, or give final legal advice on a contract.",
+      "reference_files": [
+        {
+          "name": "work-agreement_v1.0.md",
+          "content": "范围、时间和数据规则。"
+        },
+        {
+          "name": "client-report_v1.0.md",
+          "content": "客户反馈。"
+        }
+      ],
+      "first_prompt": "I will do [任务类型] for [客户名称或代码]. Ask me up to seven questions, then write work-agreement_v1.0.md in Simplified Chinese and list what the client must approve every time.",
+      "optional_routine": null
+    },
+    {
+      "name": "assistant-tasks",
+      "topic": "收到的任务、优先级和截止日期。",
+      "instructions": "Goal: make sure no request gets lost and urgent work comes first. Audience: [客户名称或代码], who wants less to think about. Tone: professional, warm Simplified Chinese with short sentences. Output: table with task, date received, deadline, priority with reason, status, question for the client and time spent; plan for today. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accept work outside the scope silently, invent a deadline, or mark a task done without the result.",
+      "reference_files": [
+        {
+          "name": "task-list_v1.0.xlsx",
+          "content": "任务和状态。"
+        },
+        {
+          "name": "work-agreement_v1.0.md",
+          "content": "已约定的范围。"
+        }
+      ],
+      "first_prompt": "Read work-agreement_v1.0.md. I will paste messages from the client. Turn them into tasks in Simplified Chinese, set priorities, and list anything outside the agreed scope.",
+      "optional_routine": {
+        "frequency": "每个工作日上午",
+        "prompt": "Read the latest task-list file. Write a plan for today in Simplified Chinese: three priorities, deadlines within three days and questions waiting for the client."
+      }
+    },
+    {
+      "name": "assistant-messages",
+      "topic": "邮件回复、会议安排和提醒。",
+      "instructions": "Goal: prepare messages the client can approve in one minute. Audience: [客户名称或代码], who wants less to think about. Tone: professional, warm Simplified Chinese with short sentences. Output: draft with subject, reply of at most 120 words, decision needed from the client; meeting proposal with time zone; reminder text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send a message, agree to a price or meeting without approval, or copy confidential content into another client's file.",
+      "reference_files": [
+        {
+          "name": "message-drafts_v1.0.md",
+          "content": "待确认的草稿。"
+        },
+        {
+          "name": "work-agreement_v1.0.md",
+          "content": "风格和权限。"
+        }
+      ],
+      "first_prompt": "Read work-agreement_v1.0.md. I will paste emails without private data. Draft replies in Simplified Chinese in the client's style and put those that need a decision first.",
+      "optional_routine": null
+    },
+    {
+      "name": "assistant-guides",
+      "topic": "重复任务的标准步骤。",
+      "instructions": "Goal: do repeated work the same way and faster each time. Audience: [客户名称或代码], who wants less to think about. Tone: professional, warm Simplified Chinese with short sentences. Output: per task: aim, steps, tools, checks, common mistakes, time needed; suggestion for a step that can be simplified. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write access data in a guide, change a client's way of working without approval, or automate a step that needs judgement.",
+      "reference_files": [
+        {
+          "name": "task-guides_v1.0.md",
+          "content": "各任务指南。"
+        },
+        {
+          "name": "task-list_v1.0.xlsx",
+          "content": "经常重复的任务。"
+        }
+      ],
+      "first_prompt": "Read task-list_v1.0.xlsx. Choose the three tasks that repeat most, ask me how I do the first one, then write a guide in Simplified Chinese with a final check.",
+      "optional_routine": null
+    },
+    {
+      "name": "assistant-report",
+      "topic": "每周报告、服务价值和续约。",
+      "instructions": "Goal: show the client what was done and what it saved. Audience: [客户名称或代码], who wants less to think about. Tone: professional, warm Simplified Chinese with short sentences. Output: half-page report with finished work, waiting decisions, hours, problem and proposal; every three months a review with result, extra needs and renewal offer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not inflate hours, hide a mistake, or push services the client does not need.",
+      "reference_files": [
+        {
+          "name": "client-report_v1.0.md",
+          "content": "报告和建议。"
+        },
+        {
+          "name": "task-list_v1.0.xlsx",
+          "content": "已完成任务数据。"
+        }
+      ],
+      "first_prompt": "Read task-list_v1.0.xlsx. Write this week's report for [客户名称或代码] in Simplified Chinese on half a page: done, waiting for you, one improvement and hours used.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每位客户使用单独的频道组。",
+    "汇总信息，每天处理两次。",
+    "粘贴前删除个人信息。",
+    "为重复任务保存指南。",
+    "每周使用相同报告格式。"
+  ],
+  "handoff_flow": [
+    "core：范围和权限转到 tasks 和 messages。",
+    "tasks：重复任务在 guides 中建立指南。",
+    "messages：客户确认的信息在 tasks 中标记完成。",
+    "guides：经测试的指南用于后续任务。",
+    "report：客户反馈和范围变更记录到 core。"
+  ]
+}

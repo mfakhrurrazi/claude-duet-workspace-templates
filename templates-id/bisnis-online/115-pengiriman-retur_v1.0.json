@@ -1,0 +1,110 @@
+{
+  "group_name": "Pengiriman: [nama toko] - [tahun]",
+  "group_purpose": "Membuat pengemasan, pengiriman, dan retur [nama toko] rapi sehingga barang sampai dengan baik.",
+  "target_user": "Penjual online, admin pesanan, atau tim gudang",
+  "channels": [
+    {
+      "name": "kirim-inti",
+      "topic": "Aturan kirim, biaya, dan syarat retur.",
+      "instructions": "Goal: set rules that buyers understand and the team can keep. Audience: buyers who wait for [jenis barang] and the team that packs them. Tone: reassuring, exact Indonesian. Output: one-page rules with order closing time, couriers, areas, who pays for what, damaged or wrong goods, steps and time for returns, points to check in official consumer rules, dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not state courier prices or consumer law from memory, make returns secretly difficult, or promise a delivery day that is not certain.",
+      "reference_files": [
+        {
+          "name": "aturan-kirim-retur_v1.0.md",
+          "content": "Aturan kirim dan retur."
+        },
+        {
+          "name": "evaluasi-kirim_v1.0.md",
+          "content": "Masalah pengiriman yang sering."
+        }
+      ],
+      "first_prompt": "[nama toko] ships [jenis barang]. Ask me up to seven questions, then write aturan-kirim-retur_v1.0.md in Indonesian, plus a version for buyers of at most 120 words.",
+      "optional_routine": null
+    },
+    {
+      "name": "kirim-kemas",
+      "topic": "Cara mengemas, bahan, dan urutan kerja.",
+      "instructions": "Goal: protect [jenis barang] with the least material and time. Audience: buyers who wait for [jenis barang] and the team that packs them. Tone: reassuring, exact Indonesian. Output: steps per type of goods, materials with amount and cost, checklist before closing, drop or shake test, card with care instructions, less wasteful option. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not suggest unsafe packing for food, liquid or batteries without an official check, or hide damage under packaging.",
+      "reference_files": [
+        {
+          "name": "panduan-kemas_v1.0.md",
+          "content": "Langkah dan bahan."
+        },
+        {
+          "name": "aturan-kirim-retur_v1.0.md",
+          "content": "Janji kepada pembeli."
+        }
+      ],
+      "first_prompt": "Read aturan-kirim-retur_v1.0.md. Describe in Indonesian how to pack [jenis barang] step by step, make a one-page checklist for the packing table, and list the materials to buy.",
+      "optional_routine": null
+    },
+    {
+      "name": "kirim-kiriman",
+      "topic": "Pesanan harian, status, dan kabar terlambat.",
+      "instructions": "Goal: send every order on time and tell buyers early when something is late. Audience: buyers who wait for [jenis barang] and the team that packs them. Tone: reassuring, exact Indonesian. Output: table with order code, courier, date, status and problem; list for today; messages for sent, late and lost parcels; claim checklist for the courier. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not store buyers' addresses or phone numbers, blame the courier without proof, or send messages yourself.",
+      "reference_files": [
+        {
+          "name": "daftar-kiriman_v1.0.xlsx",
+          "content": "Kode pesanan dan status."
+        },
+        {
+          "name": "aturan-kirim-retur_v1.0.md",
+          "content": "Batas waktu kirim."
+        }
+      ],
+      "first_prompt": "Read aturan-kirim-retur_v1.0.md. I will paste orders with codes only. Sort them in Indonesian by urgency, mark late parcels, and draft a message for each type of problem.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pagi",
+        "prompt": "Read the latest daftar-kiriman file. List in Indonesian orders to send today, parcels without movement for three days and drafts for buyers who should be told."
+      }
+    },
+    {
+      "name": "kirim-retur",
+      "topic": "Permintaan retur, bukti, dan keputusan.",
+      "instructions": "Goal: solve returns quickly and fairly. Audience: buyers who wait for [jenis barang] and the team that packs them. Tone: reassuring, exact Indonesian. Output: table with code, reason, proof, rule, choice of repair, exchange or refund, cost and decision by the owner; kind reply; condition check when goods come back. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not refuse a return by yourself, accuse a buyer of lying, or change the rule for one person.",
+      "reference_files": [
+        {
+          "name": "daftar-retur_v1.0.xlsx",
+          "content": "Kasus, alasan, dan keputusan."
+        },
+        {
+          "name": "aturan-kirim-retur_v1.0.md",
+          "content": "Syarat retur."
+        }
+      ],
+      "first_prompt": "Read aturan-kirim-retur_v1.0.md. I will describe return cases without personal data. Suggest a fair solution for each in Indonesian, show the rule used, and write the reply.",
+      "optional_routine": null
+    },
+    {
+      "name": "kirim-evaluasi",
+      "topic": "Sebab kerusakan, biaya, dan perbaikan.",
+      "instructions": "Goal: reduce the problems that cost the most. Audience: buyers who wait for [jenis barang] and the team that packs them. Tone: reassuring, exact Indonesian. Output: one page with late, damaged and returned orders as numbers and percentages, main causes with evidence, cost, one improvement to test. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not draw conclusions from two or three cases, hide returns, or name a buyer.",
+      "reference_files": [
+        {
+          "name": "evaluasi-kirim_v1.0.md",
+          "content": "Angka, sebab, dan perbaikan."
+        },
+        {
+          "name": "daftar-retur_v1.0.xlsx",
+          "content": "Alasan retur."
+        }
+      ],
+      "first_prompt": "Read daftar-kiriman_v1.0.xlsx and daftar-retur_v1.0.xlsx. Write a one-page review in Indonesian: the most expensive problem, its likely cause, proof, and one change to test for a month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai kode pesanan, bukan data pembeli.",
+    "Buat pesan baku untuk lima masalah tersering.",
+    "Kirim daftar pesanan sekali sehari.",
+    "Uji kemasan baru dengan sepuluh kiriman dulu.",
+    "Bahas satu penyebab kerusakan setiap bulan."
+  ],
+  "handoff_flow": [
+    "inti: aturan yang disetujui diteruskan ke kemas dan kiriman.",
+    "kemas: panduan kemas ditempel di meja kerja.",
+    "kiriman: kiriman bermasalah dibawa ke retur.",
+    "retur: alasan retur dilampirkan ke evaluasi.",
+    "evaluasi: perbaikan yang berhasil mengubah aturan di inti."
+  ]
+}

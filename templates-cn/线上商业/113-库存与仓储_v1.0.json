@@ -1,0 +1,110 @@
+{
+  "group_name": "库存：[店铺名称] - [年份]",
+  "group_purpose": "让[店铺名称]在[年份]的库存准确、充足、便于查找。",
+  "target_user": "网店店主、仓库管理员或库存人员",
+  "channels": [
+    {
+      "name": "stock-core",
+      "topic": "库存规则、商品编码和布局。",
+      "instructions": "Goal: make one simple system that everyone follows. Audience: people who receive, store and pack goods at [店铺名称]. Tone: short, exact Simplified Chinese that can be used while working. Output: one-page rules with code format, places in [存放地点], who may change stock, steps for goods in, out, damaged and returned, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not design codes nobody can remember, change many rules at once, or give everyone the right to correct stock.",
+      "reference_files": [
+        {
+          "name": "stock-rules_v1.0.md",
+          "content": "编码、位置和权限。"
+        },
+        {
+          "name": "count-results_v1.0.xlsx",
+          "content": "最近的差异。"
+        }
+      ],
+      "first_prompt": "[店铺名称] keeps goods at [存放地点]. Ask me up to seven questions, then write stock-rules_v1.0.md in Simplified Chinese on one page with an example of an item code.",
+      "optional_routine": null
+    },
+    {
+      "name": "stock-items",
+      "topic": "商品清单、位置和重要程度。",
+      "instructions": "Goal: know what is there, where it is and which items matter most. Audience: people who receive, store and pack goods at [店铺名称]. Tone: short, exact Simplified Chinese that can be used while working. Output: table with code, name, variant, place, unit, amount, expiry date if any, and group A, B or C by sales value; duplicates and dead stock. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent amounts, merge different items, or delete an item that still has stock.",
+      "reference_files": [
+        {
+          "name": "item-list_v1.0.xlsx",
+          "content": "编码、位置和数量。"
+        },
+        {
+          "name": "stock-rules_v1.0.md",
+          "content": "编码格式。"
+        }
+      ],
+      "first_prompt": "Read stock-rules_v1.0.md. I will paste my item list. Clean it in Simplified Chinese, find duplicates, and divide items into groups A, B and C with the method shown.",
+      "optional_routine": null
+    },
+    {
+      "name": "stock-movements",
+      "topic": "到货、售出、损坏和退回的商品。",
+      "instructions": "Goal: record every movement so that the numbers can be trusted. Audience: people who receive, store and pack goods at [店铺名称]. Tone: short, exact Simplified Chinese that can be used while working. Output: table with date, code, in, out, reason, reference and balance; movements without a reason; items with a negative balance. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add a movement to hide a difference, blame a person, or accept a delivery without counting.",
+      "reference_files": [
+        {
+          "name": "stock-movements_v1.0.xlsx",
+          "content": "所有库存变动。"
+        },
+        {
+          "name": "item-list_v1.0.xlsx",
+          "content": "期初余额。"
+        }
+      ],
+      "first_prompt": "Use the columns of stock-movements_v1.0.xlsx. I will paste deliveries, orders and returns. Update the balances in Simplified Chinese and list strange movements.",
+      "optional_routine": null
+    },
+    {
+      "name": "stock-reorder",
+      "topic": "最低库存、订购量和交货期。",
+      "instructions": "Goal: order in time without filling the room with slow goods. Audience: people who receive, store and pack goods at [店铺名称]. Tone: short, exact Simplified Chinese that can be used while working. Output: table with average daily sales, lead time from the supplier, safety stock, reorder point and suggested amount with formula; budget needed; items not to order. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess lead times, place an order, or treat a seasonal peak as normal sales.",
+      "reference_files": [
+        {
+          "name": "reorder-plan_v1.0.xlsx",
+          "content": "再订货点和数量。"
+        },
+        {
+          "name": "stock-movements_v1.0.xlsx",
+          "content": "销售速度。"
+        }
+      ],
+      "first_prompt": "Read stock-movements_v1.0.xlsx. I will add supplier lead times. Calculate reorder points in Simplified Chinese, show the formula, and list what to order this week by priority.",
+      "optional_routine": {
+        "frequency": "每周一上午",
+        "prompt": "Read the latest reorder-plan and item-list files. List in Simplified Chinese items below the reorder point, items that have not sold for 60 days and the budget needed. Do not place an order."
+      }
+    },
+    {
+      "name": "stock-counting",
+      "topic": "定期盘点、差异和预防。",
+      "instructions": "Goal: find differences early with short counts. Audience: people who receive, store and pack goods at [店铺名称]. Tone: short, exact Simplified Chinese that can be used while working. Output: weekly count list with group A first, form for the counter, table of system against counted, possible causes to check, one prevention step. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accuse someone of theft, correct stock without approval, or count only easy items.",
+      "reference_files": [
+        {
+          "name": "count-results_v1.0.xlsx",
+          "content": "盘点结果和原因。"
+        },
+        {
+          "name": "item-list_v1.0.xlsx",
+          "content": "系统数量。"
+        }
+      ],
+      "first_prompt": "Read item-list_v1.0.xlsx. Make a count schedule in Simplified Chinese that takes 20 minutes a week, then compare the results I paste and suggest which cause to check first.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先整理商品编码。",
+    "发送每日变动，不要发送完整清单。",
+    "优先关注 A 类商品。",
+    "每周盘点一部分。",
+    "保存再订货公式重复使用。"
+  ],
+  "handoff_flow": [
+    "core：规则和编码格式转到 items。",
+    "items：整理后的清单用于 movements。",
+    "movements：销售数据附到 reorder。",
+    "reorder：有差异的商品在 counting 中核查。",
+    "counting：原因和新规则记录到 core。"
+  ]
+}

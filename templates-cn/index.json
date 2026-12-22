@@ -1018,6 +1018,159 @@
       "version": "1.0",
       "prefix": "offboarding",
       "category": "人力资源与职业"
+    },
+    {
+      "number": 109,
+      "slug": "own-online-store",
+      "title": "自建网店",
+      "file": "线上商业/109-自有网店_v1.0.json",
+      "version": "1.0",
+      "prefix": "webstore",
+      "category": "线上商业"
+    },
+    {
+      "number": 110,
+      "slug": "multichannel-selling",
+      "title": "多渠道销售",
+      "file": "线上商业/110-多渠道销售_v1.0.json",
+      "version": "1.0",
+      "prefix": "multichannel",
+      "category": "线上商业"
+    },
+    {
+      "number": 111,
+      "slug": "online-store-profit",
+      "title": "网店成本与利润",
+      "file": "线上商业/111-网店成本与利润_v1.0.json",
+      "version": "1.0",
+      "prefix": "storeprofit",
+      "category": "线上商业"
+    },
+    {
+      "number": 112,
+      "slug": "product-competitor-research",
+      "title": "选品与竞品研究",
+      "file": "线上商业/112-选品与竞品研究_v1.0.json",
+      "version": "1.0",
+      "prefix": "productresearch",
+      "category": "线上商业"
+    },
+    {
+      "number": 113,
+      "slug": "inventory-warehouse",
+      "title": "库存与仓储",
+      "file": "线上商业/113-库存与仓储_v1.0.json",
+      "version": "1.0",
+      "prefix": "stock",
+      "category": "线上商业"
+    },
+    {
+      "number": 114,
+      "slug": "suppliers-production",
+      "title": "供应商与生产",
+      "file": "线上商业/114-供应商与生产_v1.0.json",
+      "version": "1.0",
+      "prefix": "supplier",
+      "category": "线上商业"
+    },
+    {
+      "number": 115,
+      "slug": "shipping-returns",
+      "title": "配送与退货",
+      "file": "线上商业/115-配送与退货_v1.0.json",
+      "version": "1.0",
+      "prefix": "shipping",
+      "category": "线上商业"
+    },
+    {
+      "number": 116,
+      "slug": "customer-service-chatbot",
+      "title": "客户服务与聊天机器人",
+      "file": "线上商业/116-客服与聊天机器人_v1.0.json",
+      "version": "1.0",
+      "prefix": "support",
+      "category": "线上商业"
+    },
+    {
+      "number": 117,
+      "slug": "small-business-export",
+      "title": "小微企业出口",
+      "file": "线上商业/117-小企业出口_v1.0.json",
+      "version": "1.0",
+      "prefix": "export",
+      "category": "线上商业"
+    },
+    {
+      "number": 118,
+      "slug": "dropshipping-reselling",
+      "title": "一件代发与分销",
+      "file": "线上商业/118-代发与分销_v1.0.json",
+      "version": "1.0",
+      "prefix": "dropship",
+      "category": "线上商业"
+    },
+    {
+      "number": 119,
+      "slug": "secondhand-selling",
+      "title": "二手商品销售",
+      "file": "线上商业/119-二手商品销售_v1.0.json",
+      "version": "1.0",
+      "prefix": "preloved",
+      "category": "线上商业"
+    },
+    {
+      "number": 120,
+      "slug": "print-on-demand",
+      "title": "按需印制与周边商品",
+      "file": "线上商业/120-按需印制_v1.0.json",
+      "version": "1.0",
+      "prefix": "merch",
+      "category": "线上商业"
+    },
+    {
+      "number": 121,
+      "slug": "virtual-assistant",
+      "title": "虚拟助理服务",
+      "file": "线上商业/121-虚拟助理服务_v1.0.json",
+      "version": "1.0",
+      "prefix": "assistant",
+      "category": "线上商业"
+    },
+    {
+      "number": 122,
+      "slug": "social-media-agency",
+      "title": "社交媒体代运营服务",
+      "file": "线上商业/122-社媒代运营_v1.0.json",
+      "version": "1.0",
+      "prefix": "socialservice",
+      "category": "线上商业"
+    },
+    {
+      "number": 123,
+      "slug": "online-coaching",
+      "title": "线上教练与咨询业务",
+      "file": "线上商业/123-线上教练与咨询_v1.0.json",
+      "version": "1.0",
+      "prefix": "coaching",
+      "category": "线上商业"
+    },
+    {
+      "number": 124,
+      "slug": "subscription-business",
+      "title": "订阅制业务",
+      "file": "线上商业/124-订阅制业务_v1.0.json",
+      "version": "1.0",
+      "prefix": "subscription",
+      "category": "线上商业"
+    },
+    {
+      "number": 125,
+      "slug": "online-store-safety",
+      "title": "网店安全与防诈骗",
+      "file": "线上商业/125-网店安全与防诈骗_v1.0.json",
+      "version": "1.0",
+      "prefix": "storesafety",
+      "category": "线上商业"
     }
   ]
 }

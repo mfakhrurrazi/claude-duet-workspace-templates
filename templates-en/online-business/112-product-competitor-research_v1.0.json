@@ -1,0 +1,110 @@
+{
+  "group_name": "Product Research: [product category] - [target market]",
+  "group_purpose": "Choose [product category] products worth selling in [target market] based on evidence, not trends alone.",
+  "target_user": "New sellers or store owners looking for the next product",
+  "channels": [
+    {
+      "name": "productresearch-core",
+      "topic": "Criteria, budget and risk limits.",
+      "instructions": "Goal: set rules before falling in love with a product. Audience: the seller who risks [test budget]. Tone: critical, clear English that separates facts from guesses. Output: one-page criteria with buyers, price range, lowest profit, size and weight, permits to check officially, products to avoid, [test budget] and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a best seller, suggest illegal or copied goods, or change the criteria for one idea.",
+      "reference_files": [
+        {
+          "name": "product-criteria_v1.0.md",
+          "content": "Criteria and limits."
+        },
+        {
+          "name": "product-decision_v1.0.md",
+          "content": "Products that failed before."
+        }
+      ],
+      "first_prompt": "I want to sell [product category] in [target market] with a test budget of [test budget]. Ask me up to seven questions, then write product-criteria_v1.0.md in English with clear yes or no rules.",
+      "optional_routine": null
+    },
+    {
+      "name": "productresearch-ideas",
+      "topic": "Product ideas from real problems and demand.",
+      "instructions": "Goal: collect ideas with proof that people want them. Audience: the seller who risks [test budget]. Tone: critical, clear English that separates facts from guesses. Output: table with idea, buyer problem, proof with source and date, season, difficulty and score by criteria; ten ideas at most. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent search volumes or sales, call a trend stable without data, or list ideas without a buyer.",
+      "reference_files": [
+        {
+          "name": "idea-list_v1.0.xlsx",
+          "content": "Ideas, proof and scores."
+        },
+        {
+          "name": "product-criteria_v1.0.md",
+          "content": "Scoring criteria."
+        }
+      ],
+      "first_prompt": "Read product-criteria_v1.0.md. I will paste search results, reviews and questions I found. Turn them into at most ten ideas in English with proof and a score.",
+      "optional_routine": null
+    },
+    {
+      "name": "productresearch-competitors",
+      "topic": "Prices, buyer complaints and gaps.",
+      "instructions": "Goal: find what buyers still miss in the products on sale. Audience: the seller who risks [test budget]. Tone: critical, clear English that separates facts from guesses. Output: table with competitor, price, offer, strong points, common complaints, date seen; three gaps [product category] could fill; note on how strong the competition is. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy a brand, photos or text, invent competitor sales, or write false reviews.",
+      "reference_files": [
+        {
+          "name": "competitor-analysis_v1.0.xlsx",
+          "content": "Competitors and gaps."
+        },
+        {
+          "name": "idea-list_v1.0.xlsx",
+          "content": "Highest scoring ideas."
+        }
+      ],
+      "first_prompt": "Read idea-list_v1.0.xlsx. I will paste product pages and reviews from competitors. Compare them in English, group the complaints, and name three gaps we could fill.",
+      "optional_routine": null
+    },
+    {
+      "name": "productresearch-testing",
+      "topic": "Small test before buying much stock.",
+      "instructions": "Goal: learn with little money whether people really buy. Audience: the seller who risks [test budget]. Tone: critical, clear English that separates facts from guesses. Output: test plan with question, sample or small stock, price, place, days, budget within [test budget], number that means yes or no, and honest text for buyers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not sell something that cannot be delivered, use fake orders, or change the target after the test starts.",
+      "reference_files": [
+        {
+          "name": "market-test_v1.0.md",
+          "content": "Test plan and results."
+        },
+        {
+          "name": "competitor-analysis_v1.0.xlsx",
+          "content": "Gap to test."
+        }
+      ],
+      "first_prompt": "Read competitor-analysis_v1.0.xlsx and product-criteria_v1.0.md. Plan a test of 14 days in English for the best idea with a limit of [test budget], and define the result that means stop.",
+      "optional_routine": null
+    },
+    {
+      "name": "productresearch-decision",
+      "topic": "Test results, choice and next step.",
+      "instructions": "Goal: decide with evidence to continue, change or stop. Audience: the seller who risks [test budget]. Tone: critical, clear English that separates facts from guesses. Output: one page with results against target, profit per item, buyers' comments, risks, decision to propose and first order size. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ignore a bad result, count friends' purchases as proof, or decide for the owner.",
+      "reference_files": [
+        {
+          "name": "product-decision_v1.0.md",
+          "content": "Decision and reasons."
+        },
+        {
+          "name": "market-test_v1.0.md",
+          "content": "Test results."
+        }
+      ],
+      "first_prompt": "Read market-test_v1.0.md. I will paste the results. Compare them with the target in English, show both sides, and propose continue, change or stop.",
+      "optional_routine": {
+        "frequency": "Every month",
+        "prompt": "Read the latest idea-list and product-decision files. List in English ideas whose proof is older than three months, one idea worth testing next and the reason."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Set the criteria before looking for ideas.",
+    "Compare at most five competitors.",
+    "Paste only low-star reviews to find gaps.",
+    "Test one product at a time.",
+    "Note the date of all market data."
+  ],
+  "handoff_flow": [
+    "core: the criteria go to ideas.",
+    "ideas: the three best ideas go to competitors.",
+    "competitors: clear gaps go to testing.",
+    "testing: test results are attached to decision.",
+    "decision: lessons update the criteria in core."
+  ]
+}

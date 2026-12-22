@@ -1,0 +1,110 @@
+{
+  "group_name": "Multikanal: [nama usaha] - [tempat berjualan]",
+  "group_purpose": "Mengatur penjualan [nama usaha] di [tempat berjualan] supaya harga, stok, dan pesan tetap selaras.",
+  "target_user": "Penjual yang memakai lebih dari satu tempat jualan",
+  "channels": [
+    {
+      "name": "multikanal-inti",
+      "topic": "Peran tiap kanal, prioritas, dan tenaga yang ada.",
+      "instructions": "Goal: give each channel a clear job instead of doing everything everywhere. Audience: the team of [nama usaha] and buyers who may see the brand in several places. Tone: consistent, simple Indonesian for every channel. Output: table with channel, buyers, role, effort, cost type, person in charge and priority; one channel to strengthen, one to pause or keep small; dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not advise opening a new channel without people to run it, state platform rules from memory, or ask for passwords.",
+      "reference_files": [
+        {
+          "name": "peran-kanal_v1.0.md",
+          "content": "Peran, prioritas, dan penanggung jawab."
+        },
+        {
+          "name": "hasil-kanal_v1.0.xlsx",
+          "content": "Hasil tiap kanal selama ini."
+        }
+      ],
+      "first_prompt": "[nama usaha] sells on [tempat berjualan] with the target [target penjualan]. Ask me up to seven questions, then write peran-kanal_v1.0.md in Indonesian and say which channel deserves the most time.",
+      "optional_routine": null
+    },
+    {
+      "name": "multikanal-harga",
+      "topic": "Harga, potongan, dan paket di tiap kanal.",
+      "instructions": "Goal: keep prices fair for buyers and profitable for [nama usaha]. Audience: the team of [nama usaha] and buyers who may see the brand in several places. Tone: consistent, simple Indonesian for every channel. Output: table with product, cost, fee entered by me, price and profit per channel; rules for different prices; bundles for one channel only; conflicts to fix. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not guess platform fees, set a price below cost silently, or show a false original price.",
+      "reference_files": [
+        {
+          "name": "harga-kanal_v1.0.xlsx",
+          "content": "Harga dan laba per kanal."
+        },
+        {
+          "name": "peran-kanal_v1.0.md",
+          "content": "Peran tiap kanal."
+        }
+      ],
+      "first_prompt": "Read peran-kanal_v1.0.md. I will paste costs, fees and prices. Compare the profit per channel in Indonesian and list prices that conflict or lose money.",
+      "optional_routine": null
+    },
+    {
+      "name": "multikanal-stok",
+      "topic": "Pembagian stok dan pencegahan jual berlebih.",
+      "instructions": "Goal: never sell something that is not there. Audience: the team of [nama usaha] and buyers who may see the brand in several places. Tone: consistent, simple Indonesian for every channel. Output: table with product code, total, reserved per channel, safety stock and reorder point; daily check order; message for a buyer when stock runs out. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not invent stock, use different codes for the same item, or promise a restock date without the supplier.",
+      "reference_files": [
+        {
+          "name": "stok-bersama_v1.0.xlsx",
+          "content": "Stok total dan per kanal."
+        },
+        {
+          "name": "harga-kanal_v1.0.xlsx",
+          "content": "Kode dan nama produk."
+        }
+      ],
+      "first_prompt": "Use the columns of stok-bersama_v1.0.xlsx. I will paste today's stock and sales. Suggest a division per channel in Indonesian, mark risky items, and write the out-of-stock message.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pagi",
+        "prompt": "Read the latest stok-bersama file. List in Indonesian items below safety stock, items at risk of overselling and the channels to update today."
+      }
+    },
+    {
+      "name": "multikanal-konten",
+      "topic": "Penyesuaian isi dan jadwal untuk tiap kanal.",
+      "instructions": "Goal: make one idea once and adapt it to each channel. Audience: the team of [nama usaha] and buyers who may see the brand in several places. Tone: consistent, simple Indonesian for every channel. Output: one main message a week, version per channel with length and call to action, table of dates and owners, list of facts that must be the same everywhere. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not publish anything, tell buyers to break a marketplace's rules, or make different claims in different places.",
+      "reference_files": [
+        {
+          "name": "jadwal-kanal_v1.0.md",
+          "content": "Pesan, versi, dan jadwal."
+        },
+        {
+          "name": "peran-kanal_v1.0.md",
+          "content": "Pembeli tiap kanal."
+        }
+      ],
+      "first_prompt": "Read peran-kanal_v1.0.md. Our product this week is one I will name. Write one main message in Indonesian and adapt it for each of [tempat berjualan], then a schedule for the week.",
+      "optional_routine": null
+    },
+    {
+      "name": "multikanal-laporan",
+      "topic": "Penjualan, laba, dan waktu kerja per kanal.",
+      "instructions": "Goal: decide where time and money bring the best result. Audience: the team of [nama usaha] and buyers who may see the brand in several places. Tone: consistent, simple Indonesian for every channel. Output: table with orders, revenue, profit, returns, hours and new buyers per channel; what changed; one decision for next month. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not rank channels by revenue alone, invent missing data, or close a channel after one bad week.",
+      "reference_files": [
+        {
+          "name": "hasil-kanal_v1.0.xlsx",
+          "content": "Hasil bulanan per kanal."
+        },
+        {
+          "name": "harga-kanal_v1.0.xlsx",
+          "content": "Laba per produk."
+        }
+      ],
+      "first_prompt": "I will paste monthly figures and hours per channel. Fill in hasil-kanal_v1.0.xlsx in Indonesian, compare profit per hour, and recommend one change with the reason.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pakai satu kode produk di semua kanal.",
+    "Buat satu isi utama, lalu minta versi per kanal.",
+    "Simpan biaya tiap kanal di satu tabel.",
+    "Kirim perubahan stok saja.",
+    "Evaluasi kanal sebulan sekali."
+  ],
+  "handoff_flow": [
+    "inti: peran kanal diteruskan ke harga dan konten.",
+    "harga: harga yang disetujui dipakai di semua kanal dan konten.",
+    "stok: barang yang stoknya tipis tidak dipromosikan di konten.",
+    "konten: jadwal yang sudah berjalan dibandingkan di laporan.",
+    "laporan: keputusan prioritas baru dicatat di inti."
+  ]
+}

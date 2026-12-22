@@ -1,0 +1,110 @@
+{
+  "group_name": "Subscription: [business name] - [subscription content]",
+  "group_purpose": "Design and run a subscription for [subscription content] by [business name] that is valuable to customers and easy to cancel.",
+  "target_user": "Business owners, sellers of regular goods or paid community managers",
+  "channels": [
+    {
+      "name": "subscription-core",
+      "topic": "Reasons to subscribe, promise and cancellation rules.",
+      "instructions": "Goal: check whether [subscription content] really suits a subscription. Audience: subscribers who decide again every [delivery or payment cycle] whether it is worth it. Tone: friendly, transparent English. Output: one-page model with customer, repeated need, promise per [delivery or payment cycle], reason to stay, simple rules for pausing and cancelling, risks, smallest test and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide automatic renewal, make cancelling difficult, or state consumer law from memory.",
+      "reference_files": [
+        {
+          "name": "subscription-model_v1.0.md",
+          "content": "Promise, rules and risks."
+        },
+        {
+          "name": "subscription-report_v1.0.md",
+          "content": "First test results."
+        }
+      ],
+      "first_prompt": "[business name] is thinking about a subscription for [subscription content] every [delivery or payment cycle]. Ask me up to seven questions, then write subscription-model_v1.0.md in English with one reason against the idea.",
+      "optional_routine": null
+    },
+    {
+      "name": "subscription-plans",
+      "topic": "Plan content, price and profit calculation.",
+      "instructions": "Goal: offer few plans that are easy to choose and pay for themselves. Audience: subscribers who decide again every [delivery or payment cycle] whether it is worth it. Tone: friendly, transparent English. Output: at most three plans with content, cost, fees entered by me, price, profit per cycle, number of subscribers needed and effect of cancellations; clear comparison text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess payment fees, promise contents that are not certain, or use a false original price.",
+      "reference_files": [
+        {
+          "name": "subscription-plans_v1.0.xlsx",
+          "content": "Plans, costs and profit."
+        },
+        {
+          "name": "subscription-model_v1.0.md",
+          "content": "Promise to customers."
+        }
+      ],
+      "first_prompt": "Read subscription-model_v1.0.md. I will give costs. Design two plans in English, show the profit per subscriber and how many we need, and explain which one to start with.",
+      "optional_routine": null
+    },
+    {
+      "name": "subscription-calendar",
+      "topic": "Content, stock and work per cycle.",
+      "instructions": "Goal: deliver on time without a rush every cycle. Audience: subscribers who decide again every [delivery or payment cycle] whether it is worth it. Tone: friendly, transparent English. Output: calendar for three cycles with theme, content, order date, packing, sending or publishing, message and owner; backup if an item is late. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan content that is not ordered, forget holidays, or promise surprise items without checking allergies or limits.",
+      "reference_files": [
+        {
+          "name": "subscription-calendar_v1.0.xlsx",
+          "content": "Content and dates."
+        },
+        {
+          "name": "subscription-plans_v1.0.xlsx",
+          "content": "Cost limit per plan."
+        }
+      ],
+      "first_prompt": "Read subscription-plans_v1.0.xlsx. Plan the next three cycles in English with contents, dates, owners and a backup item, within the cost limit.",
+      "optional_routine": null
+    },
+    {
+      "name": "subscription-subscribers",
+      "topic": "Welcome, payment, pause and cancellation.",
+      "instructions": "Goal: treat people well when they join, when payment fails and when they leave. Audience: subscribers who decide again every [delivery or payment cycle] whether it is worth it. Tone: friendly, transparent English. Output: messages for welcome, before renewal, failed payment, pause and cancellation; table with code, plan, start, status and reason for leaving; three short exit questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store card data, argue with people who cancel, or send messages yourself.",
+      "reference_files": [
+        {
+          "name": "subscriber-status_v1.0.xlsx",
+          "content": "Codes, plans and status."
+        },
+        {
+          "name": "subscription-model_v1.0.md",
+          "content": "Pause and cancellation rules."
+        }
+      ],
+      "first_prompt": "Read subscription-model_v1.0.md. Write the five messages in English, with the renewal date and the way to cancel clearly visible, and three questions for people who leave.",
+      "optional_routine": null
+    },
+    {
+      "name": "subscription-report",
+      "topic": "New subscribers, cancellations and value.",
+      "instructions": "Goal: understand growth and stop the most common reason for leaving. Audience: subscribers who decide again every [delivery or payment cycle] whether it is worth it. Tone: friendly, transparent English. Output: table with start, new, stopped and end number, cancellation rate with formula, income, cost, profit; reasons for leaving; one improvement. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not hide cancellations, predict growth as certain, or judge from one cycle.",
+      "reference_files": [
+        {
+          "name": "subscription-report_v1.0.md",
+          "content": "Figures and improvements."
+        },
+        {
+          "name": "subscriber-status_v1.0.xlsx",
+          "content": "Status data."
+        }
+      ],
+      "first_prompt": "Read subscriber-status_v1.0.xlsx. Calculate growth and cancellation rate in English with formulas, group the reasons for leaving, and suggest one improvement for the next cycle.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest subscriber-status and subscription-calendar files. Write in English new, active and stopped subscribers, the main reason for leaving and tasks at risk for the next cycle."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Test with twenty subscribers first.",
+    "Start with only two plans.",
+    "Plan three cycles at once.",
+    "Use the same five standard messages.",
+    "Send totals and reasons for leaving, not personal data."
+  ],
+  "handoff_flow": [
+    "core: promise and rules go to plans.",
+    "plans: the chosen plan sets the limits in calendar.",
+    "calendar: the confirmed calendar is used in subscribers.",
+    "subscribers: subscriber status is attached to report.",
+    "report: the main improvement is recorded in core."
+  ]
+}

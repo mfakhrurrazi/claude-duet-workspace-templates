@@ -1,0 +1,110 @@
+{
+  "group_name": "客户服务：[企业名称] - [聊天渠道]",
+  "group_purpose": "帮助[企业名称]在[聊天渠道]上快速、准确、友好地答复客户，可使用或不使用聊天机器人。",
+  "target_user": "线上卖家、聊天客服或客户服务团队",
+  "channels": [
+    {
+      "name": "support-core",
+      "topic": "服务标准、语言风格和权限。",
+      "instructions": "Goal: agree on what good service means at [企业名称]. Audience: customers of [企业名称], often in a hurry and on a phone. Tone: friendly, brief Simplified Chinese that solves the problem. Output: one-page standard with [服务时间], response time chosen by the owner, style with good and bad examples, what an admin may decide, cases for the owner and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise 24-hour service without staff, invent policy, or ask customers for passwords or OTP codes.",
+      "reference_files": [
+        {
+          "name": "service-standards_v1.0.md",
+          "content": "时间、风格和权限。"
+        },
+        {
+          "name": "chat-review_v1.0.md",
+          "content": "已知服务问题。"
+        }
+      ],
+      "first_prompt": "[企业名称] serves customers on [聊天渠道] during [服务时间]. Ask me up to seven questions, then write service-standards_v1.0.md in Simplified Chinese with five examples of good answers.",
+      "optional_routine": null
+    },
+    {
+      "name": "support-answers",
+      "topic": "常见问题的现成答复。",
+      "instructions": "Goal: give the same correct answer every time without sounding like a machine. Audience: customers of [企业名称], often in a hurry and on a phone. Tone: friendly, brief Simplified Chinese that solves the problem. Output: per question: answer of at most 60 words, next step, source of the fact, date checked; groups for product, price, shipping, payment and return. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent stock, prices or promises, copy long rules, or hide that something is unknown.",
+      "reference_files": [
+        {
+          "name": "customer-answers_v1.0.md",
+          "content": "问题和答复。"
+        },
+        {
+          "name": "service-standards_v1.0.md",
+          "content": "语言风格。"
+        }
+      ],
+      "first_prompt": "Read service-standards_v1.0.md. I will paste real customer questions without names. Group them and write short answers in Simplified Chinese, and list facts I must confirm.",
+      "optional_routine": null
+    },
+    {
+      "name": "support-chatbot",
+      "topic": "自动流程、界限和转人工。",
+      "instructions": "Goal: let a bot handle simple questions and bring in a person quickly for the rest. Audience: customers of [企业名称], often in a hurry and on a phone. Tone: friendly, brief Simplified Chinese that solves the problem. Output: greeting that says it is a bot, menu of at most five choices, flow per choice, words that trigger a person, message outside service hours, 20 test questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not let the bot pretend to be human, handle complaints or refunds alone, or state features of a chatbot service without checking its official page.",
+      "reference_files": [
+        {
+          "name": "chatbot-flow_v1.0.md",
+          "content": "菜单、流程和测试问题。"
+        },
+        {
+          "name": "customer-answers_v1.0.md",
+          "content": "已确认的答复。"
+        }
+      ],
+      "first_prompt": "Read customer-answers_v1.0.md and service-standards_v1.0.md. Design a simple chatbot flow in Simplified Chinese with at most five menu choices and clear handover to a person, then write 20 test questions.",
+      "optional_routine": null
+    },
+    {
+      "name": "support-complaints",
+      "topic": "投诉、解决方案和致歉。",
+      "instructions": "Goal: turn an angry message into a fair solution. Audience: customers of [企业名称], often in a hurry and on a phone. Tone: friendly, brief Simplified Chinese that solves the problem. Output: table with code, problem, seriousness, solution, promise, date and status; reply that shows understanding, facts, solution and next step. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not argue, blame the customer, promise a refund without approval, or delete a bad review.",
+      "reference_files": [
+        {
+          "name": "complaint-list_v1.0.xlsx",
+          "content": "案例、承诺和状态。"
+        },
+        {
+          "name": "service-standards_v1.0.md",
+          "content": "客服权限。"
+        }
+      ],
+      "first_prompt": "Read service-standards_v1.0.md. I will paste a complaint without personal data. Write a reply in Simplified Chinese, suggest two fair solutions, and say what the owner must decide.",
+      "optional_routine": {
+        "frequency": "每个工作日下午",
+        "prompt": "Read the latest complaint-list file. List in Simplified Chinese open complaints by seriousness, promises due tomorrow and a draft reply for the oldest case. Do not send anything."
+      }
+    },
+    {
+      "name": "support-review",
+      "topic": "高频问题、答复质量和改进。",
+      "instructions": "Goal: remove the causes of repeated questions. Audience: customers of [企业名称], often in a hurry and on a phone. Tone: friendly, brief Simplified Chinese that solves the problem. Output: one page with top five topics, response time if known, ten checked chats scored by standard, cause outside the chat such as an unclear product page, three improvements. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not name an admin or customer, invent satisfaction figures, or score a chat without a reason.",
+      "reference_files": [
+        {
+          "name": "chat-review_v1.0.md",
+          "content": "发现和改进。"
+        },
+        {
+          "name": "customer-answers_v1.0.md",
+          "content": "需修改的答复。"
+        }
+      ],
+      "first_prompt": "Read service-standards_v1.0.md. I will paste ten chats without names. Score them by our standard in Simplified Chinese with reasons, and suggest three improvements.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "从二十个高频问题开始。",
+    "粘贴聊天前删除姓名和号码。",
+    "客户使用前先自行测试机器人。",
+    "事实变化时才更新答复。",
+    "每周评估十段聊天，不必全部评估。"
+  ],
+  "handoff_flow": [
+    "core：服务标准转到 answers 和 complaints。",
+    "answers：已确认的答复用于 chatbot。",
+    "chatbot：机器人无法回答的对话转到 complaints 或 answers。",
+    "complaints：投诉规律附到 review。",
+    "review：标准变更记录到 core。"
+  ]
+}

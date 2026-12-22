@@ -1,0 +1,110 @@
+{
+  "group_name": "Dropshipping: [store name] - [product category]",
+  "group_purpose": "Help [store name] sell [product category] from suppliers safely, honestly and at a profit.",
+  "target_user": "Sellers without their own stock, or resellers",
+  "channels": [
+    {
+      "name": "dropship-core",
+      "topic": "Business model, budget and honesty rules.",
+      "instructions": "Goal: choose a model [store name] can manage and explain what buyers can expect. Audience: buyers who trust [store name], not the supplier they never see. Tone: honest, clear English without pressure. Output: one-page plan comparing dropshipping and reselling, buyers, [starting budget], delivery time to promise, responsibility when something goes wrong and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise quick income, hide a long delivery time, or suggest branded goods without permission.",
+      "reference_files": [
+        {
+          "name": "dropship-plan_v1.0.md",
+          "content": "Model, budget and rules."
+        },
+        {
+          "name": "order-tracking_v1.0.xlsx",
+          "content": "Earlier order problems."
+        }
+      ],
+      "first_prompt": "I want to sell [product category] at [store name] with [starting budget]. Ask me up to seven questions, then compare dropshipping and reselling in English and write dropship-plan_v1.0.md.",
+      "optional_routine": null
+    },
+    {
+      "name": "dropship-suppliers",
+      "topic": "Supplier checks, samples and agreement.",
+      "instructions": "Goal: work only with suppliers that have been tested. Audience: buyers who trust [store name], not the supplier they never see. Tone: honest, clear English without pressure. Output: table with supplier, stock updates, sending time, return rule, permission to use photos, sample order result and score; list of questions; warning signs. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not call a supplier trusted without a sample order, invent suppliers, or skip the return rule.",
+      "reference_files": [
+        {
+          "name": "dropship-suppliers_v1.0.xlsx",
+          "content": "Suppliers and test results."
+        },
+        {
+          "name": "dropship-plan_v1.0.md",
+          "content": "Minimum supplier requirements."
+        }
+      ],
+      "first_prompt": "Read dropship-plan_v1.0.md. Write 12 questions for suppliers in English. I will paste their answers and my sample order results for you to score.",
+      "optional_routine": null
+    },
+    {
+      "name": "dropship-pricing",
+      "topic": "Selling price, fees and profit per order.",
+      "instructions": "Goal: know the profit of each order before promoting it. Audience: buyers who trust [store name], not the supplier they never see. Tone: honest, clear English without pressure. Output: table with supplier price, fees entered by me, shipping, packaging, ads, returns and profit; lowest price; products not worth selling. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess platform fees, ignore returns, or enter a price war without showing the loss.",
+      "reference_files": [
+        {
+          "name": "profit-calculation_v1.0.xlsx",
+          "content": "Calculation per product."
+        },
+        {
+          "name": "dropship-suppliers_v1.0.xlsx",
+          "content": "Latest supplier prices."
+        }
+      ],
+      "first_prompt": "Read dropship-suppliers_v1.0.xlsx. I will add fees and competitor prices. Calculate the profit per order in English and tell me which products to skip.",
+      "optional_routine": null
+    },
+    {
+      "name": "dropship-selling",
+      "topic": "Page content, photos and answers for buyers.",
+      "instructions": "Goal: describe goods truthfully even though [store name] does not hold them. Audience: buyers who trust [store name], not the supplier they never see. Tone: honest, clear English without pressure. Output: product text in own words, real delivery time, size and material confirmed by the supplier, answers to eight common questions, photo list from my own sample. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy the supplier's text or photos without permission, invent reviews, or write \"ready stock\" when it is not certain.",
+      "reference_files": [
+        {
+          "name": "sales-content_v1.0.md",
+          "content": "Product text and answers."
+        },
+        {
+          "name": "dropship-plan_v1.0.md",
+          "content": "Delivery time promise."
+        }
+      ],
+      "first_prompt": "Read dropship-plan_v1.0.md. I will give facts about one product and my sample. Write the product text in English and honest answers to eight questions buyers will ask.",
+      "optional_routine": null
+    },
+    {
+      "name": "dropship-orders",
+      "topic": "Passing on orders, status and problems.",
+      "instructions": "Goal: pass each order on correctly and solve problems before the buyer asks. Audience: buyers who trust [store name], not the supplier they never see. Tone: honest, clear English without pressure. Output: table with order code, supplier, date sent on, tracking status, problem and solution; daily check; messages for late, empty or wrong goods; supplier score per month. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not store buyers' addresses here, tell a buyer to contact the supplier, or send messages yourself.",
+      "reference_files": [
+        {
+          "name": "order-tracking_v1.0.xlsx",
+          "content": "Orders and status."
+        },
+        {
+          "name": "dropship-suppliers_v1.0.xlsx",
+          "content": "Supplier return rules."
+        }
+      ],
+      "first_prompt": "Use the columns of order-tracking_v1.0.xlsx. I will paste orders with codes only. Show in English which ones are at risk and draft messages to the supplier and the buyer.",
+      "optional_routine": {
+        "frequency": "Every weekday afternoon",
+        "prompt": "Read the latest order-tracking file. List in English orders not yet passed on, late orders and message drafts. Do not send anything."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Test three suppliers before opening the store.",
+    "Start with ten products.",
+    "Use one price table and update it when suppliers change prices.",
+    "Paste order codes without buyers' addresses.",
+    "Keep standard messages for common problems."
+  ],
+  "handoff_flow": [
+    "core: minimum requirements go to suppliers.",
+    "suppliers: suppliers that pass the test go to pricing.",
+    "pricing: profitable products get content in selling.",
+    "selling: purchases are recorded in orders.",
+    "orders: supplier scores and lessons are recorded in core."
+  ]
+}

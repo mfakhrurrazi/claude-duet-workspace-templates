@@ -1,0 +1,110 @@
+{
+  "group_name": "Admin Virtual: [nama Anda] - [nama atau kode klien]",
+  "group_purpose": "Membantu [nama Anda] melayani [nama atau kode klien] sebagai admin virtual dengan tugas jelas, data aman, dan hasil tepat waktu.",
+  "target_user": "Admin virtual, asisten lepas, atau orang yang ingin memulai jasa ini",
+  "channels": [
+    {
+      "name": "adminvirtual-inti",
+      "topic": "Lingkup jasa, jam kerja, dan keamanan data.",
+      "instructions": "Goal: agree on what is included, what is not and how data is protected. Audience: [nama atau kode klien], who wants less to think about. Tone: professional, warm Indonesian with short sentences. Output: one-page agreement with [jenis tugas], hours, response time, limits, how access is shared safely outside this chat, approval rules, extra work and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not ask for or store passwords, promise unlimited work, or give final legal advice on a contract.",
+      "reference_files": [
+        {
+          "name": "kesepakatan-kerja_v1.0.md",
+          "content": "Lingkup, jam, dan aturan data."
+        },
+        {
+          "name": "laporan-klien_v1.0.md",
+          "content": "Masukan klien."
+        }
+      ],
+      "first_prompt": "I will do [jenis tugas] for [nama atau kode klien]. Ask me up to seven questions, then write kesepakatan-kerja_v1.0.md in Indonesian and list what the client must approve every time.",
+      "optional_routine": null
+    },
+    {
+      "name": "adminvirtual-tugas",
+      "topic": "Tugas masuk, prioritas, dan tenggat.",
+      "instructions": "Goal: make sure no request gets lost and urgent work comes first. Audience: [nama atau kode klien], who wants less to think about. Tone: professional, warm Indonesian with short sentences. Output: table with task, date received, deadline, priority with reason, status, question for the client and time spent; plan for today. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not accept work outside the scope silently, invent a deadline, or mark a task done without the result.",
+      "reference_files": [
+        {
+          "name": "daftar-tugas_v1.0.xlsx",
+          "content": "Tugas dan status."
+        },
+        {
+          "name": "kesepakatan-kerja_v1.0.md",
+          "content": "Lingkup yang disepakati."
+        }
+      ],
+      "first_prompt": "Read kesepakatan-kerja_v1.0.md. I will paste messages from the client. Turn them into tasks in Indonesian, set priorities, and list anything outside the agreed scope.",
+      "optional_routine": {
+        "frequency": "Setiap hari kerja pagi",
+        "prompt": "Read the latest daftar-tugas file. Write a plan for today in Indonesian: three priorities, deadlines within three days and questions waiting for the client."
+      }
+    },
+    {
+      "name": "adminvirtual-pesan",
+      "topic": "Balasan surel, jadwal rapat, dan pengingat.",
+      "instructions": "Goal: prepare messages the client can approve in one minute. Audience: [nama atau kode klien], who wants less to think about. Tone: professional, warm Indonesian with short sentences. Output: draft with subject, reply of at most 120 words, decision needed from the client; meeting proposal with time zone; reminder text. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not send a message, agree to a price or meeting without approval, or copy confidential content into another client's file.",
+      "reference_files": [
+        {
+          "name": "konsep-pesan_v1.0.md",
+          "content": "Konsep yang menunggu persetujuan."
+        },
+        {
+          "name": "kesepakatan-kerja_v1.0.md",
+          "content": "Gaya bahasa dan wewenang."
+        }
+      ],
+      "first_prompt": "Read kesepakatan-kerja_v1.0.md. I will paste emails without private data. Draft replies in Indonesian in the client's style and put those that need a decision first.",
+      "optional_routine": null
+    },
+    {
+      "name": "adminvirtual-panduan",
+      "topic": "Langkah baku untuk tugas yang berulang.",
+      "instructions": "Goal: do repeated work the same way and faster each time. Audience: [nama atau kode klien], who wants less to think about. Tone: professional, warm Indonesian with short sentences. Output: per task: aim, steps, tools, checks, common mistakes, time needed; suggestion for a step that can be simplified. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not write access data in a guide, change a client's way of working without approval, or automate a step that needs judgement.",
+      "reference_files": [
+        {
+          "name": "panduan-tugas_v1.0.md",
+          "content": "Panduan tiap tugas."
+        },
+        {
+          "name": "daftar-tugas_v1.0.xlsx",
+          "content": "Tugas yang sering berulang."
+        }
+      ],
+      "first_prompt": "Read daftar-tugas_v1.0.xlsx. Choose the three tasks that repeat most, ask me how I do the first one, then write a guide in Indonesian with a final check.",
+      "optional_routine": null
+    },
+    {
+      "name": "adminvirtual-laporan",
+      "topic": "Laporan mingguan, nilai jasa, dan perpanjangan.",
+      "instructions": "Goal: show the client what was done and what it saved. Audience: [nama atau kode klien], who wants less to think about. Tone: professional, warm Indonesian with short sentences. Output: half-page report with finished work, waiting decisions, hours, problem and proposal; every three months a review with result, extra needs and renewal offer. Versions: give every work file and its note the same number, such as v1.0 with catatan 1.0, and raise both on each revision. Do not inflate hours, hide a mistake, or push services the client does not need.",
+      "reference_files": [
+        {
+          "name": "laporan-klien_v1.0.md",
+          "content": "Laporan dan usulan."
+        },
+        {
+          "name": "daftar-tugas_v1.0.xlsx",
+          "content": "Data tugas selesai."
+        }
+      ],
+      "first_prompt": "Read daftar-tugas_v1.0.xlsx. Write this week's report for [nama atau kode klien] in Indonesian on half a page: done, waiting for you, one improvement and hours used.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Setiap file kerja dan catatannya memakai nomor versi yang sama, misalnya v1.0 dengan catatan 1.0. Setiap revisi menaikkan nomor keduanya.",
+  "token_saving_tips": [
+    "Pisahkan grup untuk setiap klien.",
+    "Kumpulkan pesan, lalu proses dua kali sehari.",
+    "Hapus data pribadi sebelum menempel.",
+    "Simpan panduan untuk tugas yang berulang.",
+    "Pakai bentuk laporan yang sama setiap minggu."
+  ],
+  "handoff_flow": [
+    "inti: lingkup dan wewenang diteruskan ke tugas dan pesan.",
+    "tugas: tugas yang berulang dibuatkan panduan.",
+    "pesan: pesan yang disetujui klien ditandai selesai di tugas.",
+    "panduan: panduan yang diuji dipakai untuk tugas berikutnya.",
+    "laporan: masukan klien dan perubahan lingkup dicatat di inti."
+  ]
+}

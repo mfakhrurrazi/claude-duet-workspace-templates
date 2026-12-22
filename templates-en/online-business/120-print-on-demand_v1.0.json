@@ -1,0 +1,110 @@
+{
+  "group_name": "Merchandise: [brand name] - [theme]",
+  "group_purpose": "Create and sell [brand name] merchandise with the theme [theme] without holding much stock.",
+  "target_user": "Designers, creators, communities or new sellers",
+  "channels": [
+    {
+      "name": "merch-core",
+      "topic": "Buyers, style, items and rights to artwork.",
+      "instructions": "Goal: choose a clear direction and stay away from other people's rights. Audience: fans of [theme] who want something that feels personal. Tone: lively, original English. Output: one-page direction with buyers, reason to buy, style words, [types of items], price range, rules on rights and permission, first collection of at most five designs and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not suggest logos, characters, lyrics or celebrities without a licence, promise sales, or choose too many items.",
+      "reference_files": [
+        {
+          "name": "merchandise-direction_v1.0.md",
+          "content": "Buyers, style and rights rules."
+        },
+        {
+          "name": "design-results_v1.0.xlsx",
+          "content": "Designs that sold before."
+        }
+      ],
+      "first_prompt": "[brand name] wants merchandise about [theme] on [types of items]. Ask me up to seven questions, then write merchandise-direction_v1.0.md in English with rules on rights.",
+      "optional_routine": null
+    },
+    {
+      "name": "merch-design",
+      "topic": "Ideas, phrases and visual briefs.",
+      "instructions": "Goal: develop original ideas that work in print. Audience: fans of [theme] who want something that feels personal. Tone: lively, original English. Output: ten ideas with phrase, picture brief, place on the item, colours, buyer and check for similar work; three best with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy an existing design, use insults or stereotypes, or say that a phrase is free to use without a check.",
+      "reference_files": [
+        {
+          "name": "design-list_v1.0.xlsx",
+          "content": "Ideas, status and rights check."
+        },
+        {
+          "name": "merchandise-direction_v1.0.md",
+          "content": "Style and limits."
+        }
+      ],
+      "first_prompt": "Read merchandise-direction_v1.0.md. Give me ten original ideas in English for [types of items], with a phrase and a picture brief for each, and mark the ones that need a rights check.",
+      "optional_routine": null
+    },
+    {
+      "name": "merch-printing",
+      "topic": "Print providers, samples and file requirements.",
+      "instructions": "Goal: choose a provider by sample quality and total cost. Audience: fans of [theme] who want something that feels personal. Tone: lively, original English. Output: table with provider, item, material, print method, cost, time, file rules copied from the official page, sample result and return rule; sample checklist for washing and colour. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state provider prices or file rules from memory, skip the sample, or upload files for me.",
+      "reference_files": [
+        {
+          "name": "print-options_v1.0.xlsx",
+          "content": "Providers, costs and samples."
+        },
+        {
+          "name": "design-list_v1.0.xlsx",
+          "content": "Designs to print."
+        }
+      ],
+      "first_prompt": "Read design-list_v1.0.xlsx. I will paste details of two print providers. Compare them in English, list questions, and make a checklist for judging the sample.",
+      "optional_routine": null
+    },
+    {
+      "name": "merch-selling",
+      "topic": "Prices, product pages and collection launch.",
+      "instructions": "Goal: sell a small collection with a clear story. Audience: fans of [theme] who want something that feels personal. Tone: lively, original English. Output: price calculation with print cost, fees, shipping and profit; product text with material and size; launch plan of seven days; pre-order terms with honest dates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent limited stock, show a mock-up as a real photo, or promise a date the provider has not confirmed.",
+      "reference_files": [
+        {
+          "name": "catalogue-content_v1.0.md",
+          "content": "Text and schedule."
+        },
+        {
+          "name": "print-options_v1.0.xlsx",
+          "content": "Print cost and time."
+        }
+      ],
+      "first_prompt": "Read print-options_v1.0.xlsx and merchandise-direction_v1.0.md. Calculate the price of [types of items] in English, write the product text for the first design, and plan a seven-day launch.",
+      "optional_routine": null
+    },
+    {
+      "name": "merch-results",
+      "topic": "Sales per design and next collection.",
+      "instructions": "Goal: learn which ideas deserve a second version. Audience: fans of [theme] who want something that feels personal. Tone: lively, original English. Output: table with design, views, orders, profit, returns and comments; pattern of what sells; decision to repeat, change or stop; three ideas for next time. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not judge a design after a few days, invent data, or keep selling a design with a rights complaint.",
+      "reference_files": [
+        {
+          "name": "design-results_v1.0.xlsx",
+          "content": "Data per design."
+        },
+        {
+          "name": "catalogue-content_v1.0.md",
+          "content": "Prices and collection."
+        }
+      ],
+      "first_prompt": "I will paste sales per design. Fill in design-results_v1.0.xlsx in English, explain which ideas work and why, and suggest three designs for the next collection.",
+      "optional_routine": {
+        "frequency": "At the start of each month",
+        "prompt": "Read the latest design-results file. Write a short summary in English: best and weakest design, profit per item and one idea to test this month."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Start with five designs and two types of items.",
+    "Choose ideas as text before making the artwork.",
+    "Use one checklist for all print samples.",
+    "Keep the price calculation for the next collection.",
+    "Ask for variations of designs that already sell."
+  ],
+  "handoff_flow": [
+    "core: style and rights rules go to design.",
+    "design: designs that pass the rights check go to printing.",
+    "printing: approved samples go to selling.",
+    "selling: sales data is attached to results.",
+    "results: patterns that sell update the direction in core."
+  ]
+}

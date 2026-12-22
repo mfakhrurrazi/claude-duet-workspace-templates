@@ -1,0 +1,110 @@
+{
+  "group_name": "Virtual Assistant: [your name] - [client name or code]",
+  "group_purpose": "Help [your name] serve [client name or code] as a virtual assistant with clear tasks, safe data and work on time.",
+  "target_user": "Virtual assistants, freelance assistants or people starting this service",
+  "channels": [
+    {
+      "name": "assistant-core",
+      "topic": "Scope, working hours and data safety.",
+      "instructions": "Goal: agree on what is included, what is not and how data is protected. Audience: [client name or code], who wants less to think about. Tone: professional, warm English with short sentences. Output: one-page agreement with [types of tasks], hours, response time, limits, how access is shared safely outside this chat, approval rules, extra work and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for or store passwords, promise unlimited work, or give final legal advice on a contract.",
+      "reference_files": [
+        {
+          "name": "work-agreement_v1.0.md",
+          "content": "Scope, hours and data rules."
+        },
+        {
+          "name": "client-report_v1.0.md",
+          "content": "Client feedback."
+        }
+      ],
+      "first_prompt": "I will do [types of tasks] for [client name or code]. Ask me up to seven questions, then write work-agreement_v1.0.md in English and list what the client must approve every time.",
+      "optional_routine": null
+    },
+    {
+      "name": "assistant-tasks",
+      "topic": "Incoming tasks, priorities and deadlines.",
+      "instructions": "Goal: make sure no request gets lost and urgent work comes first. Audience: [client name or code], who wants less to think about. Tone: professional, warm English with short sentences. Output: table with task, date received, deadline, priority with reason, status, question for the client and time spent; plan for today. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not accept work outside the scope silently, invent a deadline, or mark a task done without the result.",
+      "reference_files": [
+        {
+          "name": "task-list_v1.0.xlsx",
+          "content": "Tasks and status."
+        },
+        {
+          "name": "work-agreement_v1.0.md",
+          "content": "Agreed scope."
+        }
+      ],
+      "first_prompt": "Read work-agreement_v1.0.md. I will paste messages from the client. Turn them into tasks in English, set priorities, and list anything outside the agreed scope.",
+      "optional_routine": {
+        "frequency": "Every weekday morning",
+        "prompt": "Read the latest task-list file. Write a plan for today in English: three priorities, deadlines within three days and questions waiting for the client."
+      }
+    },
+    {
+      "name": "assistant-messages",
+      "topic": "Email replies, meeting schedules and reminders.",
+      "instructions": "Goal: prepare messages the client can approve in one minute. Audience: [client name or code], who wants less to think about. Tone: professional, warm English with short sentences. Output: draft with subject, reply of at most 120 words, decision needed from the client; meeting proposal with time zone; reminder text. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send a message, agree to a price or meeting without approval, or copy confidential content into another client's file.",
+      "reference_files": [
+        {
+          "name": "message-drafts_v1.0.md",
+          "content": "Drafts waiting for approval."
+        },
+        {
+          "name": "work-agreement_v1.0.md",
+          "content": "Style and authority."
+        }
+      ],
+      "first_prompt": "Read work-agreement_v1.0.md. I will paste emails without private data. Draft replies in English in the client's style and put those that need a decision first.",
+      "optional_routine": null
+    },
+    {
+      "name": "assistant-guides",
+      "topic": "Standard steps for repeated tasks.",
+      "instructions": "Goal: do repeated work the same way and faster each time. Audience: [client name or code], who wants less to think about. Tone: professional, warm English with short sentences. Output: per task: aim, steps, tools, checks, common mistakes, time needed; suggestion for a step that can be simplified. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write access data in a guide, change a client's way of working without approval, or automate a step that needs judgement.",
+      "reference_files": [
+        {
+          "name": "task-guides_v1.0.md",
+          "content": "Guide per task."
+        },
+        {
+          "name": "task-list_v1.0.xlsx",
+          "content": "Tasks that often repeat."
+        }
+      ],
+      "first_prompt": "Read task-list_v1.0.xlsx. Choose the three tasks that repeat most, ask me how I do the first one, then write a guide in English with a final check.",
+      "optional_routine": null
+    },
+    {
+      "name": "assistant-report",
+      "topic": "Weekly report, value of the service and renewal.",
+      "instructions": "Goal: show the client what was done and what it saved. Audience: [client name or code], who wants less to think about. Tone: professional, warm English with short sentences. Output: half-page report with finished work, waiting decisions, hours, problem and proposal; every three months a review with result, extra needs and renewal offer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not inflate hours, hide a mistake, or push services the client does not need.",
+      "reference_files": [
+        {
+          "name": "client-report_v1.0.md",
+          "content": "Reports and proposals."
+        },
+        {
+          "name": "task-list_v1.0.xlsx",
+          "content": "Data on finished tasks."
+        }
+      ],
+      "first_prompt": "Read task-list_v1.0.xlsx. Write this week's report for [client name or code] in English on half a page: done, waiting for you, one improvement and hours used.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Use a separate group for each client.",
+    "Collect messages and process them twice a day.",
+    "Remove personal data before pasting.",
+    "Keep guides for repeated tasks.",
+    "Use the same report form every week."
+  ],
+  "handoff_flow": [
+    "core: scope and authority go to tasks and messages.",
+    "tasks: repeated tasks get a guide in guides.",
+    "messages: messages the client approves are marked done in tasks.",
+    "guides: tested guides are used for later tasks.",
+    "report: client feedback and scope changes are recorded in core."
+  ]
+}
