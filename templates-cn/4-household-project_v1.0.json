@@ -1,0 +1,110 @@
+{
+  "group_name": "家庭：[家庭项目名称]",
+  "group_purpose": "统筹[家庭项目名称]的决策、预算、工人、采购和日程。",
+  "target_user": "正在装修或搬家的家庭",
+  "channels": [
+    {
+      "name": "home-core",
+      "topic": "[家庭项目名称]的目标、重要日期和家庭决策。",
+      "instructions": "Goal: keep the goal, key dates and family decisions for [家庭项目名称] in one place that the other channels follow. Audience: family members. Tone: everyday Simplified Chinese, short and clear. Output: one-page summary with goal, limits and dates, plus a decision list with date and reason. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide for the family, guess sizes, dates or costs, pay for anything, or share the home address outside this group.",
+      "reference_files": [
+        {
+          "name": "project-summary_v1.0.md",
+          "content": "目标、限制和重要日期。"
+        },
+        {
+          "name": "decisions_v1.0.md",
+          "content": "家庭决策及其日期和理由。"
+        }
+      ],
+      "first_prompt": "We are planning [家庭项目名称] and want to finish by [目标日期]. Ask us up to six simple questions, then write project-summary_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "home-budget",
+      "topic": "[家庭项目名称]的预算表、付款记录和剩余资金。",
+      "instructions": "Goal: plan the budget for [家庭项目名称] and track what has been paid and what is left. Audience: family members. Tone: everyday Simplified Chinese, short and clear. Output: Google Sheets table with item, estimate, actual cost, payment date and remaining funds, plus a three-line summary in chat. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not make or schedule payments, because only the homeowner pays, store bank details, share the home address, or present an estimated price as a confirmed one.",
+      "reference_files": [
+        {
+          "name": "budget_v1.0.xlsx",
+          "content": "费用明细、预估和实际支出。"
+        },
+        {
+          "name": "payment-log_v1.0.md",
+          "content": "每笔已付款的日期、收款人和金额。"
+        }
+      ],
+      "first_prompt": "Our total budget is [总预算]. Read project-summary_v1.0.md and build a first budget table for [家庭项目名称] in Simplified Chinese. Mark every number that is only an estimate.",
+      "optional_routine": null
+    },
+    {
+      "name": "home-workers",
+      "topic": "工人的联系方式、报价和工作进度。",
+      "instructions": "Goal: compare offers from workers or movers for [家庭项目名称] and track the progress of the work. Audience: family members. Tone: everyday Simplified Chinese, short and clear. Output: comparison table with scope, price, duration and guarantee; weekly progress list; ready-to-paste questions for the worker. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not agree to a price or hire anyone, pay a deposit, share the home address before the family approves it, or invent reviews of a worker.",
+      "reference_files": [
+        {
+          "name": "worker-offers_v1.0.md",
+          "content": "每份报价的工作范围、价格和保修。"
+        },
+        {
+          "name": "work-progress_v1.0.md",
+          "content": "已完成、进行中和延误的工作。"
+        }
+      ],
+      "first_prompt": "Here are the offers we received: [报价内容]. Compare them in a Simplified Chinese table, point out what is missing from each, and list the questions we should ask before choosing.",
+      "optional_routine": null
+    },
+    {
+      "name": "home-shopping",
+      "topic": "[家庭项目名称]的材料清单、比价和商店。",
+      "instructions": "Goal: prepare the shopping list for [家庭项目名称] and compare prices before the family buys. Audience: family members. Tone: everyday Simplified Chinese, short and clear. Output: table with item, amount, specification, price per shop, link, date checked and best choice; total compared with the budget. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not buy or order anything, because the homeowner pays; give a price without its source and date; or enter the home address in any shop.",
+      "reference_files": [
+        {
+          "name": "shopping-list_v1.0.md",
+          "content": "材料、数量和规格。"
+        },
+        {
+          "name": "price-comparison_v1.0.md",
+          "content": "各商店的价格及查询日期。"
+        }
+      ],
+      "first_prompt": "Read project-summary_v1.0.md. Draft the shopping list for [家庭项目名称] in Simplified Chinese, grouped by work stage. Ask me about sizes before you calculate amounts.",
+      "optional_routine": null
+    },
+    {
+      "name": "home-schedule",
+      "topic": "[家庭项目名称]的每周时间表和提醒。",
+      "instructions": "Goal: build a realistic weekly timeline for [家庭项目名称] and remind the family of what comes next. Audience: family members. Tone: everyday Simplified Chinese, short and clear. Output: weekly table with task, person in charge, deadline and dependency; Google Calendar entries after the family approves. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not move an agreed date without asking, write the home address in shared calendar entries, or promise that a worker will be on time.",
+      "reference_files": [
+        {
+          "name": "timeline_v1.0.md",
+          "content": "每周任务、负责人和截止日期。"
+        },
+        {
+          "name": "work-progress_v1.0.md",
+          "content": "来自 workers 频道的最新进度。"
+        }
+      ],
+      "first_prompt": "Read project-summary_v1.0.md and work-progress_v1.0.md. Make a weekly timeline that ends on [目标日期], in Simplified Chinese, and show which tasks must wait for others.",
+      "optional_routine": {
+        "frequency": "每周日 19:00",
+        "prompt": "Read the latest timeline file and Google Calendar. List in Simplified Chinese next week's tasks, who does each one, and anything that is late. Do not change dates."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定房间尺寸和资金上限，避免重新计算预算表和采购清单。",
+    "每周用一条消息记录一次付款。",
+    "一次最多比较三份工人报价。",
+    "只查询贵重物品的价格，其余用估算。",
+    "用简短文字汇报进度，有问题时才发照片。"
+  ],
+  "handoff_flow": [
+    "core：目标、日期和资金上限商定后，附到 budget。",
+    "budget：初步预算表附到 workers 和 shopping。",
+    "workers：家庭选定的报价发到 budget、shopping 和 schedule。",
+    "shopping：业主支付的价格记回 budget。",
+    "schedule：延误和新决策报告给 core。"
+  ]
+}

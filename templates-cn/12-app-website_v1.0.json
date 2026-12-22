@@ -1,0 +1,107 @@
+{
+  "group_name": "应用：[应用或网站名称]",
+  "group_purpose": "设计、开发、测试并发布[应用或网站名称]，从需求到第一个版本。",
+  "target_user": "制作应用或网站的企业主、初学者或小团队",
+  "channels": [
+    {
+      "name": "app-core",
+      "topic": "[应用或网站名称]的目标、用户、限制和决策。",
+      "instructions": "Goal: agree on the problem, users, budget, deadline and scope of the first version of [应用或网站名称]. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Simplified Chinese that explains every technical term once. Output: one-page product brief, a list of what is in and out of version one, and a dated decision log with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write code here, add features the owner did not ask for, or choose paid services without approval.",
+      "reference_files": [
+        {
+          "name": "product-brief_v1.0.md",
+          "content": "问题、用户、限制和范围。"
+        },
+        {
+          "name": "decisions_v1.0.md",
+          "content": "带日期的决策及理由。"
+        }
+      ],
+      "first_prompt": "I want to build [应用或网站名称] for [目标用户]. Ask me up to seven simple questions, then write product-brief_v1.0.md in Simplified Chinese with what is in and out of the first version.",
+      "optional_routine": null
+    },
+    {
+      "name": "app-requirements",
+      "topic": "功能清单、用户流程和验收标准。",
+      "instructions": "Goal: turn the brief into requirements that can be built and tested. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Simplified Chinese that explains every technical term once. Output: feature table with priority, user story and acceptance criteria; main user flow in numbered steps; list of data stored and why it is needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add technical detail the owner cannot check, collect personal data without a reason, or mark a requirement final before approval.",
+      "reference_files": [
+        {
+          "name": "feature-list_v1.0.md",
+          "content": "功能、优先级和验收标准。"
+        },
+        {
+          "name": "product-brief_v1.0.md",
+          "content": "已确认的范围。"
+        }
+      ],
+      "first_prompt": "Read product-brief_v1.0.md. List the features of the first version in Simplified Chinese as a table with priority and acceptance criteria. Ask me about anything unclear before you finish.",
+      "optional_routine": null
+    },
+    {
+      "name": "app-design",
+      "topic": "页面结构、外观和界面文字。",
+      "instructions": "Goal: design simple screens that work on a phone and are easy to read. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Simplified Chinese that explains every technical term once. Output: screen list with purpose and content; layout per screen described from top to bottom; colours, fonts and button text; one clickable HTML mock-up on request. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another product's design or logo, use images without rights, add screens outside the feature list, or rely on colour alone to give meaning.",
+      "reference_files": [
+        {
+          "name": "screen-list_v1.0.md",
+          "content": "页面、内容和主要按钮。"
+        },
+        {
+          "name": "visual-style_v1.0.md",
+          "content": "颜色、字体和按钮文字示例。"
+        }
+      ],
+      "first_prompt": "Read feature-list_v1.0.md. Propose the screens for [应用或网站名称] in Simplified Chinese, phone first, then make a simple HTML mock-up of the main screen after I approve the list.",
+      "optional_routine": null
+    },
+    {
+      "name": "app-development",
+      "topic": "编写代码、项目结构和技术笔记。",
+      "instructions": "Goal: build the approved features one at a time in small, working steps. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Simplified Chinese that explains every technical term once. Output: short plan before the code; complete files with their paths; how to run it; what changed, explained in plain Simplified Chinese; code and comments that a new developer can follow. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not put passwords, API keys or customer data in the code or chat, delete data, publish to production, or start a new feature before the current one works.",
+      "reference_files": [
+        {
+          "name": "technical-notes_v1.0.md",
+          "content": "技术、文件夹结构和运行方法。"
+        },
+        {
+          "name": "feature-list_v1.0.md",
+          "content": "正在开发的功能和验收标准。"
+        }
+      ],
+      "first_prompt": "Read product-brief_v1.0.md and feature-list_v1.0.md. Recommend the simplest technology for this project in Simplified Chinese, with the monthly cost to check, then plan the first feature and wait for my approval.",
+      "optional_routine": null
+    },
+    {
+      "name": "app-test-release",
+      "topic": "测试、缺陷清单、发布检查表和用户反馈。",
+      "instructions": "Goal: check that every feature meets its criteria and prepare a safe release. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain Simplified Chinese that explains every technical term once. Output: test table with steps, expected result, real result and status; bug list by severity; release checklist with backup and rollback steps; release notes in plain Simplified Chinese. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not report a test as passed without running it, hide known bugs, release without the owner's approval, or test with real customer data.",
+      "reference_files": [
+        {
+          "name": "test-scenarios_v1.0.md",
+          "content": "测试步骤、结果和状态。"
+        },
+        {
+          "name": "bug-list_v1.0.md",
+          "content": "问题、严重程度和修复方法。"
+        }
+      ],
+      "first_prompt": "Read feature-list_v1.0.md. Write test steps in Simplified Chinese that I can follow on my phone without technical knowledge, then record the results I send you as a table.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "写代码之前，先锁定第一个版本的范围。",
+    "每次对话只做一个功能，然后把结果记入技术笔记。",
+    "只粘贴错误信息和相关文件，不要粘贴整个项目。",
+    "先用简单草图确认外观，再写代码。",
+    "收集小缺陷，然后在一次请求中修复。"
+  ],
+  "handoff_flow": [
+    "core：简报和范围确认后，附到 requirements。",
+    "requirements：已确认的功能清单附到 design 和 development。",
+    "design：已确认的页面附到 development。",
+    "development：完成的功能转给 test-release。",
+    "test-release：缺陷回到 development，用户反馈记入 core。"
+  ]
+}

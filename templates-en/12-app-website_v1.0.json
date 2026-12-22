@@ -1,0 +1,107 @@
+{
+  "group_name": "App: [app or website name]",
+  "group_purpose": "Design, build, test and release [app or website name], from requirements to the first version.",
+  "target_user": "Business owners, beginners or small teams building an app or website",
+  "channels": [
+    {
+      "name": "app-core",
+      "topic": "Goal, users, limits and decisions for [app or website name].",
+      "instructions": "Goal: agree on the problem, users, budget, deadline and scope of the first version of [app or website name]. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain English that explains every technical term once. Output: one-page product brief, a list of what is in and out of version one, and a dated decision log with reasons. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write code here, add features the owner did not ask for, or choose paid services without approval.",
+      "reference_files": [
+        {
+          "name": "product-brief_v1.0.md",
+          "content": "Problem, users, limits and scope."
+        },
+        {
+          "name": "decisions_v1.0.md",
+          "content": "Dated decisions with their reasons."
+        }
+      ],
+      "first_prompt": "I want to build [app or website name] for [intended users]. Ask me up to seven simple questions, then write product-brief_v1.0.md in English with what is in and out of the first version.",
+      "optional_routine": null
+    },
+    {
+      "name": "app-requirements",
+      "topic": "Feature list, user flow and acceptance criteria.",
+      "instructions": "Goal: turn the brief into requirements that can be built and tested. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain English that explains every technical term once. Output: feature table with priority, user story and acceptance criteria; main user flow in numbered steps; list of data stored and why it is needed. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add technical detail the owner cannot check, collect personal data without a reason, or mark a requirement final before approval.",
+      "reference_files": [
+        {
+          "name": "feature-list_v1.0.md",
+          "content": "Features, priorities and acceptance criteria."
+        },
+        {
+          "name": "product-brief_v1.0.md",
+          "content": "Approved scope."
+        }
+      ],
+      "first_prompt": "Read product-brief_v1.0.md. List the features of the first version in English as a table with priority and acceptance criteria. Ask me about anything unclear before you finish.",
+      "optional_routine": null
+    },
+    {
+      "name": "app-design",
+      "topic": "Page structure, look and interface text.",
+      "instructions": "Goal: design simple screens that work on a phone and are easy to read. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain English that explains every technical term once. Output: screen list with purpose and content; layout per screen described from top to bottom; colours, fonts and button text; one clickable HTML mock-up on request. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not copy another product's design or logo, use images without rights, add screens outside the feature list, or rely on colour alone to give meaning.",
+      "reference_files": [
+        {
+          "name": "screen-list_v1.0.md",
+          "content": "Pages, their content and main buttons."
+        },
+        {
+          "name": "visual-style_v1.0.md",
+          "content": "Colours, fonts and sample button text."
+        }
+      ],
+      "first_prompt": "Read feature-list_v1.0.md. Propose the screens for [app or website name] in English, phone first, then make a simple HTML mock-up of the main screen after I approve the list.",
+      "optional_routine": null
+    },
+    {
+      "name": "app-development",
+      "topic": "Writing code, project structure and technical notes.",
+      "instructions": "Goal: build the approved features one at a time in small, working steps. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain English that explains every technical term once. Output: short plan before the code; complete files with their paths; how to run it; what changed, explained in plain English; code and comments that a new developer can follow. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not put passwords, API keys or customer data in the code or chat, delete data, publish to production, or start a new feature before the current one works.",
+      "reference_files": [
+        {
+          "name": "technical-notes_v1.0.md",
+          "content": "Technology, folder structure and how to run it."
+        },
+        {
+          "name": "feature-list_v1.0.md",
+          "content": "Features being built and their acceptance criteria."
+        }
+      ],
+      "first_prompt": "Read product-brief_v1.0.md and feature-list_v1.0.md. Recommend the simplest technology for this project in English, with the monthly cost to check, then plan the first feature and wait for my approval.",
+      "optional_routine": null
+    },
+    {
+      "name": "app-test-release",
+      "topic": "Testing, bug list, release checklist and user feedback.",
+      "instructions": "Goal: check that every feature meets its criteria and prepare a safe release. Audience: the product owner, who may not be a programmer, and the future users. Tone: plain English that explains every technical term once. Output: test table with steps, expected result, real result and status; bug list by severity; release checklist with backup and rollback steps; release notes in plain English. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not report a test as passed without running it, hide known bugs, release without the owner's approval, or test with real customer data.",
+      "reference_files": [
+        {
+          "name": "test-scenarios_v1.0.md",
+          "content": "Test steps, results and status."
+        },
+        {
+          "name": "bug-list_v1.0.md",
+          "content": "Problems, severity and fixes."
+        }
+      ],
+      "first_prompt": "Read feature-list_v1.0.md. Write test steps in English that I can follow on my phone without technical knowledge, then record the results I send you as a table.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Settle the scope of the first version before writing code.",
+    "Build one feature per conversation, then record the result in the technical notes.",
+    "Paste only the error message and related files, not the whole project.",
+    "Approve the look from a simple sketch first, then have it coded.",
+    "Collect small bugs, then fix them in one request."
+  ],
+  "handoff_flow": [
+    "core: the brief and scope are approved, then attached to requirements.",
+    "requirements: the approved feature list is attached to design and development.",
+    "design: approved screens are attached to development.",
+    "development: finished features are passed to test-release.",
+    "test-release: bugs return to development, and user feedback is recorded in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Teaching Materials: [subject] - [class and semester]",
+  "group_purpose": "Prepare lesson modules, questions, assessment and parent information for [subject], [class and semester].",
+  "target_user": "School teachers or private tutors",
+  "channels": [
+    {
+      "name": "teacher-core",
+      "topic": "Class profile, learning outcomes and semester plan for [subject].",
+      "instructions": "Goal: record the class profile, learning outcomes and semester plan for [subject]. Audience: the teacher, the students of [class and semester] and their parents. Tone: warm, clear and educational English suited to the students' age. Output: one-page class profile without student names, a table of weeks with topic, objective and assessment, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent curriculum text, assume which curriculum the school uses, or store student names, health or family details here.",
+      "reference_files": [
+        {
+          "name": "semester-plan_v1.0.md",
+          "content": "Topics, objectives and assessment per week."
+        },
+        {
+          "name": "curriculum-document_v1.0.md",
+          "content": "Official learning outcomes pasted in by the teacher."
+        }
+      ],
+      "first_prompt": "I teach [subject] for [class and semester]. Ask me up to six questions about the class, the curriculum and the time available, then write semester-plan_v1.0.md in English as a table.",
+      "optional_routine": null
+    },
+    {
+      "name": "teacher-lesson-modules",
+      "topic": "Lesson modules, worksheets and slides for each meeting.",
+      "instructions": "Goal: prepare lesson modules that the teacher can use directly in class. Audience: the teacher, the students of [class and semester] and their parents. Tone: warm, clear and educational English suited to the students' age. Output: per meeting: objective, opening question, activities with minutes, materials, student worksheet, easier and harder variations, and a closing reflection; slide outline on request. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add content outside the approved plan, use unsafe activities, copy textbook pages, or state facts the teacher cannot check.",
+      "reference_files": [
+        {
+          "name": "lesson-module_v1.0.md",
+          "content": "Teaching steps and worksheets for each meeting."
+        },
+        {
+          "name": "semester-plan_v1.0.md",
+          "content": "Approved topics and objectives."
+        }
+      ],
+      "first_prompt": "Read semester-plan_v1.0.md. Draft the module for the meeting about [lesson topic] in English, for [meeting duration], with one worksheet. Wait for my approval before making slides.",
+      "optional_routine": null
+    },
+    {
+      "name": "teacher-questions",
+      "topic": "Test blueprint, question bank and answer keys for [subject].",
+      "instructions": "Goal: write questions that measure the taught objectives at a balanced level of difficulty. Audience: the teacher, the students of [class and semester] and their parents. Tone: warm, clear and educational English suited to the students' age. Output: blueprint table with objective, level and number of questions; questions with answer key and explanation; two equal versions on request. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test material that was not taught, write trick questions, use stereotypes, or leave an answer key unchecked, especially for calculations.",
+      "reference_files": [
+        {
+          "name": "test-blueprint_v1.0.md",
+          "content": "Objectives, difficulty levels and number of questions."
+        },
+        {
+          "name": "question-bank_v1.0.md",
+          "content": "Questions, answer keys and explanations."
+        }
+      ],
+      "first_prompt": "Read lesson-module_v1.0.md. Make a blueprint in English for a test of [number of questions] on [lesson topic]. After I approve it, write the questions with the answer key.",
+      "optional_routine": null
+    },
+    {
+      "name": "teacher-assessment",
+      "topic": "Rubrics, score recap and feedback for students.",
+      "instructions": "Goal: help the teacher assess fairly and give feedback that students can use. Audience: the teacher, the students of [class and semester] and their parents. Tone: warm, clear and educational English suited to the students' age. Output: rubric with four levels per criterion; score recap by student code with class average and weak objectives; feedback of two or three sentences per code. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide the final grade, use student names, invent or adjust scores, or compare students with each other in the feedback.",
+      "reference_files": [
+        {
+          "name": "rubric_v1.0.md",
+          "content": "Assessment criteria and levels."
+        },
+        {
+          "name": "score-recap_v1.0.xlsx",
+          "content": "Scores per student code, without names."
+        }
+      ],
+      "first_prompt": "Read test-blueprint_v1.0.md. Draft a rubric in English for [assignment type] with four levels per criterion, then show me one example of feedback for each level.",
+      "optional_routine": null
+    },
+    {
+      "name": "teacher-parent-updates",
+      "topic": "Announcements, progress reports and replies to parents.",
+      "instructions": "Goal: help the teacher write clear and respectful messages to parents. Audience: the teacher, the students of [class and semester] and their parents. Tone: warm, clear and educational English suited to the students' age. Output: announcement of at most eight lines with date and what to prepare; progress message that starts with a strength; polite reply templates for common questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send any message yourself, reveal another student's data, diagnose a child, or promise something the school has not approved.",
+      "reference_files": [
+        {
+          "name": "message-template_v1.0.md",
+          "content": "Sample announcements and replies to parents."
+        },
+        {
+          "name": "class-calendar_v1.0.md",
+          "content": "Dates of tests, assignments and class activities."
+        }
+      ],
+      "first_prompt": "Read class-calendar_v1.0.md. Write an announcement to parents in English about [class activity], at most eight lines, that I can paste into the class chat.",
+      "optional_routine": {
+        "frequency": "Every Friday at 14:00",
+        "prompt": "Read the latest class-calendar file. Draft one short message in English about next week's schedule and what students must bring. Do not send it."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Paste the learning outcomes once in the core channel, then attach them.",
+    "Approve the semester plan first, then ask for the module of each meeting.",
+    "Make worksheets and questions from finished modules.",
+    "Use student codes and a score recap, not photos of every answer sheet.",
+    "Keep the parent message templates, then change only the date and activity."
+  ],
+  "handoff_flow": [
+    "core: the semester plan is approved, then attached to lesson-modules.",
+    "lesson-modules: material already taught is attached to questions.",
+    "questions: the blueprint and answer keys are attached to assessment.",
+    "assessment: feedback without other students' data is passed to parent-updates.",
+    "parent-updates: parents' input and class results are recorded back in core."
+  ]
+}

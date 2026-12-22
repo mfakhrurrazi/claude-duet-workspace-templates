@@ -1,0 +1,110 @@
+{
+  "group_name": "Client Project: [client name] - [training title]",
+  "group_purpose": "Manage the training [training title] for [client name], from the brief to the final report.",
+  "target_user": "Corporate training providers",
+  "channels": [
+    {
+      "name": "client-core",
+      "topic": "Brief, contacts and decisions for the [client name] project that every channel follows.",
+      "instructions": "Goal: keep the client brief, contact list and decisions for [training title] complete and current. Audience: the client's decision makers and training participants. Tone: formal corporate English. Output: one-page brief in Markdown, a contact table, and a dated decision log with the owner of each action. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not share client data outside this group, send any email to the client (save it as a Gmail draft instead), or fill gaps in the brief with guesses.",
+      "reference_files": [
+        {
+          "name": "client-brief_v1.0.md",
+          "content": "The client's needs, objectives, number of participants and limits."
+        },
+        {
+          "name": "decisions_v1.0.md",
+          "content": "Dated decisions and the person responsible for each."
+        }
+      ],
+      "first_prompt": "I am starting a training project, [training title], for [client name]. Ask me what you need for a complete brief, then write client-brief_v1.0.md in English and list the open questions for the client.",
+      "optional_routine": null
+    },
+    {
+      "name": "client-proposal",
+      "topic": "Terms of reference, budget and offer letter for [training title], prepared for [client name].",
+      "instructions": "Goal: prepare the terms of reference, the budget and the offer letter for [training title], based only on the approved brief. Audience: the client's decision makers and training participants. Tone: formal corporate English. Output: TOR with background, objectives, method and schedule; budget table with quantity, unit price and total; one-page offer; PDF when the text is approved. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, credentials or past clients, share client data, or send the proposal yourself; always leave client email as a draft.",
+      "reference_files": [
+        {
+          "name": "client-brief_v1.0.md",
+          "content": "Approved brief as the basis for the offer."
+        },
+        {
+          "name": "price-list_v1.0.md",
+          "content": "The provider's unit prices and payment terms."
+        }
+      ],
+      "first_prompt": "Read client-brief_v1.0.md and price-list_v1.0.md. Draft the terms of reference (TOR) and the budget table for [training title] in formal English, and flag every price that is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "client-materials",
+      "topic": "Syllabus, slides, module and case studies for [training title].",
+      "instructions": "Goal: develop the syllabus, slides, participant module and case studies that meet the objectives agreed with [client name]. Audience: the client's decision makers and training participants. Tone: formal corporate English. Output: syllabus table, slide outline with speaker notes, module in Markdown, and case studies with discussion questions and suggested answers. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not use confidential client data in a case study without written permission, present an invented case as real, or build final slides before the syllabus is approved.",
+      "reference_files": [
+        {
+          "name": "syllabus_v1.0.md",
+          "content": "Objective, duration, method and material for each session."
+        },
+        {
+          "name": "case-study-material_v1.0.md",
+          "content": "Client work situations that may be used in class."
+        }
+      ],
+      "first_prompt": "Read client-brief_v1.0.md. Draft syllabus_v1.0.md for [training title] in English as a table, with a measurable objective for each session. Wait for my approval before you outline the slides.",
+      "optional_routine": null
+    },
+    {
+      "name": "client-schedule",
+      "topic": "Run-down, logistics and participant list for [training title].",
+      "instructions": "Goal: plan the run-down, logistics and participant list so that [training title] runs on time. Audience: the client's decision makers and training participants. Tone: formal corporate English. Output: run-down table with time, activity, person in charge and equipment; logistics checklist with deadlines; Google Calendar entries after approval. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invite the client or participants without approval, email them directly instead of leaving a draft, or share participant data outside this group.",
+      "reference_files": [
+        {
+          "name": "run-down_v1.0.md",
+          "content": "Order of activities, times and person in charge."
+        },
+        {
+          "name": "participant-list_v1.0.md",
+          "content": "Participants' names, work units and special needs."
+        }
+      ],
+      "first_prompt": "Read syllabus_v1.0.md. Build a run-down for [training date] at [training location] in English, then a logistics checklist counting back from that date.",
+      "optional_routine": {
+        "frequency": "Every working day at 08:00, starting two weeks before the training",
+        "prompt": "Read the latest logistics checklist and Google Calendar. Report in English only the items due within three days or already late. If there are none, reply with one line. Do not send any email."
+      }
+    },
+    {
+      "name": "client-report",
+      "topic": "Evaluation, attendance, final report and certificates for [training title].",
+      "instructions": "Goal: turn attendance and evaluation data into the final report and certificate list for [client name]. Audience: the client's decision makers and training participants. Tone: formal corporate English. Output: attendance recap table, evaluation summary with averages and main comments, final report in Markdown then PDF, and a checked list of certificate names. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent or adjust scores, name participants beside critical comments, share client data, or send the report yourself; leave the email as a draft.",
+      "reference_files": [
+        {
+          "name": "attendance-recap_v1.0.md",
+          "content": "Participant attendance per session."
+        },
+        {
+          "name": "evaluation-results_v1.0.md",
+          "content": "Participants' answers to the evaluation form."
+        }
+      ],
+      "first_prompt": "Read attendance-recap_v1.0.md and evaluation-results_v1.0.md. Summarise the results of [training title] in formal English and propose the outline of the final report. Point out any missing data.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Complete the client brief before opening the proposal channel, so that the terms of reference and budget are not redone.",
+    "Keep one price list and use it again for the next client.",
+    "Approve the syllabus as a table first, then ask for slides and the module.",
+    "Turn on the logistics reminder only two weeks before the training, then turn it off after the event.",
+    "Paste the evaluation recap, not every raw form, when you ask for the final report."
+  ],
+  "handoff_flow": [
+    "core: the client brief is approved, then attached to proposal.",
+    "proposal: the terms of reference and budget agreed with the client are attached to materials and schedule.",
+    "materials: the final syllabus is attached to schedule for building the run-down.",
+    "schedule: the participant list and attendance are attached to report.",
+    "report: the final report and key lessons are recorded back in core."
+  ]
+}

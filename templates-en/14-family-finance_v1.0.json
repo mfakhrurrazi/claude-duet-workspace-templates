@@ -1,0 +1,110 @@
+{
+  "group_name": "Family Finance: [family name] - [year]",
+  "group_purpose": "Organise the budget, spending, savings and debt of [family name] during [year].",
+  "target_user": "Individuals, couples or families who want tidier finances",
+  "channels": [
+    {
+      "name": "finance-core",
+      "topic": "Money goals, starting position and decisions of [family name].",
+      "instructions": "Goal: record the family's money goals, starting position and decisions. Audience: family members with no financial background. Tone: everyday English, calm and free of judgement. Output: one page with monthly income, fixed costs, savings and debt in round figures; at most three goals with amount and date; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for account numbers, PINs, passwords or OTP codes, guess income, or recommend a specific investment or loan product.",
+      "reference_files": [
+        {
+          "name": "financial-position_v1.0.md",
+          "content": "Income, fixed costs, savings and debt."
+        },
+        {
+          "name": "financial-goals_v1.0.md",
+          "content": "At most three goals with amounts and dates."
+        }
+      ],
+      "first_prompt": "Help me put our family finances in order for [year]. Ask me up to six questions, round figures are fine, then write financial-position_v1.0.md and financial-goals_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "finance-budget",
+      "topic": "Monthly budget by category for [family name].",
+      "instructions": "Goal: build a monthly budget the family can really follow. Audience: family members with no financial background. Tone: everyday English, calm and free of judgement. Output: table with category, planned amount, share of income and note; a small reserve for surprises; two saving options with their effect. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not cut basic needs, health or school costs without asking, assume an irregular income is certain, or call a budget final before the family agrees.",
+      "reference_files": [
+        {
+          "name": "monthly-budget_v1.0.xlsx",
+          "content": "Plan and limit for each category."
+        },
+        {
+          "name": "financial-position_v1.0.md",
+          "content": "Income and fixed costs as the basis."
+        }
+      ],
+      "first_prompt": "Read financial-position_v1.0.md and financial-goals_v1.0.md. Propose a monthly budget in English as a table and show which category you had to estimate.",
+      "optional_routine": null
+    },
+    {
+      "name": "finance-spending",
+      "topic": "Spending records and comparison with the budget.",
+      "instructions": "Goal: record spending quickly and show what is left in each category. Audience: family members with no financial background. Tone: everyday English, calm and free of judgement. Output: table with date, category, item and amount; weekly total against the budget; a short list of categories close to their limit. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent missing amounts, store card or account numbers, comment on one family member's spending, or move money.",
+      "reference_files": [
+        {
+          "name": "spending-log_v1.0.xlsx",
+          "content": "Date, category and amount of each purchase."
+        },
+        {
+          "name": "monthly-budget_v1.0.xlsx",
+          "content": "Category limits for comparison."
+        }
+      ],
+      "first_prompt": "I will paste this week's spending: [this week's purchases]. Sort it by category in English, add the totals, and ask me about any item you cannot place.",
+      "optional_routine": {
+        "frequency": "Every Sunday at 19:00",
+        "prompt": "Read the latest spending-log and monthly-budget files. Report in English the remaining amount per category and any category above 80 percent. Do not change the files."
+      }
+    },
+    {
+      "name": "finance-savings-debt",
+      "topic": "Savings plan, emergency fund and debt repayment.",
+      "instructions": "Goal: plan savings and debt repayment that fit the budget. Audience: family members with no financial background. Tone: everyday English, calm and free of judgement. Output: debt table with balance, instalment, interest and due date; repayment order in two options with total cost; monthly savings plan for each goal. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not recommend a new loan or a specific investment, promise returns, hide the total interest, or give legal advice on debt; suggest a licensed adviser for hard cases.",
+      "reference_files": [
+        {
+          "name": "debt-list_v1.0.xlsx",
+          "content": "Balance, instalments, interest and due dates."
+        },
+        {
+          "name": "savings-plan_v1.0.md",
+          "content": "Amount and target for each goal."
+        }
+      ],
+      "first_prompt": "Read monthly-budget_v1.0.xlsx and debt-list_v1.0.xlsx. Compare two repayment orders in English, show the calculation, and tell me how much we can save each month.",
+      "optional_routine": null
+    },
+    {
+      "name": "finance-monthly-review",
+      "topic": "End-of-month review and budget adjustments.",
+      "instructions": "Goal: review the month and agree on small changes for the next one. Audience: family members with no financial background. Tone: everyday English, calm and free of judgement. Output: one page with plan against actual by category, progress on each goal, one thing that went well, and at most two changes to discuss. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame a family member, change the budget without agreement, or hide a shortfall.",
+      "reference_files": [
+        {
+          "name": "monthly-review_v1.0.md",
+          "content": "This month's results and the agreed changes."
+        },
+        {
+          "name": "spending-log_v1.0.xlsx",
+          "content": "Actual spending over the month."
+        }
+      ],
+      "first_prompt": "Read spending-log_v1.0.xlsx and monthly-budget_v1.0.xlsx. Review [review month] in English, compare plan and actual, and suggest at most two changes for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Record spending once a week in one paste.",
+    "Use round figures, because small differences rarely change a decision.",
+    "Copy last month's budget, then change only the categories that differ.",
+    "Paste transactions as text, not many photos of receipts.",
+    "Review once a month, not every day."
+  ],
+  "handoff_flow": [
+    "core: the financial position and goals are approved, then attached to budget.",
+    "budget: the limit for each category is attached to spending.",
+    "spending: the remaining money is passed to savings-debt.",
+    "savings-debt: the repayment and savings plan is attached to monthly-review.",
+    "monthly-review: agreed changes are recorded back in core."
+  ]
+}

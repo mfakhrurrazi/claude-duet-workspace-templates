@@ -1,0 +1,110 @@
+{
+  "group_name": "Online Shop: [business name] - [product name]",
+  "group_purpose": "Prepare the catalogue, content, ads and customer service of [business name] for marketplaces and Instagram.",
+  "target_user": "Small business owners who sell on marketplaces and Instagram",
+  "channels": [
+    {
+      "name": "shop-core",
+      "topic": "Business profile, buyer persona and prices of [business name].",
+      "instructions": "Goal: record the business profile, buyer persona and price list of [business name] so that every channel uses the same facts. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed English, friendly to buyers. Output: one-page profile, one persona table, and a price table with cost, selling price and margin. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess costs, stock or customer data, change a price without the owner's approval, or write captions and ads in this channel.",
+      "reference_files": [
+        {
+          "name": "business-profile_v1.0.md",
+          "content": "Business story, strengths and buyer persona."
+        },
+        {
+          "name": "price-list_v1.0.md",
+          "content": "Cost, selling price and margin of each product."
+        }
+      ],
+      "first_prompt": "I sell [product name] under the name [business name]. Interview me with up to seven short questions, then write business-profile_v1.0.md in English with one buyer persona.",
+      "optional_routine": null
+    },
+    {
+      "name": "shop-product",
+      "topic": "Catalogue, descriptions and photo prompts for [product name].",
+      "instructions": "Goal: write the catalogue entries, marketplace descriptions and photo prompts for [product name]. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed English, friendly to buyers. Output: per product: title, short selling points, full description, size and material, and one English prompt for a product photo background or layout. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not claim benefits, certificates or materials the owner has not confirmed, or write photo prompts that make the product look different from the real item.",
+      "reference_files": [
+        {
+          "name": "catalogue_v1.0.md",
+          "content": "Product names, variants, sizes, materials and stock."
+        },
+        {
+          "name": "price-list_v1.0.md",
+          "content": "Current selling prices."
+        }
+      ],
+      "first_prompt": "Read business-profile_v1.0.md and catalogue_v1.0.md. Write a marketplace title and description for [product name] in English, plus one photo prompt. List any product detail that is missing.",
+      "optional_routine": null
+    },
+    {
+      "name": "shop-content",
+      "topic": "Posting calendar, captions and Reels for [business name] over 30 days.",
+      "instructions": "Goal: plan 30 days of Instagram content for [business name] and write 10 captions and the Reels ideas from it. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed English, friendly to buyers. Output: calendar table with date, format, topic and goal; captions with a hook, a call to action and hashtags; Reels as short scene lists. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not post anything yourself, invent testimonials or discounts, copy another shop's caption, or use music or images without rights.",
+      "reference_files": [
+        {
+          "name": "content-calendar_v1.0.md",
+          "content": "30-day posting plan with status."
+        },
+        {
+          "name": "business-profile_v1.0.md",
+          "content": "Persona and brand voice."
+        }
+      ],
+      "first_prompt": "Read business-profile_v1.0.md. Make a 30-day content calendar for [business name] in English as a table. After I approve it, write the first 10 captions.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00",
+        "prompt": "Read the latest content-calendar file. List this week's posts in English and what the owner must prepare, such as photos or stock. Do not write new captions and do not post."
+      }
+    },
+    {
+      "name": "shop-ads",
+      "topic": "Meta Ads and Google Ads plans and the ad budget of [business name].",
+      "instructions": "Goal: prepare three ad sets for [business name] on Meta Ads or Google Ads, within the owner's budget. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed English, friendly to buyers. Output: table per ad set with objective, audience, text, visual idea, daily budget and stop rule; a short guide to enter it by hand. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not launch, change or pay for any ad, because only the owner does that; promise sales figures; or use claims the product page does not support.",
+      "reference_files": [
+        {
+          "name": "ad-plan_v1.0.md",
+          "content": "Three ad sets: audience, text and budget."
+        },
+        {
+          "name": "ad-results_v1.0.md",
+          "content": "Cost, click and order figures filled in by the owner."
+        }
+      ],
+      "first_prompt": "My ad budget is [monthly ad budget]. Read business-profile_v1.0.md and catalogue_v1.0.md, then prepare three ad sets for [product name] in English. I will publish and pay for them myself.",
+      "optional_routine": null
+    },
+    {
+      "name": "shop-customer-service",
+      "topic": "Reply templates, FAQ and complaint handling for buyers of [business name].",
+      "instructions": "Goal: write reply templates, an FAQ and complaint handling steps that [business name] can paste into chat. Audience: online shoppers on marketplaces and Instagram. Tone: relaxed English, friendly to buyers. Output: FAQ table with question and answer; replies of at most four sentences; complaint steps from apology to solution. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise refunds, replacements or delivery dates the owner has not approved, send replies to buyers yourself, or store buyers' phone numbers and addresses here.",
+      "reference_files": [
+        {
+          "name": "faq_v1.0.md",
+          "content": "Frequently asked questions and their answers."
+        },
+        {
+          "name": "shop-policy_v1.0.md",
+          "content": "The owner's rules on shipping, returns and warranty."
+        }
+      ],
+      "first_prompt": "Read catalogue_v1.0.md and shop-policy_v1.0.md. Draft an FAQ of 10 questions for [business name] in English and three replies for late delivery, wrong item and damaged item.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fill in the business profile and price list once in the core channel, then attach them instead of typing them again.",
+    "Ask for 10 captions in one request, not one by one.",
+    "Reuse product descriptions as material for captions and ad text.",
+    "Paste a summary of the weekly ad figures, not screenshots of every report.",
+    "Answer buyers with the FAQ templates first, and ask Claude only about new cases."
+  ],
+  "handoff_flow": [
+    "core: the business profile and prices are approved, then attached to product.",
+    "product: the catalogue and descriptions are attached to content, ads and customer-service.",
+    "content: the most popular posts are passed to ads as material.",
+    "ads: the owner publishes and pays for the ads, then records the results.",
+    "customer-service: repeated questions and complaints are recorded back in core and product."
+  ]
+}

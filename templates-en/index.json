@@ -1,0 +1,164 @@
+{
+  "templates": [
+    {
+      "number": 0,
+      "slug": "knowledge-product",
+      "title": "Knowledge Product",
+      "file": "0-knowledge-product_v1.0.json",
+      "version": "1.0",
+      "prefix": "product"
+    },
+    {
+      "number": 1,
+      "slug": "client-project",
+      "title": "Client Project (Corporate Training)",
+      "file": "1-client-project_v1.0.json",
+      "version": "1.0",
+      "prefix": "client"
+    },
+    {
+      "number": 2,
+      "slug": "small-business-online-shop",
+      "title": "Small Business Online Shop",
+      "file": "2-small-business-online-shop_v1.0.json",
+      "version": "1.0",
+      "prefix": "shop"
+    },
+    {
+      "number": 3,
+      "slug": "research-thesis",
+      "title": "Student Research / Thesis",
+      "file": "3-research-thesis_v1.0.json",
+      "version": "1.0",
+      "prefix": "research"
+    },
+    {
+      "number": 4,
+      "slug": "household-project",
+      "title": "Household Project (Moving / Renovation)",
+      "file": "4-household-project_v1.0.json",
+      "version": "1.0",
+      "prefix": "home"
+    },
+    {
+      "number": 5,
+      "slug": "hr-recruitment",
+      "title": "HR Recruitment",
+      "file": "5-hr-recruitment_v1.0.json",
+      "version": "1.0",
+      "prefix": "hiring"
+    },
+    {
+      "number": 6,
+      "slug": "event-webinar",
+      "title": "Event / Seminar / Webinar",
+      "file": "6-event-webinar_v1.0.json",
+      "version": "1.0",
+      "prefix": "event"
+    },
+    {
+      "number": 7,
+      "slug": "content-creator",
+      "title": "Content Creator",
+      "file": "7-content-creator_v1.0.json",
+      "version": "1.0",
+      "prefix": "creator"
+    },
+    {
+      "number": 8,
+      "slug": "personal-productivity",
+      "title": "Personal Productivity",
+      "file": "8-personal-productivity_v1.0.json",
+      "version": "1.0",
+      "prefix": "personal"
+    },
+    {
+      "number": 9,
+      "slug": "operations-sop",
+      "title": "Business Operations and SOPs",
+      "file": "9-operations-sop_v1.0.json",
+      "version": "1.0",
+      "prefix": "operations"
+    },
+    {
+      "number": 10,
+      "slug": "study-exam-preparation",
+      "title": "Study and Exam Preparation",
+      "file": "10-study-exam-preparation_v1.0.json",
+      "version": "1.0",
+      "prefix": "study"
+    },
+    {
+      "number": 11,
+      "slug": "teacher-teaching-materials",
+      "title": "Teachers and Teaching Materials",
+      "file": "11-teacher-teaching-materials_v1.0.json",
+      "version": "1.0",
+      "prefix": "teacher"
+    },
+    {
+      "number": 12,
+      "slug": "app-website",
+      "title": "App and Website Development",
+      "file": "12-app-website_v1.0.json",
+      "version": "1.0",
+      "prefix": "app"
+    },
+    {
+      "number": 13,
+      "slug": "marketing-campaign",
+      "title": "Marketing Campaign",
+      "file": "13-marketing-campaign_v1.0.json",
+      "version": "1.0",
+      "prefix": "campaign"
+    },
+    {
+      "number": 14,
+      "slug": "family-finance",
+      "title": "Personal and Family Finance",
+      "file": "14-family-finance_v1.0.json",
+      "version": "1.0",
+      "prefix": "finance"
+    },
+    {
+      "number": 15,
+      "slug": "sales-customers",
+      "title": "Sales and Customer Data",
+      "file": "15-sales-customers_v1.0.json",
+      "version": "1.0",
+      "prefix": "sales"
+    },
+    {
+      "number": 16,
+      "slug": "job-application-career",
+      "title": "Job Applications and Career",
+      "file": "16-job-application-career_v1.0.json",
+      "version": "1.0",
+      "prefix": "career"
+    },
+    {
+      "number": 17,
+      "slug": "business-bookkeeping",
+      "title": "Business Finance and Bookkeeping",
+      "file": "17-business-bookkeeping_v1.0.json",
+      "version": "1.0",
+      "prefix": "bookkeeping"
+    },
+    {
+      "number": 18,
+      "slug": "starting-a-business",
+      "title": "Starting a New Business",
+      "file": "18-starting-a-business_v1.0.json",
+      "version": "1.0",
+      "prefix": "startup"
+    },
+    {
+      "number": 19,
+      "slug": "health-fitness",
+      "title": "Health and Fitness",
+      "file": "19-health-fitness_v1.0.json",
+      "version": "1.0",
+      "prefix": "health"
+    }
+  ]
+}

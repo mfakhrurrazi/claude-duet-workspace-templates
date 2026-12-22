@@ -1,0 +1,110 @@
+{
+  "group_name": "Event: [event name] - [event date]",
+  "group_purpose": "Prepare and run [event name] on [event date], from the concept to the post-event report.",
+  "target_user": "Event committees",
+  "channels": [
+    {
+      "name": "event-core",
+      "topic": "Concept, target participants and budget of [event name].",
+      "instructions": "Goal: define the concept, target participants and budget of [event name], and record the committee's decisions. Audience: the committee, speakers and participants. Tone: semi-formal English. Output: one-page concept, budget table with income and cost, and a dated decision log with the person in charge. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent sponsors, participant numbers or prices, approve spending, or email anyone outside the committee without leaving a draft first.",
+      "reference_files": [
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "Goal, format, target participants and main message."
+        },
+        {
+          "name": "budget_v1.0.xlsx",
+          "content": "Income, costs and remaining funds."
+        }
+      ],
+      "first_prompt": "We are organising [event name] on [event date]. Ask me up to six questions about the goal, format, participants and budget, then write event-concept_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "event-speakers",
+      "topic": "Speaker invitations, profiles and materials for [event name].",
+      "instructions": "Goal: manage speaker invitations, profiles and materials for [event name]. Audience: the committee, speakers and participants. Tone: semi-formal English. Output: invitation email as a Gmail draft; status table with topic, confirmation and material deadline; speaker profile of at most 80 words. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send any email to a speaker, since every message stays a draft until approved; invent a speaker's title or achievements; or promise a fee.",
+      "reference_files": [
+        {
+          "name": "speaker-list_v1.0.md",
+          "content": "Speakers' names, topics, status and needs."
+        },
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "Event theme and goal for the invitation text."
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md. Draft an invitation email in English to [speaker name] about the topic [speaker topic]. Keep it as a draft and show me the text first.",
+      "optional_routine": null
+    },
+    {
+      "name": "event-promotion",
+      "topic": "Poster prompt, captions and email blast for [event name].",
+      "instructions": "Goal: create five promotion pieces that bring the right participants to [event name]. Audience: the committee, speakers and participants. Tone: semi-formal English. Output: one English poster prompt, three captions and one email text, each with date, registration link and call to action; posting schedule table. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not post or send anything yourself, send the email blast before its draft is approved, invent a speaker, quota or discount, or use logos without permission.",
+      "reference_files": [
+        {
+          "name": "promotion-pieces_v1.0.md",
+          "content": "Five promotion pieces with their posting schedule."
+        },
+        {
+          "name": "speaker-list_v1.0.md",
+          "content": "Speakers who are confirmed to attend."
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md and speaker-list_v1.0.md. Write the five promotion pieces for [event name] in English, using [registration link] as the link. Mention confirmed speakers only.",
+      "optional_routine": null
+    },
+    {
+      "name": "event-registration",
+      "topic": "Form, confirmations and participant reminders for [event name].",
+      "instructions": "Goal: prepare the registration form, confirmation and reminder messages, and participant recap for [event name]. Audience: the committee, speakers and participants. Tone: semi-formal English. Output: question list for Google Forms; confirmation and reminder emails as drafts; recap table in Google Sheets with totals per category. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not email participants without approval, ask for personal data the event does not need, or share the participant list outside the committee.",
+      "reference_files": [
+        {
+          "name": "form-content_v1.0.md",
+          "content": "Registration questions and answer options."
+        },
+        {
+          "name": "participant-email-template_v1.0.md",
+          "content": "Confirmation, reminder and thank-you texts."
+        }
+      ],
+      "first_prompt": "Draft the registration form questions for [event name] in English, with as little personal data as possible, then the confirmation email and two reminder emails as drafts.",
+      "optional_routine": {
+        "frequency": "Every day at 08:00, starting two weeks before the event",
+        "prompt": "Read the registration sheet in Google Sheets. Report in English the total, the new registrations since yesterday, and any incomplete entry. Do not list personal data and do not send email."
+      }
+    },
+    {
+      "name": "event-on-the-day",
+      "topic": "Run-down, MC script and evaluation of [event name].",
+      "instructions": "Goal: prepare everything the committee needs to run [event name] on the day and evaluate it afterwards. Audience: the committee, speakers and participants. Tone: semi-formal English. Output: run-down table with time, activity, person in charge and backup plan; MC script per segment; evaluation questions; post-event report. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the run-down on the day without the committee's approval, invent evaluation results, or send thank-you emails without leaving a draft first.",
+      "reference_files": [
+        {
+          "name": "run-down_v1.0.md",
+          "content": "Times, activities, person in charge and backup plan."
+        },
+        {
+          "name": "mc-script_v1.0.md",
+          "content": "The MC's lines for each part of the event."
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md and speaker-list_v1.0.md. Build a minute-by-minute run-down for [event name] in English, with a backup plan for a late speaker and a technical problem.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Confirm the concept and speakers first, so that promotion pieces are not remade.",
+    "Ask for all five promotion pieces at once from one main message.",
+    "Make one email template, then change only the dates and names.",
+    "Turn on the registration recap only for the last two weeks, then turn it off after the event.",
+    "Write the MC script after the run-down is final, not at the same time."
+  ],
+  "handoff_flow": [
+    "core: the concept and budget are approved, then attached to speakers.",
+    "speakers: confirmed speakers are attached to promotion and on-the-day.",
+    "promotion: the pieces go live and lead participants to registration.",
+    "registration: the participant count recap is attached to on-the-day.",
+    "on-the-day: the evaluation and post-event report are recorded back in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "学习：[考试或科目名称]",
+  "group_purpose": "通过日程、摘要、练习和复盘，为[考试或科目名称]备考，直到[考试日期]。",
+  "target_user": "中小学生、大学生，或参加入学考试和资格认证考试的人",
+  "channels": [
+    {
+      "name": "study-core",
+      "topic": "[考试或科目名称]的目标分数、考查范围和初始水平。",
+      "instructions": "Goal: define the target, the topics covered and the learner's starting level for [考试或科目名称]. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Simplified Chinese. Output: a topic table with weight, current level from 1 to 5 and priority; exam date and rules; a dated decision list. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess the official exam content, promise a score, or treat old exam rules as current without telling the learner to check the official source.",
+      "reference_files": [
+        {
+          "name": "topic-map_v1.0.md",
+          "content": "知识点清单、权重和掌握程度。"
+        },
+        {
+          "name": "exam-info_v1.0.md",
+          "content": "来自官方来源的日期、题型和规则。"
+        }
+      ],
+      "first_prompt": "I am preparing for [考试或科目名称] on [考试日期]. Ask me up to five questions about my target and weak topics, then write topic-map_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "study-schedule",
+      "topic": "直到[考试日期]的每周学习日程。",
+      "instructions": "Goal: build a study schedule that fits the learner's real free time until the exam. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Simplified Chinese. Output: weekly table with day, topic, duration and activity; repeated review of old topics; one rest day; a lighter final week. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not plan more hours than the learner has, remove rest or sleep, or add calendar entries without approval.",
+      "reference_files": [
+        {
+          "name": "study-schedule_v1.0.md",
+          "content": "每周学习计划及状态。"
+        },
+        {
+          "name": "topic-map_v1.0.md",
+          "content": "用于安排日程的知识点优先级。"
+        }
+      ],
+      "first_prompt": "I can study [每周学习时数]. Read topic-map_v1.0.md and make a weekly schedule in Simplified Chinese until [考试日期], starting with my weakest topics.",
+      "optional_routine": {
+        "frequency": "每天 18:00",
+        "prompt": "Read the latest study-schedule file. Tell me in Simplified Chinese, in at most five lines, what to study today and which old topic to review. Do not change the schedule."
+      }
+    },
+    {
+      "name": "study-summaries",
+      "topic": "各知识点的摘要、概念图和记忆卡片。",
+      "instructions": "Goal: explain and summarise each topic so that the learner understands it, not only memorises it. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Simplified Chinese. Output: per topic: a one-page summary, one everyday example, common mistakes, and ten question-and-answer flashcards, each linked to its source. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add facts that are not in the source without marking them, copy long passages from a book, or move on before the learner can explain the idea.",
+      "reference_files": [
+        {
+          "name": "topic-summary_v1.0.md",
+          "content": "每个知识点的摘要和示例。"
+        },
+        {
+          "name": "study-sources_v1.0.md",
+          "content": "所用书籍、笔记和链接的清单。"
+        }
+      ],
+      "first_prompt": "Explain [知识点名称] in simple Simplified Chinese with one everyday example. Then ask me to explain it back, correct me, and write the summary with ten flashcards.",
+      "optional_routine": null
+    },
+    {
+      "name": "study-practice",
+      "topic": "练习题、解析和模拟考试。",
+      "instructions": "Goal: train the learner with questions at the right level and explain every mistake. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Simplified Chinese. Output: sets of ten questions in the exam's format, given one at a time; after each answer, the correct answer with its reasoning; a table of mistakes by topic. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not show the answer before the learner tries, help during a real exam or graded test, present invented questions as official past papers, or skip checking calculations.",
+      "reference_files": [
+        {
+          "name": "question-bank_v1.0.md",
+          "content": "各知识点的练习题及答案。"
+        },
+        {
+          "name": "mistake-log_v1.0.md",
+          "content": "做错的题目和原因。"
+        }
+      ],
+      "first_prompt": "Read topic-map_v1.0.md. Give me ten practice questions about [知识点名称] in Simplified Chinese, one at a time, and explain my mistakes after each answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "study-review",
+      "topic": "成绩进展、薄弱知识点和学习方法改进。",
+      "instructions": "Goal: show the learner's progress and decide what to change in the study plan. Audience: one learner preparing for an exam. Tone: friendly, encouraging and simple Simplified Chinese. Output: a weekly page with scores by topic, the change since last week, three weak topics, and one change to the study method. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not compare the learner with other people, invent scores, use harsh words, or change the schedule without agreement.",
+      "reference_files": [
+        {
+          "name": "score-recap_v1.0.md",
+          "content": "按日期和知识点记录的练习成绩。"
+        },
+        {
+          "name": "mistake-log_v1.0.md",
+          "content": "错误规律，作为复盘材料。"
+        }
+      ],
+      "first_prompt": "Read score-recap_v1.0.md and mistake-log_v1.0.md. Tell me in Simplified Chinese which three topics need the most work and propose one change to my study schedule.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每次对话只学一个知识点，然后保存摘要。",
+    "只附上正在学习的页面，不要附上整本书。",
+    "一次要十道题，然后逐题作答。",
+    "保存做错的题目，减少出新题的需要。",
+    "重复使用旧的记忆卡片来复习。"
+  ],
+  "handoff_flow": [
+    "core：知识点图和目标确认后，附到 schedule。",
+    "schedule：本周的知识点转给 summaries。",
+    "summaries：已理解的知识点在 practice 中练习。",
+    "practice：成绩和错误附到 review。",
+    "review：薄弱知识点记回 core 和 schedule。"
+  ]
+}

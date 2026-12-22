@@ -1,0 +1,110 @@
+{
+  "group_name": "Knowledge Product: [product title]",
+  "group_purpose": "Create, teach, sell and promote one knowledge product titled [product title], from the first idea to a year of content.",
+  "target_user": "Trainers or authors who sell books and training",
+  "channels": [
+    {
+      "name": "product-core",
+      "topic": "Early discussion, decisions and the core document of [product title] that every channel follows.",
+      "instructions": "Goal: settle the promise, reader, scope and chapter outline of [product title], and keep the decision log that the other channels follow. Audience: beginners with no technical background. Tone: practical, plain English. Output: one core document in Markdown, at most two pages, plus a dated decision list. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not draft chapters, slides or sales copy here, invent facts about the author or market, or change a recorded decision without asking.",
+      "reference_files": [
+        {
+          "name": "core-document_v1.0.md",
+          "content": "Product promise, reader profile, scope and chapter outline."
+        },
+        {
+          "name": "decisions_v1.0.md",
+          "content": "Dated list of decisions with their reasons."
+        }
+      ],
+      "first_prompt": "Help me define the core document for [product title]. Ask me up to five questions about the reader, the promise and the scope, then draft core-document_v1.0.md in English with its note 1.0.",
+      "optional_routine": null
+    },
+    {
+      "name": "product-book",
+      "topic": "Manuscripts of the guidebook and workbook for [product title], published by AiCI.",
+      "instructions": "Goal: write the guidebook and the matching workbook for [product title], published by AiCI, one chapter at a time from the approved outline. Audience: beginners with no technical background. Tone: practical, plain English. Output: Markdown manuscript per chapter, with an example and a workbook exercise for each main idea; A4 PDF and Word only on request. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rebuild the PDF, Word file or cover unless the user asks, skip ahead of the outline, or invent quotes, data or testimonials.",
+      "reference_files": [
+        {
+          "name": "core-document_v1.0.md",
+          "content": "Approved chapter outline and reader profile."
+        },
+        {
+          "name": "writing-style_v1.0.md",
+          "content": "Language rules, standard terms and sample paragraphs."
+        }
+      ],
+      "first_prompt": "Read core-document_v1.0.md. Propose the structure of chapter 1 of [product title] and its workbook exercise in English, then wait for my approval before you write the full chapter.",
+      "optional_routine": null
+    },
+    {
+      "name": "product-training",
+      "topic": "Syllabus, slide deck and exercises for teaching [product title].",
+      "instructions": "Goal: turn the approved chapters of [product title] into a training: syllabus, slide deck and exercises that a trainer can run. Audience: beginners with no technical background. Tone: practical, plain English. Output: syllabus table with objective, duration, activity and material; slide outline with one idea per slide; exercise sheets with answer keys. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add material that contradicts the book, build the final slide file before the outline is approved, or invent participant data or results.",
+      "reference_files": [
+        {
+          "name": "syllabus_v1.0.md",
+          "content": "Learning objectives, duration and session order."
+        },
+        {
+          "name": "book-manuscript_v1.0.md",
+          "content": "Approved chapters as the source for the training material."
+        }
+      ],
+      "first_prompt": "Using book-manuscript_v1.0.md, draft a syllabus for a [training duration] training on [product title] in English. Show it as a table and mark anything you had to assume.",
+      "optional_routine": null
+    },
+    {
+      "name": "product-sales",
+      "topic": "Pricing, Lynk.id page and sales strategy for [product title].",
+      "instructions": "Goal: prepare the pricing, the Lynk.id product page text and the sales plan for the book and training of [product title]. Audience: beginners with no technical background. Tone: practical, plain English. Output: price table with the reason for each price, ready-to-paste product page copy, and a short launch plan with dates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise results that cannot be proven, invent testimonials, sales numbers or scarcity, or change a price or publish a page without approval.",
+      "reference_files": [
+        {
+          "name": "prices-and-packages_v1.0.md",
+          "content": "List of packages, prices and what each package contains."
+        },
+        {
+          "name": "lynk-page_v1.0.md",
+          "content": "Lynk.id product page text, ready to paste."
+        }
+      ],
+      "first_prompt": "Read core-document_v1.0.md. Propose three package options for [product title] in English, each with contents and pricing logic. Ask me for my costs and price range first.",
+      "optional_routine": null
+    },
+    {
+      "name": "product-content",
+      "topic": "Pillar and cluster SEO articles, carousels and 2027 short videos for [product title].",
+      "instructions": "Goal: plan and write a year of 144 content pieces that lead readers to [product title]: pillar and cluster SEO articles, carousels and 2027 short videos. Audience: beginners with no technical background. Tone: practical, plain English. Output: monthly calendar table; articles with title, keyword, outline and meta description; carousel text per slide; video script per scene. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish to WordPress or YouTube without approval, repeat a topic already in the calendar, or invent statistics or sources.",
+      "reference_files": [
+        {
+          "name": "content-calendar_v1.0.md",
+          "content": "Plan for 144 content pieces: date, type, keyword, status."
+        },
+        {
+          "name": "pillar-cluster-map_v1.0.md",
+          "content": "Pillar articles and the cluster articles that link to them."
+        }
+      ],
+      "first_prompt": "Propose one pillar topic and its cluster articles for [product title] in English, then fill the first month of content-calendar_v1.0.md with 12 pieces. Do not write the articles yet.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00",
+        "prompt": "Read the latest content-calendar file. List this week's pieces in English with their status and the single next step for each. Do not write or publish anything."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Finish the book outline in the core channel first, so that no chapter has to be rewritten.",
+    "Ask for revisions chapter by chapter, not for the whole book at once.",
+    "Make the PDF, Word file and cover only once, after the manuscript is final.",
+    "Build carousels and short videos from finished articles, not from new research.",
+    "Plan the calendar in a regular chat, then use Duet to produce the content you have approved."
+  ],
+  "handoff_flow": [
+    "core: the core document and chapter outline are approved, then attached to book.",
+    "book: approved chapter manuscripts are attached to training.",
+    "training: the syllabus and package contents are attached to sales.",
+    "sales: prices and the product page link are sent to content.",
+    "content: reader questions and feedback are recorded back in core for the next version."
+  ]
+}

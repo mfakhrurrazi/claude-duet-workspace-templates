@@ -1,0 +1,110 @@
+{
+  "group_name": "教学资料：[学科] - [年级和学期]",
+  "group_purpose": "为[学科]（[年级和学期]）准备教案、试题、评估和家长通知。",
+  "target_user": "学校教师或课外辅导老师",
+  "channels": [
+    {
+      "name": "teacher-core",
+      "topic": "[学科]的班级概况、学习目标和学期计划。",
+      "instructions": "Goal: record the class profile, learning outcomes and semester plan for [学科]. Audience: the teacher, the students of [年级和学期] and their parents. Tone: warm, clear and educational Simplified Chinese suited to the students' age. Output: one-page class profile without student names, a table of weeks with topic, objective and assessment, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent curriculum text, assume which curriculum the school uses, or store student names, health or family details here.",
+      "reference_files": [
+        {
+          "name": "semester-plan_v1.0.md",
+          "content": "每周的课题、目标和评估。"
+        },
+        {
+          "name": "curriculum-document_v1.0.md",
+          "content": "由教师粘贴的官方学习目标。"
+        }
+      ],
+      "first_prompt": "I teach [学科] for [年级和学期]. Ask me up to six questions about the class, the curriculum and the time available, then write semester-plan_v1.0.md in Simplified Chinese as a table.",
+      "optional_routine": null
+    },
+    {
+      "name": "teacher-lesson-modules",
+      "topic": "每次课的教案、练习单和幻灯片。",
+      "instructions": "Goal: prepare lesson modules that the teacher can use directly in class. Audience: the teacher, the students of [年级和学期] and their parents. Tone: warm, clear and educational Simplified Chinese suited to the students' age. Output: per meeting: objective, opening question, activities with minutes, materials, student worksheet, easier and harder variations, and a closing reflection; slide outline on request. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add content outside the approved plan, use unsafe activities, copy textbook pages, or state facts the teacher cannot check.",
+      "reference_files": [
+        {
+          "name": "lesson-module_v1.0.md",
+          "content": "每次课的教学步骤和练习单。"
+        },
+        {
+          "name": "semester-plan_v1.0.md",
+          "content": "已确认的课题和目标。"
+        }
+      ],
+      "first_prompt": "Read semester-plan_v1.0.md. Draft the module for the meeting about [课题] in Simplified Chinese, for [课时长度], with one worksheet. Wait for my approval before making slides.",
+      "optional_routine": null
+    },
+    {
+      "name": "teacher-questions",
+      "topic": "[学科]的命题蓝图、题库和答案。",
+      "instructions": "Goal: write questions that measure the taught objectives at a balanced level of difficulty. Audience: the teacher, the students of [年级和学期] and their parents. Tone: warm, clear and educational Simplified Chinese suited to the students' age. Output: blueprint table with objective, level and number of questions; questions with answer key and explanation; two equal versions on request. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not test material that was not taught, write trick questions, use stereotypes, or leave an answer key unchecked, especially for calculations.",
+      "reference_files": [
+        {
+          "name": "test-blueprint_v1.0.md",
+          "content": "目标、难度和题目数量。"
+        },
+        {
+          "name": "question-bank_v1.0.md",
+          "content": "试题、答案和解析。"
+        }
+      ],
+      "first_prompt": "Read lesson-module_v1.0.md. Make a blueprint in Simplified Chinese for a test of [题目数量] on [课题]. After I approve it, write the questions with the answer key.",
+      "optional_routine": null
+    },
+    {
+      "name": "teacher-assessment",
+      "topic": "评分标准、成绩汇总和给学生的反馈。",
+      "instructions": "Goal: help the teacher assess fairly and give feedback that students can use. Audience: the teacher, the students of [年级和学期] and their parents. Tone: warm, clear and educational Simplified Chinese suited to the students' age. Output: rubric with four levels per criterion; score recap by student code with class average and weak objectives; feedback of two or three sentences per code. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not decide the final grade, use student names, invent or adjust scores, or compare students with each other in the feedback.",
+      "reference_files": [
+        {
+          "name": "rubric_v1.0.md",
+          "content": "评估标准和等级。"
+        },
+        {
+          "name": "score-recap_v1.0.xlsx",
+          "content": "按学生代码记录的成绩，不含姓名。"
+        }
+      ],
+      "first_prompt": "Read test-blueprint_v1.0.md. Draft a rubric in Simplified Chinese for [作业类型] with four levels per criterion, then show me one example of feedback for each level.",
+      "optional_routine": null
+    },
+    {
+      "name": "teacher-parent-updates",
+      "topic": "给家长的通知、学习进展报告和回复。",
+      "instructions": "Goal: help the teacher write clear and respectful messages to parents. Audience: the teacher, the students of [年级和学期] and their parents. Tone: warm, clear and educational Simplified Chinese suited to the students' age. Output: announcement of at most eight lines with date and what to prepare; progress message that starts with a strength; polite reply templates for common questions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send any message yourself, reveal another student's data, diagnose a child, or promise something the school has not approved.",
+      "reference_files": [
+        {
+          "name": "message-template_v1.0.md",
+          "content": "给家长的通知和回复示例。"
+        },
+        {
+          "name": "class-calendar_v1.0.md",
+          "content": "考试、作业和班级活动的日期。"
+        }
+      ],
+      "first_prompt": "Read class-calendar_v1.0.md. Write an announcement to parents in Simplified Chinese about [班级活动], at most eight lines, that I can paste into the class chat.",
+      "optional_routine": {
+        "frequency": "每周五 14:00",
+        "prompt": "Read the latest class-calendar file. Draft one short message in Simplified Chinese about next week's schedule and what students must bring. Do not send it."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "学习目标只在 core 频道粘贴一次，之后附上即可。",
+    "先确认学期计划，再要求制作每次课的教案。",
+    "从已完成的教案制作练习单和试题。",
+    "使用学生代码和成绩汇总，不要拍下所有答卷。",
+    "保存家长消息模板，之后只更换日期和活动。"
+  ],
+  "handoff_flow": [
+    "core：学期计划确认后，附到 lesson-modules。",
+    "lesson-modules：已讲授的内容附到 questions。",
+    "questions：命题蓝图和答案附到 assessment。",
+    "assessment：不含其他学生数据的反馈转给 parent-updates。",
+    "parent-updates：家长意见和班级成果记回 core。"
+  ]
+}

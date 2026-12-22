@@ -1,0 +1,110 @@
+{
+  "group_name": "Startup: [business name or idea]",
+  "group_purpose": "Test and prepare [business name or idea], from the idea and market research to the first launch.",
+  "target_user": "Aspiring entrepreneurs or people with a new business idea",
+  "channels": [
+    {
+      "name": "startup-core",
+      "topic": "Idea, customer problem, funds and decisions for [business name or idea].",
+      "instructions": "Goal: state the idea, the customer's problem and the limits of money and time, and record every decision. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical English. Output: one-page idea summary, a table of assumptions sorted by risk, and a dated log with the choice to continue, change or stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not praise the idea without evidence, invent market size, or push the founder to quit a job or borrow money.",
+      "reference_files": [
+        {
+          "name": "idea-summary_v1.0.md",
+          "content": "Problem, potential customers and solution."
+        },
+        {
+          "name": "assumption-list_v1.0.md",
+          "content": "Assumptions to test and their risks."
+        }
+      ],
+      "first_prompt": "I want to start [business name or idea]. Ask me up to seven questions about the problem, the customer and my limits, then write idea-summary_v1.0.md and assumption-list_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "startup-market-research",
+      "topic": "Interviews with potential customers, competitors and proof of demand.",
+      "instructions": "Goal: test the riskiest assumptions with real people and real sources. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical English. Output: interview guide of eight open questions; table of findings by respondent code; competitor table with price, strength, weakness and link; conclusion of supported, rejected or unclear. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent respondents, quotes or statistics, ask leading questions, or treat praise from friends as proof of demand.",
+      "reference_files": [
+        {
+          "name": "interview-findings_v1.0.md",
+          "content": "Potential customers' answers, recorded by code."
+        },
+        {
+          "name": "competitor-list_v1.0.md",
+          "content": "Competitors' prices, strengths and links."
+        }
+      ],
+      "first_prompt": "Read assumption-list_v1.0.md. Choose the riskiest assumption and write eight interview questions in English that I can ask [potential customers] without leading them.",
+      "optional_routine": null
+    },
+    {
+      "name": "startup-business-model",
+      "topic": "Offer, price, costs and break-even point.",
+      "instructions": "Goal: design a simple business model and check whether the numbers work. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical English. Output: one-page business model; cost table with fixed and variable costs; break-even calculation shown step by step; careful, middle and hopeful scenarios. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present estimates as facts, hide costs such as the founder's own time, promise profit, or skip the calculation.",
+      "reference_files": [
+        {
+          "name": "business-model_v1.0.md",
+          "content": "Customers, offer, channels and income."
+        },
+        {
+          "name": "business-calculation_v1.0.xlsx",
+          "content": "Costs, selling price and break-even point."
+        }
+      ],
+      "first_prompt": "Read idea-summary_v1.0.md and interview-findings_v1.0.md. Draft the business model in English, ask me for my costs, then calculate the break-even point step by step.",
+      "optional_routine": null
+    },
+    {
+      "name": "startup-permits-funding",
+      "topic": "List of permits, business form and funding options.",
+      "instructions": "Goal: list the permits and funding options the founder has to check. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical English. Output: checklist of permits with purpose, official link and status; comparison of funding options with cost and risk; short proposal for a lender or partner. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not state a legal requirement without a current official source, give a final legal opinion, sign or submit anything, or recommend unlicensed lenders.",
+      "reference_files": [
+        {
+          "name": "permit-list_v1.0.md",
+          "content": "Permits, official links and their status."
+        },
+        {
+          "name": "funding-options_v1.0.md",
+          "content": "Funding sources, costs and risks."
+        }
+      ],
+      "first_prompt": "My business will run in [city or district] in the field of [line of business]. List in English the permits I should check, with official links, and mark what needs an expert.",
+      "optional_routine": null
+    },
+    {
+      "name": "startup-launch",
+      "topic": "Trial, first-buyer target and evaluation.",
+      "instructions": "Goal: launch a small first version and learn from the first customers. Audience: a first-time founder with limited money and time. Tone: honest, encouraging and practical English. Output: four-week launch plan with weekly task and target; simple offer text; table of first buyers by code with feedback; review with a decision to continue, change or stop. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish or pay for anything, invent testimonials, launch before the riskiest assumption is tested, or hide poor results.",
+      "reference_files": [
+        {
+          "name": "launch-plan_v1.0.md",
+          "content": "Tasks and targets for the first four weeks."
+        },
+        {
+          "name": "customer-feedback_v1.0.md",
+          "content": "First buyers' feedback, recorded by code."
+        }
+      ],
+      "first_prompt": "Read business-model_v1.0.md. Make a four-week launch plan in English to reach [number of first buyers] with a budget of [launch budget]. Start with the cheapest test.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00, during the four launch weeks",
+        "prompt": "Read the latest launch-plan file. List in English this week's tasks, last week's result against the target, and one question for the founder. Do not publish anything."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Test the single riskiest assumption first, before making a full plan.",
+    "Paste interview summaries, not full transcripts.",
+    "Calculate the break-even point with rough figures first, then refine it if the idea is worth it.",
+    "Put off the logo, cover and slides until you have your first buyers.",
+    "Pause the channels you do not need yet in the early stage."
+  ],
+  "handoff_flow": [
+    "core: the idea and assumptions are approved, then attached to market-research.",
+    "market-research: proof of demand is attached to business-model.",
+    "business-model: funding needs and business form are passed to permits-funding.",
+    "permits-funding: permits and funds in place are the condition for launch.",
+    "launch: trial results and decisions are recorded back in core."
+  ]
+}

@@ -5,10 +5,10 @@ import { readFileSync, writeFileSync } from "node:fs";
 const di = (jalur) => new URL(jalur, import.meta.url);
 const baca = (jalur) => JSON.parse(readFileSync(di(jalur), "utf8"));
 
-const data = baca("templates/index.json").templates.map((t) => ({
+const data = baca("templates-id/index.json").templates.map((t) => ({
   id: t.slug,
   judul: t.title,
-  data: baca(`templates/${t.file}`),
+  data: baca(`templates-id/${t.file}`),
 }));
 
 const halaman = readFileSync(di("index.html"), "utf8");

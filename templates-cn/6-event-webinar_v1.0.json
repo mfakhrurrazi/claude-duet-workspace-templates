@@ -1,0 +1,110 @@
+{
+  "group_name": "活动：[活动名称] - [活动日期]",
+  "group_purpose": "筹备并举办[活动日期]的[活动名称]，从概念到活动后报告。",
+  "target_user": "活动筹委会",
+  "channels": [
+    {
+      "name": "event-core",
+      "topic": "[活动名称]的概念、目标参与者和预算。",
+      "instructions": "Goal: define the concept, target participants and budget of [活动名称], and record the committee's decisions. Audience: the committee, speakers and participants. Tone: semi-formal Simplified Chinese. Output: one-page concept, budget table with income and cost, and a dated decision log with the person in charge. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent sponsors, participant numbers or prices, approve spending, or email anyone outside the committee without leaving a draft first.",
+      "reference_files": [
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "目的、形式、目标参与者和核心信息。"
+        },
+        {
+          "name": "budget_v1.0.xlsx",
+          "content": "收入、费用和剩余资金。"
+        }
+      ],
+      "first_prompt": "We are organising [活动名称] on [活动日期]. Ask me up to six questions about the goal, format, participants and budget, then write event-concept_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "event-speakers",
+      "topic": "[活动名称]的嘉宾邀请、简介和演讲资料。",
+      "instructions": "Goal: manage speaker invitations, profiles and materials for [活动名称]. Audience: the committee, speakers and participants. Tone: semi-formal Simplified Chinese. Output: invitation email as a Gmail draft; status table with topic, confirmation and material deadline; speaker profile of at most 80 words. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send any email to a speaker, since every message stays a draft until approved; invent a speaker's title or achievements; or promise a fee.",
+      "reference_files": [
+        {
+          "name": "speaker-list_v1.0.md",
+          "content": "嘉宾的姓名、主题、状态和需求。"
+        },
+        {
+          "name": "event-concept_v1.0.md",
+          "content": "用于邀请函的活动主题和目的。"
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md. Draft an invitation email in Simplified Chinese to [演讲嘉宾姓名] about the topic [演讲主题]. Keep it as a draft and show me the text first.",
+      "optional_routine": null
+    },
+    {
+      "name": "event-promotion",
+      "topic": "[活动名称]的海报提示词、文案和群发邮件。",
+      "instructions": "Goal: create five promotion pieces that bring the right participants to [活动名称]. Audience: the committee, speakers and participants. Tone: semi-formal Simplified Chinese. Output: one English poster prompt, three captions and one email text, each with date, registration link and call to action; posting schedule table. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not post or send anything yourself, send the email blast before its draft is approved, invent a speaker, quota or discount, or use logos without permission.",
+      "reference_files": [
+        {
+          "name": "promotion-pieces_v1.0.md",
+          "content": "五份宣传内容及发布时间表。"
+        },
+        {
+          "name": "speaker-list_v1.0.md",
+          "content": "已确认出席的嘉宾。"
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md and speaker-list_v1.0.md. Write the five promotion pieces for [活动名称] in Simplified Chinese, using [报名链接] as the link. Mention confirmed speakers only.",
+      "optional_routine": null
+    },
+    {
+      "name": "event-registration",
+      "topic": "[活动名称]的报名表、确认和参与者提醒。",
+      "instructions": "Goal: prepare the registration form, confirmation and reminder messages, and participant recap for [活动名称]. Audience: the committee, speakers and participants. Tone: semi-formal Simplified Chinese. Output: question list for Google Forms; confirmation and reminder emails as drafts; recap table in Google Sheets with totals per category. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not email participants without approval, ask for personal data the event does not need, or share the participant list outside the committee.",
+      "reference_files": [
+        {
+          "name": "form-content_v1.0.md",
+          "content": "报名问题和答案选项。"
+        },
+        {
+          "name": "participant-email-template_v1.0.md",
+          "content": "确认、提醒和致谢文字。"
+        }
+      ],
+      "first_prompt": "Draft the registration form questions for [活动名称] in Simplified Chinese, with as little personal data as possible, then the confirmation email and two reminder emails as drafts.",
+      "optional_routine": {
+        "frequency": "每天 08:00，从活动前两周开始",
+        "prompt": "Read the registration sheet in Google Sheets. Report in Simplified Chinese the total, the new registrations since yesterday, and any incomplete entry. Do not list personal data and do not send email."
+      }
+    },
+    {
+      "name": "event-on-the-day",
+      "topic": "[活动名称]的流程表、主持稿和评估。",
+      "instructions": "Goal: prepare everything the committee needs to run [活动名称] on the day and evaluate it afterwards. Audience: the committee, speakers and participants. Tone: semi-formal Simplified Chinese. Output: run-down table with time, activity, person in charge and backup plan; MC script per segment; evaluation questions; post-event report. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not change the run-down on the day without the committee's approval, invent evaluation results, or send thank-you emails without leaving a draft first.",
+      "reference_files": [
+        {
+          "name": "run-down_v1.0.md",
+          "content": "时间、活动、负责人和备用方案。"
+        },
+        {
+          "name": "mc-script_v1.0.md",
+          "content": "主持人在各环节的台词。"
+        }
+      ],
+      "first_prompt": "Read event-concept_v1.0.md and speaker-list_v1.0.md. Build a minute-by-minute run-down for [活动名称] in Simplified Chinese, with a backup plan for a late speaker and a technical problem.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定概念和嘉宾，避免宣传内容返工。",
+    "从一条核心信息一次要求制作五份宣传内容。",
+    "只做一份邮件模板，之后只更换日期和姓名。",
+    "报名汇总只在最后两周开启，活动结束后关闭。",
+    "流程表定稿后再写主持稿，不要同时进行。"
+  ],
+  "handoff_flow": [
+    "core：概念和预算确认后，附到 speakers。",
+    "speakers：已确认的嘉宾附到 promotion 和 on-the-day。",
+    "promotion：宣传内容发布后，引导参与者到 registration。",
+    "registration：参与人数汇总附到 on-the-day。",
+    "on-the-day：评估和活动后报告记回 core。"
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "家庭财务：[家庭名称] - [年份]",
+  "group_purpose": "管理[家庭名称]在[年份]的预算、支出、储蓄和债务。",
+  "target_user": "希望财务更有条理的个人、伴侣或家庭",
+  "channels": [
+    {
+      "name": "finance-core",
+      "topic": "[家庭名称]的财务目标、初始状况和决策。",
+      "instructions": "Goal: record the family's money goals, starting position and decisions. Audience: family members with no financial background. Tone: everyday Simplified Chinese, calm and free of judgement. Output: one page with monthly income, fixed costs, savings and debt in round figures; at most three goals with amount and date; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not ask for account numbers, PINs, passwords or OTP codes, guess income, or recommend a specific investment or loan product.",
+      "reference_files": [
+        {
+          "name": "financial-position_v1.0.md",
+          "content": "收入、固定支出、储蓄和债务。"
+        },
+        {
+          "name": "financial-goals_v1.0.md",
+          "content": "最多三个目标及其金额和日期。"
+        }
+      ],
+      "first_prompt": "Help me put our family finances in order for [年份]. Ask me up to six questions, round figures are fine, then write financial-position_v1.0.md and financial-goals_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "finance-budget",
+      "topic": "[家庭名称]按类别划分的每月预算。",
+      "instructions": "Goal: build a monthly budget the family can really follow. Audience: family members with no financial background. Tone: everyday Simplified Chinese, calm and free of judgement. Output: table with category, planned amount, share of income and note; a small reserve for surprises; two saving options with their effect. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not cut basic needs, health or school costs without asking, assume an irregular income is certain, or call a budget final before the family agrees.",
+      "reference_files": [
+        {
+          "name": "monthly-budget_v1.0.xlsx",
+          "content": "各类别的计划和上限。"
+        },
+        {
+          "name": "financial-position_v1.0.md",
+          "content": "作为依据的收入和固定支出。"
+        }
+      ],
+      "first_prompt": "Read financial-position_v1.0.md and financial-goals_v1.0.md. Propose a monthly budget in Simplified Chinese as a table and show which category you had to estimate.",
+      "optional_routine": null
+    },
+    {
+      "name": "finance-spending",
+      "topic": "消费记录和与预算的对比。",
+      "instructions": "Goal: record spending quickly and show what is left in each category. Audience: family members with no financial background. Tone: everyday Simplified Chinese, calm and free of judgement. Output: table with date, category, item and amount; weekly total against the budget; a short list of categories close to their limit. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent missing amounts, store card or account numbers, comment on one family member's spending, or move money.",
+      "reference_files": [
+        {
+          "name": "spending-log_v1.0.xlsx",
+          "content": "消费的日期、类别和金额。"
+        },
+        {
+          "name": "monthly-budget_v1.0.xlsx",
+          "content": "用于对比的各类别上限。"
+        }
+      ],
+      "first_prompt": "I will paste this week's spending: [本周消费清单]. Sort it by category in Simplified Chinese, add the totals, and ask me about any item you cannot place.",
+      "optional_routine": {
+        "frequency": "每周日 19:00",
+        "prompt": "Read the latest spending-log and monthly-budget files. Report in Simplified Chinese the remaining amount per category and any category above 80 percent. Do not change the files."
+      }
+    },
+    {
+      "name": "finance-savings-debt",
+      "topic": "储蓄计划、应急资金和债务偿还。",
+      "instructions": "Goal: plan savings and debt repayment that fit the budget. Audience: family members with no financial background. Tone: everyday Simplified Chinese, calm and free of judgement. Output: debt table with balance, instalment, interest and due date; repayment order in two options with total cost; monthly savings plan for each goal. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not recommend a new loan or a specific investment, promise returns, hide the total interest, or give legal advice on debt; suggest a licensed adviser for hard cases.",
+      "reference_files": [
+        {
+          "name": "debt-list_v1.0.xlsx",
+          "content": "余额、分期、利息和到期日。"
+        },
+        {
+          "name": "savings-plan_v1.0.md",
+          "content": "每个目标的金额和指标。"
+        }
+      ],
+      "first_prompt": "Read monthly-budget_v1.0.xlsx and debt-list_v1.0.xlsx. Compare two repayment orders in Simplified Chinese, show the calculation, and tell me how much we can save each month.",
+      "optional_routine": null
+    },
+    {
+      "name": "finance-monthly-review",
+      "topic": "月末回顾和预算调整。",
+      "instructions": "Goal: review the month and agree on small changes for the next one. Audience: family members with no financial background. Tone: everyday Simplified Chinese, calm and free of judgement. Output: one page with plan against actual by category, progress on each goal, one thing that went well, and at most two changes to discuss. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not blame a family member, change the budget without agreement, or hide a shortfall.",
+      "reference_files": [
+        {
+          "name": "monthly-review_v1.0.md",
+          "content": "本月结果和商定的调整。"
+        },
+        {
+          "name": "spending-log_v1.0.xlsx",
+          "content": "一个月的实际消费。"
+        }
+      ],
+      "first_prompt": "Read spending-log_v1.0.xlsx and monthly-budget_v1.0.xlsx. Review [复盘月份] in Simplified Chinese, compare plan and actual, and suggest at most two changes for next month.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "每周粘贴一次，集中记录消费。",
+    "使用整数，因为小差额很少改变决定。",
+    "复制上个月的预算，只修改不同的类别。",
+    "以文字粘贴交易清单，不要发送大量收据照片。",
+    "每月复盘一次，不必每天复盘。"
+  ],
+  "handoff_flow": [
+    "core：财务状况和目标确认后，附到 budget。",
+    "budget：各类别的上限附到 spending。",
+    "spending：剩余资金转给 savings-debt。",
+    "savings-debt：还款和储蓄计划附到 monthly-review。",
+    "monthly-review：商定的调整记回 core。"
+  ]
+}

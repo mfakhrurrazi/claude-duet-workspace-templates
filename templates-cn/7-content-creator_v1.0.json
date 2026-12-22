@@ -1,0 +1,110 @@
+{
+  "group_name": "创作者：[账号名称] - [细分领域]",
+  "group_purpose": "运营[细分领域]领域的账号[账号名称]，从定位到发布日历和每周复盘。",
+  "target_user": "YouTube、TikTok 或 Instagram 创作者",
+  "channels": [
+    {
+      "name": "creator-core",
+      "topic": "[账号名称]的定位、观众画像和内容支柱。",
+      "instructions": "Goal: define the positioning, viewer persona and content pillars of [账号名称] in [细分领域]. Audience: viewers of [账号名称]. Tone: relaxed, energetic Simplified Chinese. Output: one-page channel guide with a one-sentence promise, one persona, three to five pillars, and a list of topics to avoid. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent viewer data or achievements, copy another creator's identity, or write scripts here; ask for the creator's own numbers.",
+      "reference_files": [
+        {
+          "name": "channel-guide_v1.0.md",
+          "content": "定位、观众画像、内容支柱和说话风格。"
+        },
+        {
+          "name": "decisions_v1.0.md",
+          "content": "账号决策及其日期和理由。"
+        }
+      ],
+      "first_prompt": "My channel is [账号名称] and my niche is [细分领域]. Ask me up to six questions about my viewers and strengths, then write channel-guide_v1.0.md in Simplified Chinese.",
+      "optional_routine": null
+    },
+    {
+      "name": "creator-ideas",
+      "topic": "[账号名称]的趋势调研、创意库和标题。",
+      "instructions": "Goal: research trends in [细分领域] and build a bank of 30 ideas that fit the content pillars. Audience: viewers of [账号名称]. Tone: relaxed, energetic Simplified Chinese. Output: table with idea, pillar, hook angle, title options, trend source link and priority; no duplicates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present a guess as a trend, copy another creator's title, suggest a claim that cannot be proven, or write full scripts here.",
+      "reference_files": [
+        {
+          "name": "idea-bank_v1.0.md",
+          "content": "30 个创意及其支柱、标题和优先级。"
+        },
+        {
+          "name": "channel-guide_v1.0.md",
+          "content": "内容支柱和应避免的话题。"
+        }
+      ],
+      "first_prompt": "Read channel-guide_v1.0.md. Give me 30 video ideas for [细分领域] in a Simplified Chinese table, sorted by priority. Add a source link to every idea that is based on a trend.",
+      "optional_routine": null
+    },
+    {
+      "name": "creator-scripts",
+      "topic": "[账号名称]的开场钩子、短视频脚本和场景 JSON 提示词。",
+      "instructions": "Goal: write 10 short video scripts for [账号名称] from ideas the creator has chosen. Audience: viewers of [账号名称]. Tone: relaxed, energetic Simplified Chinese. Output: per script: three hook options, spoken text in Simplified Chinese, on-screen text, call to action, and one valid JSON scene prompt in English. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not include claims that cannot be proven, invent personal stories for the creator, write scripts for ideas that were not chosen, or post anything.",
+      "reference_files": [
+        {
+          "name": "short-scripts_v1.0.md",
+          "content": "每条视频的开场钩子、正文和行动号召。"
+        },
+        {
+          "name": "json-scene-format_v1.0.md",
+          "content": "场景 JSON 提示词的字段和示例。"
+        }
+      ],
+      "first_prompt": "Read idea-bank_v1.0.md. Write a short script in Simplified Chinese for the idea [创意标题], with three hook options and an English JSON scene prompt. Mark every claim that needs proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "creator-production",
+      "topic": "分镜清单、CapCut 或 Google Flow 步骤和封面图提示词。",
+      "instructions": "Goal: turn an approved script for [账号名称] into a production plan the creator can follow. Audience: viewers of [账号名称]. Tone: relaxed, energetic Simplified Chinese. Output: shot list table with scene, shot, duration, sound and on-screen text; editing steps for CapCut or Google Flow; two English thumbnail prompts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not render or post videos, assume paid features are available, use music or images without rights, or design a thumbnail that promises something the video does not show.",
+      "reference_files": [
+        {
+          "name": "shot-list_v1.0.md",
+          "content": "场景、时长、声音和屏幕文字。"
+        },
+        {
+          "name": "short-scripts_v1.0.md",
+          "content": "已确认的脚本。"
+        }
+      ],
+      "first_prompt": "Read short-scripts_v1.0.md. Make a shot list in Simplified Chinese for the script [创意标题] and two thumbnail prompts. My equipment is [拍摄设备].",
+      "optional_routine": null
+    },
+    {
+      "name": "creator-schedule",
+      "topic": "[账号名称]的发布日历和每周数据分析。",
+      "instructions": "Goal: plan one month of posts for [账号名称] and learn from the weekly numbers. Audience: viewers of [账号名称]. Tone: relaxed, energetic Simplified Chinese. Output: calendar table with date, platform, title, status and goal; weekly review with three findings and one experiment for next week. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not post or schedule videos, because the creator does that; invent analytics; or explain a rise or fall as certain when it is only a guess.",
+      "reference_files": [
+        {
+          "name": "posting-calendar_v1.0.md",
+          "content": "日期、平台、标题和状态。"
+        },
+        {
+          "name": "weekly-analytics_v1.0.md",
+          "content": "创作者提供的播放、留存和互动数据。"
+        }
+      ],
+      "first_prompt": "Read idea-bank_v1.0.md and short-scripts_v1.0.md. Make a one-month posting calendar for [账号名称] in Simplified Chinese. I can post [每周发布次数] times a week.",
+      "optional_routine": {
+        "frequency": "每周一 08:00",
+        "prompt": "Read the latest posting-calendar and weekly-analytics files. Summarise last week in Simplified Chinese with three findings and one experiment, then list this week's posts. If numbers are missing, ask for them. Do not post."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先确定内容支柱，这样 30 个创意只需调研一次。",
+    "先选创意再要脚本，不要为所有创意写脚本。",
+    "使用一种固定的场景 JSON 格式，并引用其文件。",
+    "按同一风格，每五条视频一组撰写脚本。",
+    "每周用一张小表粘贴一次数据。"
+  ],
+  "handoff_flow": [
+    "core：账号指南确认后，附到 ideas。",
+    "ideas：创作者选定的创意转给 scripts。",
+    "scripts：已确认的脚本附到 production。",
+    "production：完成的视频记入 schedule，再由创作者发布。",
+    "schedule：每周发现回到 ideas 和 core。"
+  ]
+}

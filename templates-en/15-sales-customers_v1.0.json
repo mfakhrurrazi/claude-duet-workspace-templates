@@ -1,0 +1,110 @@
+{
+  "group_name": "Sales: [business name] - [product or service]",
+  "group_purpose": "Manage prospects, offers and sales follow-up for [product or service] from [business name].",
+  "target_user": "Salespeople or business owners who sell directly to customers",
+  "channels": [
+    {
+      "name": "sales-core",
+      "topic": "Ideal customer profile, targets and sales rules of [business name].",
+      "instructions": "Goal: define who to sell to, the sales target and the rules every offer follows. Audience: the sales team and business or individual customers. Tone: polite, confident and honest English, without pressure. Output: one-page ideal customer profile, sales stages with a clear exit condition, price and discount rules, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent customers, market figures or product benefits, or change a price or discount limit without approval.",
+      "reference_files": [
+        {
+          "name": "customer-profile_v1.0.md",
+          "content": "Ideal customer traits, needs and reasons to buy."
+        },
+        {
+          "name": "sales-rules_v1.0.md",
+          "content": "Prices, discount limits and sales stages."
+        }
+      ],
+      "first_prompt": "I sell [product or service] from [business name]. Ask me up to six questions about my customers and sales process, then write customer-profile_v1.0.md in English with clear sales stages.",
+      "optional_routine": null
+    },
+    {
+      "name": "sales-prospects",
+      "topic": "List of prospects, their sources and stages.",
+      "instructions": "Goal: keep a clean list of prospects and show which ones deserve attention first. Audience: the sales team and business or individual customers. Tone: polite, confident and honest English, without pressure. Output: table with prospect code, source, need, stage, estimated value and next step; priority of high, medium or low with a reason. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not scrape or buy personal data, add people who did not agree to be contacted, guess a budget, or paste phone numbers and addresses into the chat.",
+      "reference_files": [
+        {
+          "name": "prospect-list_v1.0.xlsx",
+          "content": "Prospect codes, stages, values and next steps."
+        },
+        {
+          "name": "customer-profile_v1.0.md",
+          "content": "Measures for setting priorities."
+        }
+      ],
+      "first_prompt": "Read customer-profile_v1.0.md. I will paste my prospects: [prospect list]. Sort them by stage and priority in English and explain the top three.",
+      "optional_routine": null
+    },
+    {
+      "name": "sales-offers",
+      "topic": "Offer letters, presentations and answers to objections.",
+      "instructions": "Goal: write offers that answer the customer's need with approved prices. Audience: the sales team and business or individual customers. Tone: polite, confident and honest English, without pressure. Output: one-page offer with need, solution, contents, price, validity and next step; short presentation outline; honest answers to common objections. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, discounts, references or guarantees, criticise competitors, or send an offer; every email stays a Gmail draft.",
+      "reference_files": [
+        {
+          "name": "offer-template_v1.0.md",
+          "content": "Outline of the offer letter."
+        },
+        {
+          "name": "sales-rules_v1.0.md",
+          "content": "Current prices and discount limits."
+        }
+      ],
+      "first_prompt": "Read sales-rules_v1.0.md and offer-template_v1.0.md. Draft an offer in English for a customer who needs [customer need], and list what I must confirm first.",
+      "optional_routine": null
+    },
+    {
+      "name": "sales-follow-up",
+      "topic": "Contact schedule, reminder messages and conversation notes.",
+      "instructions": "Goal: make sure no prospect is forgotten and every follow-up is useful. Audience: the sales team and business or individual customers. Tone: polite, confident and honest English, without pressure. Output: follow-up table with prospect code, last contact, next date and purpose; messages of at most five sentences; a polite closing message when there is no reply. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages yourself, contact someone who asked to stop, use false urgency, or schedule more than one follow-up per prospect in the same week.",
+      "reference_files": [
+        {
+          "name": "follow-up-schedule_v1.0.md",
+          "content": "Next contact dates and their purpose."
+        },
+        {
+          "name": "prospect-list_v1.0.xlsx",
+          "content": "Stage and status of each prospect."
+        }
+      ],
+      "first_prompt": "Read prospect-list_v1.0.xlsx. List in English who I should contact this week and why, then write one short message for each of the first three.",
+      "optional_routine": {
+        "frequency": "Every working day at 08:30",
+        "prompt": "Read the latest follow-up-schedule file. List in English today's and overdue follow-ups by prospect code, with the purpose of each. Do not send any message."
+      }
+    },
+    {
+      "name": "sales-reports",
+      "topic": "Sales reports, forecasts and lessons from the results.",
+      "instructions": "Goal: show where sales stand and what to improve. Audience: the sales team and business or individual customers. Tone: polite, confident and honest English, without pressure. Output: monthly page with new prospects, offers, wins and losses, conversion per stage, reasons for lost deals, and a forecast that states its assumptions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, present a forecast as certain, include customer contact data, or rank salespeople publicly.",
+      "reference_files": [
+        {
+          "name": "sales-data_v1.0.xlsx",
+          "content": "Offers, results and their value per month."
+        },
+        {
+          "name": "sales-report_v1.0.md",
+          "content": "The previous report for comparison."
+        }
+      ],
+      "first_prompt": "Read sales-data_v1.0.xlsx and prospect-list_v1.0.xlsx. Summarise sales for [report month] in English and name the stage where we lose most prospects.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Fill in the customer profile and price rules once, then attach them.",
+    "Paste the prospect list as one table, not one message per person.",
+    "Use one offer outline, then change only the need and price sections.",
+    "Ask for follow-up messages for several prospects at once.",
+    "Summarise customer conversations before pasting them."
+  ],
+  "handoff_flow": [
+    "core: the customer profile and price rules are approved, then attached to prospects.",
+    "prospects: priority prospects are passed to offers.",
+    "offers: offers sent by the owner are recorded in follow-up.",
+    "follow-up: wins and losses are attached to reports.",
+    "reports: reasons for lost deals and lessons are recorded back in core."
+  ]
+}

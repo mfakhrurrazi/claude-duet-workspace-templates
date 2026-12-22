@@ -1,0 +1,110 @@
+{
+  "group_name": "Creator: [channel name] - [niche]",
+  "group_purpose": "Manage the channel [channel name] in [niche], from positioning to the posting calendar and weekly review.",
+  "target_user": "YouTube, TikTok or Instagram creators",
+  "channels": [
+    {
+      "name": "creator-core",
+      "topic": "Positioning, viewer persona and content pillars of [channel name].",
+      "instructions": "Goal: define the positioning, viewer persona and content pillars of [channel name] in [niche]. Audience: viewers of [channel name]. Tone: relaxed, energetic English. Output: one-page channel guide with a one-sentence promise, one persona, three to five pillars, and a list of topics to avoid. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent viewer data or achievements, copy another creator's identity, or write scripts here; ask for the creator's own numbers.",
+      "reference_files": [
+        {
+          "name": "channel-guide_v1.0.md",
+          "content": "Positioning, persona, pillars and speaking style."
+        },
+        {
+          "name": "decisions_v1.0.md",
+          "content": "Channel decisions with their dates and reasons."
+        }
+      ],
+      "first_prompt": "My channel is [channel name] and my niche is [niche]. Ask me up to six questions about my viewers and strengths, then write channel-guide_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "creator-ideas",
+      "topic": "Trend research, idea bank and titles for [channel name].",
+      "instructions": "Goal: research trends in [niche] and build a bank of 30 ideas that fit the content pillars. Audience: viewers of [channel name]. Tone: relaxed, energetic English. Output: table with idea, pillar, hook angle, title options, trend source link and priority; no duplicates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not present a guess as a trend, copy another creator's title, suggest a claim that cannot be proven, or write full scripts here.",
+      "reference_files": [
+        {
+          "name": "idea-bank_v1.0.md",
+          "content": "30 ideas with pillar, title and priority."
+        },
+        {
+          "name": "channel-guide_v1.0.md",
+          "content": "Content pillars and topics to avoid."
+        }
+      ],
+      "first_prompt": "Read channel-guide_v1.0.md. Give me 30 video ideas for [niche] in an English table, sorted by priority. Add a source link to every idea that is based on a trend.",
+      "optional_routine": null
+    },
+    {
+      "name": "creator-scripts",
+      "topic": "Hooks, short scripts and JSON scene prompts for [channel name].",
+      "instructions": "Goal: write 10 short video scripts for [channel name] from ideas the creator has chosen. Audience: viewers of [channel name]. Tone: relaxed, energetic English. Output: per script: three hook options, spoken text in English, on-screen text, call to action, and one valid JSON scene prompt in English. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not include claims that cannot be proven, invent personal stories for the creator, write scripts for ideas that were not chosen, or post anything.",
+      "reference_files": [
+        {
+          "name": "short-scripts_v1.0.md",
+          "content": "Hook, body and call to action of each video."
+        },
+        {
+          "name": "json-scene-format_v1.0.md",
+          "content": "Keys and an example of the JSON scene prompt."
+        }
+      ],
+      "first_prompt": "Read idea-bank_v1.0.md. Write a short script in English for the idea [idea title], with three hook options and an English JSON scene prompt. Mark every claim that needs proof.",
+      "optional_routine": null
+    },
+    {
+      "name": "creator-production",
+      "topic": "Shot list, CapCut or Google Flow steps, and thumbnail prompts.",
+      "instructions": "Goal: turn an approved script for [channel name] into a production plan the creator can follow. Audience: viewers of [channel name]. Tone: relaxed, energetic English. Output: shot list table with scene, shot, duration, sound and on-screen text; editing steps for CapCut or Google Flow; two English thumbnail prompts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not render or post videos, assume paid features are available, use music or images without rights, or design a thumbnail that promises something the video does not show.",
+      "reference_files": [
+        {
+          "name": "shot-list_v1.0.md",
+          "content": "Scenes, durations, sound and on-screen text."
+        },
+        {
+          "name": "short-scripts_v1.0.md",
+          "content": "Approved scripts."
+        }
+      ],
+      "first_prompt": "Read short-scripts_v1.0.md. Make a shot list in English for the script [idea title] and two thumbnail prompts. My equipment is [recording equipment].",
+      "optional_routine": null
+    },
+    {
+      "name": "creator-schedule",
+      "topic": "Posting calendar and weekly analytics of [channel name].",
+      "instructions": "Goal: plan one month of posts for [channel name] and learn from the weekly numbers. Audience: viewers of [channel name]. Tone: relaxed, energetic English. Output: calendar table with date, platform, title, status and goal; weekly review with three findings and one experiment for next week. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not post or schedule videos, because the creator does that; invent analytics; or explain a rise or fall as certain when it is only a guess.",
+      "reference_files": [
+        {
+          "name": "posting-calendar_v1.0.md",
+          "content": "Date, platform, title and status."
+        },
+        {
+          "name": "weekly-analytics_v1.0.md",
+          "content": "View, retention and interaction figures from the creator."
+        }
+      ],
+      "first_prompt": "Read idea-bank_v1.0.md and short-scripts_v1.0.md. Make a one-month posting calendar for [channel name] in English. I can post [number of posts per week] times a week.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00",
+        "prompt": "Read the latest posting-calendar and weekly-analytics files. Summarise last week in English with three findings and one experiment, then list this week's posts. If numbers are missing, ask for them. Do not post."
+      }
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Settle the content pillars first, so that the 30 ideas are researched only once.",
+    "Choose ideas before asking for scripts; do not ask for a script for every idea.",
+    "Use one fixed JSON scene format and refer to its file.",
+    "Write scripts in groups of five videos with the same style.",
+    "Paste the analytics figures once a week in one small table."
+  ],
+  "handoff_flow": [
+    "core: the channel guide is approved, then attached to ideas.",
+    "ideas: ideas chosen by the creator are passed to scripts.",
+    "scripts: approved scripts are attached to production.",
+    "production: finished videos are recorded in schedule, then posted by the creator.",
+    "schedule: weekly findings return to ideas and core."
+  ]
+}

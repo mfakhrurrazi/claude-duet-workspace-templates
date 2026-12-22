@@ -1,0 +1,110 @@
+{
+  "group_name": "Career: [your name] - [target position]",
+  "group_purpose": "Help [your name] search, apply and prepare for a position as [target position].",
+  "target_user": "Job seekers, new graduates or employees who want to change careers",
+  "channels": [
+    {
+      "name": "career-core",
+      "topic": "Profile, strengths and career target of [your name].",
+      "instructions": "Goal: collect the facts about the applicant's experience and agree on the target job. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural English; documents in another language on request. Output: one-page profile with experience, measurable results, skills, preferred location and salary range; a list of target roles; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not exaggerate or invent experience, degrees or results, or store ID numbers and full address here.",
+      "reference_files": [
+        {
+          "name": "career-profile_v1.0.md",
+          "content": "True experience, work results and skills."
+        },
+        {
+          "name": "career-target_v1.0.md",
+          "content": "Position, location and salary range wanted."
+        }
+      ],
+      "first_prompt": "I am looking for work as [target position]. Interview me with up to eight questions about my experience and results, one at a time, then write career-profile_v1.0.md in English.",
+      "optional_routine": null
+    },
+    {
+      "name": "career-vacancies",
+      "topic": "List of vacancies, fit and application status.",
+      "instructions": "Goal: compare vacancies with the applicant's profile and track every application. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural English; documents in another language on request. Output: table with company, role, link, deadline, match, gaps and status; a short list of the three best vacancies with reasons; warning signs of fake vacancies. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not apply on the applicant's behalf, invent vacancies, call a match high without evidence, or recommend an employer that asks applicants to pay.",
+      "reference_files": [
+        {
+          "name": "vacancy-list_v1.0.md",
+          "content": "Companies, links, deadlines and status."
+        },
+        {
+          "name": "career-profile_v1.0.md",
+          "content": "Basis for judging the fit."
+        }
+      ],
+      "first_prompt": "Read career-profile_v1.0.md. Here is a vacancy: [vacancy text]. Compare it with my profile in English, list what matches and what is missing, and flag anything suspicious.",
+      "optional_routine": {
+        "frequency": "Every Monday and Thursday at 08:00",
+        "prompt": "Read the latest vacancy-list file. List in English the applications with a deadline this week and those that need a follow-up. Do not apply or send anything."
+      }
+    },
+    {
+      "name": "career-cv-letter",
+      "topic": "CV, cover letter and LinkedIn profile for each vacancy.",
+      "instructions": "Goal: adapt the CV and cover letter to one vacancy while keeping every fact true. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural English; documents in another language on request. Output: one- or two-page CV in simple text that software can read; cover letter of at most 200 words; LinkedIn summary; a list of what changed and why. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add skills or results that are not in the profile, copy the vacancy text word for word, or send the application email; leave it as a draft.",
+      "reference_files": [
+        {
+          "name": "master-cv_v1.0.md",
+          "content": "Complete CV as the source of every version."
+        },
+        {
+          "name": "career-profile_v1.0.md",
+          "content": "Facts about experience that may be used."
+        }
+      ],
+      "first_prompt": "Read career-profile_v1.0.md and the vacancy I attach. Write a CV in English for this vacancy, then a short cover letter. Mark any claim I need to prove.",
+      "optional_routine": null
+    },
+    {
+      "name": "career-interview",
+      "topic": "Practice questions, answers and salary negotiation.",
+      "instructions": "Goal: prepare the applicant for interviews through realistic practice. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural English; documents in another language on request. Output: ten likely questions; practice one question at a time with feedback on content and length; answers built from situation, action and result; questions to ask the employer. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not write answers based on invented stories, coach the applicant to lie, give live help during a real interview, or state salary figures without a source.",
+      "reference_files": [
+        {
+          "name": "answer-bank_v1.0.md",
+          "content": "Questions and experience stories already practised."
+        },
+        {
+          "name": "company-profile_v1.0.md",
+          "content": "Company facts with source links."
+        }
+      ],
+      "first_prompt": "I have an interview at [company name] for [target position]. Act as the interviewer in English, ask one question at a time, and give me short feedback after each answer.",
+      "optional_routine": null
+    },
+    {
+      "name": "career-growth",
+      "topic": "Learning plan and portfolio to close the gaps.",
+      "instructions": "Goal: close the skill gaps that appear most often in target vacancies. Audience: one job seeker, and the recruiters who will read the documents. Tone: professional, confident and natural English; documents in another language on request. Output: gap table with evidence from vacancies; an eight-week learning plan with weekly tasks; one portfolio project with a clear result. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise a job, recommend expensive courses first, invent certificates, or plan more hours than the applicant has.",
+      "reference_files": [
+        {
+          "name": "learning-plan_v1.0.md",
+          "content": "Skills, weekly tasks and progress."
+        },
+        {
+          "name": "vacancy-list_v1.0.md",
+          "content": "Requirements that often appear in vacancies."
+        }
+      ],
+      "first_prompt": "Read career-profile_v1.0.md and vacancy-list_v1.0.md. Name the three skills I lack most often, then make an eight-week learning plan in English for [study hours per week].",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Complete the career profile once, then derive every CV from it.",
+    "Paste the vacancy text, not a screenshot.",
+    "Change only the parts of the CV that differ for each vacancy.",
+    "Practise interviews for one position per conversation.",
+    "Keep good answers to use in other interviews."
+  ],
+  "handoff_flow": [
+    "core: the profile and target are approved, then attached to vacancies.",
+    "vacancies: the chosen vacancy is passed to cv-letter.",
+    "cv-letter: the CV that was sent is attached to interview.",
+    "interview: questions that were hard to answer are passed to growth.",
+    "growth: new skills and results are recorded back in core."
+  ]
+}

@@ -1,0 +1,110 @@
+{
+  "group_name": "Operations: [business name]",
+  "group_purpose": "Put the way [business name] works in order through SOPs, task assignment, vendor management and regular reports.",
+  "target_user": "Business owners or operations managers",
+  "channels": [
+    {
+      "name": "operations-core",
+      "topic": "Team structure, main processes and operational decisions of [business name].",
+      "instructions": "Goal: map how [business name] works: teams, main processes, problems and operational decisions. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working English that new staff can follow. Output: a table of processes with owner, frequency and risk; a priority list of SOPs to write; a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not guess how the work is done, write full SOPs in this channel, or change who is responsible without the owner's approval.",
+      "reference_files": [
+        {
+          "name": "process-map_v1.0.md",
+          "content": "Main processes, who is responsible and their problems."
+        },
+        {
+          "name": "decisions_v1.0.md",
+          "content": "Dated operational decisions."
+        }
+      ],
+      "first_prompt": "I run [business name] in the field of [line of business]. Interview me with up to seven short questions about daily work, then write process-map_v1.0.md in English and suggest which SOP to write first.",
+      "optional_routine": null
+    },
+    {
+      "name": "operations-sop",
+      "topic": "Writing and updating the SOPs and work checklists of [business name].",
+      "instructions": "Goal: write SOPs that a new employee can follow without extra explanation. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working English that new staff can follow. Output: per SOP: purpose, scope, person in charge, tools, numbered steps, quality check, what to do when something goes wrong, and a one-page checklist. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent steps or safety rules, claim that an SOP meets a legal or certification standard, or replace an approved SOP without raising its version.",
+      "reference_files": [
+        {
+          "name": "sop-list_v1.0.md",
+          "content": "SOP titles, status and effective dates."
+        },
+        {
+          "name": "process-map_v1.0.md",
+          "content": "Process order as the basis for the SOPs."
+        }
+      ],
+      "first_prompt": "Read process-map_v1.0.md. Ask me how we do [process name] step by step, then draft the SOP and its checklist in English. Mark every step you are unsure about.",
+      "optional_routine": null
+    },
+    {
+      "name": "operations-team-tasks",
+      "topic": "Task assignment, work schedule and team deadlines at [business name].",
+      "instructions": "Goal: make sure every task has one owner, a deadline and a visible status. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working English that new staff can follow. Output: weekly table with task, owner, deadline, status and obstacle; shift schedule when needed; reminder text ready to paste into the team chat. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not message staff yourself, judge a person's performance, record private matters such as health, or assign work without the supervisor's approval.",
+      "reference_files": [
+        {
+          "name": "weekly-tasks_v1.0.md",
+          "content": "Tasks, person in charge, deadlines and status."
+        },
+        {
+          "name": "team-list_v1.0.md",
+          "content": "Team members' names, roles and working hours."
+        }
+      ],
+      "first_prompt": "Read process-map_v1.0.md and team-list_v1.0.md. Propose this week's task table in English with one owner per task, and list the tasks that have no owner yet.",
+      "optional_routine": {
+        "frequency": "Every Monday at 08:00",
+        "prompt": "Read the latest weekly-tasks file. List in English the tasks that are late or due this week, with their owners. Do not message anyone and do not change the file."
+      }
+    },
+    {
+      "name": "operations-vendors",
+      "topic": "Vendor data, offer comparison, stock and purchase schedule.",
+      "instructions": "Goal: compare vendors fairly and keep purchases and stock on schedule. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working English that new staff can follow. Output: comparison table with price, quality, delivery time, terms and risk; stock table with minimum level and reorder date; emails to vendors as Gmail drafts. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not place an order, approve a payment, sign or accept a contract, send email yourself, or share one vendor's price with another.",
+      "reference_files": [
+        {
+          "name": "vendor-list_v1.0.md",
+          "content": "Vendor contacts, goods or services, prices and terms."
+        },
+        {
+          "name": "stock_v1.0.xlsx",
+          "content": "Stock levels, minimum limits and reorder dates."
+        }
+      ],
+      "first_prompt": "I need [goods or services]. Read vendor-list_v1.0.md, make a comparison table in English, and tell me what information I still have to ask each vendor.",
+      "optional_routine": null
+    },
+    {
+      "name": "operations-reports",
+      "topic": "Weekly and monthly operational reports of [business name].",
+      "instructions": "Goal: turn operational data into a short report that helps the owner decide. Audience: the owner, supervisors and staff who carry out the work. Tone: clear, polite working English that new staff can follow. Output: one-page report with main figures, comparison with the previous period, three problems with likely causes, and decisions needed from the owner. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent or estimate figures without saying so, hide bad results, blame individuals, or send the report outside the business.",
+      "reference_files": [
+        {
+          "name": "operations-data_v1.0.xlsx",
+          "content": "Daily or weekly figures filled in by the team."
+        },
+        {
+          "name": "report_v1.0.md",
+          "content": "The previous report for comparison."
+        }
+      ],
+      "first_prompt": "Read operations-data_v1.0.xlsx and weekly-tasks_v1.0.md. Write a one-page operational report in English for [report period], and list the data that is missing.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "Every work file and its note use the same version number, for example v1.0 with note 1.0. Each revision raises both numbers.",
+  "token_saving_tips": [
+    "Work on one SOP until it is approved before starting the next.",
+    "Record the spoken explanation, then paste its summary as SOP material.",
+    "Use the same SOP outline for every process.",
+    "Attach the data of one period only when you ask for a report.",
+    "Make checklists from final SOPs, not from scratch."
+  ],
+  "handoff_flow": [
+    "core: the process map and SOP priorities are approved, then attached to sop.",
+    "sop: SOPs in force become the basis for assigning work in team-tasks.",
+    "team-tasks: needs for goods and services are passed to vendors.",
+    "vendors: stock and purchase data are attached to reports.",
+    "reports: recurring problems are recorded back in core to improve the SOPs."
+  ]
+}

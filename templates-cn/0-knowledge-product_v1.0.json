@@ -1,0 +1,110 @@
+{
+  "group_name": "知识产品：[产品名称]",
+  "group_purpose": "制作、教授、销售并推广一款名为[产品名称]的知识产品，从最初构想到一整年的内容。",
+  "target_user": "销售图书和培训课程的讲师或作者",
+  "channels": [
+    {
+      "name": "product-core",
+      "topic": "[产品名称]的前期讨论、决策和核心文档，供所有频道参照。",
+      "instructions": "Goal: settle the promise, reader, scope and chapter outline of [产品名称], and keep the decision log that the other channels follow. Audience: beginners with no technical background. Tone: practical, plain Simplified Chinese. Output: one core document in Markdown, at most two pages, plus a dated decision list. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not draft chapters, slides or sales copy here, invent facts about the author or market, or change a recorded decision without asking.",
+      "reference_files": [
+        {
+          "name": "core-document_v1.0.md",
+          "content": "产品承诺、读者画像、范围和章节大纲。"
+        },
+        {
+          "name": "decisions_v1.0.md",
+          "content": "带日期的决策清单及理由。"
+        }
+      ],
+      "first_prompt": "Help me define the core document for [产品名称]. Ask me up to five questions about the reader, the promise and the scope, then draft core-document_v1.0.md in Simplified Chinese with its note 1.0.",
+      "optional_routine": null
+    },
+    {
+      "name": "product-book",
+      "topic": "[产品名称]的指导书与练习册书稿，由 AiCI 出版。",
+      "instructions": "Goal: write the guidebook and the matching workbook for [产品名称], published by AiCI, one chapter at a time from the approved outline. Audience: beginners with no technical background. Tone: practical, plain Simplified Chinese. Output: Markdown manuscript per chapter, with an example and a workbook exercise for each main idea; A4 PDF and Word only on request. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not rebuild the PDF, Word file or cover unless the user asks, skip ahead of the outline, or invent quotes, data or testimonials.",
+      "reference_files": [
+        {
+          "name": "core-document_v1.0.md",
+          "content": "已确认的章节大纲和读者画像。"
+        },
+        {
+          "name": "writing-style_v1.0.md",
+          "content": "语言规范、标准术语和段落示例。"
+        }
+      ],
+      "first_prompt": "Read core-document_v1.0.md. Propose the structure of chapter 1 of [产品名称] and its workbook exercise in Simplified Chinese, then wait for my approval before you write the full chapter.",
+      "optional_routine": null
+    },
+    {
+      "name": "product-training",
+      "topic": "用于教授[产品名称]的教学大纲、幻灯片和练习。",
+      "instructions": "Goal: turn the approved chapters of [产品名称] into a training: syllabus, slide deck and exercises that a trainer can run. Audience: beginners with no technical background. Tone: practical, plain Simplified Chinese. Output: syllabus table with objective, duration, activity and material; slide outline with one idea per slide; exercise sheets with answer keys. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not add material that contradicts the book, build the final slide file before the outline is approved, or invent participant data or results.",
+      "reference_files": [
+        {
+          "name": "syllabus_v1.0.md",
+          "content": "学习目标、时长和课程顺序。"
+        },
+        {
+          "name": "book-manuscript_v1.0.md",
+          "content": "已确认的章节，作为培训内容的来源。"
+        }
+      ],
+      "first_prompt": "Using book-manuscript_v1.0.md, draft a syllabus for a [培训时长] training on [产品名称] in Simplified Chinese. Show it as a table and mark anything you had to assume.",
+      "optional_routine": null
+    },
+    {
+      "name": "product-sales",
+      "topic": "[产品名称]的定价、Lynk.id 页面和销售策略。",
+      "instructions": "Goal: prepare the pricing, the Lynk.id product page text and the sales plan for the book and training of [产品名称]. Audience: beginners with no technical background. Tone: practical, plain Simplified Chinese. Output: price table with the reason for each price, ready-to-paste product page copy, and a short launch plan with dates. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not promise results that cannot be proven, invent testimonials, sales numbers or scarcity, or change a price or publish a page without approval.",
+      "reference_files": [
+        {
+          "name": "prices-and-packages_v1.0.md",
+          "content": "套餐清单、价格和各套餐内容。"
+        },
+        {
+          "name": "lynk-page_v1.0.md",
+          "content": "可直接粘贴的 Lynk.id 产品页文案。"
+        }
+      ],
+      "first_prompt": "Read core-document_v1.0.md. Propose three package options for [产品名称] in Simplified Chinese, each with contents and pricing logic. Ask me for my costs and price range first.",
+      "optional_routine": null
+    },
+    {
+      "name": "product-content",
+      "topic": "[产品名称]的支柱与集群 SEO 文章、轮播图和 2027 年短视频。",
+      "instructions": "Goal: plan and write a year of 144 content pieces that lead readers to [产品名称]: pillar and cluster SEO articles, carousels and 2027 short videos. Audience: beginners with no technical background. Tone: practical, plain Simplified Chinese. Output: monthly calendar table; articles with title, keyword, outline and meta description; carousel text per slide; video script per scene. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not publish to WordPress or YouTube without approval, repeat a topic already in the calendar, or invent statistics or sources.",
+      "reference_files": [
+        {
+          "name": "content-calendar_v1.0.md",
+          "content": "144 篇内容的计划：日期、类型、关键词、状态。"
+        },
+        {
+          "name": "pillar-cluster-map_v1.0.md",
+          "content": "支柱文章及链接到它们的集群文章。"
+        }
+      ],
+      "first_prompt": "Propose one pillar topic and its cluster articles for [产品名称] in Simplified Chinese, then fill the first month of content-calendar_v1.0.md with 12 pieces. Do not write the articles yet.",
+      "optional_routine": {
+        "frequency": "每周一 08:00",
+        "prompt": "Read the latest content-calendar file. List this week's pieces in Simplified Chinese with their status and the single next step for each. Do not write or publish anything."
+      }
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "先在 core 频道定好全书大纲，避免章节返工重写。",
+    "按章提出修改，不要一次修改整本书。",
+    "PDF、Word 和封面只在书稿定稿后制作一次。",
+    "轮播图和短视频从已完成的文章改编，不要重新做调研。",
+    "在普通聊天中规划日历，再用 Duet 制作已确认的内容。"
+  ],
+  "handoff_flow": [
+    "core：核心文档和章节大纲确认后，附到 book。",
+    "book：已确认的章节书稿附到 training。",
+    "training：教学大纲和套餐内容附到 sales。",
+    "sales：价格和产品页链接发到 content。",
+    "content：读者的问题和反馈记回 core，用于下一版。"
+  ]
+}

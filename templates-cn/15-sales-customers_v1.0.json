@@ -1,0 +1,110 @@
+{
+  "group_name": "销售：[商家名称] - [产品或服务]",
+  "group_purpose": "管理[商家名称]的[产品或服务]的潜在客户、报价和销售跟进。",
+  "target_user": "直接向客户销售的销售人员或企业主",
+  "channels": [
+    {
+      "name": "sales-core",
+      "topic": "[商家名称]的理想客户画像、目标和销售规则。",
+      "instructions": "Goal: define who to sell to, the sales target and the rules every offer follows. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Simplified Chinese, without pressure. Output: one-page ideal customer profile, sales stages with a clear exit condition, price and discount rules, and a dated decision log. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent customers, market figures or product benefits, or change a price or discount limit without approval.",
+      "reference_files": [
+        {
+          "name": "customer-profile_v1.0.md",
+          "content": "理想客户的特征、需求和购买理由。"
+        },
+        {
+          "name": "sales-rules_v1.0.md",
+          "content": "价格、折扣上限和销售阶段。"
+        }
+      ],
+      "first_prompt": "I sell [产品或服务] from [商家名称]. Ask me up to six questions about my customers and sales process, then write customer-profile_v1.0.md in Simplified Chinese with clear sales stages.",
+      "optional_routine": null
+    },
+    {
+      "name": "sales-prospects",
+      "topic": "潜在客户名单、来源和所处阶段。",
+      "instructions": "Goal: keep a clean list of prospects and show which ones deserve attention first. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Simplified Chinese, without pressure. Output: table with prospect code, source, need, stage, estimated value and next step; priority of high, medium or low with a reason. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not scrape or buy personal data, add people who did not agree to be contacted, guess a budget, or paste phone numbers and addresses into the chat.",
+      "reference_files": [
+        {
+          "name": "prospect-list_v1.0.xlsx",
+          "content": "潜在客户代码、阶段、金额和下一步。"
+        },
+        {
+          "name": "customer-profile_v1.0.md",
+          "content": "用于确定优先级的标准。"
+        }
+      ],
+      "first_prompt": "Read customer-profile_v1.0.md. I will paste my prospects: [潜在客户名单]. Sort them by stage and priority in Simplified Chinese and explain the top three.",
+      "optional_routine": null
+    },
+    {
+      "name": "sales-offers",
+      "topic": "报价函、演示文稿和异议答复。",
+      "instructions": "Goal: write offers that answer the customer's need with approved prices. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Simplified Chinese, without pressure. Output: one-page offer with need, solution, contents, price, validity and next step; short presentation outline; honest answers to common objections. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent prices, discounts, references or guarantees, criticise competitors, or send an offer; every email stays a Gmail draft.",
+      "reference_files": [
+        {
+          "name": "offer-template_v1.0.md",
+          "content": "报价函框架。"
+        },
+        {
+          "name": "sales-rules_v1.0.md",
+          "content": "现行价格和折扣上限。"
+        }
+      ],
+      "first_prompt": "Read sales-rules_v1.0.md and offer-template_v1.0.md. Draft an offer in Simplified Chinese for a customer who needs [客户需求], and list what I must confirm first.",
+      "optional_routine": null
+    },
+    {
+      "name": "sales-follow-up",
+      "topic": "联系日程、提醒消息和对话记录。",
+      "instructions": "Goal: make sure no prospect is forgotten and every follow-up is useful. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Simplified Chinese, without pressure. Output: follow-up table with prospect code, last contact, next date and purpose; messages of at most five sentences; a polite closing message when there is no reply. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not send messages yourself, contact someone who asked to stop, use false urgency, or schedule more than one follow-up per prospect in the same week.",
+      "reference_files": [
+        {
+          "name": "follow-up-schedule_v1.0.md",
+          "content": "下次联系日期和目的。"
+        },
+        {
+          "name": "prospect-list_v1.0.xlsx",
+          "content": "每位潜在客户的阶段和状态。"
+        }
+      ],
+      "first_prompt": "Read prospect-list_v1.0.xlsx. List in Simplified Chinese who I should contact this week and why, then write one short message for each of the first three.",
+      "optional_routine": {
+        "frequency": "每个工作日 08:30",
+        "prompt": "Read the latest follow-up-schedule file. List in Simplified Chinese today's and overdue follow-ups by prospect code, with the purpose of each. Do not send any message."
+      }
+    },
+    {
+      "name": "sales-reports",
+      "topic": "销售报告、预测和从结果中得到的经验。",
+      "instructions": "Goal: show where sales stand and what to improve. Audience: the sales team and business or individual customers. Tone: polite, confident and honest Simplified Chinese, without pressure. Output: monthly page with new prospects, offers, wins and losses, conversion per stage, reasons for lost deals, and a forecast that states its assumptions. Versions: give every work file and its note the same number, such as v1.0 with note 1.0, and raise both on each revision. Do not invent figures, present a forecast as certain, include customer contact data, or rank salespeople publicly.",
+      "reference_files": [
+        {
+          "name": "sales-data_v1.0.xlsx",
+          "content": "每月的报价、结果和金额。"
+        },
+        {
+          "name": "sales-report_v1.0.md",
+          "content": "上一份报告，用作对比。"
+        }
+      ],
+      "first_prompt": "Read sales-data_v1.0.xlsx and prospect-list_v1.0.xlsx. Summarise sales for [报告月份] in Simplified Chinese and name the stage where we lose most prospects.",
+      "optional_routine": null
+    }
+  ],
+  "version_rule": "每个工作文件及其说明（note）使用相同的版本号，例如 v1.0 对应 note 1.0。每次修订时，两者的版本号同时递增。",
+  "token_saving_tips": [
+    "客户画像和价格规则只填写一次，之后附上即可。",
+    "用一张表格粘贴潜在客户名单，不要每人发一条消息。",
+    "使用一个报价框架，只更换需求和价格部分。",
+    "一次为多位潜在客户要求撰写跟进消息。",
+    "粘贴前先总结客户对话。"
+  ],
+  "handoff_flow": [
+    "core：客户画像和价格规则确认后，附到 prospects。",
+    "prospects：优先的潜在客户转给 offers。",
+    "offers：企业主已发送的报价记入 follow-up。",
+    "follow-up：成交或流失的结果附到 reports。",
+    "reports：流失原因和经验记回 core。"
+  ]
+}
