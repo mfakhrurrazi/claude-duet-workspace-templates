@@ -1,0 +1,138 @@
+{
+  "template_version": "1.1",
+  "group_rules_version": "Aturan grup v1.2",
+  "mode": "NEW",
+  "group_type": "project",
+  "group_name": "Google Ads [brand name]",
+  "group_purpose": "Prepare Google search ads for [product or service name] by [brand name] and follow the results.",
+  "target_user": "[target user]",
+  "placeholders": {
+    "[brand name]": "Brand that advertises. Keep the whole group name within 40 characters.",
+    "[product or service name]": "What the ads sell",
+    "[target user]": "Who uses this group, e.g. business owners, advertisers or agencies who advertise on Google",
+    "[service area]": "City or region the ads cover",
+    "[daily ad budget]": "Budget per day, with currency",
+    "[page address]": "Landing page address",
+    "[ad language]": "Language customers search in, e.g. Bahasa Indonesia"
+  },
+  "split_rule": "Open a separate channel only for different people, a different schedule, a different goal, or a core channel that is too crowded. Steps of one workflow stay in one channel.",
+  "opening_command": "Jadikan channel ini grup \"Google Ads [brand name]\". Topik: iklan pencarian Google untuk [product or service name]. Sasaran: [target user]. Pakai JSON di bawah perintah ini.\n1. Baca Template-Grup-5-Channel versi tertinggi di channel template-inti.\n2. Channel ini menjadi channel inti. Usulkan nama gads-core dan sebutkan channel kerja yang lolos aturan pemecahan saat ini, masing-masing dengan alasan satu kalimat. Tunggu persetujuan saya sebelum mengganti nama atau membuat channel.\n3. Setelah saya setuju, tampilkan kartu instruksi dari core_channel.instructions. Instruksi lama channel ini tetap utuh di bawahnya. Bila gabungannya lebih dari 2.000 karakter, tanyakan dulu kepada saya.\n4. Buat aturan-grup/ATURAN-GRUP_v1.0.md dari shared_rules_file, beserta aturan-grup/CATATAN-VERSI_v1.0.md. Isi dari keputusan yang sudah ada di sini. Jangan mengarang; tandai yang kosong dengan \"belum diisi\".\n5. Buat gads-report hanya setelah iklan tayang dan saya memintanya. Channel di split_later menunggu pemicunya.\n6. Jangan menghapus atau memindahkan file. Laporkan hasilnya dan ingatkan saya menekan Update.",
+  "core_channel": {
+    "name": "gads-core",
+    "topic": "Brief, keywords, ad copy and conversions for the search ads.",
+    "why": "Brief, keywords, ad copy and conversions are steps of one workflow: each result is used directly by the next.",
+    "instructions": "GROUP ROLE: Core channel of the group \"Google Ads [brand name]\" about Google search ads for [product or service name] for [target user]. Single source of truth.\nKEEP HERE: dated decisions, shared definitions, tone, and every reference used by two or more channels.\nSHARED RULES FILE: aturan-grup/ATURAN-GRUP_vX.Y.md. The highest version is the valid one; keep older versions.\nWORKING CHANNELS: none yet. gads-report joins when the ads go live.\nUPDATES: when a working channel sends an improved reference, save it here with a new version number and a note with the same number.\nLANGUAGE: documents in Bahasa Indonesia; prompts for AI in English; ad text in [ad language].\nLIMITS: send work to other channels only when Pak Piyu asks. Publishing, uploading, sharing and paying wait for his yes.\n\nWORK HERE, one workflow in this order: 1) brief, 2) keywords, 3) ad copy, 4) conversions and landing page. Start a stage only after the previous file is approved. Before a new stage, read its output and checks in section 7 of the shared rules file.\nAUDIENCE: people in [service area] who search for [product or service name].\nAD TONE: clear and factual; answer what people search for.\nDO NOT: guess the value of a customer, invent search volume, bids or click prices, write claims without proof, use a competitor's brand name, change the website, tracking code or ad account, ask for passwords, or store customers' personal data. Ask for exports from Keyword Planner and confirm current text limits in Google Ads.",
+    "reference_files": [
+      {
+        "name": "google-ads-brief_v1.0.md",
+        "content": "Goal, area, opening hours, budget and cost limit."
+      },
+      {
+        "name": "ad-keywords_v1.0.xlsx",
+        "content": "Ad groups, keywords and negative keywords."
+      },
+      {
+        "name": "ad-copy_v1.0.md",
+        "content": "Headlines, descriptions and assets for each ad group."
+      },
+      {
+        "name": "conversion-list_v1.0.md",
+        "content": "Counted actions, who sets them up, test status and landing page fixes."
+      },
+      {
+        "name": "google-ads-data_v1.0.xlsx",
+        "content": "Earlier ad data, if any. Moves to gads-report's own exports once that channel exists."
+      }
+    ],
+    "stage_prompts": [
+      {
+        "stage": "1. Brief",
+        "prompt": "Kami mau mengiklankan [product or service name] di Google untuk wilayah [service area] dengan anggaran [daily ad budget] per hari. Ajukan paling banyak tujuh pertanyaan, lalu tulis google-ads-brief_v1.0.md beserta catatan 1.0."
+      },
+      {
+        "stage": "2. Keywords",
+        "prompt": "Baca google-ads-brief versi terbaru. Usulkan paling banyak lima grup iklan untuk [product or service name] dengan kata kunci dalam bahasa yang dipakai pelanggan, ditambah kata kunci negatif. Tandai yang harus kami cek di Keyword Planner. Simpan sebagai ad-keywords_v1.0.xlsx beserta catatan 1.0."
+      },
+      {
+        "stage": "3. Ad copy",
+        "prompt": "Baca ad-keywords dan google-ads-brief versi terbaru. Tulis pilihan judul dan deskripsi dalam [ad language] untuk tiga grup iklan terpenting. Tampilkan jumlah karakter di samping tiap baris. Simpan sebagai ad-copy_v1.0.md beserta catatan 1.0."
+      },
+      {
+        "stage": "4. Conversions",
+        "prompt": "Baca google-ads-brief dan ad-copy versi terbaru. Daftar tindakan yang perlu dihitung untuk [product or service name], lalu buat daftar periksa untuk meninjau halaman kami di [page address]. Simpan sebagai conversion-list_v1.0.md beserta catatan 1.0."
+      }
+    ],
+    "optional_routine": null
+  },
+  "working_channels": [
+    {
+      "name": "gads-report",
+      "topic": "Search terms, cost and weekly decisions.",
+      "single_job": "Review search terms and costs each week and suggest clear changes.",
+      "split_rule_passed": "Different schedule: it runs every week, while the setup work in gads-core is done in stages.",
+      "create_when": "The ads are live and Pak Piyu asks for it. Then add gads-report to WORKING CHANNELS in gads-core.",
+      "instructions": "GROUP ROLE: Working channel of the group \"Google Ads [brand name]\". Its only job: review search terms and costs each week and suggest clear changes.\nCORE CHANNEL: gads-core. Before new work, read the latest aturan-grup/ATURAN-GRUP file there and the references this work needs. Do not reread for small follow-ups. If the file is missing, say so and use the core channel's instructions and notes.\nSHARED REFERENCES: the master copy stays in the core channel. Save an improved version here, tell Pak Piyu, and send its path and version number to the core channel when he says yes.\nNOTES: file and note share one version number, and state which version of the shared rules was used.\nLANGUAGE: documents in Bahasa Indonesia; prompts for AI in English; ad text in [ad language].\nLIMITS: publishing, uploading, sharing and paying wait for Pak Piyu's yes.\n\nINPUT: google-ads-data exports are kept here. Read ad-keywords and google-ads-brief from gads-core.\nOUTPUT: table by ad group with cost, clicks, conversions and cost per conversion; new negative keywords with reasons; three findings; one decision for the team.\nDO NOT: change bids, budgets or keywords in the account, invent figures, or judge a keyword from only a few clicks. If figures are missing, ask for them.",
+      "reference_files": [
+        {
+          "name": "google-ads-data_v1.0.xlsx",
+          "content": "Search terms and results exported by the team. Kept in this channel."
+        },
+        {
+          "name": "ad-keywords (latest version)",
+          "content": "Keywords in use. Read from gads-core; do not copy."
+        },
+        {
+          "name": "google-ads-brief (latest version)",
+          "content": "Goal and cost limit. Read from gads-core; do not copy."
+        }
+      ],
+      "first_prompt": "Baca google-ads-data versi terbaru di sini, lalu ad-keywords dan google-ads-brief versi terbaru di gads-core. Sebutkan pencarian mana yang membuang biaya, mana yang layak punya grup iklan sendiri, dan satu perubahan untuk minggu ini.",
+      "optional_routine": {
+        "frequency": "Every Monday at 09:00, while the ads are running",
+        "stop_when": "The ads stop or Pak Piyu asks to stop.",
+        "prompt": "Read the latest google-ads-data file in gads-report. Summarise last week in Bahasa Indonesia in at most eight lines, with new negative keywords to consider. If the figures are missing, ask for them. Do not change the account."
+      }
+    }
+  ],
+  "split_later": [
+    {
+      "name": "gads-keywords",
+      "trigger": "Different people: a separate keyword specialist works on it, or keyword lists crowd gads-core.",
+      "job": "group keywords by what the searcher wants and exclude searches that waste money"
+    },
+    {
+      "name": "gads-ad-copy",
+      "trigger": "Different people: a separate writer or approver handles the ads, or ad drafts crowd gads-core.",
+      "job": "write search ads that match each ad group's intent and its landing page"
+    },
+    {
+      "name": "gads-conversions",
+      "trigger": "Different people: a web developer handles tracking and page fixes.",
+      "job": "decide which visitor actions count as results and check that the landing page supports them"
+    }
+  ],
+  "split_later_instructions": "Use the first six lines of gads-report's instructions, replace the job with the one in split_later, then add that stage's output and limits from section 7 of the shared rules file. Maximum 2,000 characters.",
+  "shared_rules_file": {
+    "path": "aturan-grup/ATURAN-GRUP_v1.0.md",
+    "content": "# Aturan Grup Google Ads [brand name] v1.0\nTanggal: [tanggal] · Channel inti: gads-core\n\n## 1. Tentang proyek\nTopik: iklan pencarian Google untuk [product or service name] dari [brand name]\nSasaran: [target user]\nCalon pelanggan: orang di [service area] yang mencari [product or service name]\nTujuan: menyiapkan iklan pencarian Google dan memantau hasilnya\n\n## 2. Istilah dan definisi\n- Grup iklan: kumpulan kata kunci dengan satu maksud pencarian\n- Kata kunci negatif: pencarian yang sengaja dikecualikan\n- Konversi: tindakan pengunjung yang dihitung sebagai hasil. Definisi untuk proyek ini: belum diisi\n- Nilai satu pelanggan: belum diisi\n\n## 3. Gaya bahasa\n- Dokumen: Bahasa Indonesia, jelas, faktual\n- Teks iklan: [ad language], menjawab apa yang dicari orang\n- Prompt untuk AI: Bahasa Inggris\n\n## 4. Referensi bersama (file induk di gads-core)\n| Referensi | File | Versi | Diperbarui oleh |\n|---|---|---|---|\n| Brief iklan | google-ads-brief_vX.Y.md | belum diisi | gads-core |\n| Kata kunci | ad-keywords_vX.Y.xlsx | belum diisi | gads-core; usulan dari gads-report |\n| Teks iklan | ad-copy_vX.Y.md | belum diisi | gads-core |\n| Daftar konversi | conversion-list_vX.Y.md | belum diisi | gads-core |\n\nData hasil iklan (google-ads-data_vX.Y.xlsx) hanya dipakai untuk laporan. Setelah gads-report dibuat, data disimpan di sana.\n\n## 5. Keputusan\n- belum diisi\n\n## 6. Hal terbuka\n- Tujuan, wilayah, jam buka, anggaran, dan batas biaya per prospek atau penjualan: belum diisi\n\n## 7. Tahap kerja\n1. Brief. Hasil: satu halaman berisi tujuan, wilayah, jam buka, anggaran, batas biaya per prospek atau penjualan, dan catatan keputusan bertanggal. Jangan menebak nilai pelanggan, menyebut harga klik umum sebagai fakta, atau menyetujui pengeluaran.\n2. Kata kunci. Hasil: tabel grup iklan, kata kunci, jenis pencocokan, maksud pencarian, halaman tujuan, dan prioritas; daftar kata kunci negatif beserta alasannya. Satu grup iklan untuk satu maksud. Volume dan harga tawaran diambil dari ekspor Keyword Planner.\n3. Teks iklan. Hasil per grup iklan: pilihan judul dan deskripsi dengan jumlah karakter, usulan sitelink dan callout, serta bukti untuk tiap klaim. Batas karakter dicek di Google Ads.\n4. Konversi dan halaman tujuan. Hasil: tabel tindakan, alasan, lokasi, pemasang pelacakan, dan status uji; daftar perbaikan halaman menurut kepentingannya. Kunjungan halaman tidak dihitung sebagai penjualan.\n5. Laporan. Hasil: tabel per grup iklan berisi biaya, klik, konversi, dan biaya per konversi; kata kunci negatif baru; tiga temuan dan satu keputusan. Kata kunci tidak dinilai dari beberapa klik saja.\n\n## 8. Aturan bersama\n- File dan catatannya memakai nomor versi yang sama. Tiap revisi menaikkan keduanya. Versi lama disimpan.\n- Menayangkan iklan, mengubah akun, mengunggah, membagikan, dan membayar menunggu persetujuan Pak Piyu.\n"
+  },
+  "version_rule": "Every work file and its note share one version number, for example v1.0 with catatan 1.0. Each revision raises both. Keep older versions.",
+  "version_note": {
+    "path": "aturan-grup/CATATAN-VERSI_v1.0.md",
+    "content": "# Catatan Versi 1.0: Aturan Grup Google Ads [brand name]\nTanggal: [tanggal]. Channel: gads-core.\n\n## Perubahan\n1. Aturan grup pertama dibuat dari Template Grup Google Ads v1.1.\n\n## Keputusan Pak Piyu\n- belum diisi\n\n## Hal terbuka\n- Lihat bagian 6 di ATURAN-GRUP_v1.0.md\n"
+  },
+  "token_saving_tips": [
+    "Start with the few ad groups closest to a purchase.",
+    "Keep keywords in one table and refer to the file.",
+    "Paste only the search terms that cost the most.",
+    "Ask for all headlines of one ad group at once.",
+    "Make sure conversion tracking works before asking for analysis.",
+    "Read the shared rules file before new work only, not for small follow-ups."
+  ],
+  "handoff_flow": [
+    "gads-core: approved brief, then keywords, then ad copy, then conversions, all in one channel.",
+    "Launch: once tracking is tested, the team launches the ads itself and exports the data.",
+    "gads-core to gads-report: the report reads the latest brief and keywords from gads-core.",
+    "gads-report to gads-core: new keywords and lessons go back as a file path and version number, after Pak Piyu says yes."
+  ]
+}
